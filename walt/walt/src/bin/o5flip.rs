@@ -70,11 +70,7 @@ impl Row {
 
 /// Integer per-mille of a/b, floored; 0 when b is 0.
 fn permille(a: u128, b: u128) -> u128 {
-    if b == 0 {
-        0
-    } else {
-        a * 1000 / b
-    }
+    (a * 1000).checked_div(b).unwrap_or(0)
 }
 
 fn totals(rows: &[&Row]) -> String {

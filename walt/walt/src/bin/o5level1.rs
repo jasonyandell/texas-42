@@ -38,7 +38,7 @@ use walt::rules::receipt::{locate_verify_player, parse_file, Receipt};
 use walt::rules::replay::state_before_trick;
 use walt::rules::{legal_plays, Domino, Seat};
 use walt::solver::adaptive::RootPosition;
-use walt::solver::policy::continuation_frame;
+use walt::solver::policy::{continuation_frame, t1_frame_bid};
 use walt::solver::{level1_evaluate_counted, mask_of, Key, Level1Work, SplitMix64};
 
 /// One arm's outcome at one decision.
@@ -50,11 +50,7 @@ struct Arm {
 }
 
 fn permille(a: u128, b: u128) -> u128 {
-    if b == 0 {
-        0
-    } else {
-        a * 1000 / b
-    }
+    (a * 1000).checked_div(b).unwrap_or(0)
 }
 
 fn permille_of(v: &BigRational) -> i64 {
@@ -239,14 +235,10 @@ fn main() {
                     let frame = continuation_frame(decl, &root, &decision.prefix);
                     assert_eq!(frame.seat, seat, "the frame's seat to move is the actor");
                     let sizes = frame.sizes();
-                    let maximize = seat.team() == root.declaring_team;
-                    // The solver's internal T1 convention: the declaring
-                    // team maximizes. `bid` is the T1-frame threshold.
-                    let t1_bid = if root.declaring_team == walt::rules::Team::T1 {
-                        bid
-                    } else {
-                        43 - bid
-                    };
+                    // The solver's internal convention: T1 maximizes, and
+                    // the threshold is stated in that frame. The rotation
+                    // is the library's `t1_frame_bid`, never re-derived.
+                    let t1_bid = t1_frame_bid(u32::from(bid), root.declaring_team);
                     let go = |label: &str, key: &Key| {
                         arm(
                             label,
