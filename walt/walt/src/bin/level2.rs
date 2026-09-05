@@ -1280,6 +1280,7 @@ fn run_fixture(args: &[String]) {
     let mut n0: usize = 4;
     let mut field_level: usize = 1;
     let mut subs: Vec<(usize, usize, Domino)> = Vec::new();
+    let mut viewer_hand_flag: Option<u32> = None;
     let mut i = 4;
     while i < args.len() {
         let flag = args[i].as_str();
@@ -1290,6 +1291,24 @@ fn run_fixture(args: &[String]) {
             "--n1" => n1 = val().parse().expect("level-1 mind sample size"),
             "--n0" => n0 = val().parse().expect("level-0 mind sample size"),
             "--field-level" => field_level = val().parse().expect("field level 0 or 1"),
+            "--viewer-hand" => {
+                // The viewer's seven dealt tiles, e.g. 6-4,5-0,3-2,3-3,4-3,5-5,5-2.
+                // Required when the anchor's record is INCOMPLETE, so the deal
+                // is not derivable but the viewer's own hand is known anyway.
+                let spec = val();
+                let mut m = 0u32;
+                for tok in spec.split(',') {
+                    let pips: Vec<&str> = tok.split('-').collect();
+                    assert_eq!(pips.len(), 2, "a tile like 6-4");
+                    let tile = d(
+                        pips[0].parse().expect("hi pip"),
+                        pips[1].parse().expect("lo pip"),
+                    );
+                    assert_eq!(m & bit(tile), 0, "--viewer-hand lists each tile once");
+                    m |= bit(tile);
+                }
+                viewer_hand_flag = Some(m);
+            }
             "--sub" => {
                 let spec = val();
                 let parts: Vec<&str> = spec.split(':').collect();
@@ -1324,8 +1343,51 @@ fn run_fixture(args: &[String]) {
     let parsed = receipt::parse_file(Path::new(path)).expect("the anchor parses");
     assert_eq!(parsed.hands.len(), 1, "an anchor fixture holds ONE hand");
     let hand: ReceiptHand = parsed.hands.into_iter().next().expect("one hand");
-    let full_deal = receipt_deal(&hand).expect("the anchor's deal is derivable");
     let dcl = hand.decl;
+
+    // Seat holdings AS DEALT, where they are known. A complete record
+    // determines all four. An INCOMPLETE record (an anchor whose grid stops
+    // early, e.g. G2/G3) determines none of them, but the viewer's own hand
+    // may still be known from outside the grid — that is what --viewer-hand
+    // supplies, and it is all a decision at the viewer's own chair needs.
+    let mut known: [Option<u32>; 4] = [None; 4];
+    let mut partial_record = false;
+    match receipt_deal(&hand) {
+        Ok(deal) => {
+            for st in Seat::ALL {
+                known[st.index()] = Some(mask_of(deal[st.index()]));
+            }
+        }
+        Err(e) => {
+            partial_record = true;
+            assert!(
+                viewer_hand_flag.is_some(),
+                "this anchor's record is INCOMPLETE ({}), so the deal is not \
+                 derivable; pass --viewer-hand <hi-lo,...> with the viewer's \
+                 seven dealt tiles",
+                e.message
+            );
+            println!(
+                "  PARTIAL RECORD: the deal is NOT derivable ({}). The viewer's own \
+                 hand comes from --viewer-hand; the other three seats' HOLDINGS are \
+                 therefore not checked here, only tile distinctness and the record's \
+                 own void-consistency.",
+                e.message
+            );
+        }
+    }
+    if let Some(h) = viewer_hand_flag {
+        if let Some(k) = known[viewer.index()] {
+            assert_eq!(k, h, "--viewer-hand agrees with the record's derived deal");
+        }
+        known[viewer.index()] = Some(h);
+    }
+    let viewer_initial = known[viewer.index()].expect("the viewer's own dealt hand");
+    assert_eq!(
+        viewer_initial.count_ones(),
+        7,
+        "a dealt hand is seven tiles"
+    );
 
     // The record's tiles, trick by trick, in the record's own play order,
     // with the substitutions applied.
@@ -1356,10 +1418,8 @@ fn run_fixture(args: &[String]) {
     // Validate the truncated history against the deal: every play is a
     // tile that seat actually holds AND a legal follow, and every trick's
     // winner leads the next one exactly as the record has it.
-    let mut rem: [u32; 4] = [0; 4];
-    for st in Seat::ALL {
-        rem[st.index()] = mask_of(full_deal[st.index()]);
-    }
+    let mut rem = known;
+    let mut seen = 0u32;
     let mut leader = grid[0].0.index() as u8;
     for (ti, (rec_leader, tiles)) in grid.iter().enumerate().take(trick_no) {
         let plies = if ti + 1 == trick_no { ply } else { 4 };
@@ -1372,16 +1432,20 @@ fn run_fixture(args: &[String]) {
         let mut led: Option<Context> = None;
         for (k, &tile) in tiles.iter().enumerate().take(plies) {
             let st = (usize::from(leader) + k) % 4;
-            assert_ne!(rem[st] & bit(tile), 0, "S{st} holds {}", tile_name(tile));
-            let lm = mask_of(legal_plays(dcl, set_of(rem[st]), led));
-            assert_ne!(
-                lm & bit(tile),
-                0,
-                "trick {} ply {k}: {} is a legal play for S{st}",
-                ti + 1,
-                tile_name(tile)
-            );
-            rem[st] &= !bit(tile);
+            assert_eq!(seen & bit(tile), 0, "{} is played once", tile_name(tile));
+            seen |= bit(tile);
+            if let Some(r) = rem[st] {
+                assert_ne!(r & bit(tile), 0, "S{st} holds {}", tile_name(tile));
+                let lm = mask_of(legal_plays(dcl, set_of(r), led));
+                assert_ne!(
+                    lm & bit(tile),
+                    0,
+                    "trick {} ply {k}: {} is a legal play for S{st}",
+                    ti + 1,
+                    tile_name(tile)
+                );
+                rem[st] = Some(r & !bit(tile));
+            }
             if k == 0 {
                 led = Some(dcl.led_context(tile));
             }
@@ -1398,7 +1462,7 @@ fn run_fixture(args: &[String]) {
         viewer,
         declaring: hand.declaring_team,
         bid: u8::try_from(hand.bid_points).expect("a points bid 30..=42"),
-        viewer_initial: mask_of(full_deal[viewer.index()]),
+        viewer_initial,
         first_leader: grid[0].0.index() as u8,
         prefix: grid.iter().take(trick_no - 1).map(|(_, t)| *t).collect(),
         partial: grid[trick_no - 1].1.iter().copied().take(ply).collect(),
@@ -1411,8 +1475,16 @@ fn run_fixture(args: &[String]) {
             viewer.index()
         ),
     };
-    let hand_tiles: Vec<String> = full_deal[viewer.index()].iter().map(tile_name).collect();
-    println!("carrier: {}", carrier.label);
+    let hand_tiles: Vec<String> = set_of(viewer_initial).iter().map(tile_name).collect();
+    println!(
+        "carrier: {}{}",
+        carrier.label,
+        if partial_record {
+            "  [PARTIAL RECORD — viewer hand supplied, deal not derivable]"
+        } else {
+            ""
+        }
+    );
     println!(
         "  viewer S{} dealt: {}",
         viewer.index(),

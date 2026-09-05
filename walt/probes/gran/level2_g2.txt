@@ -1,0 +1,310 @@
+the level-2 player at Gran's seat on the G2 made hand — 2026-09-05
+===================================================================
+
+EXPLORATORY tier. Sampled values are ESTIMATES, never receipts; exact values are
+exact over a stated support GIVEN the level-1 field policy, which is also not a
+receipt. Nothing here is a P-A21 statement and nothing here is cited by anything
+above the exploratory tier. Probe binary: walt/src/bin/level2.rs (branch
+walt-g1-l2). Anchor: probes/gran/g2g3.receipt.txt, PARTIAL — six of seven tricks
+recorded, validated over the prefix by `granrun validate-partial`. Raw stdout:
+probes/gran/level2_g2_runs.txt. G1's companion record is probes/gran/level2_g1.txt.
+
+The question put to this run: Jason's scenario is a seat that sees every option
+at 100% from her own chair, holds the 6-4, and is therefore indifferent — does
+the model release the tile for the partner's sake, and does level 2, which
+models the partner as a mind that reads the play, break that tie where level 1
+does not?
+
+
+THE ANSWER, IN TWO PARTS
+-------------------------
+
+**1. G2 is not that scenario either, and the reason is decisive: Gran had no
+choice at trick 1.** S0 led the 6-6, sixes are trump, and S2's entire hand is
+6-4 / 5-0 / 3-2 / 3-3 / 4-3 / 5-5 / 5-2 — exactly ONE six. Following trump is
+mandatory, so the 6-4 was her only legal tile. The legal set at that node is the
+singleton {6-4}. There is no per-play table, no tie, and no counterfactual: the
+fixture validator rejects "S2 holds the 6-4 at trick 1" as an illegal history,
+which it is. From trick 2 onward the tile is on the table, so no later G2 node
+asks a 6-4 question either.
+
+Nor is the trick-1 node a lock. It reads about 70 per cent from Gran's chair,
+nowhere near certainty, at both model levels.
+
+**2. But the hand DOES go exactly locked from trick 3, and that turns out to
+answer Jason's question structurally, without needing the scenario at all.**
+
+At tricks 3, 4 and 5 the level-2 seat is EXACTLY indifferent: P(make) = 1/1 on
+four of five plays, then on all four, then on all three, over the COMPLETE
+void-consistent support. Not saturation on a sample — there is no sample. Every
+deal the seat considers possible makes the bid no matter what she plays. This
+reproduces the screenshot's trick-4 review panel ("every option 100% on 160
+worlds") and strengthens it: exact, over all 280 deals, not 160 sampled.
+
+And at every one of those nodes the LEVEL-1 CONTROL PRODUCES THE IDENTICAL TIE
+SET. That is the answer:
+
+> When the seat is exactly indifferent, neither level can release the 6-4 for
+> the partner's sake, and level 2 is worth nothing over level 1. Both maximize
+> P(make). At an exact tie at 1 every option is optimal and the objective has no
+> gradient left. Modelling the partner as a mind that reads the play cannot
+> break the tie, because the modeled partner's reading can only reach the
+> decision THROUGH P(make), and P(make) cannot go above 1.
+
+Two consequences worth carrying.
+
+- **Refinement cannot rescue it.** The standing discipline from the 2026-08-17
+  ladder is that saturation ties are artifacts to be refined, never broken by
+  index order. That rule is about SAMPLED ties, where adding worlds separates
+  the candidates. These ties are exact over the whole support; there are no
+  worlds left to add. Refinement is the wrong instrument here.
+- **So at an exact tie the play falls out of tile index order.** level2.rs
+  deliberately carries no tie refinement (it is a pure probe), so which of four
+  tied tiles it names is an artifact of ordering, not a decision. If the 6-4
+  were ever among a tied set, whether it got released would be decided by
+  nothing at all.
+
+The implication for the program: another rung of partner modelling is not the
+remedy for the 6-4 problem. What is needed is either an objective that does not
+saturate (P(make) is Boolean and pins at 1; a margin or a partner-information
+term would not) or an explicit tie-break rule at exact indifference. This run
+does not choose between those; it rules out the rung.
+
+
+Declared epoch, seeds, threads
+------------------------------
+
+Identical to probes/gran/level2_g1.txt and to the 2026-08-17 level-2 ladder, so
+the three compose. They do NOT compose with the waking-seat census in this
+directory, which runs a different epoch.
+
+- n1 = 8, n0 = 4 throughout; n_outer per row. 18 rayon threads (6P+12E).
+- Outer deal seed OUTER_SEED ^ t, OUTER_SEED = 0x8CB92BA72F3D8DD7. Samples are
+  NESTED across world counts at a given node, so a refinement ladder is real
+  refinement rather than four independent draws.
+- The level-1 control draws the SAME outer worlds at the same boundary; only the
+  field model differs. It is level1.rs's MODEL, not its BINARY: this solver
+  carries the PiKey banked-totals correction level1.rs still lacks.
+- Declaration read from the anchor: P6 (sixes), bid 31 by S0, declaring T0.
+  P(make) is P(T0 banks at least 31).
+- EXACT rows mean n_outer >= the void-consistent support, so every deal in it was
+  solved. Exact over that support GIVEN the level-1 field policy; the remaining
+  approximation lives inside the modeled minds. Not receipts.
+- NO O5 flag. Epoch of record.
+
+
+HOW A PARTIAL ANCHOR WAS LOADED WITHOUT INVENTING ANYTHING
+-----------------------------------------------------------
+
+G2's grid stops at trick 6, so `rules::replay::deal` cannot derive the deal
+("seat S0 plays 6 tiles, expected 7") and the residual { 4-1, 4-4, 5-3 } is
+6-way ambiguous across S0/S1/S3. Rather than pick a completion and synthesize a
+trick 7, level2.rs gained a `--viewer-hand` flag: when the record is incomplete
+the VIEWER's own dealt hand is supplied explicitly, the loader says so loudly,
+and it drops only the other three seats' holdings checks while keeping tile
+distinctness and the record's own void-consistency. S2's seven tiles are known
+in full from outside the grid — the trick-4 review panel pins her residual as
+the 5-2 (probes/gran/README.md).
+
+**No completion is used anywhere in this run.** That is stronger than picking
+one and arguing independence. A decision at S2's chair needs her own hand plus
+the public record; the three ambiguous tiles are part of exactly what she cannot
+see, so the solver samples them like any other unseen tile. The banner on every
+run says PARTIAL RECORD.
+
+Regression: after the `--viewer-hand` change the frozen hand-8 carrier at t=4 is
+still byte-identical and G1's trick-1 RESULT lines are unchanged.
+
+
+THE WALK — S2 ALONG THE G2 RECORD
+==================================
+
+S0 won every recorded trick, so S0 leads every trick and S2 always acts third:
+every decision below is at ply 2. The other three seats play exactly what they
+played.
+
+| trick | legal | fiber      | rows      | record | level 2            | level 1            | agrees |
+| ---   | ---   | ---        | ---       | ---    | ---                | ---                | ---    |
+| 1     | 1     | 46,558,512 | sampled   | 6-4    | 6-4 (FORCED)       | 6-4 (FORCED)       | forced |
+| 2     | 6     | 36,036     | see below | 5-0    | 5-0 / 5-5 (800w)   | 5-0 alone (EXACT)  | yes    |
+| 3     | 5     | 6,930      | EXACT     | 3-2    | 3-2/4-3/5-2/5-5 tie| identical tie      | in tie |
+| 4     | 4     | 280        | EXACT     | 3-3    | ALL FOUR tie       | identical tie      | in tie |
+| 5     | 3     | 60         | EXACT     | 4-3    | ALL THREE tie      | identical tie      | in tie |
+| 6     | 2     | 12         | EXACT     | 5-5    | 5-5 alone          | 5-5 alone          | yes    |
+| 7     | 1     | —          | forced    | 5-2    | forced             | forced             | forced |
+
+Agreement with the record is 7 of 7: two forced, three inside exact ties, two
+unique argmaxes that match. The 6-4 is legal at exactly one node, trick 1, where
+it is the only legal tile.
+
+
+Trick 1 — S2 third, after S0 6-6 and S1 6-2. FORCED.
+-----------------------------------------------------
+
+Legal set {6-4}. Fiber 46,558,512, past the 30,000,000 materialization cap, so
+worlds are drawn directly and these are ESTIMATES. There is no table; the value
+is reported because it answers whether the hand is already locked. It is not.
+
+| worlds | level 2 exact | permille | level 1 exact | permille | wall L2  | wall L1 |
+| ---    | ---           | ---      | ---           | ---      | ---      | ---     |
+| 50     | 29/50         | 580      | (not run)     |          | 2.050 s  |         |
+| 200    | 137/200       | 685      | 71/100        | 710      | 9.766 s  | 0.118 s |
+| 800    | 279/400       | 697      | 59/80         | 737      | 37.008 s | 0.570 s |
+
+The counterfactual "S2 holds the 6-4 here" is an ILLEGAL history and the loader
+says so rather than solving it:
+
+  SUBSTITUTION trick 1 ply 2: 64 -> 50 (counterfactual history)
+  panicked: assertion `left != right` failed: trick 1 ply 2: 50 is a legal play for S2
+
+
+Trick 2 — S2 third, after S0 6-1 and S1 2-2. THE LAST NODE WITH A BEST PLAY.
+-----------------------------------------------------------------------------
+
+Six legal. Fiber 36,036. The level-1 exact run settles it; the level-2 exact run
+was NOT affordable (see below), so level 2's best available row is 800 worlds.
+
+Level 1, FULL 36,036-deal support, EXACT, wall 18.042 s:
+
+| play | exact        | permille |
+| ---  | ---          | ---      |
+| 3-2  | 2987/3003    | 994      |
+| 3-3  | 11899/12012  | 990      |
+| 4-3  | 35839/36036  | 994      |
+| 5-0  | 1/1          | 1000  <-- argmax, ALONE |
+| 5-2  | 8873/9009    | 984      |
+| 5-5  | 5965/6006    | 993      |
+
+Level 2, 800 worlds, SAMPLED, wall 58.628 s:
+
+| play | exact    | permille |
+| ---  | ---      | ---      |
+| 3-2  | 199/200  | 995      |
+| 3-3  | 797/800  | 996      |
+| 4-3  | 799/800  | 998      |
+| 5-0  | 1/1      | 1000  <-- argmax |
+| 5-2  | 397/400  | 992      |
+| 5-5  | 1/1      | 1000  <-- argmax |
+
+Reading: at trick 2 the seat is NOT yet indifferent. The exact level-1 table has
+a UNIQUE certain-make play, the 5-0, with every other option strictly below
+1000. That is the tile the real Gran played. Level 2's 800-world row shows a
+5-0 / 5-5 tie at 1000/1000, but that is SAMPLED saturation at 800 worlds against
+a 36,036-deal support, exactly the artifact class the 08-17 ladder flags; the
+exact level-1 row shows the 5-5 strictly below at 993, and there is no reason to
+think level 2 differs in kind. So the lock closes between trick 2 and trick 3.
+
+NOT AVAILABLE: the level-2 exact row at this node. The run DIED on its
+wall-clock budget:
+
+  DIED at t=2: wall-clock budget exceeded after 7595251011 nodes,
+  98391159 pi evaluations, 560.558s
+
+7.6 billion nodes in 560 s and not finished. This is the one node in the walk
+where the level-2 answer is an estimate rather than exact, and it is stated as
+such rather than papered over.
+
+
+Trick 3 — S2 third, after S0 6-5 and S1 2-1. THE LOCK CLOSES. EXACT.
+---------------------------------------------------------------------
+
+Five legal. Fiber 6,930, all of it run, at BOTH levels.
+
+Level 2, wall 33.695 s:                Level 1, wall 1.137 s:
+
+| play | exact   | permille |          | play | exact   | permille |
+| ---  | ---     | ---      |          | ---  | ---     | ---      |
+| 3-2  | 1/1     | 1000 <-- |          | 3-2  | 1/1     | 1000 <-- |
+| 3-3  | 767/770 | 996      |          | 3-3  | 329/330 | 996      |
+| 4-3  | 1/1     | 1000 <-- |          | 4-3  | 1/1     | 1000 <-- |
+| 5-2  | 1/1     | 1000 <-- |          | 5-2  | 1/1     | 1000 <-- |
+| 5-5  | 1/1     | 1000 <-- |          | 5-5  | 1/1     | 1000 <-- |
+
+A FOUR-WAY EXACT TIE at certainty, and the two levels agree tile for tile. Only
+the 3-3 is below, and by 4 per mille. The record played the 3-2, inside the tie.
+
+
+Trick 4 — S2 third, after S0 0-0 and S1 1-0. THE G3 PANEL. EXACT.
+-------------------------------------------------------------------
+
+Four legal — 3-3 / 4-3 / 5-2 / 5-5, exactly the four the screenshot's review
+panel lists. Fiber 280, all of it run.
+
+Level 2 (wall 0.286 s) and level 1 (wall 0.023 s), IDENTICAL:
+
+| play | exact | permille |
+| ---  | ---   | ---      |
+| 3-3  | 1/1   | 1000  <-- argmax |
+| 4-3  | 1/1   | 1000  <-- argmax |
+| 5-2  | 1/1   | 1000  <-- argmax |
+| 5-5  | 1/1   | 1000  <-- argmax |
+
+**Every option certain, over the entire support, at both levels.** This is the
+screenshot's "all 100% on 160 worlds" panel reproduced and sharpened: exact over
+280 deals rather than saturated on 160 sampled ones. The record played the 3-3,
+inside the tie. There is nothing here for a partner model to work with.
+
+
+Trick 5 — S2 third, after S0 6-3 and S1 4-2. EXACT.
+-----------------------------------------------------
+
+Three legal. Fiber 60, all of it run. Level 2 (0.008 s) and level 1 (0.004 s),
+identical: 4-3, 5-2 and 5-5 all at 1/1 = 1000 per mille. A three-way exact tie.
+Record played the 4-3, inside the tie.
+
+
+Trick 6 — S2 third, after S0 6-0 and S1 4-0. EXACT. THE TIE BREAKS.
+---------------------------------------------------------------------
+
+Two legal. Fiber 12, all of it run. Level 2 and level 1 identical:
+
+| play | exact | permille |
+| ---  | ---   | ---      |
+| 5-2  | 3/4   | 750      |
+| 5-5  | 1/1   | 1000  <-- argmax |
+
+Unique argmax, agrees with the record. Worth noting that indifference is not
+monotone: the seat is exactly indifferent at tricks 3, 4 and 5 and then has a
+strictly best play again at trick 6.
+
+
+Trick 7 — forced. One tile, the 5-2.
+
+
+How to reproduce
+----------------
+
+```
+cargo build --release -p walt --bin level2
+cd walt
+H=6-4,5-0,3-2,3-3,4-3,5-5,5-2
+./target/release/level2 fixture probes/gran/g2g3.receipt.txt S2 1 2 --viewer-hand $H --budget 590 --worlds 200   --n1 8 --n0 4
+./target/release/level2 fixture probes/gran/g2g3.receipt.txt S2 2 2 --viewer-hand $H --budget 590 --worlds 36036 --n1 8 --n0 4 --field-level 0   # EXACT
+./target/release/level2 fixture probes/gran/g2g3.receipt.txt S2 3 2 --viewer-hand $H --budget 590 --worlds 6930  --n1 8 --n0 4                   # EXACT
+./target/release/level2 fixture probes/gran/g2g3.receipt.txt S2 4 2 --viewer-hand $H --budget 590 --worlds 280   --n1 8 --n0 4                   # EXACT
+./target/release/level2 fixture probes/gran/g2g3.receipt.txt S2 5 2 --viewer-hand $H --budget 590 --worlds 60    --n1 8 --n0 4                   # EXACT
+./target/release/level2 fixture probes/gran/g2g3.receipt.txt S2 6 2 --viewer-hand $H --budget 590 --worlds 12    --n1 8 --n0 4                   # EXACT
+```
+
+Add `--field-level 0` for the level-1 control at any node. The frozen 08-17
+ladder is unchanged and still runs as `./target/release/level2 <t> 600 200 8 4`.
+
+
+What this round did not do
+--------------------------
+
+- **No level-2 exact row at trick 2.** The run died on its budget after 7.6
+  billion nodes. That node's level-2 answer is an 800-world estimate.
+- **No trick-1 table and no trick-1 counterfactual**, because the play is forced
+  and the counterfactual is an illegal history. Not a shortcut — a fact about
+  the hand.
+- **No measurement of Jason's actual scenario**, because it does not occur in
+  either anchor. G1 has real 6-4 choices at tricks 1 and 3 but no indifference
+  (815 vs 730 sampled; 654 vs 640 exact). G2 has exact indifference at tricks 3,
+  4 and 5 but the 6-4 left the hand at trick 1 by force. The two conditions
+  never coincide in the recorded material. Measuring the conjunction directly
+  needs a CONSTRUCTED position, which is a scope call for Jason and was not made
+  here. The structural argument above is what this round can say without one,
+  and it does not depend on finding such a position.
+- No runs at S0, S1 or S3 chairs on this anchor, and no whole-hand driven run
+  (the deal is not recovered, so one is not available).

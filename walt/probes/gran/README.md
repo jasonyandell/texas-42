@@ -329,6 +329,73 @@ The probe binary's frozen hand-8 carrier is unchanged: `level2 <t> 600 200 8 4`
 for t in 1..=4 is byte-identical before and after the carrier refactor on every
 line except `stats:`, whose counts drift run to run on the unmodified binary too.
 
+## The level-2 player at Gran's seat on G2 — 2026-09-05
+
+**Full record: [`level2_g2.txt`](level2_g2.txt); raw stdout in
+[`level2_g2_runs.txt`](level2_g2_runs.txt).** Same probe, same epoch and same
+caveats as the G1 section above; composes with it and with
+`probes/m3/level2_results_2026-08-17.txt`, not with the waking-seat census.
+
+The question was Jason's scenario: a seat that sees every option at 100% from
+her own chair, holding the 6-4, therefore indifferent — does the model release
+the tile for the partner's sake, and does level 2 break that tie where level 1
+does not?
+
+**G2 is not that scenario, because Gran had no choice at trick 1.** S0 led the
+6-6, sixes are trump, and S2's hand holds exactly one six. The legal set at that
+node is the singleton `{6-4}` and the fixture validator rejects the "she holds
+it" counterfactual as an illegal history. From trick 2 the tile is on the table,
+so no later G2 node asks a 6-4 question. The trick-1 node is not a lock either:
+about 70 per cent from her chair at both levels.
+
+**But the hand goes exactly locked from trick 3, and that answers the question
+structurally.** At tricks 3, 4 and 5 the seat is exactly indifferent — P(make) =
+1/1 on four of five plays, then all four, then all three — over the COMPLETE
+void-consistent support, not on a sample. This reproduces the screenshot's
+trick-4 review panel ("every option 100% on 160 worlds") and sharpens it: exact
+over all 280 deals. **At every one of those nodes the level-1 control produces
+the identical tie set.**
+
+| trick | legal | fiber | rows | record | level 2 | level 1 | agrees |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 46,558,512 | sampled | 6-4 | 6-4 (FORCED) | 6-4 (FORCED) | forced |
+| 2 | 6 | 36,036 | L1 exact, L2 sampled | 5-0 | 5-0 / 5-5 (800w) | 5-0 alone (exact) | yes |
+| 3 | 5 | 6,930 | EXACT | 3-2 | 3-2/4-3/5-2/5-5 tie | identical | in tie |
+| 4 | 4 | 280 | EXACT | 3-3 | all four tie at 1000 | identical | in tie |
+| 5 | 3 | 60 | EXACT | 4-3 | all three tie at 1000 | identical | in tie |
+| 6 | 2 | 12 | EXACT | 5-5 | 5-5 alone | 5-5 alone | yes |
+| 7 | 1 | — | forced | 5-2 | forced | forced | forced |
+
+Agreement with the record is 7 of 7: two forced, three inside exact ties, two
+unique argmaxes. The lock closes between trick 2, where the exact level-1 table
+still has a unique certain play (the 5-0 Gran led), and trick 3.
+
+The reading: when the seat is exactly indifferent, neither level can release the
+6-4 for the partner's sake and level 2 buys nothing over level 1. Both maximize
+P(make); at an exact tie at 1 every option is optimal and the objective has no
+gradient left. A modeled partner's reading of the play can only reach the
+decision through P(make), and P(make) cannot exceed 1. Refinement is the wrong
+instrument too — the 08-17 rule against index-breaking saturation ties is about
+SAMPLED ties, and there are no worlds left to add here. So at an exact tie the
+play falls out of tile index order. **Another rung of partner modelling is not
+the remedy for the 6-4 problem**; an objective that does not saturate, or an
+explicit tie-break at exact indifference, would be.
+
+Jason's conjunction — indifferent AND holding the 6-4 — occurs in NEITHER anchor.
+G1 has real 6-4 choices at tricks 1 and 3 with no indifference; G2 has exact
+indifference from trick 3 with the 6-4 already gone. Measuring it directly needs
+a constructed position, which was not built here.
+
+Loading note: G2's grid stops at trick 6, so the deal is not derivable and the
+residual is 6-way ambiguous. Rather than synthesize a trick 7, level2.rs gained
+`--viewer-hand`, which supplies the viewer's own dealt hand (S2's is pinned in
+full by the trick-4 panel) and drops only the other seats' holdings checks. **No
+completion of the residual is used anywhere in the run.**
+
+Not done: the level-2 exact row at trick 2, whose run died on its wall-clock
+budget after 7.6 billion nodes; that node's level-2 answer is an 800-world
+estimate.
+
 ## How to reproduce
 
 ```
@@ -353,7 +420,9 @@ python3 probes/gran/summarize.py probes/gran/g1-driven.jsonl
 | `summary-driven.txt` | `summarize.py` output, verbatim |
 | `summarize.py` | the summarizer (stdlib only, integers only) |
 | `level2_g1.txt` | the 2026-09-04 level-2 walk of the real record at S2 (its OWN epoch — see above) |
-| `level2_g1_runs.txt` | raw stdout of all twenty-one level-2 / level-1 runs |
+| `level2_g1_runs.txt` | raw stdout of all twenty-four G1 level-2 / level-1 runs |
+| `level2_g2.txt` | the 2026-09-05 level-2 walk of the G2 record at S2 (same epoch as `level2_g1.txt`) |
+| `level2_g2_runs.txt` | raw stdout of all nineteen G2 runs |
 
 ## What this round did not do
 
