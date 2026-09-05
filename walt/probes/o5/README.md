@@ -3,8 +3,9 @@
 **EXPLORATORY TIER.** This directory sits below every evidentiary tier and
 is cited by nothing above it. Probe numbers here become quotable results
 only by brief amendment adding them to a verifier receipt. Estimates,
-never receipts; not a P-A21 statement. No strength claim is made or
-implied anywhere below.
+never receipts; not a P-A21 statement. The mirrored match below is
+sampled play at small n: it reports a dead heat, and a dead heat is not a
+strength claim in either direction.
 
 Obligation O5 of `walt/SCENARIO-PLAYER.md` §10 — "cost of the no-void
 inner simplification, ablation probe" — filed 2026-08-18, never run until
@@ -47,8 +48,8 @@ and measured below, the disagreement it causes GROWS with n0.**
    void-blind key discards.
 
 **What the fix cost to build.** Nothing that shows up as a price. The
-void-aware epoch is off by default and, with it off, 124 test binaries and
-a 117-decision pre-slice σ0 oracle are unchanged. With it on, the π-cache
+void-aware epoch is off by default and, with it off, the whole workspace
+suite and a 117-decision pre-slice σ0 oracle are unchanged. With it on, the π-cache
 traffic moves by at most ±9% and the wall by at most +29% at trick 1;
 over the whole level-1 corpus the aware arm was **faster** at four of the
 six tricks measured. The feared memo blow-up from voids in the key did not
@@ -57,10 +58,17 @@ percent more distinct keys, and rejection sampling costs a few percent
 more nodes, and the two roughly cancel against the smaller subtrees the
 lawful fiber induces.
 
-**What this does NOT establish.** Nothing here says the void-aware player
-is stronger. A changed decision is a changed decision; only a match says
-which is better. **The mirrored match was not run** — see "What was
-skipped" below. A default swap is not this probe's to propose.
+**And it does not make walt stronger — measured, not assumed.** The
+mirrored match was run, twice, at two epochs. Over 192 mirrored deals at
+the reduced epoch the two sides finish 82 pairs to 81 and 64 contracts to
+63. Over 72 mirrored deals at the LIVE epoch they finish **exactly level,
+26 pairs to 26**, with the blind side making two more contracts. **The
+void-aware epoch is a dead heat at play.** So the honest summary of O5 is
+a split verdict: the simplification is a large, exact, systematic error in
+what the modeled minds believe, it changes up to 45% of the live player's
+decisions, and on this evidence it costs walt nothing at the table. A
+default swap is not this probe's to propose, and nothing here argues for
+one.
 
 ## Declared configuration
 
@@ -204,8 +212,11 @@ pre-slice σ0 oracle in `preslice_sigma0_anchor.txt` — 117 decisions —
 was produced by running byte-identical source in a detached worktree at
 commit `a0d594b`, this slice's parent, *before* `Key` carried a marker.
 The post-slice binary reproduces it with a clean `diff`. Separately, the
-whole workspace suite is green with the flag off: **124 test binaries, 0
-failed**.
+whole workspace suite is green with the flag off: **128 test binaries, 0
+failed**, and `walt/ci/check.sh` reports **PASS** end to end (fmt, clippy
+with `-D float_arithmetic`, the no-float gates, the byte-diffed M0/M1
+receipt replay, the concurrent test run, and the Lean trick-1 foundations
+with their axiom audit).
 
 ## Stage 3 — the measurement
 
@@ -309,30 +320,67 @@ less. **Caveat:** this is one 14-hand corpus at one epoch; the memo
 argument has not been tested at the depths where transposition merging
 matters most.
 
+## Stage 4 — the mirrored match
+
+`walt/src/bin/o5match.rs`; raw outputs `stage4_match_192deals_n16x4.txt`,
+`stage4_match_live_deals0-24.txt`, `stage4_match_live_deals24-72.txt`.
+
+The driver decides every play with `solver::level1_evaluate` — the library
+authority — so it adds no fourth copy of the level-1 policy and no second
+implementation of the epoch. It could not be built on `playout.rs` or
+`walt_bridge.rs`: each carries a PRIVATE `Key`/`PiKey`/`Solver`, and
+`playout.rs`'s copy deliberately retains the filed §3.4 banked-PiKey
+defect.
+
+**The mirror.** Each deal is played twice: game A with T1 void-aware and
+T0 void-blind, game B with the epochs swapped. The deal is identical, so
+deal luck cancels exactly and the pair totals sum to 84 (asserted every
+deal, never assumed). **The frame is declared and artificial:** contract
+P30 held by T1, S1 leads trick 1, declaration cycles over all nine
+straight declarations (doubles-trump and no-trump included, which is where
+`stepped_voids`' delegation to the rules layer gets exercised in play).
+There is no auction, and no claim that P30 is a reasonable contract on any
+given deal.
+
+| epoch | deals | games | aware pts | blind pts | margin | pairs aware/blind/level | contracts made aware/blind |
+|---|---|---|---|---|---|---|---|
+| n_outer 16, n0 4 | 192 | 384 | 8143 | 7985 | **+158 of 16128** | 82 / 81 / 29 | 64 / 63 |
+| n_outer 50, n0 8 (LIVE) | 72 | 144 | 3050 | 2998 | **+52 of 6048** | **26 / 26 / 20** | 21 / 23 |
+
+**The reading: a dead heat.** At the live epoch the mirrored pairs split
+exactly 26–26 and the point margin is 0.9% of the pool, with the blind
+side making two more contracts. At the reduced epoch the pairs split
+82–81. Neither margin is distinguishable from nothing at these sample
+sizes, and no interval is computed (O6 is unbuilt). The first two live
+chunks even disagreed in sign (deals 0–24 gave aware +66; deals 24–72 gave
+aware −14), which is itself the clearest evidence that both margins are
+noise.
+
+**What that means, stated carefully.** Fixing a large, exact, systematic
+error in the modeled minds' beliefs moved a great many decisions and moved
+the scoreboard by nothing measurable. Three readings are live and this
+probe does not choose between them: the bias may be largely
+self-cancelling in a mirrored pairing where BOTH sides suffer it in the
+blind arm; the level-1 objective may be flat enough near the argmax that a
+changed decision is usually a near-tie; or the sample may simply be too
+small to see a real effect of a few points per hundred. The third is
+testable and cheap — the reduced-epoch arm costs about 5 minutes per 192
+deals — and is the first thing to do next.
+
 ## What was skipped, and why
 
-**Stage 4, the mirrored match, was NOT run.** The existing match harnesses
-(`walt/src/bin/playout.rs`, `walt/src/bin/walt_bridge.rs`) each carry a
-PRIVATE copy of `Key`, `PiKey` and `Solver` — `playout.rs`'s copy is
-documented in its own header as deliberately retaining the filed §3.4
-banked-PiKey defect. Running a match through them would mean writing a
-second implementation of the void epoch inside a binary that is
-intentionally frozen around a known defect. That is the opposite of the
-discipline the rest of this slice followed (`level1_evaluate_counted`
-exists precisely so no fourth copy of the level-1 policy was created).
-The clean route is a small self-play driver over the library's
-`level1_evaluate_counted`, which does not exist yet. It is the first item
-on the kanban card `kanban/backlog/inner-voids.md`.
+**Not measured:** the void epoch at level 2 or above. And the
+declarations are exercised unevenly — `verify_player` is all pip trumps,
+so stages 1 and 3 see no doubles-trump and no no-trump hand. The stage-4
+match cycles all nine declarations and so does exercise them in play, but
+by a probe rather than by an assertion: no gate pins a doubles-trump or
+no-trump void specimen. `stepped_voids` delegates follow to the rules
+layer's `Decl::follows`, so those declarations are correct by delegation;
+"correct by delegation" is an argument, not a gate.
 
-Consequently **no strength claim of any kind is available from this
-probe**, and none is made.
-
-**Not measured:** the void epoch at level 2 or above; behavior on
-declarations other than the corpus's (pip trumps only appear in
-`verify_player`; no doubles-trump or no-trump hand is in it, so the
-follow semantics under those declarations are exercised by the rules
-layer's own gates and by `stepped_voids`' delegation to it, not by this
-corpus); and the memo cost at depths beyond trick 1.
+**Under-tested:** the memo finding rests on one 14-hand corpus at one
+epoch, and transposition merging matters most at depths this corpus is
+thinnest at.
 
 ## Reproducing
 
@@ -353,6 +401,14 @@ done
     > probes/o5/stage3_level1_trick5-7.txt
 ./target/release/o5level1 --extra $G1 --tricks 1-7 --n-outer 50 --n0 8 \
     > probes/o5/stage3_level1_g1.txt
+
+cargo build --release --bin o5match
+./target/release/o5match --deals 192 --n-outer 16 --n0 4 \
+    > probes/o5/stage4_match_192deals_n16x4.txt
+./target/release/o5match --deals 24 --n-outer 50 --n0 8 \
+    > probes/o5/stage4_match_live_deals0-24.txt
+./target/release/o5match --from 24 --deals 48 --n-outer 50 --n0 8 \
+    > probes/o5/stage4_match_live_deals24-72.txt
 ```
 
 Choices and counts are reproducible; walls are not.

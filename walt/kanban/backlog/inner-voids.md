@@ -19,24 +19,33 @@ trick 3 on and up to 988‰ at the worst point. It is a bias floor, not
 variance — the σ0 flip rate GROWS with n0 (102‰ at n0 = 2, 189‰ at
 n0 = 8). Level-1 recommendations move at 90–454‰ by trick.
 
-## The blocking item: no strength evidence exists
+## The blocking item: the fix wins nothing measurable at the table
 
-**Nothing in O5 says the void-aware player is stronger.** A changed
-decision is a changed decision. The mirrored match (O5's stage 4) was
-NOT run, and the reason is structural: the match harnesses
-(`walt/src/bin/playout.rs`, `walt/src/bin/walt_bridge.rs`) each carry a
-private copy of `Key`/`PiKey`/`Solver`, and `playout.rs`'s copy
-deliberately retains the filed §3.4 banked-PiKey defect. Porting the
-epoch into them would create a second implementation of it inside a
-binary frozen around a known defect.
+The mirrored match ran (`walt/src/bin/o5match.rs`, over the library
+authority `solver::level1_evaluate`). At the LIVE epoch, 72 mirrored
+deals finish **26 pairs to 26** with a point margin of 0.9% of the pool
+and two fewer contracts made by the aware side; at n_outer 16 / n0 4, 192
+mirrored deals finish 82 pairs to 81. The first two live chunks disagreed
+in sign. **This is a dead heat, not a win, and it is the reason the flag
+is off.**
 
-**The clean route** is a small self-play driver over the library's
-`solver::level1_evaluate_counted` — the one authority the O5 level-1
-probe already uses — seating a void-aware level-1 against a void-blind
-level-1 on mirrored deals, both arms at the same declared epoch, and
-reporting marks and points. 24–48 mirrored hands is informative; at the
-live epoch (n_outer 50, n0 8) a level-1 decision runs ~0.1–1.5 s, so a
-full mirrored pair is minutes, not hours. This driver does not exist.
+So the case for a default swap is currently a correctness argument with
+no play evidence behind it. Before the swap is even a question, the dead
+heat has to be resolved one way or the other:
+
+- **Enlarge the sample.** The reduced-epoch arm costs ~5 minutes per 192
+  mirrored deals; 1000+ deals is an afternoon. If the true effect is a
+  few points per hundred hands, that is the sample size that sees it.
+- **Then explain it.** Three readings are open and untested. The bias may
+  be self-cancelling in a mirrored pairing where both sides carry it in
+  the blind arm. The pmake objective may be flat near the argmax, so a
+  changed decision is usually a near-tie worth nothing. Or the sample is
+  simply too small. The first is testable by pairing the aware epoch
+  against a THIRD reference seat instead of against its own mirror.
+- **Bid, don't fix the contract.** The match frame is artificial: P30 held
+  by T1 on every deal with no auction. A belief error about opponents'
+  voids plausibly matters most on contracts that are close, which a fixed
+  P30 on a random deal usually is not.
 
 ## Then, in order
 
@@ -49,12 +58,11 @@ full mirrored pair is minutes, not hours. This driver does not exist.
    up — rests on one 14-hand corpus at one epoch. Transposition merging
    matters most where the O5 corpus is thinnest. Re-price on the FH
    corpus roots before trusting it.
-3. **Declarations outside the corpus.** `verify_player` is all pip
-   trumps. `stepped_voids` delegates follow to `Decl::follows` over
-   `effective_incidence`, so doubles-trump and no-trump are correct by
-   delegation rather than by this corpus — but they are not
-   *exercised* by it. A specimen of each in the gate file would close
-   that.
+3. **Declarations outside the corpus, in a GATE.** `verify_player` is all
+   pip trumps; the O5 match cycles all nine declarations, so
+   doubles-trump and no-trump are exercised in play — but only by a probe,
+   never by an assertion. A pinned specimen of each in
+   `tests/solver_inner_voids.rs` would close that properly.
 4. **Level 2 and above.** O5 measured σ0 and level 1 only. A level-2
    walt models its partner at level 0; whether the epoch composes up the
    stack is unmeasured.
@@ -66,7 +74,6 @@ full mirrored pair is minutes, not hours. This driver does not exist.
 
 ## Done when
 
-The self-play driver exists over the library authority, a mirrored match
-has been run and reported at exploratory tier, the arena gates are
-green, and Jason has said which epoch the live player runs. Until then
-the flag stays off and the default stays void-blind.
+The dead heat is resolved at a sample size that could see a real effect,
+the arena gates are green, and Jason has said which epoch the live player
+runs. Until then the flag stays off and the default stays void-blind.

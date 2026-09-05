@@ -1,0 +1,73 @@
+O5 STAGE 4 — MIRRORED MATCH, VOID-AWARE vs VOID-BLIND — EXPLORATORY tier
+
+SAMPLED PLAY at small n. A mirrored margin here is an OBSERVATION, never a
+strength result, and nothing in this output is a receipt.
+Both seats decide by solver::level1_evaluate — the library authority, not a
+copy. The ONLY difference between the arms is the epoch marker on the root
+key (Key::voids: None vs Some).
+frame: contract P30 held by T1, S1 leads trick 1, declaration cycles
+over the nine straight declarations (doubles-trump and no-trump included).
+There is no auction and no claim the contract is reasonable on any deal.
+epoch: n_outer 50, n0 8, per-move 120s
+deals 24..72, each played TWICE with the epochs swapped
+
+  deal  24 PipTrump(Pip(6)): A(T1 aware) 28/42 set  | B(T1 blind) 22/42 set  | pair aware 48 blind 36
+  deal  25 DoublesTrump: A(T1 aware) 28/42 set  | B(T1 blind) 41/42 MADE | pair aware 29 blind 55
+  deal  26 NoTrump: A(T1 aware) 8/42 set  | B(T1 blind) 8/42 set  | pair aware 42 blind 42
+  deal  27 PipTrump(Pip(0)): A(T1 aware) 29/42 set  | B(T1 blind) 30/42 MADE | pair aware 41 blind 43
+  deal  28 PipTrump(Pip(1)): A(T1 aware) 20/42 set  | B(T1 blind) 20/42 set  | pair aware 42 blind 42
+  deal  29 PipTrump(Pip(2)): A(T1 aware) 31/42 MADE | B(T1 blind) 25/42 set  | pair aware 48 blind 36
+  deal  30 PipTrump(Pip(3)): A(T1 aware) 12/42 set  | B(T1 blind) 18/42 set  | pair aware 36 blind 48
+  deal  31 PipTrump(Pip(4)): A(T1 aware) 2/42 set  | B(T1 blind) 13/42 set  | pair aware 31 blind 53
+  deal  32 PipTrump(Pip(5)): A(T1 aware) 31/42 MADE | B(T1 blind) 41/42 MADE | pair aware 32 blind 52
+  deal  33 PipTrump(Pip(6)): A(T1 aware) 35/42 MADE | B(T1 blind) 33/42 MADE | pair aware 44 blind 40
+  deal  34 DoublesTrump: A(T1 aware) 24/42 set  | B(T1 blind) 24/42 set  | pair aware 42 blind 42
+  deal  35 NoTrump: A(T1 aware) 14/42 set  | B(T1 blind) 19/42 set  | pair aware 37 blind 47
+  deal  36 PipTrump(Pip(0)): A(T1 aware) 22/42 set  | B(T1 blind) 22/42 set  | pair aware 42 blind 42
+  deal  37 PipTrump(Pip(1)): A(T1 aware) 22/42 set  | B(T1 blind) 22/42 set  | pair aware 42 blind 42
+  deal  38 PipTrump(Pip(2)): A(T1 aware) 34/42 MADE | B(T1 blind) 40/42 MADE | pair aware 36 blind 48
+  deal  39 PipTrump(Pip(3)): A(T1 aware) 7/42 set  | B(T1 blind) 6/42 set  | pair aware 43 blind 41
+  deal  40 PipTrump(Pip(4)): A(T1 aware) 19/42 set  | B(T1 blind) 25/42 set  | pair aware 36 blind 48
+  deal  41 PipTrump(Pip(5)): A(T1 aware) 35/42 MADE | B(T1 blind) 42/42 MADE | pair aware 35 blind 49
+  deal  42 PipTrump(Pip(6)): A(T1 aware) 18/42 set  | B(T1 blind) 25/42 set  | pair aware 35 blind 49
+  deal  43 DoublesTrump: A(T1 aware) 11/42 set  | B(T1 blind) 19/42 set  | pair aware 34 blind 50
+  deal  44 NoTrump: A(T1 aware) 42/42 MADE | B(T1 blind) 41/42 MADE | pair aware 43 blind 41
+  deal  45 PipTrump(Pip(0)): A(T1 aware) 18/42 set  | B(T1 blind) 18/42 set  | pair aware 42 blind 42
+  deal  46 PipTrump(Pip(1)): A(T1 aware) 18/42 set  | B(T1 blind) 23/42 set  | pair aware 37 blind 47
+  deal  47 PipTrump(Pip(2)): A(T1 aware) 24/42 set  | B(T1 blind) 14/42 set  | pair aware 52 blind 32
+  deal  48 PipTrump(Pip(3)): A(T1 aware) 9/42 set  | B(T1 blind) 9/42 set  | pair aware 42 blind 42
+  deal  49 PipTrump(Pip(4)): A(T1 aware) 25/42 set  | B(T1 blind) 36/42 MADE | pair aware 31 blind 53
+  deal  50 PipTrump(Pip(5)): A(T1 aware) 29/42 set  | B(T1 blind) 18/42 set  | pair aware 53 blind 31
+  deal  51 PipTrump(Pip(6)): A(T1 aware) 18/42 set  | B(T1 blind) 1/42 set  | pair aware 59 blind 25
+  deal  52 DoublesTrump: A(T1 aware) 2/42 set  | B(T1 blind) 2/42 set  | pair aware 42 blind 42
+  deal  53 NoTrump: A(T1 aware) 14/42 set  | B(T1 blind) 9/42 set  | pair aware 47 blind 37
+  deal  54 PipTrump(Pip(0)): A(T1 aware) 40/42 MADE | B(T1 blind) 23/42 set  | pair aware 59 blind 25
+  deal  55 PipTrump(Pip(1)): A(T1 aware) 7/42 set  | B(T1 blind) 12/42 set  | pair aware 37 blind 47
+  deal  56 PipTrump(Pip(2)): A(T1 aware) 25/42 set  | B(T1 blind) 25/42 set  | pair aware 42 blind 42
+  deal  57 PipTrump(Pip(3)): A(T1 aware) 6/42 set  | B(T1 blind) 6/42 set  | pair aware 42 blind 42
+  deal  58 PipTrump(Pip(4)): A(T1 aware) 17/42 set  | B(T1 blind) 17/42 set  | pair aware 42 blind 42
+  deal  59 PipTrump(Pip(5)): A(T1 aware) 28/42 set  | B(T1 blind) 18/42 set  | pair aware 52 blind 32
+  deal  60 PipTrump(Pip(6)): A(T1 aware) 0/42 set  | B(T1 blind) 0/42 set  | pair aware 42 blind 42
+  deal  61 DoublesTrump: A(T1 aware) 35/42 MADE | B(T1 blind) 30/42 MADE | pair aware 47 blind 37
+  deal  62 NoTrump: A(T1 aware) 7/42 set  | B(T1 blind) 31/42 MADE | pair aware 18 blind 66
+  deal  63 PipTrump(Pip(0)): A(T1 aware) 25/42 set  | B(T1 blind) 14/42 set  | pair aware 53 blind 31
+  deal  64 PipTrump(Pip(1)): A(T1 aware) 15/42 set  | B(T1 blind) 15/42 set  | pair aware 42 blind 42
+  deal  65 PipTrump(Pip(2)): A(T1 aware) 26/42 set  | B(T1 blind) 28/42 set  | pair aware 40 blind 44
+  deal  66 PipTrump(Pip(3)): A(T1 aware) 42/42 MADE | B(T1 blind) 42/42 MADE | pair aware 42 blind 42
+  deal  67 PipTrump(Pip(4)): A(T1 aware) 40/42 MADE | B(T1 blind) 41/42 MADE | pair aware 41 blind 43
+  deal  68 PipTrump(Pip(5)): A(T1 aware) 17/42 set  | B(T1 blind) 18/42 set  | pair aware 41 blind 43
+  deal  69 PipTrump(Pip(6)): A(T1 aware) 31/42 MADE | B(T1 blind) 15/42 set  | pair aware 58 blind 26
+  deal  70 DoublesTrump: A(T1 aware) 36/42 MADE | B(T1 blind) 42/42 MADE | pair aware 36 blind 48
+  deal  71 NoTrump: A(T1 aware) 17/42 set  | B(T1 blind) 7/42 set  | pair aware 52 blind 32
+
+#### TOTALS over 48 mirrored deals (96 games) ####
+  points: aware 2009, blind 2023 (they sum to 4032)
+  margin: aware -14 points over the pair set
+  contracts made as declarer: aware 12/48, blind 13/48
+  mirrored pairs: aware ahead 15, blind ahead 19, level 14
+  decisions 1700, level-1 wall 359480643us (contended, approximate)
+
+  READ THIS AS AN OBSERVATION. 48 mirrored deals at n_outer 50 /
+n0 8 is a small sample against a large per-deal variance, no interval is
+computed (O6 is unbuilt), and the contract is fixed rather than bid. A margin
+in either direction here does not settle which epoch plays better.
