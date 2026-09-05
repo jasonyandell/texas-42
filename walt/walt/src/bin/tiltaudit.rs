@@ -100,6 +100,7 @@ fn key_of(st: &State) -> Key {
         banked_t1: st.banked_t1,
         banked_t0: st.banked_t0,
         alive: 0,
+        voids: None,
     }
 }
 

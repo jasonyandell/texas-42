@@ -309,6 +309,7 @@ impl Game {
             banked_t1: 0,
             banked_t0: 0,
             alive: 0,
+            voids: None,
         };
         let v = solver.solve(&root);
         solver.flush_nodes();
@@ -504,6 +505,7 @@ impl Game {
             banked_t1: 0,
             banked_t0: 0,
             alive: 0,
+            voids: None,
         };
         let mut best: Option<(u8, BigRational)> = None;
         for t in mask_bits(hand) {
@@ -637,6 +639,7 @@ impl Game {
             banked_t1: self.banked_t1,
             banked_t0: self.banked_t0,
             alive: 0,
+            voids: None,
         }
     }
 
@@ -971,6 +974,7 @@ impl Game {
             banked_t1: st.banked_t1,
             banked_t0: st.banked_t0,
             alive: 0,
+            voids: None,
         };
         let mut sizes = [7 - st.completed; 4];
         for i in 0..st.plays.len() {

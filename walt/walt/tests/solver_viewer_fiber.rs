@@ -43,6 +43,7 @@ fn root_key() -> Key {
         banked_t1: 0,
         banked_t0: 0,
         alive: 0,
+        voids: None,
     }
 }
 

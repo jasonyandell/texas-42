@@ -270,6 +270,7 @@ fn declare(nums: &[usize], cfg: &Config, full: bool) -> usize {
         banked_t1: 0,
         banked_t0: 0,
         alive: 0,
+        voids: None,
     };
     let eval = |dcl: Decl, worlds: Vec<[u32; 4]>| -> BigRational {
         let sh = Arc::new(Shared::new(

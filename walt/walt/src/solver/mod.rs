@@ -189,6 +189,59 @@ pub struct Key {
     pub banked_t1: u8,
     pub banked_t0: u8,
     pub alive: u32,
+    /// THE VOID EPOCH MARKER, and the single authority for it (O5).
+    ///
+    /// `None` — the void-blind modeled minds of SCENARIO-PLAYER.md
+    /// Def 4.3, the declared simplification and the default: `pi` draws
+    /// from the no-void sizes-fiber and the key cannot tell two
+    /// void-distinct positions apart. Every pre-O5 receipt, gate and
+    /// frozen transcript is a `None` run.
+    ///
+    /// `Some(v)` — the void-aware epoch: `v[s]` is the tile mask seat `s`
+    /// has been proved not to hold, carried forward by [`key_step`] and
+    /// [`Solver::child_after_play`] and consumed by `pi`'s sampler, which
+    /// then draws uniformly from the LAWFUL fiber. Because the marker is
+    /// part of the key, void-distinct positions with equal κ are distinct
+    /// memo and π-cache entries.
+    ///
+    /// This is a derived view of the record, not state beside it: the root
+    /// seeds it from the record's deduced voids and every step recomputes
+    /// it from the play. Nothing stores voids and the record as two
+    /// authorities that can drift.
+    pub voids: Option<[u32; 4]>,
+}
+
+impl Key {
+    /// Enter the void-aware epoch at this node, seeding the carried view
+    /// from the record's deduced voids (as `RootPosition::voids` /
+    /// [`ContinuationFrame`] derive them). Void-blind is the default and
+    /// stays the default: nothing calls this unless a caller opts in.
+    #[must_use]
+    pub fn with_voids(mut self, voids: [u32; 4]) -> Key {
+        self.voids = Some(voids);
+        self
+    }
+}
+
+/// The void update one play makes to a carried void view: a seat that
+/// fails to follow the led context is thereafter void in that context's
+/// effective incidence. The void-blind epoch (`None`) stays `None`.
+///
+/// `key` is the state BEFORE the tile is played, so `key.plays` gives both
+/// the led context and the acting seat's offset from the leader. Follow is
+/// decided by the rules layer's `Decl::follows` over `effective_incidence`
+/// — the one predicate, for every declaration including doubles-trump and
+/// no-trump. Suit logic is never reimplemented here.
+fn stepped_voids(dcl: Decl, key: &Key, tile: Domino) -> Option<[u32; 4]> {
+    let mut v = key.voids?;
+    if let Some(&led_index) = key.plays.first() {
+        let led = dcl.led_context(Domino::from_index(usize::from(led_index)).expect("led"));
+        if !dcl.follows(tile, led) {
+            let seat = (usize::from(key.leader) + key.plays.len()) % 4;
+            v[seat] |= mask_of(dcl.effective_incidence(led));
+        }
+    }
+    Some(v)
 }
 
 pub fn record_hash(key: &Key) -> u64 {
@@ -227,6 +280,11 @@ pub struct PiKey {
     pub plays: Vec<u8>,
     pub banked_t1: u8,
     pub banked_t0: u8,
+    /// The void epoch marker, carried from [`Key::voids`]. `None` is the
+    /// Def 4.3 void-blind mind; `Some(v)` makes the mind's belief the
+    /// lawful fiber, and makes void-distinct information states distinct
+    /// cache entries (O5).
+    pub voids: Option<[u32; 4]>,
 }
 
 const PI_SHARDS: usize = 64;
@@ -460,6 +518,7 @@ impl Solver {
     }
 
     pub fn child_after_play(&self, key: &Key, tile: Domino, alive: u32) -> Key {
+        let voids = stepped_voids(self.sh.dcl, key, tile);
         let mut plays = key.plays.clone();
         plays.push(tile.index() as u8);
         let played = key.played | bit(tile);
@@ -482,6 +541,7 @@ impl Solver {
                 banked_t1: key.banked_t1 + if t1_won { value } else { 0 },
                 banked_t0: key.banked_t0 + if t1_won { 0 } else { value },
                 alive,
+                voids,
             }
         } else {
             Key {
@@ -491,6 +551,7 @@ impl Solver {
                 banked_t1: key.banked_t1,
                 banked_t0: key.banked_t0,
                 alive,
+                voids,
             }
         }
     }
@@ -776,6 +837,7 @@ impl Solver {
             plays: key.plays.clone(),
             banked_t1: key.banked_t1,
             banked_t0: key.banked_t0,
+            voids: key.voids,
         };
         let kb = k as u8;
         if let Some(&t) = self
@@ -802,23 +864,35 @@ impl Solver {
                 ^ mix(u64::from(hand))
                 ^ record_hash(key),
         );
-        let mut tiles = mask_bits(unseen);
-        let mask_slice = |sl: &[u8]| sl.iter().fold(0u32, |a, &x| a | (1u32 << x));
-        let mut inner_worlds: Vec<[u32; 4]> = Vec::with_capacity(n_k);
-        for _ in 0..n_k {
-            for i in (1..tiles.len()).rev() {
-                let j = rng.below((i + 1) as u64) as usize;
-                tiles.swap(i, j);
-            }
-            let mut w = [0u32; 4];
-            w[seat.index()] = hand;
-            let mut off = 0;
-            for &s in &others {
-                w[s] = mask_slice(&tiles[off..off + sizes[s]]);
-                off += sizes[s];
-            }
-            inner_worlds.push(w);
-        }
+        // THE MODELED MIND'S BELIEF (O5). One sampler serves both epochs:
+        // `sample_belief` shuffles the unseen pool into the declared sizes
+        // and rejects on a void collision, so passing the all-zero mask
+        // makes its rejection test unfireable and reproduces the Def 4.3
+        // no-void draw BIT FOR BIT — same stream, same shuffles, same
+        // worlds, same subsequent dice seeds. The void-aware epoch passes
+        // the carried mask instead and the same loop becomes uniform on
+        // the LAWFUL fiber (§4.2's rejection argument, unchanged).
+        //
+        // The rejection loop is unbounded by design; `sample_belief`
+        // decides emptiness first by counting and returns
+        // `InfeasibleFrame` rather than spinning. Reaching that here would
+        // mean a modeled mind's own information state is unsatisfiable —
+        // impossible from a lawful root under legal play, since the world
+        // that produced these voids is itself a member — so it is a loud
+        // refusal, never a silent retry.
+        let inner_voids = key.voids.unwrap_or([0; 4]);
+        let inner_worlds = sample_belief(
+            seat.index(),
+            hand,
+            key.played,
+            sizes,
+            inner_voids,
+            n_k,
+            &mut rng,
+        )
+        .unwrap_or_else(|frame| {
+            panic!("a modeled mind's own belief frame is unsatisfiable: {frame}")
+        });
         let (inner_field, inner_seeds) = if k == 0 {
             let seeds: Vec<u64> = (0..n_k).map(|_| rng.next_u64()).collect();
             (Field::Dice, seeds)
@@ -845,6 +919,7 @@ impl Solver {
             banked_t1: key.banked_t1,
             banked_t0: key.banked_t0,
             alive: 0,
+            voids: key.voids,
         };
         let mut best: Option<(BigRational, u8)> = None;
         let mut lm = legal_mask;
@@ -1466,9 +1541,14 @@ fn binom_tail_leq(k: usize, m: usize, delta_num: u64, delta_den: u64) -> bool {
     tail * BigUint::from(delta_den) <= BigUint::from(delta_num) * (BigUint::from(1u32) << k)
 }
 
-/// Step a Key forward by one play (banked-correct trick resolution; no void
-/// tracking — modeled minds do not condition on voids).
+/// Step a Key forward by one play (banked-correct trick resolution).
+///
+/// Void tracking follows the key's own epoch marker ([`Key::voids`]): a
+/// void-blind key (`None`, the Def 4.3 default) is stepped exactly as it
+/// was before O5, and a void-aware key accumulates each seat's proved
+/// voids as play reveals them.
 pub(crate) fn key_step(key: &mut Key, dcl: Decl, tile: Domino) {
+    key.voids = stepped_voids(dcl, key, tile);
     key.plays.push(tile.index() as u8);
     key.played |= bit(tile);
     if key.plays.len() == 4 {
@@ -1513,6 +1593,7 @@ fn race_replay(
         banked_t1: root.banked_t1,
         banked_t0: root.banked_t0,
         alive: 0,
+        voids: root.voids,
     };
     let mut rem = world;
     let mut forced_first = Some(first);

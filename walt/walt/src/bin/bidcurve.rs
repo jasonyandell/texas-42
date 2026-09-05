@@ -139,6 +139,7 @@ fn main() {
                     banked_t1: 0,
                     banked_t0: 0,
                     alive: 0,
+                    voids: None,
                 };
                 let v = solver.solve(&root);
                 solver.flush_nodes();

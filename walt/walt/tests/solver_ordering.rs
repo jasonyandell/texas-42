@@ -121,6 +121,7 @@ fn root_key() -> Key {
         banked_t1: 0,
         banked_t0: 0,
         alive: 0,
+        voids: None,
     }
 }
 
@@ -270,6 +271,7 @@ fn viewer_visit_order_is_a_canonical_permutation_of_the_legal_set() {
         banked_t1: 0,
         banked_t0: 0,
         alive: 0,
+        voids: None,
     };
     let follower_hand = hands[2];
     let cases: &[(&Key, Option<walt::rules::Context>, u32)] = &[

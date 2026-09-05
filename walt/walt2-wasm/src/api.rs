@@ -311,6 +311,7 @@ fn handle_play(r: &Req) -> Result<String, String> {
             banked_t1: st.banked_t1,
             banked_t0: st.banked_t0,
             alive: 0,
+            voids: None,
         };
         let mut sizes = [7 - st.completed; 4];
         for i in 0..st.plays.len() {
@@ -388,6 +389,7 @@ fn eval_bid(
         banked_t1: 0,
         banked_t0: 0,
         alive: 0,
+        voids: None,
     };
     let v = solver.solve(&root);
     solver.flush_nodes();

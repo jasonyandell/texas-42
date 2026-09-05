@@ -915,6 +915,12 @@ pub fn continuation_frame(
     );
     let mut completed = root.prior_played.len() / 4;
     let mut trick_start_played = mask_of(root.prior_played);
+    // The frame's key is VOID-BLIND (`voids: None`) — the Def 4.3 default
+    // epoch, and what every existing caller replays. The record's deduced
+    // voids ride alongside in `ContinuationFrame::voids`, where the outer
+    // sampler already reads them; a caller entering the void-aware epoch
+    // opts in through `ContinuationFrame::void_aware_key`, which is the
+    // same derived view and not a second copy of it.
     let mut key = Key {
         played: trick_start_played,
         leader: root.leader.index() as u8,
@@ -922,6 +928,7 @@ pub fn continuation_frame(
         banked_t1: root.banked[Team::T1.index()] as u8,
         banked_t0: root.banked[Team::T0.index()] as u8,
         alive: 0,
+        voids: None,
     };
     for d in &root.trick_plays {
         key.played |= bit(*d);
@@ -951,6 +958,18 @@ pub fn continuation_frame(
     }
 }
 
+impl ContinuationFrame {
+    /// This frame's root key in the VOID-AWARE epoch (O5): the same key,
+    /// carrying the record's deduced voids as its epoch marker so that
+    /// `Solver::pi`'s modeled minds draw from the lawful fiber and
+    /// void-distinct positions key apart. The voids are the frame's own
+    /// derived view — `continuation_frame` computed them once from the
+    /// record — so this copies nothing that could drift.
+    pub fn void_aware_key(&self) -> Key {
+        self.key.clone().with_voids(self.voids)
+    }
+}
+
 // ---------------------------------------------------------------------------
 // The level-0 field model as a SlicePolicy (§22 step 7's declared field).
 // ---------------------------------------------------------------------------
@@ -964,16 +983,41 @@ pub fn continuation_frame(
 /// exposed through `Solver::modeled_choice` — one authority, never a copy.
 pub struct Level0Field {
     n0: usize,
+    /// The declared belief epoch (O5). `false` — the Def 4.3 no-void
+    /// sizes-fiber, the default and every pre-O5 receipt's epoch.
+    /// `true` — the lawful fiber, voids carried down the solve.
+    inner_voids: bool,
     label: String,
 }
 
 impl Level0Field {
+    /// The DEFAULT epoch: void-blind modeled minds (Def 4.3). Its policy
+    /// id is unchanged, because its behavior is unchanged.
     pub fn new(n0: usize) -> Level0Field {
         assert!(n0 >= 1, "a declared sample count is positive");
         Level0Field {
             n0,
+            inner_voids: false,
             label: format!("field:level0-n{n0}-v1"),
         }
+    }
+
+    /// The VOID-AWARE epoch (O5): the same mind, believing the lawful
+    /// fiber instead of the sizes-fiber. A DIFFERENT policy id, because it
+    /// is a different field model — never silently swapped for the
+    /// default, and never comparable to a `new` id as the same object.
+    pub fn void_aware(n0: usize) -> Level0Field {
+        assert!(n0 >= 1, "a declared sample count is positive");
+        Level0Field {
+            n0,
+            inner_voids: true,
+            label: format!("field:level0-voidaware-n{n0}-v1"),
+        }
+    }
+
+    /// Whether this field's minds condition on the record's voids.
+    pub fn conditions_on_voids(&self) -> bool {
+        self.inner_voids
     }
 }
 
@@ -1016,8 +1060,13 @@ impl SlicePolicy for Level0Field {
             Vec::new(),
             Field::Level(0),
         );
+        let key = if self.inner_voids {
+            frame.void_aware_key()
+        } else {
+            frame.key.clone()
+        };
         let choice = host
-            .modeled_choice(0, &frame.key, seat, mask_of(hand), mask_of(legal))
+            .modeled_choice(0, &key, seat, mask_of(hand), mask_of(legal))
             .expect("a modeled mind runs without a wall-clock cutoff");
         Domino::from_index(usize::from(choice)).expect("tile < 28")
     }
