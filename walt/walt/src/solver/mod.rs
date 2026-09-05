@@ -181,7 +181,7 @@ pub fn mask_bits(mask: u32) -> Vec<u8> {
     v
 }
 
-#[derive(Clone, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Key {
     pub played: u32,
     pub leader: u8,
