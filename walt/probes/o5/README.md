@@ -4,8 +4,8 @@
 is cited by nothing above it. Probe numbers here become quotable results
 only by brief amendment adding them to a verifier receipt. Estimates,
 never receipts; not a P-A21 statement. The mirrored match below is
-sampled play at small n: it reports a dead heat, and a dead heat is not a
-strength claim in either direction.
+sampled play at small n and its two epochs disagree; it settles nothing
+about strength in either direction.
 
 Obligation O5 of `walt/SCENARIO-PLAYER.md` §10 — "cost of the no-void
 inner simplification, ablation probe" — filed 2026-08-18, never run until
@@ -58,17 +58,16 @@ both are partly offset by the smaller subtrees the lawful fiber induces.
 **That verdict is epoch-dependent and one specimen already shows it can
 break** — see the tie-refinement caveat below.
 
-**And it does not make walt stronger — measured, not assumed.** The
-mirrored match was run, twice, at two epochs. Over 192 mirrored deals at
-the reduced epoch the two sides finish 82 pairs to 81 and 64 contracts to
-63. Over 72 mirrored deals at the LIVE epoch they finish **exactly level,
-26 pairs to 26**, with the blind side making two more contracts. **The
-void-aware epoch is a dead heat at play.** So the honest summary of O5 is
-a split verdict: the simplification is a large, exact, systematic error in
-what the modeled minds believe, it changes up to 45% of the live player's
-decisions, and on this evidence it costs walt nothing at the table. A
-default swap is not this probe's to propose, and nothing here argues for
-one.
+**Whether it makes walt stronger is UNRESOLVED, and the two epochs point
+opposite ways.** The mirrored match was run at two epochs. At the LIVE
+epoch, 72 mirrored deals give the aware side 33 pairs to 19 with 20 level
+and +262 points of 6048; both halves of that run agree in sign. At
+n_outer 16 / n0 4, 192 mirrored deals give the BLIND side 83 pairs to 76
+with 33 level and +226 points of 16128. Per-pair margins are centred on
+zero with a median of 0 and tails past ±60 in both runs, so neither
+result is decisive and they disagree with each other. **O5 does not say
+which epoch plays better.** The correctness case for the fix is strong and
+the play case is unmade; a default swap is not this probe's to propose.
 
 ## Declared configuration
 
@@ -379,30 +378,58 @@ straight declarations (doubles-trump and no-trump included, which is where
 There is no auction, and no claim that P30 is a reasonable contract on any
 given deal.
 
+**Seeds.** Both arms of a pair share every belief seed: the stream is
+`SplitMix64` over (deal index, seat, played mask), and the EPOCH is
+deliberately not one of those coordinates. So within a pair the outer draw
+sequence is identical and the only difference is the modeled minds. The
+deal index entered that seed as a repair — the first version of this
+driver omitted it, which gave every deal the same stream per seat at
+trick 1, where the played mask is empty. The tables below are from the
+repaired driver; the pre-repair run is described under "what moved" at the
+end of this section.
+
 | epoch | deals | games | aware pts | blind pts | margin | pairs aware/blind/level | contracts made aware/blind |
 |---|---|---|---|---|---|---|---|
-| n_outer 16, n0 4 | 192 | 384 | 8143 | 7985 | **+158 of 16128** | 82 / 81 / 29 | 64 / 63 |
-| n_outer 50, n0 8 (LIVE) | 72 | 144 | 3050 | 2998 | **+52 of 6048** | **26 / 26 / 20** | 21 / 23 |
+| n_outer 16, n0 4 | 192 | 384 | 7951 | 8177 | **−226 of 16128** | 76 / 83 / 33 | 61 / 61 |
+| n_outer 50, n0 8 (LIVE) | 72 | 144 | 3155 | 2893 | **+262 of 6048** | **33 / 19 / 20** | 27 / 25 |
 
-**The reading: a dead heat.** At the live epoch the mirrored pairs split
-exactly 26–26 and the point margin is 0.9% of the pool, with the blind
-side making two more contracts. At the reduced epoch the pairs split
-82–81. Neither margin is distinguishable from nothing at these sample
-sizes, and no interval is computed (O6 is unbuilt). The first two live
-chunks even disagreed in sign (deals 0–24 gave aware +66; deals 24–72 gave
-aware −14), which is itself the clearest evidence that both margins are
-noise.
+**Per-pair point margin, aware minus blind** — this is what sizes the
+noise, and it is wide:
+
+| epoch | deals | min | median | max | sum |
+|---|---|---|---|---|---|
+| n_outer 16, n0 4 | 192 | −64 | 0 | +46 | −226 |
+| n_outer 50, n0 8 | 72 | −62 | 0 | +54 | +262 |
+
+**The reading: unresolved, and the two epochs disagree.** At the live
+epoch the aware side leads 33 decided pairs to 19, and both halves of that
+run agree in sign (deals 0–24 give +112, deals 24–72 give +150). At the
+reduced epoch, on a sample 2.7× larger, the blind side leads 83 to 76.
+A median pair margin of exactly 0 with tails past ±60 in both runs is the
+shape of a distribution whose mean is small compared with its spread. 33
+against 19 over 52 decided pairs is suggestive and under-powered; no
+interval is computed here because O6 is unbuilt, and this probe does not
+convert it into a claim.
 
 **What that means, stated carefully.** Fixing a large, exact, systematic
-error in the modeled minds' beliefs moved a great many decisions and moved
-the scoreboard by nothing measurable. Three readings are live and this
-probe does not choose between them: the bias may be largely
-self-cancelling in a mirrored pairing where BOTH sides suffer it in the
-blind arm; the level-1 objective may be flat enough near the argmax that a
-changed decision is usually a near-tie; or the sample may simply be too
-small to see a real effect of a few points per hundred. The third is
-testable and cheap — the reduced-epoch arm costs about 5 minutes per 192
-deals — and is the first thing to do next.
+error in the modeled minds' beliefs moved a great many decisions and did
+not clearly move the scoreboard. Readings that remain open, none chosen
+here: the bias may be partly self-cancelling in a mirrored pairing where
+both sides carry it in the blind arm; the pmake objective may be flat
+enough near the argmax that a changed decision is usually a near-tie; the
+effect may be real but smaller than these samples can see; or it may be
+genuinely epoch-dependent, which is what a live-vs-reduced disagreement
+would look like if the aware belief only pays once the outer sample is
+wide enough to exploit it. The cheap next step is more deals at BOTH
+epochs — the reduced arm costs about 6 minutes per 192 mirrored deals.
+
+**What moved when the seed was repaired.** The pre-repair run, which
+shared one stream per seat across deals at trick 1, reported the reduced
+epoch at +158 for aware (82/81/29) and the live epoch at +52 (26/26/20).
+Both flipped or widened under independent per-deal streams. That
+sensitivity is itself a caution: at these sample sizes the result is not
+stable against a change in the seeding of the draws, let alone against a
+change of epoch.
 
 ## What was skipped, and why
 

@@ -75,29 +75,41 @@ the two samplers target the same distribution on the same support, so the
 census, the flip rates and the match stand. What changes is the cost
 profile and the shape of the uniformity gate.
 
-## The blocking item: the fix wins nothing measurable at the table
+## The blocking item: the play evidence is unresolved and self-contradictory
 
 The mirrored match ran (`walt/src/bin/o5match.rs`, over the library
-authority `solver::level1_evaluate`). At the LIVE epoch, 72 mirrored
-deals finish **26 pairs to 26** with a point margin of 0.9% of the pool
-and two fewer contracts made by the aware side; at n_outer 16 / n0 4, 192
-mirrored deals finish 82 pairs to 81. The first two live chunks disagreed
-in sign. **This is a dead heat, not a win, and it is the reason the flag
-is off.**
+authority `solver::level1_evaluate`). The two epochs point opposite ways:
 
-So the case for a default swap is currently a correctness argument with
-no play evidence behind it. Before the swap is even a question, the dead
-heat has to be resolved one way or the other:
+| epoch | deals | pairs aware/blind/level | points |
+|---|---|---|---|
+| n_outer 50, n0 8 (live) | 72 | 33 / 19 / 20 | +262 of 6048 |
+| n_outer 16, n0 4 | 192 | 76 / 83 / 33 | −226 of 16128 |
 
-- **Enlarge the sample.** The reduced-epoch arm costs ~5 minutes per 192
-  mirrored deals; 1000+ deals is an afternoon. If the true effect is a
-  few points per hundred hands, that is the sample size that sees it.
-- **Then explain it.** Three readings are open and untested. The bias may
-  be self-cancelling in a mirrored pairing where both sides carry it in
-  the blind arm. The pmake objective may be flat near the argmax, so a
-  changed decision is usually a near-tie worth nothing. Or the sample is
-  simply too small. The first is testable by pairing the aware epoch
-  against a THIRD reference seat instead of against its own mirror.
+Per-pair margins have a median of exactly 0 and tails past ±60 in both
+runs. The live lean is suggestive and under-powered; the reduced-epoch
+lean goes the other way on a 2.7× larger sample. **The correctness case
+for the fix is strong and the play case is unmade, and that is why the
+flag is off.**
+
+The result is also not stable against methodology: an earlier run of this
+driver shared one belief stream per seat across deals at trick 1 (the
+deal index was missing from the seed), and reported +158/82-81 reduced and
++52/26-26 live. Repairing the seed flipped both. At these sample sizes
+that sensitivity is the headline.
+
+Before a swap is even a question:
+
+- **Enlarge the sample at BOTH epochs.** The reduced arm costs ~6 minutes
+  per 192 mirrored deals; 1000+ deals per epoch is an afternoon. That is
+  the sample size that could see an effect of a few points per hundred.
+- **Then explain the epoch disagreement.** It may be noise. It may also be
+  real: the aware belief might only pay once the outer sample is wide
+  enough to exploit it, which is exactly what a live-beats-reduced split
+  would look like. Sweeping n_outer at fixed n0 separates those.
+- **Test the self-cancelling hypothesis.** In a mirrored pair both sides
+  carry the bias in their blind arm. Pairing the aware epoch against a
+  THIRD reference seat instead of against its own mirror would show
+  whether the effect is being masked.
 - **Bid, don't fix the contract.** The match frame is artificial: P30 held
   by T1 on every deal with no auction. A belief error about opponents'
   voids plausibly matters most on contracts that are close, which a fixed
@@ -130,6 +142,7 @@ heat has to be resolved one way or the other:
 
 ## Done when
 
-The dead heat is resolved at a sample size that could see a real effect,
-the arena gates are green, and Jason has said which epoch the live player
-runs. Until then the flag stays off and the default stays void-blind.
+The epoch disagreement is resolved at a sample size that could see a real
+effect, the arena gates are green, and Jason has said which epoch the live
+player runs. Until then the flag stays off and the default stays
+void-blind.

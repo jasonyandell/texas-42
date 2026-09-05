@@ -79,6 +79,14 @@ fn deal(index: usize) -> [DominoSet; 4] {
 struct Epochs {
     /// Which team runs the void-aware epoch this game.
     aware_team: Team,
+    /// The deal this game is playing. It enters the belief seed so that
+    /// two DIFFERENT deals do not share an outer draw stream at the same
+    /// (seat, played mask) — at trick 1 the played mask is empty in every
+    /// deal, so without this every deal's opening lead would run on one
+    /// stream per seat. It is deliberately NOT the epoch: both arms of a
+    /// mirrored pair carry the same deal index and therefore the same
+    /// seeds, which is what makes the pair a controlled comparison.
+    deal: usize,
     n_outer: usize,
     n0: usize,
     per_move: u64,
@@ -120,11 +128,13 @@ fn play(decl: Decl, hands0: [DominoSet; 4], e: &Epochs) -> (u32, usize, u128) {
                 } else {
                     frame.key.clone()
                 };
-                // One seed per (deal position, seat): the belief stream is
-                // a pure function of the structural coordinates, and both
-                // arms of a mirrored pair see the same stream.
+                // One seed per (deal, seat, played mask): the belief stream
+                // is a pure function of the structural coordinates, and
+                // BOTH arms of a mirrored pair see the same stream because
+                // the epoch is not one of those coordinates.
                 let mut rng = SplitMix64(
                     0x0FE5_1A17_0000_0000
+                        ^ walt::solver::mix(e.deal as u64)
                         ^ walt::solver::mix(seat.index() as u64)
                         ^ walt::solver::mix(u64::from(mask_of(prior_played))),
                 );
@@ -225,6 +235,7 @@ fn main() {
     let mut ties = 0usize;
     let mut decisions = 0usize;
     let mut wall = 0u128;
+    let mut margins: Vec<i64> = Vec::new();
 
     for d in from..(from + deals) {
         let decl = declaration(d);
@@ -234,6 +245,7 @@ fn main() {
             hands,
             &Epochs {
                 aware_team: Team::T1,
+                deal: d,
                 n_outer,
                 n0,
                 per_move,
@@ -244,6 +256,7 @@ fn main() {
             hands,
             &Epochs {
                 aware_team: Team::T0,
+                deal: d,
                 n_outer,
                 n0,
                 per_move,
@@ -257,6 +270,7 @@ fn main() {
         assert_eq!(aware_pair + blind_pair, 84, "the mirrored pair conserves");
         aware_total += aware_pair;
         blind_total += blind_pair;
+        margins.push(aware_pair - blind_pair);
         // Marks: the declaring side is T1 in both games, so game A scores
         // the aware epoch's contract and game B the blind epoch's.
         let a_made = a_t1 >= CONTRACT;
@@ -298,6 +312,13 @@ fn main() {
     );
     println!("  mirrored pairs: aware ahead {aware_wins}, blind ahead {blind_wins}, level {ties}");
     println!("  decisions {decisions}, level-1 wall {wall}us (contended, approximate)");
+    margins.sort_unstable();
+    println!(
+        "  per-pair point margin (aware minus blind): min {} median {} max {}",
+        margins[0],
+        margins[(margins.len() - 1) / 2],
+        margins[margins.len() - 1],
+    );
     println!(
         "\n  READ THIS AS AN OBSERVATION. {deals} mirrored deals at n_outer {n_outer} /\n\
          n0 {n0} is a small sample against a large per-deal variance, no interval is\n\
