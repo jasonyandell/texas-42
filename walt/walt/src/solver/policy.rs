@@ -44,6 +44,7 @@
 
 use std::collections::HashMap;
 use std::fmt;
+use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -1021,20 +1022,44 @@ impl Level0Field {
     }
 }
 
-impl SlicePolicy for Level0Field {
-    fn id(&self) -> &str {
-        &self.label
-    }
+/// One σ0 evaluation with the work it cost. The counters are the shared
+/// state's own instruments, read once at the end of the run; the choice is
+/// the same tile [`SlicePolicy::choose`] returns, from the same call.
+/// This exists so the O5 probe can price the void epoch without a second
+/// copy of the policy — `choose` is this function's `.choice`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FieldRun {
+    pub choice: Domino,
+    /// π entries, hit or miss.
+    pub pi_lookups: u64,
+    /// π MISSES — each one is a full inner solve.
+    pub pi_calls: u64,
+    /// Distinct (level, PiKey) entries the run created.
+    pub pi_keys: usize,
+    /// Solver nodes visited.
+    pub nodes: u64,
+    /// Whether the run was forced (one legal tile, no sampling at all).
+    pub forced: bool,
+}
 
-    fn choose(
+impl Level0Field {
+    /// The instrumented run behind [`SlicePolicy::choose`].
+    pub fn run(
         &self,
         decl: Decl,
         hand: DominoSet,
         legal: DominoSet,
         record: &PublicRecord<'_>,
-    ) -> Domino {
+    ) -> FieldRun {
         if legal.len() == 1 {
-            return legal.iter().next().expect("one legal tile");
+            return FieldRun {
+                choice: legal.iter().next().expect("one legal tile"),
+                pi_lookups: 0,
+                pi_calls: 0,
+                pi_keys: 0,
+                nodes: 0,
+                forced: true,
+            };
         }
         let frame = continuation_frame(decl, record.root, record.history);
         let seat = frame.seat;
@@ -1068,7 +1093,31 @@ impl SlicePolicy for Level0Field {
         let choice = host
             .modeled_choice(0, &key, seat, mask_of(hand), mask_of(legal))
             .expect("a modeled mind runs without a wall-clock cutoff");
-        Domino::from_index(usize::from(choice)).expect("tile < 28")
+        let sh = &host.sh;
+        FieldRun {
+            choice: Domino::from_index(usize::from(choice)).expect("tile < 28"),
+            pi_lookups: sh.pi_lookups.load(Ordering::Relaxed),
+            pi_calls: sh.pi_calls.load(Ordering::Relaxed),
+            pi_keys: sh.pi_cache_len(),
+            nodes: sh.nodes.load(Ordering::Relaxed),
+            forced: false,
+        }
+    }
+}
+
+impl SlicePolicy for Level0Field {
+    fn id(&self) -> &str {
+        &self.label
+    }
+
+    fn choose(
+        &self,
+        decl: Decl,
+        hand: DominoSet,
+        legal: DominoSet,
+        record: &PublicRecord<'_>,
+    ) -> Domino {
+        self.run(decl, hand, legal, record).choice
     }
 }
 

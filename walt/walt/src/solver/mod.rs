@@ -311,6 +311,10 @@ pub struct Shared {
     /// never by a receipt bin.
     pub viewer_children: AtomicU64,
     pub viewer_legal: AtomicU64,
+    /// Every `pi` entry, hit or miss. With `pi_calls` (the misses, each of
+    /// which is a full inner solve) this gives the π-cache hit rate. An
+    /// instrument only — read by probes, never by a receipt bin.
+    pub pi_lookups: AtomicU64,
     pub dead: AtomicBool,
 }
 
@@ -336,6 +340,7 @@ impl Shared {
             nodes: AtomicU64::new(0),
             viewer_children: AtomicU64::new(0),
             viewer_legal: AtomicU64::new(0),
+            pi_lookups: AtomicU64::new(0),
             dead: AtomicBool::new(false),
         }
     }
@@ -840,6 +845,7 @@ impl Solver {
             voids: key.voids,
         };
         let kb = k as u8;
+        self.sh.pi_lookups.fetch_add(1, Ordering::Relaxed);
         if let Some(&t) = self
             .sh
             .pi_shard(kb, &pk)
@@ -1292,6 +1298,26 @@ impl From<InfeasibleFrame> for Level1Refusal {
     }
 }
 
+/// The work one level-1 evaluation cost, summed over its tie-refinement
+/// rounds. An instrument: the modeled minds' cache traffic, the distinct
+/// π keys they created, and the nodes the solvers visited. Read by the O5
+/// probe to price the void epoch; read by no receipt bin.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Level1Work {
+    /// π entries, hit or miss, over every round.
+    pub pi_lookups: u64,
+    /// π MISSES — each one a full inner solve.
+    pub pi_calls: u64,
+    /// Distinct (level, PiKey) entries, summed over the rounds' caches.
+    pub pi_keys: usize,
+    /// Solver nodes visited.
+    pub nodes: u64,
+    /// Refinement rounds actually run (1 = separated on the first pass).
+    pub rounds: usize,
+    /// The largest `n` any round drew.
+    pub max_worlds: usize,
+}
+
 /// The level-1 evaluation with saturation-tie refinement (the playtable.rs
 /// policy — one authority, shared by webtable and the WASM surface).
 /// Returns every legal option's estimate under the contract's bid
@@ -1300,6 +1326,11 @@ impl From<InfeasibleFrame> for Level1Refusal {
 /// STILL TRIPLICATED (walt_bridge.rs, playtable.rs) — a named debt the
 /// σ1-repair slice deliberately did not pay. Only the sampler's refusal
 /// travels through here; the bodies are otherwise untouched.
+///
+/// The belief epoch of the MODELED minds is `key.voids` (O5): `None` is
+/// the Def 4.3 default, `Some(v)` makes them draw from the lawful fiber.
+/// The OUTER draw below is void-correct in both epochs and always has
+/// been — `voids` is its own parameter and is untouched by the marker.
 #[allow(clippy::too_many_arguments)]
 pub fn level1_evaluate(
     dcl: Decl,
@@ -1317,8 +1348,48 @@ pub fn level1_evaluate(
     per_move_secs: u64,
     rng: &mut SplitMix64,
 ) -> Result<Vec<(u8, BigRational)>, Level1Refusal> {
+    level1_evaluate_counted(
+        dcl,
+        bid,
+        seat,
+        hand,
+        legal,
+        key,
+        sizes,
+        voids,
+        trick_start_played,
+        boundary_hand_size,
+        n_outer,
+        n0,
+        per_move_secs,
+        rng,
+    )
+    .map(|(opts, _)| opts)
+}
+
+/// [`level1_evaluate`] plus its work counters — the same code path, not a
+/// second copy of the policy. `level1_evaluate` is this function with the
+/// counters dropped.
+#[allow(clippy::too_many_arguments)]
+pub fn level1_evaluate_counted(
+    dcl: Decl,
+    bid: u8,
+    seat: Seat,
+    hand: u32,
+    legal: u32,
+    key: &Key,
+    sizes: [usize; 4],
+    voids: [u32; 4],
+    trick_start_played: u32,
+    boundary_hand_size: usize,
+    n_outer: usize,
+    n0: usize,
+    per_move_secs: u64,
+    rng: &mut SplitMix64,
+) -> Result<(Vec<(u8, BigRational)>, Level1Work), Level1Refusal> {
     let deadline = Deadline::after(Duration::from_secs(per_move_secs));
     let maximize = seat.team() == Team::T1;
+    let work = Mutex::new(Level1Work::default());
     let evaluate = |tiles: &[u8], n: usize, rng: &mut SplitMix64| {
         let worlds = sample_belief(seat.index(), hand, key.played, sizes, voids, n, rng)?;
         let sh = Arc::new(Shared::new(
@@ -1340,13 +1411,32 @@ pub fn level1_evaluate(
         )
         .parallel();
         let mut out: Vec<(u8, BigRational)> = Vec::new();
+        let mut refused = false;
         for &t in tiles {
             let tile = Domino::from_index(usize::from(t)).expect("tile");
             let child = solver.child_after_play(key, tile, 0);
             match solver.solve(&child) {
                 Some(v) => out.push((t, v)),
-                None => return Err(Level1Refusal::Deadline),
+                None => {
+                    refused = true;
+                    break;
+                }
             }
+        }
+        // Fold this round's counters whether it completed or died, so a
+        // refusal still reports what it spent.
+        {
+            let sh = &solver.sh;
+            let mut w = work.lock().expect("work poisoned");
+            w.pi_lookups += sh.pi_lookups.load(Ordering::Relaxed);
+            w.pi_calls += sh.pi_calls.load(Ordering::Relaxed);
+            w.pi_keys += sh.pi_cache_len();
+            w.nodes += sh.nodes.load(Ordering::Relaxed);
+            w.rounds += 1;
+            w.max_worlds = w.max_worlds.max(n);
+        }
+        if refused {
+            return Err(Level1Refusal::Deadline);
         }
         Ok(out)
     };
@@ -1378,7 +1468,8 @@ pub fn level1_evaluate(
             slot.1 = v;
         }
     }
-    Ok(opts)
+    let w = *work.lock().expect("work poisoned");
+    Ok((opts, w))
 }
 
 /// Cross-fiber pricing (the cheap first-order UI detector of
