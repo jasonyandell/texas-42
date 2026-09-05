@@ -63,8 +63,8 @@
 use std::collections::hash_map::DefaultHasher;
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::path::Path;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
@@ -1135,9 +1135,10 @@ fn run_boundary(
     let seat_to_act = (usize::from(b.leader) + b.plays.len()) % 4;
     if seat_to_act == c.viewer.index() {
         let hand = b.viewer_initial & !b.played;
-        let led: Option<Context> = b.plays.first().map(|&i| {
-            dcl.led_context(Domino::from_index(usize::from(i)).expect("led index"))
-        });
+        let led: Option<Context> = b
+            .plays
+            .first()
+            .map(|&i| dcl.led_context(Domino::from_index(usize::from(i)).expect("led index")));
         let legal = legal_plays(dcl, set_of(hand), led);
         let tiles: Vec<Domino> = legal.iter().collect();
         // Root candidate plays have disjoint futures (the played tile is
@@ -1211,7 +1212,12 @@ fn run_boundary(
             Some(v) => {
                 println!("  P(make) before trick {t} = {}", show(&v));
                 if fixture {
-                    println!("  RESULT-VALUE {}/{}  {}permille", v.numer(), v.denom(), permille(&v));
+                    println!(
+                        "  RESULT-VALUE {}/{}  {}permille",
+                        v.numer(),
+                        v.denom(),
+                        permille(&v)
+                    );
                 }
             }
             None => {
@@ -1254,10 +1260,20 @@ fn report_death(sh: &Shared, t: usize, start: Instant) {
 /// counterfactual history is solved. Flags: `--budget`, `--worlds`,
 /// `--n1`, `--n0`, `--field-level`.
 fn run_fixture(args: &[String]) {
-    let path = args.first().expect("fixture <anchor.txt> <SEAT> <trick> <ply>");
+    let path = args
+        .first()
+        .expect("fixture <anchor.txt> <SEAT> <trick> <ply>");
     let seat_tok = args.get(1).expect("a seat like S2");
-    let trick_no: usize = args.get(2).expect("a 1-based trick").parse().expect("trick");
-    let ply: usize = args.get(3).expect("plies already played").parse().expect("ply");
+    let trick_no: usize = args
+        .get(2)
+        .expect("a 1-based trick")
+        .parse()
+        .expect("trick");
+    let ply: usize = args
+        .get(3)
+        .expect("plies already played")
+        .parse()
+        .expect("ply");
     let mut budget_secs: u64 = 600;
     let mut n_outer: usize = 200;
     let mut n1: usize = 8;
@@ -1292,7 +1308,10 @@ fn run_fixture(args: &[String]) {
         }
         i += 2;
     }
-    assert!(field_level <= 1, "the stack tops out at a level-1 field here");
+    assert!(
+        field_level <= 1,
+        "the stack tops out at a level-1 field here"
+    );
     let viewer = Seat::from_index(
         seat_tok
             .strip_prefix('S')
@@ -1316,12 +1335,7 @@ fn run_fixture(args: &[String]) {
         .map(|tr| {
             (
                 tr.plays[0].0,
-                [
-                    tr.plays[0].1,
-                    tr.plays[1].1,
-                    tr.plays[2].1,
-                    tr.plays[3].1,
-                ],
+                [tr.plays[0].1, tr.plays[1].1, tr.plays[2].1, tr.plays[3].1],
             )
         })
         .collect();
@@ -1390,20 +1404,28 @@ fn run_fixture(args: &[String]) {
         partial: grid[trick_no - 1].1.iter().copied().take(ply).collect(),
         label: format!(
             "{path}, {} {} by {} ({}), viewer S{}",
-            hand.decl, hand.bid_points, hand.bidder, hand.declaring_team, viewer.index()
+            hand.decl,
+            hand.bid_points,
+            hand.bidder,
+            hand.declaring_team,
+            viewer.index()
         ),
     };
-    let hand_tiles: Vec<String> = full_deal[viewer.index()]
-        .iter()
-        .map(tile_name)
-        .collect();
+    let hand_tiles: Vec<String> = full_deal[viewer.index()].iter().map(tile_name).collect();
     println!("carrier: {}", carrier.label);
-    println!("  viewer S{} dealt: {}", viewer.index(), hand_tiles.join(" "));
+    println!(
+        "  viewer S{} dealt: {}",
+        viewer.index(),
+        hand_tiles.join(" ")
+    );
     println!(
         "  history: tricks 1..{} complete, {ply} plies of trick {trick_no} on the table",
         trick_no - 1
     );
-    println!("  field model: LEVEL-{field_level} minds (so this is the LEVEL-{} player)", field_level + 1);
+    println!(
+        "  field model: LEVEL-{field_level} minds (so this is the LEVEL-{} player)",
+        field_level + 1
+    );
     println!();
     run_boundary(&carrier, budget_secs, n_outer, n1, n0, field_level, true);
 }
@@ -1456,10 +1478,26 @@ fn main() {
     println!();
 
     match only_t {
-        Some(t) => run_boundary(&frozen_hand8_carrier(t), budget_secs, n_outer, n1, n0, 1, false),
+        Some(t) => run_boundary(
+            &frozen_hand8_carrier(t),
+            budget_secs,
+            n_outer,
+            n1,
+            n0,
+            1,
+            false,
+        ),
         None => {
             for t in (1..=4).rev() {
-                run_boundary(&frozen_hand8_carrier(t), budget_secs, n_outer, n1, n0, 1, false);
+                run_boundary(
+                    &frozen_hand8_carrier(t),
+                    budget_secs,
+                    n_outer,
+                    n1,
+                    n0,
+                    1,
+                    false,
+                );
             }
         }
     }
