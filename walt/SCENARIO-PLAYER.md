@@ -242,7 +242,7 @@ corpus under `mined/`.
 | O2 | Key sufficiency (Lemma 2.4) | proof | paper proof; candidate for exchange review |
 | O3 | Sampler correctness (Lemma 4.2) | proof | short paper proof |
 | O4 | Posterior semantics (Lemma 5.2) | proof | paper proof; the load-bearing one |
-| O5 | Cost of the no-void inner simplification | measurement | ablation probe (void-conditioned inner minds vs current) |
+| O5 | Cost of the no-void inner simplification | measurement | **MEASURED 2026-09-04** — `walt/probes/o5/README.md` (EXPLORATORY). Void-aware inner minds built and gated behind the `Key::voids` epoch marker, default OFF and pre-slice-identical; the dead fraction is exact, the σ0 flip rate GROWS with n0 (102‰ → 189‰ at n0 = 2 → 8), and level-1 recommendations move at 90–454‰ by trick. A second channel was found that the obligation did not anticipate: voids proved INSIDE the modeled continuation move trick-1 decisions where the record has proved nothing. No strength claim — the mirrored match was not run ([[inner-voids]]) |
 | O6 | Sampling error quantification on root values | design + math | per-world make indicators admit binomial-style intervals; correlation caveats to state |
 | O7 | Execution-order invariance (8.1) | proof | from O2/purity + rational-arithmetic lemmas |
 | O8 | Tie-refinement bias (does conditional re-sampling bias the reported top value?) | analysis | small-sample analysis; label reported values accordingly |
