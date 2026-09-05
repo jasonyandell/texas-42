@@ -1,3 +1,356 @@
+RAW STDOUT OF EVERY RUN. EXPLORATORY tier. Section A = the real-record walk at Gran's seat (S2); section B = the trick-1 refinement ladder; section C = the S0 counterfactual.
+
+======================= A. THE REAL RECORD, S2, LEVEL 2 =======================
+########## r1_l2
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..0 complete, 2 plies of trick 1 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=1 ply 2: LEVEL-2 solve at S2's decision inside trick 1 (already played: 66 60), n_outer=200, n1=8, n0=4
+  support: 46558512 raw assignments (over the 30000000-world cap); drawing 200 deals directly
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD6 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=0, 200 deals, budget 590s, 18 rayon threads
+  play 62  P(make) = 163/200 (~81.50%)   <-- opt
+  play 64  P(make) = 73/100 (~73.00%)
+  level-2 pmake play at trick 1: 62
+  RESULT-TABLE seat=S2 trick=1 ply=2 field-level=1 worlds=200 declaring=T0 bid=30
+  RESULT 62  163/200  815permille  <-- argmax
+  RESULT 64  73/100  730permille
+  RESULT-ARGMAX 62
+  stats: 277369354 nodes (all levels), 41950 outer memo entries, 385 alive-sets, 2983926 pi evaluations (2983926 cached), 15.388s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## rec_t2
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..1 complete, 2 plies of trick 2 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=2 ply 2: LEVEL-2 solve at S2's decision inside trick 2 (already played: 44 54), n_outer=200, n1=8, n0=4
+  support: 432432 void-consistent deals; drawing 200 with replacement
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD5 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=1, 200 deals, budget 590s, 18 rayon threads
+  play 41  P(make) = 153/200 (~76.50%)   <-- opt
+  play 42  P(make) = 149/200 (~74.50%)
+  level-2 pmake play at trick 2: 41
+  RESULT-TABLE seat=S2 trick=2 ply=2 field-level=1 worlds=200 declaring=T0 bid=30
+  RESULT 41  153/200  765permille  <-- argmax
+  RESULT 42  149/200  745permille
+  RESULT-ARGMAX 41
+  stats: 92402606 nodes (all levels), 15119 outer memo entries, 381 alive-sets, 1135338 pi evaluations (1135335 cached), 5.466s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## rec_t3_exact
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..2 complete, 2 plies of trick 3 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=3 ply 2: LEVEL-2 solve at S2's decision inside trick 3 (already played: 33 30), n_outer=17640, n1=8, n0=4
+  support: 17640 void-consistent deals — running ALL of them (deterministic level-1 field: no dice axis)
+  level-2 values are EXACT over the support GIVEN the level-1 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=7, 17640 deals, budget 590s, 18 rayon threads
+  play 10  P(make) = 10753/17640 (~60.95%)
+  play 22  P(make) = 1273/2520 (~50.51%)
+  play 42  P(make) = 157/280 (~56.07%)
+  play 52  P(make) = 1283/1960 (~65.45%)   <-- opt
+  play 64  P(make) = 251/392 (~64.03%)
+  level-2 pmake play at trick 3: 52
+  RESULT-TABLE seat=S2 trick=3 ply=2 field-level=1 worlds=17640 declaring=T0 bid=30
+  RESULT 10  10753/17640  609permille
+  RESULT 22  1273/2520  505permille
+  RESULT 42  157/280  560permille
+  RESULT 52  1283/1960  654permille  <-- argmax
+  RESULT 64  251/392  640permille
+  RESULT-ARGMAX 52
+  stats: 1430948953 nodes (all levels), 2031479 outer memo entries, 157257 alive-sets, 30394512 pi evaluations (30381466 cached), 160.970s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## rec_t4_exact
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..3 complete, 0 plies of trick 4 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=4: LEVEL-2 solve from the start of trick 4, n_outer=8820, n1=8, n0=4
+  support: 8820 void-consistent deals — running ALL of them (deterministic level-1 field: no dice axis)
+  level-2 values are EXACT over the support GIVEN the level-1 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S2, banked T1=0 T0=18, 8820 deals, budget 590s, 18 rayon threads
+  lead 10  P(make) = 713/1470 (~48.50%)
+  lead 22  P(make) = 2599/4410 (~58.93%)   <-- opt
+  lead 42  P(make) = 2119/4410 (~48.04%)
+  lead 52  P(make) = 997/2205 (~45.21%)
+  level-2 pmake play at trick 4: 22
+  RESULT-TABLE seat=S2 trick=4 ply=0 field-level=1 worlds=8820 declaring=T0 bid=30
+  RESULT 10  713/1470  485permille
+  RESULT 22  2599/4410  589permille  <-- argmax
+  RESULT 42  2119/4410  480permille
+  RESULT 52  997/2205  452permille
+  RESULT-ARGMAX 22
+  stats: 189710095 nodes (all levels), 372429 outer memo entries, 37372 alive-sets, 4712151 pi evaluations (4710182 cached), 21.632s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## rec_t5_exact
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..4 complete, 0 plies of trick 5 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=5: LEVEL-2 solve from the start of trick 5, n_outer=300, n1=8, n0=4
+  support: 300 void-consistent deals — running ALL of them (deterministic level-1 field: no dice axis)
+  level-2 values are EXACT over the support GIVEN the level-1 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S2, banked T1=0 T0=24, 300 deals, budget 590s, 18 rayon threads
+  lead 10  P(make) = 73/150 (~48.66%)
+  lead 42  P(make) = 77/150 (~51.33%)
+  lead 52  P(make) = 31/60 (~51.66%)   <-- opt
+  level-2 pmake play at trick 5: 52
+  RESULT-TABLE seat=S2 trick=5 ply=0 field-level=1 worlds=300 declaring=T0 bid=30
+  RESULT 10  73/150  486permille
+  RESULT 42  77/150  513permille
+  RESULT 52  31/60  516permille  <-- argmax
+  RESULT-ARGMAX 52
+  stats: 1186974 nodes (all levels), 3409 outer memo entries, 738 alive-sets, 43088 pi evaluations (43012 cached), 0.200s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## rec_t3
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..2 complete, 2 plies of trick 3 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=3 ply 2: LEVEL-2 solve at S2's decision inside trick 3 (already played: 33 30), n_outer=200, n1=8, n0=4
+  support: 17640 void-consistent deals; drawing 200 with replacement
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD4 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=7, 200 deals, budget 590s, 18 rayon threads
+  play 10  P(make) = 69/100 (~69.00%)
+  play 22  P(make) = 1/2 (~50.00%)
+  play 42  P(make) = 131/200 (~65.50%)
+  play 52  P(make) = 33/50 (~66.00%)
+  play 64  P(make) = 139/200 (~69.50%)   <-- opt
+  level-2 pmake play at trick 3: 64
+  RESULT-TABLE seat=S2 trick=3 ply=2 field-level=1 worlds=200 declaring=T0 bid=30
+  RESULT 10  69/100  690permille
+  RESULT 22  1/2  500permille
+  RESULT 42  131/200  655permille
+  RESULT 52  33/50  660permille
+  RESULT 64  139/200  695permille  <-- argmax
+  RESULT-ARGMAX 64
+  stats: 62434150 nodes (all levels), 25649 outer memo entries, 912 alive-sets, 1091058 pi evaluations (1090983 cached), 7.419s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## rec_t4
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..3 complete, 0 plies of trick 4 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=4: LEVEL-2 solve from the start of trick 4, n_outer=200, n1=8, n0=4
+  support: 8820 void-consistent deals; drawing 200 with replacement
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD3 — values are ESTIMATES
+  root: leader S2, banked T1=0 T0=18, 200 deals, budget 590s, 18 rayon threads
+  lead 10  P(make) = 93/200 (~46.50%)
+  lead 22  P(make) = 61/100 (~61.00%)   <-- opt
+  lead 42  P(make) = 23/50 (~46.00%)
+  lead 52  P(make) = 97/200 (~48.50%)
+  level-2 pmake play at trick 4: 22
+  RESULT-TABLE seat=S2 trick=4 ply=0 field-level=1 worlds=200 declaring=T0 bid=30
+  RESULT 10  93/200  465permille
+  RESULT 22  61/100  610permille  <-- argmax
+  RESULT 42  23/50  460permille
+  RESULT 52  97/200  485permille
+  RESULT-ARGMAX 22
+  stats: 16609343 nodes (all levels), 11265 outer memo entries, 627 alive-sets, 344165 pi evaluations (344102 cached), 2.036s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## rec_t5
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..4 complete, 0 plies of trick 5 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=5: LEVEL-2 solve from the start of trick 5, n_outer=200, n1=8, n0=4
+  support: 300 void-consistent deals; drawing 200 with replacement
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD2 — values are ESTIMATES
+  root: leader S2, banked T1=0 T0=24, 200 deals, budget 590s, 18 rayon threads
+  lead 10  P(make) = 101/200 (~50.50%)
+  lead 42  P(make) = 51/100 (~51.00%)
+  lead 52  P(make) = 103/200 (~51.50%)   <-- opt
+  level-2 pmake play at trick 5: 52
+  RESULT-TABLE seat=S2 trick=5 ply=0 field-level=1 worlds=200 declaring=T0 bid=30
+  RESULT 10  101/200  505permille
+  RESULT 42  51/100  510permille
+  RESULT 52  103/200  515permille  <-- argmax
+  RESULT-ARGMAX 52
+  stats: 834369 nodes (all levels), 1849 outer memo entries, 357 alive-sets, 29334 pi evaluations (29292 cached), 0.114s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## rec_t6
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..5 complete, 2 plies of trick 6 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=6 ply 2: LEVEL-2 solve at S2's decision inside trick 6 (already played: 63 65), n_outer=200, n1=8, n0=4
+  support: 12 void-consistent deals — running ALL of them (deterministic level-1 field: no dice axis)
+  level-2 values are EXACT over the support GIVEN the level-1 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=25, 12 deals, budget 590s, 18 rayon threads
+  play 10  P(make) = 1/12 (~8.33%)   <-- opt
+  play 52  P(make) = 1/12 (~8.33%)   <-- opt
+  level-2 pmake play at trick 6: 10 / 52  (tie)
+  RESULT-TABLE seat=S2 trick=6 ply=2 field-level=1 worlds=12 declaring=T0 bid=30
+  RESULT 10  1/12  83permille  <-- argmax
+  RESULT 52  1/12  83permille  <-- argmax
+  RESULT-ARGMAX 10 / 52
+  stats: 524 nodes (all levels), 64 outer memo entries, 20 alive-sets, 12 pi evaluations (12 cached), 0.000s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+======================= B. TRICK-1 REFINEMENT LADDER =======================
+########## r1_fl1_50
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..0 complete, 2 plies of trick 1 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=1 ply 2: LEVEL-2 solve at S2's decision inside trick 1 (already played: 66 60), n_outer=50, n1=8, n0=4
+  support: 46558512 raw assignments (over the 30000000-world cap); drawing 50 deals directly
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD6 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=0, 50 deals, budget 590s, 18 rayon threads
+  play 62  P(make) = 39/50 (~78.00%)   <-- opt
+  play 64  P(make) = 17/25 (~68.00%)
+  level-2 pmake play at trick 1: 62
+  RESULT-TABLE seat=S2 trick=1 ply=2 field-level=1 worlds=50 declaring=T0 bid=30
+  RESULT 62  39/50  780permille  <-- argmax
+  RESULT 64  17/25  680permille
+  RESULT-ARGMAX 62
+  stats: 68025829 nodes (all levels), 9775 outer memo entries, 86 alive-sets, 727115 pi evaluations (727115 cached), 4.887s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## r1_fl0_50
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..0 complete, 2 plies of trick 1 on the table
+  field model: LEVEL-0 minds (so this is the LEVEL-1 player)
+
+== boundary t=1 ply 2: LEVEL-1 solve at S2's decision inside trick 1 (already played: 66 60), n_outer=50, n1=8, n0=4
+  support: 46558512 raw assignments (over the 30000000-world cap); drawing 50 deals directly
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD6 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=0, 50 deals, budget 590s, 18 rayon threads
+  play 62  P(make) = 23/25 (~92.00%)   <-- opt
+  play 64  P(make) = 41/50 (~82.00%)
+  level-1 pmake play at trick 1: 62
+  RESULT-TABLE seat=S2 trick=1 ply=2 field-level=0 worlds=50 declaring=T0 bid=30
+  RESULT 62  23/25  920permille  <-- argmax
+  RESULT 64  41/50  820permille
+  RESULT-ARGMAX 62
+  stats: 576276 nodes (all levels), 8399 outer memo entries, 92 alive-sets, 4086 pi evaluations (4086 cached), 0.042s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## r1_fl1_100
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..0 complete, 2 plies of trick 1 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=1 ply 2: LEVEL-2 solve at S2's decision inside trick 1 (already played: 66 60), n_outer=100, n1=8, n0=4
+  support: 46558512 raw assignments (over the 30000000-world cap); drawing 100 deals directly
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD6 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=0, 100 deals, budget 590s, 18 rayon threads
+  play 62  P(make) = 41/50 (~82.00%)   <-- opt
+  play 64  P(make) = 73/100 (~73.00%)
+  level-2 pmake play at trick 1: 62
+  RESULT-TABLE seat=S2 trick=1 ply=2 field-level=1 worlds=100 declaring=T0 bid=30
+  RESULT 62  41/50  820permille  <-- argmax
+  RESULT 64  73/100  730permille
+  RESULT-ARGMAX 62
+  stats: 140268711 nodes (all levels), 21157 outer memo entries, 193 alive-sets, 1513590 pi evaluations (1513590 cached), 9.614s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## r1_fl0_100
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
+  viewer S2 dealt: 10 22 41 42 52 62 64
+  history: tricks 1..0 complete, 2 plies of trick 1 on the table
+  field model: LEVEL-0 minds (so this is the LEVEL-1 player)
+
+== boundary t=1 ply 2: LEVEL-1 solve at S2's decision inside trick 1 (already played: 66 60), n_outer=100, n1=8, n0=4
+  support: 46558512 raw assignments (over the 30000000-world cap); drawing 100 deals directly
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD6 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=0, 100 deals, budget 590s, 18 rayon threads
+  play 62  P(make) = 91/100 (~91.00%)   <-- opt
+  play 64  P(make) = 83/100 (~83.00%)
+  level-1 pmake play at trick 1: 62
+  RESULT-TABLE seat=S2 trick=1 ply=2 field-level=0 worlds=100 declaring=T0 bid=30
+  RESULT 62  91/100  910permille  <-- argmax
+  RESULT 64  83/100  830permille
+  RESULT-ARGMAX 62
+  stats: 1168276 nodes (all levels), 17009 outer memo entries, 192 alive-sets, 8334 pi evaluations (8334 cached), 0.124s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
 ########## r1_l2
 walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
 field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
@@ -98,6 +451,7 @@ carrier: probes/gran/g1.receipt.txt, P6 30 by S0 (T0), viewer S2
   stats: 12193932 nodes (all levels), 178448 outer memo entries, 1702 alive-sets, 89229 pi evaluations (89229 cached), 0.726s
 
 nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+======================= C. THE S0 COUNTERFACTUAL =======================
 ########## r2a_s0
 walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
 field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
