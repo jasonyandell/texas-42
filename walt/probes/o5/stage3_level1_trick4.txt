@@ -7,148 +7,234 @@ marker on the root key:
   blind = ContinuationFrame::key            (voids None; Def 4.3)
   aware = ContinuationFrame::void_aware_key (voids Some; O5 stage 2)
 The OUTER belief is void-correct in BOTH arms and always has been; only the
-MODELED minds change. Values are exact rationals on the sample, printed in
-per-mille. Walls are contended and approximate.
+MODELED minds change.
+EVERY PER-MILLE HERE IS P(THE DECLARING SIDE MAKES ITS CONTRACT), exact on
+the sample and rotated out of the solver's internal T1 frame (which reports
+P(banked_T1 >= t1_frame_bid) and is therefore the SET probability on a
+T0-declared hand). The argmax is taken on the raw value with the seat's own
+maximize direction, so the rotation never changes a chosen tile. A seat on
+the defending side is MINIMISING the number printed beside its choice.
+Walls are contended and approximate.
 declared epoch: n_outer 50, n0 8, per-move 120s, tie refinement per Def 6.3 (4x per round, bounded at 16x)
 tricks 4..=4
 
-  verify_player h0 t4 S1 dead 0‰ 
-    blind 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 52us
-    aware 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 38us
+  verify_player h0 t4 S1 dead 0‰                          (declaring T1, seat maximises it) 
+    blind 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 72us
+    aware 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 54us
+      blind actions 0-0:0 2-1:0 3-2:0 5-3:0
+      aware actions 0-0:0 2-1:0 3-2:0 5-3:0
   verify_player h0 t4 S2 — FORCED (4-3), no evaluation
-  verify_player h0 t4 S3 dead 0‰ 
-    blind 1-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 35us
-    aware 1-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 33us
-  verify_player h0 t4 S0 dead 333‰ 
-    blind 1-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 47us
-    aware 1-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 44us
-  verify_player h1 t4 S2 dead 0‰ 
-    blind 1-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 37us
-    aware 1-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 36us
-  verify_player h1 t4 S3 dead 727‰ 
-    blind 1-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 112us
-    aware 1-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 112us
-  verify_player h1 t4 S0 dead 700‰ 
-    blind 3-3 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 97us
-    aware 3-3 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 96us
-  verify_player h1 t4 S1 dead 666‰ 
-    blind 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 85us
-    aware 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 83us
-  verify_player h2 t4 S3 dead 333‰ 
-    blind 5-3 (800‰) | rounds 1 | pi 2249 lookups 1743 misses (224‰ hit) 1742 keys | 267466 nodes | 157162us
-    aware 5-3 (760‰) | rounds 1 | pi 2263 lookups 1811 misses (199‰ hit) 1811 keys | 284792 nodes | 188224us
-  verify_player h2 t4 S0 dead 784‰ *** MOVED ***
-    blind 3-0 (620‰) | rounds 1 | pi 2470 lookups 1907 misses (227‰ hit) 1907 keys | 241510 nodes | 195852us
-    aware 2-0 (640‰) | rounds 1 | pi 2328 lookups 1793 misses (229‰ hit) 1793 keys | 245956 nodes | 149095us
+  verify_player h0 t4 S3 dead 0‰                          (declaring T1, seat maximises it) 
+    blind 1-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 46us
+    aware 1-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 46us
+      blind actions 1-1:0 2-2:0 4-0:0 4-4:0
+      aware actions 1-1:0 2-2:0 4-0:0 4-4:0
+  verify_player h0 t4 S0 dead 333‰                          (declaring T1, seat minimises it) 
+    blind 1-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 63us
+    aware 1-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 59us
+      blind actions 1-0:0 2-0:0 4-2:0 5-1:0
+      aware actions 1-0:0 2-0:0 4-2:0 5-1:0
+  verify_player h1 t4 S2 dead 0‰                          (declaring T0, seat maximises it) 
+    blind 1-1 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 51us
+    aware 1-1 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 48us
+      blind actions 1-1:1000 4-3:1000 6-0:1000 6-6:1000
+      aware actions 1-1:1000 4-3:1000 6-0:1000 6-6:1000
+  verify_player h1 t4 S3 dead 727‰                          (declaring T0, seat minimises it) 
+    blind 1-0 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 159us
+    aware 1-0 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 156us
+      blind actions 1-0:1000 2-1:1000 5-1:1000 5-4:1000
+      aware actions 1-0:1000 2-1:1000 5-1:1000 5-4:1000
+  verify_player h1 t4 S0 dead 700‰                          (declaring T0, seat maximises it) 
+    blind 3-3 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 135us
+    aware 3-3 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 128us
+      blind actions 3-3:1000 5-0:1000 5-2:1000 5-3:1000
+      aware actions 3-3:1000 5-0:1000 5-2:1000 5-3:1000
+  verify_player h1 t4 S1 dead 666‰                          (declaring T0, seat minimises it) 
+    blind 0-0 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 126us
+    aware 0-0 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 114us
+      blind actions 0-0:1000 3-0:1000 3-1:1000 4-0:1000
+      aware actions 0-0:1000 3-0:1000 3-1:1000 4-0:1000
+  verify_player h2 t4 S3 dead 333‰                          (declaring T1, seat maximises it) 
+    blind 5-3 (800‰) | rounds 1 | pi 2249 lookups 1742 misses (225‰ hit) 1742 keys | 267394 nodes | 28518us
+    aware 5-3 (760‰) | rounds 1 | pi 2263 lookups 1813 misses (198‰ hit) 1811 keys | 284850 nodes | 29612us
+      blind actions 2-1:480 3-3:720 5-3:800 5-4:740
+      aware actions 2-1:500 3-3:680 5-3:760 5-4:680
+  verify_player h2 t4 S0 dead 784‰                          (declaring T1, seat minimises it) *** MOVED ***
+    blind 3-0 (620‰) | rounds 1 | pi 2470 lookups 1909 misses (227‰ hit) 1907 keys | 241796 nodes | 25064us
+    aware 2-0 (640‰) | rounds 1 | pi 2328 lookups 1793 misses (229‰ hit) 1793 keys | 245956 nodes | 25177us
+      blind actions 2-0:640 3-0:620 3-1:740 4-3:840
+      aware actions 2-0:640 3-0:660 3-1:680 4-3:880
   verify_player h2 t4 S1 — FORCED (5-2), no evaluation
-  verify_player h2 t4 S2 dead 333‰ 
-    blind 6-6 (620‰) | rounds 2 | pi 5362 lookups 2962 misses (447‰ hit) 2961 keys | 259403 nodes | 187681us
-    aware 6-6 (720‰) | rounds 1 | pi 1680 lookups 1122 misses (332‰ hit) 1122 keys | 103942 nodes | 114360us
-  verify_player h3 t4 S2 dead 666‰ 
-    blind 4-4 (580‰) | rounds 1 | pi 1913 lookups 1461 misses (236‰ hit) 1461 keys | 211325 nodes | 164579us
-    aware 4-4 (640‰) | rounds 1 | pi 1950 lookups 1521 misses (220‰ hit) 1521 keys | 210703 nodes | 224400us
-  verify_player h3 t4 S3 dead 787‰ 
-    blind 3-2 (460‰) | rounds 1 | pi 2110 lookups 1508 misses (285‰ hit) 1508 keys | 163211 nodes | 138286us
-    aware 3-2 (460‰) | rounds 1 | pi 2034 lookups 1452 misses (286‰ hit) 1452 keys | 149725 nodes | 155800us
-  verify_player h3 t4 S0 dead 916‰ 
-    blind 3-0 (0‰) | rounds 3 | pi 31536 lookups 9359 misses (703‰ hit) 9359 keys | 994392 nodes | 679622us
-    aware 3-0 (0‰) | rounds 3 | pi 30367 lookups 8791 misses (710‰ hit) 8791 keys | 899258 nodes | 600903us
+  verify_player h2 t4 S2 dead 333‰                          (declaring T1, seat minimises it) 
+    blind 6-6 (620‰) | rounds 2 | pi 5362 lookups 2968 misses (446‰ hit) 2961 keys | 259831 nodes | 29247us
+    aware 6-6 (720‰) | rounds 1 | pi 1680 lookups 1126 misses (329‰ hit) 1122 keys | 104195 nodes | 12120us
+      blind actions 1-1:680 3-2:760 6-3:800 6-6:620
+      aware actions 1-1:760 3-2:820 6-3:820 6-6:720
+  verify_player h3 t4 S2 dead 666‰                          (declaring T0, seat maximises it) 
+    blind 4-4 (420‰) | rounds 1 | pi 1913 lookups 1461 misses (236‰ hit) 1461 keys | 211325 nodes | 20592us
+    aware 4-4 (360‰) | rounds 1 | pi 1950 lookups 1521 misses (220‰ hit) 1521 keys | 210703 nodes | 21650us
+      blind actions 3-1:280 4-1:340 4-4:420 6-4:320
+      aware actions 3-1:340 4-1:280 4-4:360 6-4:320
+  verify_player h3 t4 S3 dead 787‰                          (declaring T0, seat minimises it) 
+    blind 3-2 (540‰) | rounds 1 | pi 2110 lookups 1508 misses (285‰ hit) 1508 keys | 163211 nodes | 18352us
+    aware 3-2 (540‰) | rounds 1 | pi 2034 lookups 1452 misses (286‰ hit) 1452 keys | 149725 nodes | 18802us
+      blind actions 3-2:540 5-3:600 5-5:760 6-3:620
+      aware actions 3-2:540 5-3:620 5-5:760 6-3:600
+  verify_player h3 t4 S0 dead 916‰                          (declaring T0, seat maximises it) 
+    blind 3-0 (1000‰) | rounds 3 | pi 31536 lookups 9380 misses (702‰ hit) 9359 keys | 995235 nodes | 89671us
+    aware 3-0 (1000‰) | rounds 3 | pi 30367 lookups 8815 misses (709‰ hit) 8791 keys | 899923 nodes | 81305us
+      blind actions 3-0:1000 4-0:1000 5-0:1000 6-6:1000
+      aware actions 3-0:1000 4-0:1000 5-0:1000 6-6:1000
   verify_player h3 t4 S1 — FORCED (4-2), no evaluation
-  verify_player h4 t4 S1 dead 0‰ 
-    blind 6-5 (980‰) | rounds 1 | pi 1600 lookups 1201 misses (249‰ hit) 1201 keys | 224123 nodes | 180576us
-    aware 6-5 (1000‰) | rounds 1 | pi 1584 lookups 1174 misses (258‰ hit) 1174 keys | 221623 nodes | 103879us
-  verify_player h4 t4 S2 dead 0‰ 
-    blind 5-0 (240‰) | rounds 1 | pi 1802 lookups 1374 misses (237‰ hit) 1374 keys | 176834 nodes | 158704us
-    aware 5-0 (240‰) | rounds 1 | pi 1835 lookups 1414 misses (229‰ hit) 1414 keys | 182314 nodes | 113499us
+  verify_player h4 t4 S1 dead 0‰                          (declaring T1, seat maximises it) 
+    blind 6-5 (980‰) | rounds 1 | pi 1600 lookups 1201 misses (249‰ hit) 1201 keys | 224123 nodes | 19317us
+    aware 6-5 (1000‰) | rounds 1 | pi 1584 lookups 1174 misses (258‰ hit) 1174 keys | 221623 nodes | 20964us
+      blind actions 2-1:740 4-0:820 5-1:680 6-5:980
+      aware actions 2-1:660 4-0:760 5-1:680 6-5:1000
+  verify_player h4 t4 S2 dead 0‰                          (declaring T1, seat minimises it) 
+    blind 5-0 (240‰) | rounds 1 | pi 1802 lookups 1375 misses (236‰ hit) 1374 keys | 176888 nodes | 18142us
+    aware 5-0 (240‰) | rounds 1 | pi 1835 lookups 1414 misses (229‰ hit) 1414 keys | 182314 nodes | 19370us
+      blind actions 0-0:440 1-1:320 4-4:460 5-0:240
+      aware actions 0-0:480 1-1:320 4-4:480 5-0:240
   verify_player h4 t4 S3 — FORCED (6-2), no evaluation
-  verify_player h4 t4 S0 dead 0‰ *** MOVED ***
-    blind 4-2 (840‰) | rounds 2 | pi 3012 lookups 1403 misses (534‰ hit) 1403 keys | 118796 nodes | 283578us
-    aware 2-0 (860‰) | rounds 2 | pi 2972 lookups 1409 misses (525‰ hit) 1403 keys | 115738 nodes | 208087us
-  verify_player h5 t4 S2 dead 575‰ 
-    blind 5-5 (0‰) | rounds 1 | pi 1519 lookups 1077 misses (290‰ hit) 1077 keys | 208996 nodes | 150157us
-    aware 5-5 (0‰) | rounds 1 | pi 1550 lookups 1083 misses (301‰ hit) 1083 keys | 219102 nodes | 139360us
-  verify_player h5 t4 S3 dead 893‰ 
-    blind 1-0 (0‰) | rounds 3 | pi 52299 lookups 23984 misses (541‰ hit) 23975 keys | 2377494 nodes | 1038727us
-    aware 1-0 (0‰) | rounds 3 | pi 51905 lookups 24816 misses (521‰ hit) 24806 keys | 2196766 nodes | 1029390us
-  verify_player h5 t4 S0 dead 919‰ 
-    blind 5-0 (480‰) | rounds 1 | pi 2792 lookups 1776 misses (363‰ hit) 1770 keys | 181746 nodes | 168205us
-    aware 5-0 (520‰) | rounds 1 | pi 2716 lookups 1707 misses (371‰ hit) 1707 keys | 165723 nodes | 117402us
-  verify_player h5 t4 S1 dead 666‰ 
-    blind 3-2 (480‰) | rounds 1 | pi 3069 lookups 1810 misses (410‰ hit) 1810 keys | 147892 nodes | 219113us
-    aware 3-2 (460‰) | rounds 1 | pi 3050 lookups 1821 misses (402‰ hit) 1821 keys | 134180 nodes | 211905us
-  verify_player h6 t4 S3 dead 0‰ 
-    blind 1-1 (360‰) | rounds 1 | pi 1653 lookups 1337 misses (191‰ hit) 1337 keys | 152509 nodes | 149616us
-    aware 1-1 (380‰) | rounds 1 | pi 1624 lookups 1313 misses (191‰ hit) 1313 keys | 146638 nodes | 81078us
+  verify_player h4 t4 S0 dead 0‰                          (declaring T1, seat minimises it) *** MOVED ***
+    blind 4-2 (840‰) | rounds 2 | pi 3012 lookups 1403 misses (534‰ hit) 1403 keys | 118796 nodes | 15321us
+    aware 2-0 (860‰) | rounds 2 | pi 2972 lookups 1403 misses (527‰ hit) 1403 keys | 115511 nodes | 14715us
+      blind actions 2-0:885 4-2:840 5-2:890 5-5:1000
+      aware actions 2-0:860 4-2:885 5-2:895 5-5:1000
+  verify_player h5 t4 S2 dead 575‰                          (declaring T0, seat maximises it) 
+    blind 5-5 (1000‰) | rounds 1 | pi 1519 lookups 1077 misses (290‰ hit) 1077 keys | 208996 nodes | 17738us
+    aware 5-5 (1000‰) | rounds 1 | pi 1550 lookups 1084 misses (300‰ hit) 1083 keys | 219113 nodes | 18704us
+      blind actions 3-1:980 5-1:880 5-5:1000 6-3:980
+      aware actions 3-1:980 5-1:840 5-5:1000 6-3:940
+  verify_player h5 t4 S3 dead 893‰                          (declaring T0, seat minimises it) 
+    blind 1-0 (1000‰) | rounds 3 | pi 52299 lookups 24006 misses (540‰ hit) 23975 keys | 2378557 nodes | 213231us
+    aware 1-0 (1000‰) | rounds 3 | pi 51905 lookups 24843 misses (521‰ hit) 24806 keys | 2198420 nodes | 207751us
+      blind actions 1-0:1000 2-2:1000 4-2:1000 4-4:1000
+      aware actions 1-0:1000 2-2:1000 4-2:1000 4-4:1000
+  verify_player h5 t4 S0 dead 919‰                          (declaring T0, seat maximises it) 
+    blind 5-0 (520‰) | rounds 1 | pi 2792 lookups 1789 misses (359‰ hit) 1770 keys | 182481 nodes | 19179us
+    aware 5-0 (480‰) | rounds 1 | pi 2716 lookups 1720 misses (366‰ hit) 1707 keys | 166249 nodes | 18728us
+      blind actions 2-1:420 4-1:420 5-0:520 5-2:440
+      aware actions 2-1:440 4-1:420 5-0:480 5-2:440
+  verify_player h5 t4 S1 dead 666‰                          (declaring T0, seat minimises it) 
+    blind 3-2 (520‰) | rounds 1 | pi 3069 lookups 1814 misses (408‰ hit) 1810 keys | 148146 nodes | 17677us
+    aware 3-2 (540‰) | rounds 1 | pi 3050 lookups 1831 misses (399‰ hit) 1821 keys | 134823 nodes | 17884us
+      blind actions 3-2:520 3-3:560 4-3:580
+      aware actions 3-2:540 3-3:600 4-3:620
+  verify_player h6 t4 S3 dead 0‰                          (declaring T1, seat maximises it) 
+    blind 1-1 (360‰) | rounds 1 | pi 1653 lookups 1337 misses (191‰ hit) 1337 keys | 152509 nodes | 15004us
+    aware 1-1 (380‰) | rounds 1 | pi 1624 lookups 1313 misses (191‰ hit) 1313 keys | 146638 nodes | 16087us
+      blind actions 1-1:360 4-0:280 4-3:220 5-3:260
+      aware actions 1-1:380 4-0:260 4-3:240 5-3:240
   verify_player h6 t4 S0 — FORCED (3-1), no evaluation
   verify_player h6 t4 S1 — FORCED (5-1), no evaluation
-  verify_player h6 t4 S2 dead 0‰ 
-    blind 2-0 (0‰) | rounds 3 | pi 10385 lookups 2932 misses (717‰ hit) 2930 keys | 204825 nodes | 205412us
-    aware 2-0 (0‰) | rounds 3 | pi 10382 lookups 3034 misses (707‰ hit) 3034 keys | 204253 nodes | 197796us
-  verify_player h7 t4 S3 dead 333‰ 
-    blind 0-0 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 55us
-    aware 0-0 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 53us
-  verify_player h7 t4 S0 dead 363‰ 
-    blind 1-0 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 53us
-    aware 1-0 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 52us
+  verify_player h6 t4 S2 dead 0‰                          (declaring T1, seat minimises it) 
+    blind 2-0 (0‰) | rounds 3 | pi 10385 lookups 2948 misses (716‰ hit) 2930 keys | 205065 nodes | 21498us
+    aware 2-0 (0‰) | rounds 3 | pi 10382 lookups 3045 misses (706‰ hit) 3034 keys | 204496 nodes | 21754us
+      blind actions 2-0:0 4-2:0 4-4:0 6-4:0
+      aware actions 2-0:0 4-2:0 4-4:0 6-4:0
+  verify_player h7 t4 S3 dead 333‰                          (declaring T0, seat minimises it) 
+    blind 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 40us
+    aware 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 39us
+      blind actions 0-0:0 1-1:0 3-1:0 4-1:0
+      aware actions 0-0:0 1-1:0 3-1:0 4-1:0
+  verify_player h7 t4 S0 dead 363‰                          (declaring T0, seat maximises it) 
+    blind 1-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 49us
+    aware 1-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 42us
+      blind actions 1-0:0 5-1:0 5-3:0 5-5:0
+      aware actions 1-0:0 5-1:0 5-3:0 5-5:0
   verify_player h7 t4 S1 — FORCED (4-2), no evaluation
-  verify_player h7 t4 S2 dead 0‰ 
-    blind 2-1 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 31us
-    aware 2-1 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 30us
-  verify_player h8 t4 S1 dead 965‰ 
-    blind 3-3 (980‰) | rounds 1 | pi 1723 lookups 1199 misses (304‰ hit) 1199 keys | 203274 nodes | 201567us
-    aware 3-3 (980‰) | rounds 1 | pi 1782 lookups 1275 misses (284‰ hit) 1274 keys | 212257 nodes | 197058us
-  verify_player h8 t4 S2 dead 890‰ *** MOVED ***
-    blind 6-6 (700‰) | rounds 1 | pi 2073 lookups 1522 misses (265‰ hit) 1522 keys | 219872 nodes | 174181us
-    aware 4-0 (700‰) | rounds 1 | pi 2121 lookups 1573 misses (258‰ hit) 1572 keys | 223964 nodes | 215809us
+  verify_player h7 t4 S2 dead 0‰                          (declaring T0, seat maximises it) 
+    blind 2-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 22us
+    aware 2-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 21us
+      blind actions 2-1:0 3-0:0 3-3:0 5-2:0
+      aware actions 2-1:0 3-0:0 3-3:0 5-2:0
+  verify_player h8 t4 S1 dead 965‰                          (declaring T1, seat maximises it) 
+    blind 3-3 (980‰) | rounds 1 | pi 1723 lookups 1199 misses (304‰ hit) 1199 keys | 203274 nodes | 18465us
+    aware 3-3 (980‰) | rounds 1 | pi 1782 lookups 1278 misses (282‰ hit) 1274 keys | 212525 nodes | 19861us
+      blind actions 2-1:920 3-1:920 3-3:980 5-5:960
+      aware actions 2-1:940 3-1:880 3-3:980 5-5:960
+  verify_player h8 t4 S2 dead 890‰                          (declaring T1, seat minimises it) *** MOVED ***
+    blind 6-6 (700‰) | rounds 1 | pi 2073 lookups 1531 misses (261‰ hit) 1522 keys | 220734 nodes | 19503us
+    aware 4-0 (700‰) | rounds 1 | pi 2121 lookups 1574 misses (257‰ hit) 1572 keys | 224020 nodes | 20876us
+      blind actions 4-0:740 4-3:740 6-0:780 6-6:700
+      aware actions 4-0:700 4-3:760 6-0:740 6-6:780
   verify_player h8 t4 S3 — FORCED (6-2), no evaluation
   verify_player h8 t4 S0 — FORCED (2-0), no evaluation
-  verify_player h9 t4 S2 dead 0‰ *** MOVED ***
-    blind 5-4 (20‰) | rounds 1 | pi 1846 lookups 1375 misses (255‰ hit) 1375 keys | 247071 nodes | 176538us
-    aware 6-1 (20‰) | rounds 1 | pi 1832 lookups 1364 misses (255‰ hit) 1363 keys | 247118 nodes | 164757us
-  verify_player h9 t4 S3 dead 363‰ 
-    blind 5-5 (520‰) | rounds 1 | pi 1427 lookups 1015 misses (288‰ hit) 1015 keys | 134114 nodes | 105269us
-    aware 5-5 (520‰) | rounds 1 | pi 1461 lookups 1019 misses (302‰ hit) 1019 keys | 126559 nodes | 77046us
-  verify_player h9 t4 S0 dead 300‰ *** MOVED ***
-    blind 6-2 (480‰) | rounds 1 | pi 1526 lookups 1011 misses (337‰ hit) 1011 keys | 102891 nodes | 63723us
-    aware 1-1 (500‰) | rounds 1 | pi 1542 lookups 1031 misses (331‰ hit) 1031 keys | 104865 nodes | 78607us
-  verify_player h9 t4 S1 dead 666‰ 
-    blind 6-5 (60‰) | rounds 1 | pi 1267 lookups 786 misses (379‰ hit) 786 keys | 59821 nodes | 13470us
-    aware 6-5 (60‰) | rounds 1 | pi 1330 lookups 833 misses (373‰ hit) 833 keys | 55790 nodes | 102431us
-  verify_player h10 t4 S1 dead 745‰ 
-    blind 3-3 (665‰) | rounds 2 | pi 7849 lookups 5133 misses (346‰ hit) 5130 keys | 543591 nodes | 392046us
-    aware 3-3 (680‰) | rounds 1 | pi 1952 lookups 1478 misses (242‰ hit) 1478 keys | 184315 nodes | 145671us
-  verify_player h10 t4 S2 dead 0‰ *** MOVED ***
-    blind 4-0 (700‰) | rounds 1 | pi 761 lookups 567 misses (254‰ hit) 567 keys | 77705 nodes | 43052us
-    aware 4-1 (600‰) | rounds 1 | pi 778 lookups 572 misses (264‰ hit) 572 keys | 75610 nodes | 70218us
-  verify_player h10 t4 S3 dead 533‰ 
-    blind 5-2 (980‰) | rounds 1 | pi 1407 lookups 932 misses (337‰ hit) 932 keys | 113190 nodes | 45595us
-    aware 5-2 (940‰) | rounds 1 | pi 1400 lookups 942 misses (327‰ hit) 942 keys | 108305 nodes | 131974us
-  verify_player h10 t4 S0 dead 702‰ 
-    blind 4-3 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 75us
-    aware 4-3 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 70us
-  verify_player h11 t4 S3 dead 333‰ 
-    blind 5-5 (500‰) | rounds 1 | pi 2371 lookups 1975 misses (167‰ hit) 1975 keys | 188290 nodes | 175531us
-    aware 5-5 (500‰) | rounds 1 | pi 2394 lookups 2010 misses (160‰ hit) 2010 keys | 182145 nodes | 149318us
-  verify_player h11 t4 S0 dead 490‰ 
-    blind 3-0 (0‰) | rounds 2 | pi 4060 lookups 2485 misses (387‰ hit) 2485 keys | 287045 nodes | 201109us
-    aware 3-0 (0‰) | rounds 2 | pi 4224 lookups 2565 misses (392‰ hit) 2565 keys | 283586 nodes | 251054us
+  verify_player h9 t4 S2 dead 0‰                          (declaring T0, seat maximises it) *** MOVED ***
+    blind 5-4 (980‰) | rounds 1 | pi 1846 lookups 1375 misses (255‰ hit) 1375 keys | 247071 nodes | 19925us
+    aware 6-1 (980‰) | rounds 1 | pi 1832 lookups 1365 misses (254‰ hit) 1363 keys | 247266 nodes | 18919us
+      blind actions 3-0:820 4-1:960 5-4:980 6-1:960
+      aware actions 3-0:840 4-1:960 5-4:940 6-1:980
+  verify_player h9 t4 S3 dead 363‰                          (declaring T0, seat minimises it) 
+    blind 5-5 (480‰) | rounds 1 | pi 1427 lookups 1015 misses (288‰ hit) 1015 keys | 134114 nodes | 10824us
+    aware 5-5 (480‰) | rounds 1 | pi 1461 lookups 1019 misses (302‰ hit) 1019 keys | 126559 nodes | 11464us
+      blind actions 3-2:560 5-1:560 5-2:660 5-5:480
+      aware actions 3-2:580 5-1:540 5-2:660 5-5:480
+  verify_player h9 t4 S0 dead 300‰                          (declaring T0, seat maximises it) *** MOVED ***
+    blind 6-2 (520‰) | rounds 1 | pi 1526 lookups 1012 misses (336‰ hit) 1011 keys | 102964 nodes | 9864us
+    aware 1-1 (500‰) | rounds 1 | pi 1542 lookups 1031 misses (331‰ hit) 1031 keys | 104865 nodes | 11256us
+      blind actions 1-1:480 2-0:460 2-2:440 6-2:520
+      aware actions 1-1:500 2-0:440 2-2:420 6-2:480
+  verify_player h9 t4 S1 dead 666‰                          (declaring T0, seat minimises it) 
+    blind 6-5 (940‰) | rounds 1 | pi 1267 lookups 786 misses (379‰ hit) 786 keys | 59821 nodes | 6207us
+    aware 6-5 (940‰) | rounds 1 | pi 1330 lookups 833 misses (373‰ hit) 833 keys | 55790 nodes | 7366us
+      blind actions 2-1:1000 6-0:980 6-5:940 6-6:1000
+      aware actions 2-1:1000 6-0:960 6-5:940 6-6:980
+  verify_player h10 t4 S1 dead 745‰                          (declaring T1, seat maximises it) 
+    blind 3-3 (665‰) | rounds 2 | pi 7849 lookups 5147 misses (344‰ hit) 5130 keys | 544863 nodes | 50491us
+    aware 3-3 (680‰) | rounds 1 | pi 1952 lookups 1482 misses (240‰ hit) 1478 keys | 184766 nodes | 17891us
+      blind actions 2-2:610 3-3:665 4-2:560 6-1:560
+      aware actions 2-2:660 3-3:680 4-2:540 6-1:600
+  verify_player h10 t4 S2 dead 0‰                          (declaring T1, seat minimises it) *** MOVED ***
+    blind 4-0 (700‰) | rounds 1 | pi 761 lookups 567 misses (254‰ hit) 567 keys | 77705 nodes | 7393us
+    aware 4-1 (600‰) | rounds 1 | pi 778 lookups 572 misses (264‰ hit) 572 keys | 75610 nodes | 7752us
+      blind actions 4-0:700 4-1:760
+      aware actions 4-0:760 4-1:600
+  verify_player h10 t4 S3 dead 533‰                          (declaring T1, seat maximises it) 
+    blind 5-2 (980‰) | rounds 1 | pi 1407 lookups 935 misses (335‰ hit) 932 keys | 113354 nodes | 10883us
+    aware 5-2 (940‰) | rounds 1 | pi 1400 lookups 942 misses (327‰ hit) 942 keys | 108305 nodes | 12942us
+      blind actions 2-0:920 5-2:980 6-3:700 6-4:860
+      aware actions 2-0:920 5-2:940 6-3:680 6-4:860
+  verify_player h10 t4 S0 dead 702‰                          (declaring T1, seat minimises it) 
+    blind 4-3 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 71us
+    aware 4-3 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 64us
+      blind actions 4-3:1000 4-4:1000
+      aware actions 4-3:1000 4-4:1000
+  verify_player h11 t4 S3 dead 333‰                          (declaring T0, seat minimises it) 
+    blind 5-5 (500‰) | rounds 1 | pi 2371 lookups 1977 misses (166‰ hit) 1975 keys | 188325 nodes | 17490us
+    aware 5-5 (500‰) | rounds 1 | pi 2394 lookups 2011 misses (159‰ hit) 2010 keys | 182213 nodes | 18553us
+      blind actions 3-3:580 5-3:920 5-5:500 6-6:580
+      aware actions 3-3:560 5-3:960 5-5:500 6-6:640
+  verify_player h11 t4 S0 dead 490‰                          (declaring T0, seat maximises it) 
+    blind 3-0 (1000‰) | rounds 2 | pi 4060 lookups 2492 misses (386‰ hit) 2485 keys | 287641 nodes | 26468us
+    aware 3-0 (1000‰) | rounds 2 | pi 4224 lookups 2570 misses (391‰ hit) 2565 keys | 284202 nodes | 27991us
+      blind actions 1-1:800 2-2:780 3-0:1000 6-4:990
+      aware actions 1-1:760 2-2:860 3-0:1000 6-4:985
   verify_player h11 t4 S1 — FORCED (5-1), no evaluation
   verify_player h11 t4 S2 — FORCED (5-2), no evaluation
-  verify_player h12 t4 S1 dead 0‰ 
-    blind 2-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 41us
-    aware 2-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 36us
-  verify_player h12 t4 S2 dead 0‰ 
-    blind 1-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 35us
-    aware 1-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 34us
-  verify_player h12 t4 S3 dead 300‰ 
-    blind 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 44us
-    aware 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 43us
+  verify_player h12 t4 S1 dead 0‰                          (declaring T1, seat maximises it) 
+    blind 2-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 29us
+    aware 2-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 32us
+      blind actions 2-0:0 3-0:0 4-0:0 6-5:0
+      aware actions 2-0:0 3-0:0 4-0:0 6-5:0
+  verify_player h12 t4 S2 dead 0‰                          (declaring T1, seat minimises it) 
+    blind 1-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 32us
+    aware 1-1 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 26us
+      blind actions 1-1:0 3-2:0 3-3:0 4-3:0
+      aware actions 1-1:0 3-2:0 3-3:0 4-3:0
+  verify_player h12 t4 S3 dead 300‰                          (declaring T1, seat maximises it) 
+    blind 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 32us
+    aware 0-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 32us
+      blind actions 0-0:0 1-0:0 4-4:0 6-0:0
+      aware actions 0-0:0 1-0:0 4-4:0 6-0:0
   verify_player h12 t4 S0 — FORCED (6-6), no evaluation
 
 #### TOTALS ####
   decisions evaluated 40; recommendation moved 6 (150‰)
   pi lookups blind 150081 aware 139056 (aware/blind 926‰)
-  pi misses  blind 73834 aware 68923 (aware/blind 933‰)
-  pi hit rate blind 508‰ aware 504‰
+  pi misses  blind 73954 aware 69024 (aware/blind 933‰)
+  pi hit rate blind 507‰ aware 503‰
   distinct pi keys blind 73812 aware 68904 (aware/blind 933‰)
-  wall blind 5670150us aware 5219881us (aware/blind 920‰)
+  wall blind 766991us aware 720355us (aware/blind 939‰)

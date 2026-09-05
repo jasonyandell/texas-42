@@ -36,7 +36,7 @@ use num_rational::BigRational;
 use walt::kernel::ReceiptDecision;
 use walt::rules::receipt::{locate_verify_player, parse_file, Receipt};
 use walt::rules::replay::state_before_trick;
-use walt::rules::{legal_plays, Domino, Seat};
+use walt::rules::{legal_plays, Domino, Seat, Team};
 use walt::solver::adaptive::RootPosition;
 use walt::solver::policy::{continuation_frame, t1_frame_bid};
 use walt::solver::{level1_evaluate_counted, mask_of, Key, Level1Work, SplitMix64};
@@ -44,9 +44,33 @@ use walt::solver::{level1_evaluate_counted, mask_of, Key, Level1Work, SplitMix64
 /// One arm's outcome at one decision.
 struct Arm {
     choice: Domino,
+    /// The chosen action's value in the DECLARING side's frame (see
+    /// [`declaring_make`]).
     value: BigRational,
+    /// Every legal action's value, same frame, in the solver's evaluation
+    /// order.
+    options: Vec<(Domino, BigRational)>,
     work: Level1Work,
     wall_us: u128,
+}
+
+/// THE QUANTITY, stated once. `level1_evaluate` returns
+/// `P(banked_T1 >= t1_frame_bid)` — the make probability of the solver's
+/// INTERNAL T1 frame, which is the declaring side only when the declaring
+/// team is already T1. On a T0-declared hand (G1, and 8 of the 14 corpus
+/// hands) the raw value is the probability the declaring side is SET.
+///
+/// Everything this binary prints is rotated here to
+/// **P(the declaring side makes its contract)**, which is the quantity
+/// the walt records and the level-2 probe quote. The argmax is taken on
+/// the RAW value with the seat's own maximize direction and is unaffected
+/// by the rotation: rotating is order-reversing exactly when the seat is
+/// minimizing, so the chosen tile is identical either way.
+fn declaring_make(v: &BigRational, declaring: Team) -> BigRational {
+    match declaring {
+        Team::T1 => v.clone(),
+        Team::T0 => BigRational::from_integer(num_bigint::BigInt::from(1)) - v,
+    }
 }
 
 fn permille(a: u128, b: u128) -> u128 {
@@ -76,6 +100,7 @@ fn arm(
     n0: usize,
     per_move: u64,
     maximize: bool,
+    declaring: Team,
 ) -> Arm {
     // One seed for BOTH arms: the outer draw must be the same sequence, so
     // any difference is the modeled minds and nothing else.
@@ -114,7 +139,16 @@ fn arm(
     let (tile, value) = best.expect("a legal play exists");
     Arm {
         choice: Domino::from_index(usize::from(tile)).expect("tile"),
-        value,
+        value: declaring_make(&value, declaring),
+        options: opts
+            .iter()
+            .map(|(t, v)| {
+                (
+                    Domino::from_index(usize::from(*t)).expect("tile"),
+                    declaring_make(v, declaring),
+                )
+            })
+            .collect(),
         work,
         wall_us,
     }
@@ -178,8 +212,14 @@ fn main() {
          blind = ContinuationFrame::key            (voids None; Def 4.3)\n  \
          aware = ContinuationFrame::void_aware_key (voids Some; O5 stage 2)\n\
          The OUTER belief is void-correct in BOTH arms and always has been; only the\n\
-         MODELED minds change. Values are exact rationals on the sample, printed in\n\
-         per-mille. Walls are contended and approximate.\n\
+         MODELED minds change.\n\
+         EVERY PER-MILLE HERE IS P(THE DECLARING SIDE MAKES ITS CONTRACT), exact on\n\
+         the sample and rotated out of the solver's internal T1 frame (which reports\n\
+         P(banked_T1 >= t1_frame_bid) and is therefore the SET probability on a\n\
+         T0-declared hand). The argmax is taken on the raw value with the seat's own\n\
+         maximize direction, so the rotation never changes a chosen tile. A seat on\n\
+         the defending side is MINIMISING the number printed beside its choice.\n\
+         Walls are contended and approximate.\n\
          declared epoch: n_outer {n_outer}, n0 {n0}, per-move {per_move}s, \
          tie refinement per Def 6.3 (4x per round, bounded at 16x)\n\
          tricks {lo}..={hi}{}\n",
@@ -256,6 +296,7 @@ fn main() {
                             n0,
                             per_move,
                             seat.team() == walt::rules::Team::T1,
+                            root.declaring_team,
                         )
                     };
                     let b = go("blind", &frame.key);
@@ -278,14 +319,27 @@ fn main() {
                         let lw = decision.kernel.count();
                         permille(sz - lw, sz)
                     };
+                    let actions = |a: &Arm| {
+                        a.options
+                            .iter()
+                            .map(|(t, v)| format!("{t}:{}", permille_of(v)))
+                            .collect::<Vec<_>>()
+                            .join(" ")
+                    };
                     println!(
-                        "  {name} h{} t{trick_no} S{} dead {dead}‰ {}\n\
+                        "  {name} h{} t{trick_no} S{} dead {dead}‰                          (declaring {:?}, seat {} it) {}\n\
                          \x20   blind {} ({}‰) | rounds {} | pi {} lookups {} misses \
                          ({}‰ hit) {} keys | {} nodes | {}us\n\
                          \x20   aware {} ({}‰) | rounds {} | pi {} lookups {} misses \
                          ({}‰ hit) {} keys | {} nodes | {}us",
                         hand.id,
                         seat.index(),
+                        root.declaring_team,
+                        if seat.team() == root.declaring_team {
+                            "maximises"
+                        } else {
+                            "minimises"
+                        },
                         if moved { "*** MOVED ***" } else { "" },
                         b.choice,
                         permille_of(&b.value),
@@ -312,6 +366,8 @@ fn main() {
                         a.work.nodes,
                         a.wall_us,
                     );
+                    println!("      blind actions {}", actions(&b));
+                    println!("      aware actions {}", actions(&a));
                 }
             }
         }

@@ -19,6 +19,62 @@ trick 3 on and up to 988‰ at the worst point. It is a bias floor, not
 variance — the σ0 flip rate GROWS with n0 (102‰ at n0 = 2, 189‰ at
 n0 = 8). Level-1 recommendations move at 90–454‰ by trick.
 
+## First: replace the sampler with rank/unrank over a counting DP
+
+**Jason's ruled design, 2026-09-05.** The shipped void-aware sampler is
+shuffle-and-reject (`solver::sample_belief` called with the carried mask).
+That was the right thing to measure O5 with — it is the outer sampler's
+own authority and it reuses a proved-uniform path — but it is NOT the
+design the flag should carry to default. Replace it with **rank/unrank
+over a counting DP**. Not shuffle-and-reject, and not the classed
+(void-signature) sampler.
+
+Shape:
+
+- Fixed order over the unseen tiles. DP state = (tile index, remaining
+  capacity per hidden seat). A tile's eligible seats are those not void in
+  its suit(s) under the declaration AND with capacity left. The DP counts
+  completions, memoized; the state space is tiny, capacities ≤ 7.
+- The root count is `N = |lawful fiber|` — **the same number stage 1's
+  census already needs**, so one DP serves both. That is the
+  recompute-once rule: the census and the sampler must not each own a
+  counter.
+- Sampling: draw one integer uniform in `[0, N)` from the existing seeded
+  PRNG, then at each tile pick the seat whose completion-count bracket
+  contains the index, subtract, descend.
+
+What it buys: no rejection loop at all; `N` for free at every node, which
+is the exact fiber size the record wants anyway; and stratification for
+free, since indices can be spread deliberately instead of drawn
+independently.
+
+Uniformity becomes structural rather than argued. Every index corresponds
+to exactly one lawful deal, so gate (iii) of `solver_inner_voids.rs`
+changes from "the void-aware stream is the lawful subsequence of the
+void-blind stream" to **"`N` indices unrank to `N` distinct lawful deals,
+and `rank(unrank(i)) == i`"** on a pinned small root, keeping the existing
+`Kernel::contains` lawfulness assertion beside it. An empty fiber becomes
+`N == 0`, an assert-and-refuse with no loop that could spin.
+
+Two constraints on the build:
+
+1. **Check whether the counter already exists before writing one.**
+   `solver/model_belief.rs` carries the exact-cover / capacity DP that
+   `FACTOR-BELIEF.md` calls the tile-pattern capacity DP (the uniform-root
+   special case), and `kernel/fiber.rs`'s `FiberDp` already counts Φ(C) by
+   grouped multinomials and already drives uniform sampling. If either IS
+   this counter, add `unrank` beside it rather than shipping a second
+   counter.
+2. **Match the rules layer's follow semantics exactly** for "void in
+   suit" — doubles-as-suit and trump-as-suit under the declaration go
+   through `Decl::effective_incidence` / `Decl::follows`, as
+   `stepped_voids` already does. Never reimplement suit logic.
+
+The O5 measurements were NOT rerun for this ruling and do not need to be:
+the two samplers target the same distribution on the same support, so the
+census, the flip rates and the match stand. What changes is the cost
+profile and the shape of the uniformity gate.
+
 ## The blocking item: the fix wins nothing measurable at the table
 
 The mirrored match ran (`walt/src/bin/o5match.rs`, over the library

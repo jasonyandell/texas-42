@@ -49,14 +49,14 @@ and measured below, the disagreement it causes GROWS with n0.**
 
 **What the fix cost to build.** Nothing that shows up as a price. The
 void-aware epoch is off by default and, with it off, the whole workspace
-suite and a 117-decision pre-slice σ0 oracle are unchanged. With it on, the π-cache
-traffic moves by at most ±9% and the wall by at most +29% at trick 1;
-over the whole level-1 corpus the aware arm was **faster** at four of the
-six tricks measured. The feared memo blow-up from voids in the key did not
-happen at this corpus: keying void-distinct positions apart costs a few
-percent more distinct keys, and rejection sampling costs a few percent
-more nodes, and the two roughly cancel against the smaller subtrees the
-lawful fiber induces.
+suite and a 117-decision pre-slice σ0 oracle are unchanged. With it on, at
+the live epoch, the π-cache traffic moves by −7% to +9% and the wall by
+−6% to +16%. The feared memo blow-up from voids in the key did not happen
+at this corpus: keying void-distinct positions apart costs a few percent
+more distinct keys, rejection sampling costs a few percent more nodes, and
+both are partly offset by the smaller subtrees the lawful fiber induces.
+**That verdict is epoch-dependent and one specimen already shows it can
+break** — see the tie-refinement caveat below.
 
 **And it does not make walt stronger — measured, not assumed.** The
 mirrored match was run, twice, at two epochs. Over 192 mirrored deals at
@@ -102,6 +102,13 @@ one.
   none was shipped. An empty lawful fiber is a loud panic naming the
   frame, never an unbounded retry: `sample_belief` decides emptiness by
   counting before it draws.
+  **This is the measurement sampler, not the shipping design.** Jason's
+  ruling of 2026-09-05 is that the flag carries a rank/unrank sampler over
+  a counting DP before it could go default: no rejection loop, `N =
+  |lawful fiber|` for free at every node, stratification for free, and
+  uniformity structural rather than argued. It targets the same
+  distribution on the same support, so nothing measured here changes.
+  Design and constraints are on [[inner-voids]].
 - **Live epoch, level 1.** n_outer = 50, n0 = 8, per-move 120 s, tie
   refinement per Def 6.3 (4× per round, bounded at 16×) — the
   `walt_bridge` defaults. Both arms share one frozen probe seed
@@ -268,33 +275,54 @@ wall: aware/blind is 1012‰ of nodes and 1066‰ of wall at n0 = 2, and
 `level1_evaluate_counted` — the one authority, not a fourth copy of the
 policy — at n_outer = 50, n0 = 8.
 
+**THE QUANTITY.** Every per-mille below is **P(the declaring side makes
+its contract)**, exact on the sample. `level1_evaluate` reports
+`P(banked_T1 ≥ t1_frame_bid)` — the make probability of the solver's
+INTERNAL T1 frame, which equals the declaring side's only when the
+declaring team is already T1; on a T0-declared hand (G1, among others) the
+raw value is the probability the declaring side is SET. `o5level1` rotates
+it. The argmax is taken on the raw value with the seat's own maximize
+direction, so the rotation never changes a chosen tile — a defending seat
+is MINIMISING the number printed beside its choice. Cross-checked against
+the level-2 record's level-1 control at the G1 S2 trick-1 root: at
+n_outer 200, n0 4 the void-blind arm returns **6-2 at 900‰**, the record's
+value for that action.
+
 **Receipt corpus, recommendation changes:**
 
 | trick | decisions | moved | rate‰ | π keys aware/blind‰ | π hit rate blind‰ | π hit rate aware‰ | wall aware/blind‰ |
 |---|---|---|---|---|---|---|---|
-| 1 | 35 | 13 | 371 | 1065 | 107 | 107 | 1288 |
-| 2 | 33 | 15 | 454 | 1088 | 139 | 129 | 958 |
-| 3 | 38 | 13 | 342 | 1068 | 238 | 239 | 1113 |
-| 4 | 40 | 6 | 150 | 933 | 508 | 504 | 920 |
-| 5–7 | 77 | 7 | 90 | 966 | 816 | 841 | 767 |
+| 1 | 35 | 13 | 371 | 1065 | 107 | 107 | 1157 |
+| 2 | 33 | 15 | 454 | 1088 | 139 | 129 | 1134 |
+| 3 | 38 | 13 | 342 | 1068 | 237 | 239 | 1083 |
+| 4 | 40 | 6 | 150 | 933 | 507 | 503 | 939 |
+| 5–7 | 77 | 7 | 90 | 966 | 815 | 841 | 1011 |
 
 **G1, all four seats, tricks 1–7:** 20 decisions evaluated, **7 moved
-(350‰)**; π keys aware/blind 1026‰, wall aware/blind 1015‰.
+(350‰)**; π keys aware/blind 1026‰, wall aware/blind 996‰.
 
-**G1, the walt seat S2 alone** — the hand Jason has the screenshots for:
+**G1, the walt seat S2 alone** — the hand Jason has the screenshots for.
+G1 is declared by T0, Gran's own side, so S2 is maximising the column.
 
 | trick | dead‰ | blind plays | aware plays | moved |
 |---|---|---|---|---|
-| 1 | 0 | 6-4 (120‰) | 6-4 (180‰) | no — but the VALUE moves |
-| 2 | 785 | 4-2 (240‰) | 4-2 (260‰) | no |
-| 3 | 804 | 6-4 (240‰) | **5-2** (260‰) | **YES** |
-| 4 | 745 | 2-2 (240‰) | 2-2 (260‰) | no |
-| 5 | 821 | 4-2 (360‰) | **5-2** (400‰) | **YES** |
-| 6 | 0 | 1-0 (915‰) | 1-0 (915‰) | no |
+| 1 | 0 | 6-4 at 880‰ | 6-4 at 820‰ | no, but the value moves |
+| 2 | 785 | 4-2 at 760‰ | 4-2 at 740‰ | no |
+| 3 | 804 | 6-4 at 760‰ | **5-2** at 740‰ | **YES** |
+| 4 | 745 | 2-2 at 760‰ | 2-2 at 740‰ | no |
+| 5 | 821 | 4-2 at 640‰ | **5-2** at 600‰ | **YES** |
+| 6 | 0 | 1-0 at 85‰ | 1-0 at 85‰ | no |
 | 7 | — | forced 5-2 | forced 5-2 | — |
 
 Over that line: 2 of 6 moved (333‰), π keys aware/blind 984‰, wall
-aware/blind 860‰ — the aware arm was faster.
+aware/blind 860‰.
+
+The trick-3 move is legible in the per-action values, which the raw file
+now carries. Under the void-blind belief the five candidates price at
+1-0:680 2-2:600 4-2:620 5-2:620 6-4:760, and 6-4 wins. Under the lawful
+belief they price at 1-0:660 2-2:500 4-2:520 5-2:740 6-4:680: 5-2 gains
+120‰ and 6-4 loses 80‰, and the order changes. The 80% of Gran's modeled
+belief that the record had already refuted was holding 6-4 up.
 
 **The second channel, and it was not anticipated.** At trick 1 the
 record has proved nothing: 31 of the 35 trick-1 level-1 decisions sit at
@@ -310,15 +338,24 @@ empty**, through voids the model itself has established. The census in
 stage 1 measures the first channel only and is a lower bound on the
 mechanism.
 
-**The memo price, answered.** Voids in the key split positions the memo
-used to merge, so the fear was a cache blow-up. Measured: distinct π keys
-move by −7% to +9% across the corpus, hit rate by −1 to +3 points, wall by
-−23% to +29%. There is no blow-up at this corpus. The likely reason is
-that the split is offset — the lawful fiber is smaller and induces smaller
-subtrees, so the aware arm does less work per node even while it can merge
-less. **Caveat:** this is one 14-hand corpus at one epoch; the memo
-argument has not been tested at the depths where transposition merging
-matters most.
+**The memo price, answered — with one loud caveat.** Voids in the key
+split positions the memo used to merge, so the fear was a cache blow-up.
+Measured at the live epoch: distinct π keys move by −7% to +9% across the
+corpus, hit rate by −1 to +3 points, wall by −6% to +16%. No blow-up. The
+likely reason is that the split is offset — the lawful fiber is smaller
+and induces smaller subtrees, so the aware arm does less work per node
+even while it can merge less.
+
+**The caveat is not hypothetical.** At the G1 S2 trick-1 root run at
+n_outer 200, n0 4 (the level-2 probe's epoch, not the live one), the aware
+arm used **8.0× the distinct π keys and 6.0× the wall** of the blind arm.
+Most of that is tie refinement rather than key splitting: the blind arm
+separated its top two on the first pass (1 round), the aware arm did not
+and bought a second round at 4× the worlds, which is ~5× the work before
+any key effect. But it is a real cost, it is not visible at the live
+epoch, and it points the same way as the general caveat: **this is one
+14-hand corpus at one epoch, and the memo argument has not been tested
+where transposition merging matters most.**
 
 ## Stage 4 — the mirrored match
 

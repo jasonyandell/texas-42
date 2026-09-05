@@ -7,75 +7,121 @@ marker on the root key:
   blind = ContinuationFrame::key            (voids None; Def 4.3)
   aware = ContinuationFrame::void_aware_key (voids Some; O5 stage 2)
 The OUTER belief is void-correct in BOTH arms and always has been; only the
-MODELED minds change. Values are exact rationals on the sample, printed in
-per-mille. Walls are contended and approximate.
+MODELED minds change.
+EVERY PER-MILLE HERE IS P(THE DECLARING SIDE MAKES ITS CONTRACT), exact on
+the sample and rotated out of the solver's internal T1 frame (which reports
+P(banked_T1 >= t1_frame_bid) and is therefore the SET probability on a
+T0-declared hand). The argmax is taken on the raw value with the seat's own
+maximize direction, so the rotation never changes a chosen tile. A seat on
+the defending side is MINIMISING the number printed beside its choice.
+Walls are contended and approximate.
 declared epoch: n_outer 50, n0 8, per-move 120s, tie refinement per Def 6.3 (4x per round, bounded at 16x)
 tricks 1..=7
 
-  g1.receipt h0 t1 S0 dead 0‰ 
-    blind 0-0 (0‰) | rounds 3 | pi 158978 lookups 148503 misses (65‰ hit) 148503 keys | 42665618 nodes | 3164718us
-    aware 0-0 (1‰) | rounds 3 | pi 161849 lookups 151938 misses (61‰ hit) 151938 keys | 41491881 nodes | 3189180us
-  g1.receipt h0 t1 S1 dead 0‰ 
-    blind 6-0 (980‰) | rounds 1 | pi 3046 lookups 2843 misses (66‰ hit) 2843 keys | 1014166 nodes | 80359us
-    aware 6-0 (940‰) | rounds 1 | pi 2787 lookups 2584 misses (72‰ hit) 2584 keys | 946920 nodes | 68386us
-  g1.receipt h0 t1 S2 dead 0‰ 
-    blind 6-4 (120‰) | rounds 1 | pi 4411 lookups 4209 misses (45‰ hit) 4209 keys | 1129635 nodes | 93313us
-    aware 6-4 (180‰) | rounds 1 | pi 4398 lookups 4198 misses (45‰ hit) 4198 keys | 1148308 nodes | 96322us
-  g1.receipt h0 t1 S3 dead 0‰ *** MOVED ***
-    blind 2-0 (760‰) | rounds 1 | pi 12507 lookups 11689 misses (65‰ hit) 11689 keys | 3387406 nodes | 254857us
-    aware 3-1 (760‰) | rounds 1 | pi 13754 lookups 12992 misses (55‰ hit) 12992 keys | 3654436 nodes | 283128us
-  g1.receipt h0 t2 S0 dead 568‰ *** MOVED ***
-    blind 0-0 (80‰) | rounds 1 | pi 8563 lookups 7950 misses (71‰ hit) 7950 keys | 1867356 nodes | 144819us
-    aware 4-4 (80‰) | rounds 1 | pi 9238 lookups 8639 misses (64‰ hit) 8639 keys | 2056784 nodes | 163648us
-  g1.receipt h0 t2 S1 dead 757‰ 
-    blind 5-4 (740‰) | rounds 1 | pi 3331 lookups 3154 misses (53‰ hit) 3154 keys | 721177 nodes | 53609us
-    aware 5-4 (820‰) | rounds 1 | pi 3602 lookups 3439 misses (45‰ hit) 3439 keys | 734066 nodes | 53142us
-  g1.receipt h0 t2 S2 dead 785‰ 
-    blind 4-2 (240‰) | rounds 1 | pi 1758 lookups 1564 misses (110‰ hit) 1564 keys | 406117 nodes | 29952us
-    aware 4-2 (260‰) | rounds 1 | pi 1891 lookups 1691 misses (105‰ hit) 1691 keys | 443877 nodes | 34662us
+  g1.receipt h0 t1 S0 dead 0‰                          (declaring T0, seat maximises it) 
+    blind 0-0 (1000‰) | rounds 3 | pi 158978 lookups 148503 misses (65‰ hit) 148503 keys | 42665618 nodes | 3322468us
+    aware 0-0 (998‰) | rounds 3 | pi 161849 lookups 151938 misses (61‰ hit) 151938 keys | 41491881 nodes | 3258367us
+      blind actions 0-0:1000 2-1:970 3-3:995 4-4:997 6-1:880 6-3:920 6-6:920
+      aware actions 0-0:998 2-1:960 3-3:995 4-4:998 6-1:920 6-3:900 6-6:860
+  g1.receipt h0 t1 S1 dead 0‰                          (declaring T0, seat minimises it) 
+    blind 6-0 (20‰) | rounds 1 | pi 3046 lookups 2843 misses (66‰ hit) 2843 keys | 1014166 nodes | 78257us
+    aware 6-0 (60‰) | rounds 1 | pi 2787 lookups 2584 misses (72‰ hit) 2584 keys | 946920 nodes | 81031us
+      blind actions 6-0:20 6-5:160
+      aware actions 6-0:60 6-5:180
+  g1.receipt h0 t1 S2 dead 0‰                          (declaring T0, seat maximises it) 
+    blind 6-4 (880‰) | rounds 1 | pi 4411 lookups 4209 misses (45‰ hit) 4209 keys | 1129635 nodes | 105390us
+    aware 6-4 (820‰) | rounds 1 | pi 4398 lookups 4198 misses (45‰ hit) 4198 keys | 1148308 nodes | 112601us
+      blind actions 6-2:800 6-4:880
+      aware actions 6-2:800 6-4:820
+  g1.receipt h0 t1 S3 dead 0‰                          (declaring T0, seat minimises it) *** MOVED ***
+    blind 2-0 (240‰) | rounds 1 | pi 12507 lookups 11689 misses (65‰ hit) 11689 keys | 3387406 nodes | 270120us
+    aware 3-1 (240‰) | rounds 1 | pi 13754 lookups 12992 misses (55‰ hit) 12992 keys | 3654436 nodes | 275037us
+      blind actions 2-0:240 3-1:320 3-2:360 4-0:280 5-0:340 5-3:300 5-5:460
+      aware actions 2-0:360 3-1:240 3-2:340 4-0:280 5-0:400 5-3:400 5-5:460
+  g1.receipt h0 t2 S0 dead 568‰                          (declaring T0, seat maximises it) *** MOVED ***
+    blind 0-0 (920‰) | rounds 1 | pi 8563 lookups 7950 misses (71‰ hit) 7950 keys | 1867356 nodes | 146330us
+    aware 4-4 (920‰) | rounds 1 | pi 9238 lookups 8639 misses (64‰ hit) 8639 keys | 2056784 nodes | 180600us
+      blind actions 0-0:920 2-1:820 3-3:860 4-4:900 6-1:740 6-3:720
+      aware actions 0-0:800 2-1:820 3-3:880 4-4:920 6-1:720 6-3:720
+  g1.receipt h0 t2 S1 dead 757‰                          (declaring T0, seat minimises it) 
+    blind 5-4 (260‰) | rounds 1 | pi 3331 lookups 3154 misses (53‰ hit) 3154 keys | 721177 nodes | 54320us
+    aware 5-4 (180‰) | rounds 1 | pi 3602 lookups 3439 misses (45‰ hit) 3439 keys | 734066 nodes | 57894us
+      blind actions 4-3:300 5-4:260
+      aware actions 4-3:220 5-4:180
+  g1.receipt h0 t2 S2 dead 785‰                          (declaring T0, seat maximises it) 
+    blind 4-2 (760‰) | rounds 1 | pi 1758 lookups 1564 misses (110‰ hit) 1564 keys | 406117 nodes | 31897us
+    aware 4-2 (740‰) | rounds 1 | pi 1891 lookups 1691 misses (105‰ hit) 1691 keys | 443877 nodes | 35416us
+      blind actions 4-1:640 4-2:760
+      aware actions 4-1:620 4-2:740
   g1.receipt h0 t2 S3 — FORCED (4-0), no evaluation
-  g1.receipt h0 t3 S0 dead 571‰ 
-    blind 3-3 (120‰) | rounds 1 | pi 3985 lookups 3462 misses (131‰ hit) 3462 keys | 676877 nodes | 52461us
-    aware 3-3 (160‰) | rounds 1 | pi 4022 lookups 3507 misses (128‰ hit) 3507 keys | 700697 nodes | 54055us
-  g1.receipt h0 t3 S1 dead 769‰ 
-    blind 3-0 (480‰) | rounds 1 | pi 2360 lookups 2142 misses (92‰ hit) 2142 keys | 374262 nodes | 29833us
-    aware 3-0 (500‰) | rounds 1 | pi 2328 lookups 2131 misses (84‰ hit) 2131 keys | 356421 nodes | 27190us
-  g1.receipt h0 t3 S2 dead 804‰ *** MOVED ***
-    blind 6-4 (240‰) | rounds 1 | pi 4595 lookups 3832 misses (166‰ hit) 3832 keys | 617070 nodes | 47730us
-    aware 5-2 (260‰) | rounds 1 | pi 4265 lookups 3509 misses (177‰ hit) 3509 keys | 581046 nodes | 46914us
-  g1.receipt h0 t3 S3 dead 333‰ *** MOVED ***
-    blind 3-2 (460‰) | rounds 1 | pi 2407 lookups 1985 misses (175‰ hit) 1985 keys | 257008 nodes | 20417us
-    aware 5-3 (440‰) | rounds 1 | pi 2628 lookups 2208 misses (159‰ hit) 2208 keys | 262648 nodes | 23071us
-  g1.receipt h0 t4 S2 dead 745‰ 
-    blind 2-2 (240‰) | rounds 1 | pi 1802 lookups 1404 misses (220‰ hit) 1399 keys | 202725 nodes | 16522us
-    aware 2-2 (260‰) | rounds 1 | pi 1813 lookups 1420 misses (216‰ hit) 1418 keys | 201502 nodes | 17124us
-  g1.receipt h0 t4 S3 dead 272‰ *** MOVED ***
-    blind 2-0 (220‰) | rounds 1 | pi 1070 lookups 858 misses (198‰ hit) 858 keys | 73688 nodes | 7531us
-    aware 3-2 (240‰) | rounds 1 | pi 1053 lookups 843 misses (199‰ hit) 843 keys | 70329 nodes | 7232us
+  g1.receipt h0 t3 S0 dead 571‰                          (declaring T0, seat maximises it) 
+    blind 3-3 (880‰) | rounds 1 | pi 3985 lookups 3462 misses (131‰ hit) 3462 keys | 676877 nodes | 55087us
+    aware 3-3 (840‰) | rounds 1 | pi 4022 lookups 3507 misses (128‰ hit) 3507 keys | 700697 nodes | 53250us
+      blind actions 0-0:800 2-1:760 3-3:880 6-1:640 6-3:700
+      aware actions 0-0:760 2-1:740 3-3:840 6-1:700 6-3:700
+  g1.receipt h0 t3 S1 dead 769‰                          (declaring T0, seat minimises it) 
+    blind 3-0 (520‰) | rounds 1 | pi 2360 lookups 2142 misses (92‰ hit) 2142 keys | 374262 nodes | 26104us
+    aware 3-0 (500‰) | rounds 1 | pi 2328 lookups 2131 misses (84‰ hit) 2131 keys | 356421 nodes | 26983us
+      blind actions 3-0:520 4-3:600
+      aware actions 3-0:500 4-3:560
+  g1.receipt h0 t3 S2 dead 804‰                          (declaring T0, seat maximises it) *** MOVED ***
+    blind 6-4 (760‰) | rounds 1 | pi 4595 lookups 3832 misses (166‰ hit) 3832 keys | 617070 nodes | 50480us
+    aware 5-2 (740‰) | rounds 1 | pi 4265 lookups 3509 misses (177‰ hit) 3509 keys | 581046 nodes | 45891us
+      blind actions 1-0:680 2-2:600 4-2:620 5-2:620 6-4:760
+      aware actions 1-0:660 2-2:500 4-2:520 5-2:740 6-4:680
+  g1.receipt h0 t3 S3 dead 333‰                          (declaring T0, seat minimises it) *** MOVED ***
+    blind 3-2 (540‰) | rounds 1 | pi 2407 lookups 1985 misses (175‰ hit) 1985 keys | 257008 nodes | 20289us
+    aware 5-3 (560‰) | rounds 1 | pi 2628 lookups 2208 misses (159‰ hit) 2208 keys | 262648 nodes | 21969us
+      blind actions 3-2:540 5-3:560
+      aware actions 3-2:580 5-3:560
+  g1.receipt h0 t4 S2 dead 745‰                          (declaring T0, seat maximises it) 
+    blind 2-2 (760‰) | rounds 1 | pi 1802 lookups 1404 misses (220‰ hit) 1399 keys | 202981 nodes | 18304us
+    aware 2-2 (740‰) | rounds 1 | pi 1813 lookups 1421 misses (216‰ hit) 1418 keys | 201694 nodes | 18152us
+      blind actions 1-0:560 2-2:760 4-2:520 5-2:600
+      aware actions 1-0:520 2-2:740 4-2:520 5-2:540
+  g1.receipt h0 t4 S3 dead 272‰                          (declaring T0, seat minimises it) *** MOVED ***
+    blind 2-0 (780‰) | rounds 1 | pi 1070 lookups 859 misses (197‰ hit) 858 keys | 73717 nodes | 6998us
+    aware 3-2 (760‰) | rounds 1 | pi 1053 lookups 843 misses (199‰ hit) 843 keys | 70329 nodes | 7086us
+      blind actions 2-0:780 3-2:800
+      aware actions 2-0:820 3-2:760
   g1.receipt h0 t4 S0 — FORCED (2-1), no evaluation
-  g1.receipt h0 t4 S1 dead 583‰ 
-    blind 5-1 (440‰) | rounds 1 | pi 2110 lookups 1332 misses (368‰ hit) 1328 keys | 104923 nodes | 11685us
-    aware 5-1 (460‰) | rounds 1 | pi 2130 lookups 1382 misses (351‰ hit) 1381 keys | 101644 nodes | 12668us
-  g1.receipt h0 t5 S2 dead 821‰ *** MOVED ***
-    blind 4-2 (360‰) | rounds 1 | pi 832 lookups 450 misses (459‰ hit) 448 keys | 35216 nodes | 4683us
-    aware 5-2 (400‰) | rounds 1 | pi 838 lookups 456 misses (455‰ hit) 455 keys | 33090 nodes | 4901us
-  g1.receipt h0 t5 S3 dead 517‰ 
-    blind 2-0 (360‰) | rounds 1 | pi 723 lookups 370 misses (488‰ hit) 370 keys | 23745 nodes | 3606us
-    aware 2-0 (340‰) | rounds 1 | pi 649 lookups 332 misses (488‰ hit) 332 keys | 20732 nodes | 3563us
-  g1.receipt h0 t5 S0 dead 800‰ *** MOVED ***
-    blind 6-1 (0‰) | rounds 3 | pi 7699 lookups 493 misses (935‰ hit) 493 keys | 16807 nodes | 8519us
-    aware 6-3 (0‰) | rounds 1 | pi 622 lookups 167 misses (731‰ hit) 167 keys | 5282 nodes | 2891us
+  g1.receipt h0 t4 S1 dead 583‰                          (declaring T0, seat minimises it) 
+    blind 5-1 (560‰) | rounds 1 | pi 2110 lookups 1332 misses (368‰ hit) 1328 keys | 104953 nodes | 11286us
+    aware 5-1 (540‰) | rounds 1 | pi 2130 lookups 1381 misses (351‰ hit) 1381 keys | 101595 nodes | 12766us
+      blind actions 1-1:620 4-3:620 5-1:560 6-5:780
+      aware actions 1-1:620 4-3:640 5-1:540 6-5:800
+  g1.receipt h0 t5 S2 dead 821‰                          (declaring T0, seat maximises it) *** MOVED ***
+    blind 4-2 (640‰) | rounds 1 | pi 832 lookups 450 misses (459‰ hit) 448 keys | 35255 nodes | 5080us
+    aware 5-2 (600‰) | rounds 1 | pi 838 lookups 455 misses (457‰ hit) 455 keys | 33062 nodes | 4383us
+      blind actions 1-0:620 4-2:640 5-2:600
+      aware actions 1-0:560 4-2:560 5-2:600
+  g1.receipt h0 t5 S3 dead 517‰                          (declaring T0, seat minimises it) 
+    blind 2-0 (640‰) | rounds 1 | pi 723 lookups 370 misses (488‰ hit) 370 keys | 23745 nodes | 3254us
+    aware 2-0 (660‰) | rounds 1 | pi 649 lookups 332 misses (488‰ hit) 332 keys | 20732 nodes | 3635us
+      blind actions 2-0:640 5-0:700 5-5:680
+      aware actions 2-0:660 5-0:780 5-5:780
+  g1.receipt h0 t5 S0 dead 800‰                          (declaring T0, seat maximises it) *** MOVED ***
+    blind 6-1 (1000‰) | rounds 3 | pi 7699 lookups 493 misses (935‰ hit) 493 keys | 16807 nodes | 7744us
+    aware 6-3 (1000‰) | rounds 1 | pi 622 lookups 167 misses (731‰ hit) 167 keys | 5282 nodes | 2509us
+      blind actions 0-0:960 6-1:1000 6-3:1000
+      aware actions 0-0:980 6-1:960 6-3:1000
   g1.receipt h0 t5 S1 — FORCED (4-3), no evaluation
-  g1.receipt h0 t6 S0 dead 533‰ 
-    blind 0-0 (0‰) | rounds 1 | pi 229 lookups 70 misses (694‰ hit) 70 keys | 2232 nodes | 1118us
-    aware 0-0 (20‰) | rounds 1 | pi 228 lookups 70 misses (692‰ hit) 70 keys | 1751 nodes | 866us
+  g1.receipt h0 t6 S0 dead 533‰                          (declaring T0, seat maximises it) 
+    blind 0-0 (1000‰) | rounds 1 | pi 229 lookups 70 misses (694‰ hit) 70 keys | 2232 nodes | 1149us
+    aware 0-0 (980‰) | rounds 1 | pi 228 lookups 70 misses (692‰ hit) 70 keys | 1751 nodes | 992us
+      blind actions 0-0:1000 6-3:340
+      aware actions 0-0:980 6-3:340
   g1.receipt h0 t6 S1 — FORCED (6-5), no evaluation
-  g1.receipt h0 t6 S2 dead 0‰ 
-    blind 1-0 (915‰) | rounds 3 | pi 2136 lookups 36 misses (983‰ hit) 36 keys | 1236 nodes | 2038us
-    aware 1-0 (915‰) | rounds 3 | pi 2136 lookups 36 misses (983‰ hit) 36 keys | 1104 nodes | 2168us
-  g1.receipt h0 t6 S3 dead 333‰ 
-    blind 5-0 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 600us
-    aware 5-0 (1000‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 727us
+  g1.receipt h0 t6 S2 dead 0‰                          (declaring T0, seat maximises it) 
+    blind 1-0 (85‰) | rounds 3 | pi 2136 lookups 36 misses (983‰ hit) 36 keys | 1236 nodes | 2142us
+    aware 1-0 (85‰) | rounds 3 | pi 2136 lookups 36 misses (983‰ hit) 36 keys | 1104 nodes | 2169us
+      blind actions 1-0:85 5-2:85
+      aware actions 1-0:85 5-2:85
+  g1.receipt h0 t6 S3 dead 333‰                          (declaring T0, seat minimises it) 
+    blind 5-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 758us
+    aware 5-0 (0‰) | rounds 3 | pi 0 lookups 0 misses (0‰ hit) 0 keys | 0 nodes | 708us
+      blind actions 5-0:0 5-5:0
+      aware actions 5-0:0 5-5:0
   g1.receipt h0 t7 S1 — FORCED (1-1), no evaluation
   g1.receipt h0 t7 S2 — FORCED (5-2), no evaluation
   g1.receipt h0 t7 S3 — FORCED (5-5), no evaluation
@@ -84,7 +130,7 @@ tricks 1..=7
 #### TOTALS ####
   decisions evaluated 20; recommendation moved 7 (350‰)
   pi lookups blind 222542 aware 220231 (aware/blind 989‰)
-  pi misses  blind 196346 aware 201542 (aware/blind 1026‰)
+  pi misses  blind 196347 aware 201541 (aware/blind 1026‰)
   pi hit rate blind 117‰ aware 84‰
   distinct pi keys blind 196335 aware 201538 (aware/blind 1026‰)
-  wall blind 4028370us aware 4091838us (aware/blind 1015‰)
+  wall blind 4217457us aware 4201439us (aware/blind 996‰)
