@@ -1,0 +1,278 @@
+the constructed lock — level 2 at Gran's seat with the 6-4 in hand, 2026-09-05
+==============================================================================
+
+EXPLORATORY tier, and a step BELOW the two Gran records beside it: the position
+is SYNTHETIC. probes/gran/synthetic_lock.receipt.txt was constructed by hand on
+2026-09-05 from Jason's spoken description. It is NOT a Plunge anchor, no
+screenshot backs it, and it is NEVER G4 — that name is reserved for the real
+game when his tooling captures it. Sampled values are ESTIMATES; exact values
+are exact over a stated support GIVEN the level-1 field policy, which is still
+not a receipt. Not a P-A21 statement.
+
+Probe binary walt/src/bin/level2.rs (branch walt-g1-l2). Raw stdout:
+probes/gran/level2_lock_runs.txt. Companions: probes/gran/level2_g1.txt and
+probes/gran/level2_g2.txt.
+
+Jason's hypothesis, in his words: "Gran was dumping dominoes and held the 6-4
+for no reason other than everything was 100% pmake from that chair. Not because
+the score was higher — random chance." And his prediction: "100s at L1. not 100s
+at L2. maybe."
+
+
+WHAT THIS MEANS
+---------------
+
+**The prediction is not confirmed, and the reason is more useful than a
+confirmation would have been: the conjunction Jason described cannot happen
+under a P(make) objective. Saturation and the 6-4 mattering are mutually
+exclusive.**
+
+If every option really reads 1000 per mille from her chair, then by definition
+holding the 6-4 also makes the bid in every world she considers — so in her
+model the 6-4 does NOT sink the declarer, and there is nothing for a partner
+model to notice. If the 6-4 does sink the bid in some world she considers, that
+world drags the hold option below 1000 and the tie is already broken. You cannot
+have both at once. This is not a property of level 1 or level 2; it is a
+property of maximizing a probability that pins at 1.
+
+Three constructions were built to try to produce the conjunction anyway, and all
+three refused. In the filed position the walt seat sits between 270 and 596 per
+mille at every discard node — nowhere near a lock — and **both levels put the
+6-4 at or near the TOP of the table at five of the six nodes**, i.e. they
+release it, which is the opposite of hoarding. Varying the bid across the whole
+window the construction admits (32 through 36) does not move a single value.
+
+**So the two halves of Jason's memory are true from DIFFERENT chairs, and the
+run measures both.** From Gran's chair, once she is genuinely certain, the 6-4
+is by construction free. From his chair it is worth a great deal — and the
+measurement below names the exact tile he was dodging with.
+
+At S0's trick-2 lead, level 2, 200 worlds, the same node under the two histories:
+
+| lead        | (a) Gran hoarded | (b) Gran released | Δ    |
+| ---         | ---              | ---               | ---  |
+| 2-2         | 950              | 1000  <-- opt     | +50  |
+| 3-2         | 960              | 995               | +35  |
+| 4-3         | 975  <-- opt     | 1000  <-- opt     | +25  |
+| 5-3         | 945              | 1000  <-- opt     | +50  |
+| **6-1**     | **685**          | **990**           | **+305** |
+| 6-3         | 970              | 1000  <-- opt     | +30  |
+
+**The 6-1 — Jason's "atrocious off" — is the tile that moves, by 305 per mille.**
+With the 6-4 still loose he cannot spend it; once it is landed he can lead it
+almost freely. His spread across six legal leads collapses from 290 per mille to
+10, and four of his six leads saturate at 1000/1000. That is "I felt like I
+almost lost the game trying to dodge that 6-4," quantified, and the dodge has a
+name: the 6-1.
+
+**And the "random chance" is not chance. It is a deterministic bias against
+exactly this tile.** Reading the live seat's code rather than guessing:
+`ActConfig::interactive` declares `tie_rule: TieRule::LowestTileIndex`. On an
+honest exact tie the route is `ActRoute::ExactTieLevel1`, which runs the level-1
+fallback ranking (`fallback_n_outer` 200, `fallback_n0` 8) over the TIED maxima
+and then picks with `solver::best_of`, whose reduce keeps the incumbent unless a
+candidate is STRICTLY better — so a further tie keeps the FIRST candidate in
+candidate order, and candidate order is legal-tile order, which is ascending
+domino index. The 6-4's index is 25 of 0..27 (index = hi*(hi+1)/2 + lo = 25);
+only the 6-5 and the 6-6 sit above it. **A tied seat therefore discards almost
+anything before it discards the 6-4.** Jason saw a coin that always lands the
+same way.
+
+Where that bites for real is not this synthetic position but G2, the made
+anchor, where probes/gran/level2_g2.txt records EXACT ties at certainty — four
+plays at 1/1 over all 6,930 deals at trick 3, all four at 1/1 over all 280 at
+trick 4. Those ties cannot be refined away (there are no worlds left to add), so
+the lowest-index rule decides them outright. Had the 6-4 been in that hand at
+that moment, it would have been kept, and no amount of partner modelling would
+have changed it.
+
+**The design conclusion is the same one G2 reached from the other direction.**
+Another rung of modelling is not the remedy. Level 2 changes WHO the seat
+models, not WHAT it optimizes; the seat still maximizes P(make) from its own
+information set, and the partner's difficulty never enters because from her
+chair the bid is safe. The fixable things are the objective (P(make) is Boolean
+and pins at 1 — a margin, or a partner-information term, would not) and the
+tie-break at exact indifference (lowest tile index is the worst possible rule
+for this failure, since count tiles are high-index by construction: 6-4 is 25
+and 5-5 is 20).
+
+
+THE CONSTRUCTION, AND WHY IT IS SHAPED THIS WAY
+------------------------------------------------
+
+Trump is THREES, so the 6-4 is off-suit count (ten points), never a trump.
+Seats follow the Gran anchors: S0 = Jason the declarer and leader, S2 = Gran the
+walt seat and his partner, S1/S3 the opponents.
+
+| seat | hand | why |
+| --- | --- | --- |
+| S0 | 3-3 6-3 5-3 4-3 3-2, 2-2, 6-1 | the top FIVE trumps ("5 trumps"), a safe non-trump double, and the 6-1 as "an atrocious off" |
+| S2 | 6-4, 0-0 1-0 1-1 2-0 2-1 4-0 | the tile in question plus zero-count junk, NO THREES, and the 6-4 is her ONLY six |
+| S1 | 3-0 4-1 4-4 5-0 5-2 6-0 6-6 | one low trump, and the 6-6 that beats the 6-1 |
+| S3 | 3-1 4-2 5-1 5-4 5-5 6-2 6-5 | the other low trump, and the 6-5 |
+
+S2 holds no threes, so on every one of S0's trump leads her legal set is her
+WHOLE HAND: the 6-4 is legal at every discard and she is never forced to release
+it. The opponents hold exactly two trumps and both are gone after trick 1 —
+"trumps which quickly nobody had because I pulled them." The 6-4 being her only
+six is what makes hoarding dangerous: at trick 7 S0 leads the 6-1 and she must
+follow with it, and S1's 6-6 takes it.
+
+THE BID, checked by `granrun validate` on the recorded line:
+
+  HOARD (the recorded line): T0 banks 31, T1 banks 11.
+  RELEASE (the `--sub` counterfactual): T0 banks 41, T1 banks 1.
+  Bid P(36) sits strictly between: 31 < 36 <= 41.
+
+Losing the 6-4's ten plus its trick sets him; losing only the 6-1's trick does
+not. The recorded line is the HOARD line, and Gran's discards run in ascending
+domino index (0-0, 1-0, 1-1, 2-0, 2-1, 4-0), which is exactly what the live
+seat's tie-break produces. The 6-4 is index 25 and never comes up until nothing
+else is left. That is the artifact under test, written into the record on
+purpose.
+
+Opponent rule, declared: S1 and S3 play the LOWEST LEGAL TILE by domino index.
+Deterministic and stated, so the public record at each of Gran's decisions is
+reproducible. It fixes the prefix only — inside a solve the other seats are
+modeled minds, never this rule.
+
+Epoch: n1 = 8, n0 = 4, 18 rayon threads, outer seed OUTER_SEED ^ t with
+OUTER_SEED = 0x8CB92BA72F3D8DD7. Identical to level2_g1.txt and level2_g2.txt
+and to the 2026-08-17 ladder, so all four compose. The level-1 control draws the
+SAME outer worlds; only the field model differs. No O5 flag.
+
+
+THE WALK — S2 AT EVERY DISCARD, BOTH LEVELS
+=============================================
+
+S0 leads every trick, so S2 always acts third (ply 2). The 6-4 is legal at every
+node below.
+
+| trick | legal | fiber      | rows    | L1 argmax  | L1 6-4      | L2 argmax  | L2 6-4      |
+| ---   | ---   | ---        | ---     | ---        | ---         | ---        | ---         |
+| 1     | 7     | 46,558,512 | 200 s.  | 1-1 325    | 270 LAST    | 4-0 295    | 270 last    |
+| 2     | 6     | 594,594    | 200 s.  | **6-4 490**| TOP         | **6-4 460**| TOP         |
+| 3     | 5     | 6,930      | EXACT   | **6-4 511**| TOP         | **6-4 504**| TOP         |
+| 4     | 4     | 1,260      | EXACT   | **6-4 556**| TOP         | **6-4 596**| TOP         |
+| 5     | 3     | 210        | EXACT   | 2-1 561    | 523 2nd     | **6-4 509**| TOP         |
+| 6     | 2     | 9          | EXACT   | **6-4 1000**| TOP        | **6-4 1000**| TOP        |
+| 7     | 1     | —          | forced  | 6-4        | forced      | 6-4        | forced      |
+
+NOT ONE NODE IS SATURATED except trick 6, the last-chance node, where both
+levels correctly release. Nowhere does the seat sit at 1000 across the board,
+and at five of six nodes the model RELEASES the 6-4 rather than hoarding it.
+Where the two levels disagree is trick 5: level 1 prefers the 2-1 and puts the
+6-4 second at 523, while level 2 puts the 6-4 first at 509. That is the ONE
+place in this position where the level upgrade moves the 6-4, and it moves it in
+Jason's predicted direction — but from second to first inside a five-per-mille
+band, on a 210-deal exact support, which is not a result to lean on.
+
+Exact tables, both levels, verbatim.
+
+Trick 3, all 6,930 deals (L1 wall 8.168 s, L2 wall 134.780 s):
+
+| play | L1 exact     | L1 permille | L2 exact   | L2 permille |
+| ---  | ---          | ---         | ---        | ---         |
+| 1-1  | 23/45        | 511         | 91/198     | 459         |
+| 2-0  | 497/990      | 502         | 3217/6930  | 464         |
+| 2-1  | 1741/3465    | 502         | 47/105     | 447         |
+| 4-0  | 1768/3465    | 510         | 1591/3465  | 459         |
+| 6-4  | 197/385      | 511  <-opt  | 233/462    | 504  <-opt  |
+
+Trick 4, all 1,260 deals (L1 0.898 s, L2 4.678 s):
+
+| play | L1 exact  | L1 permille | L2 exact  | L2 permille |
+| ---  | ---       | ---         | ---       | ---         |
+| 2-0  | 103/210   | 490         | 23/63     | 365         |
+| 2-1  | 151/315   | 479         | 487/1260  | 386         |
+| 4-0  | 31/60     | 516         | 533/1260  | 423         |
+| 6-4  | 701/1260  | 556  <-opt  | 751/1260  | 596  <-opt  |
+
+Trick 5, all 210 deals (L1 0.103 s, L2 0.156 s):
+
+| play | L1 exact | L1 permille | L2 exact | L2 permille |
+| ---  | ---      | ---         | ---      | ---         |
+| 2-1  | 59/105   | 561  <-opt  | 53/105   | 504         |
+| 4-0  | 89/210   | 423         | 7/15     | 466         |
+| 6-4  | 11/21    | 523         | 107/210  | 509  <-opt  |
+
+Trick 6, all 9 deals, both levels identical: 4-0 at 2/9 = 222, 6-4 at 1/1 = 1000.
+The last chance to release, and both levels take it. Correct play, and it is why
+the model never actually gets stuck along its own line.
+
+BID INVARIANCE. The construction admits any bid in (31, 41]; the brief's window
+was 32 to 36. At trick 4, exact over all 1,260 deals, level 1, the table is
+IDENTICAL at bids 32, 33, 34, 35 and 36 — 2-0 487/490, 2-1 460/479, 4-0 514/516,
+6-4 556, argmax 6-4 throughout. The outcome distribution is bimodal: T0 either
+clears the whole window or falls short of all of it, and the 6-4's eleven points
+are the gap. Lowering the bid does not buy saturation.
+
+
+CONSTRUCTION HISTORY — TWO POSITIONS THAT ALSO REFUSED
+=======================================================
+
+Kept because the failures are the evidence for the mutual-exclusion claim.
+
+**Variant 2** moved the loose count into the declaring side: S0 took the 5-5 as
+his double (15 count in hand) and Gran took the 4-1, leaving the opponents with
+only the 5-0. At trick 4, exact over 1,260 deals: level 1 361 / 383 / 388 / 438,
+level 2 353 / 320 / 328 / 428, 6-4 top in both. WORSE, not better — she is less
+certain, because she cannot locate the 5-5 either.
+
+**Variant 3** went further: bid 32, and ALL the loose count in Gran's own hand
+(6-4, 4-1, 5-0), the opponents holding literally none, so T0's total is a
+deterministic function of which single tile she saves for trick 7 — 31 if she
+saves the 6-4, 36 if she saves the 4-1 or 5-0, 41 if she saves junk. At trick 3,
+exact over 6,930 deals, level 1: 1-1 601, 2-0 606, 4-1 588, 5-0 617, 6-4 579.
+Still no saturation, and here level 1 puts the 6-4 LAST.
+
+The pattern across all three: her belief spreads over every void-consistent deal
+and in a large fraction of them the declaring side cannot reach the bid whatever
+she discards. Her belief only concentrates when the fiber collapses late in the
+hand — and by then the 6-4 question has become a last-chance decision, which is
+exactly what trick 6 shows. Concentration and indifference arrive together, and
+they arrive too late for the 6-4 to be an open question.
+
+
+How to reproduce
+----------------
+
+```
+cargo build --release -p walt --bin level2 --bin granrun
+cd walt
+./target/release/granrun validate probes/gran/synthetic_lock.receipt.txt
+./target/release/level2 fixture probes/gran/synthetic_lock.receipt.txt S2 3 2 --budget 590 --worlds 6930 --n1 8 --n0 4   # EXACT
+./target/release/level2 fixture probes/gran/synthetic_lock.receipt.txt S2 4 2 --budget 590 --worlds 1260 --n1 8 --n0 4   # EXACT
+./target/release/level2 fixture probes/gran/synthetic_lock.receipt.txt S2 5 2 --budget 590 --worlds 210  --n1 8 --n0 4   # EXACT
+./target/release/level2 fixture probes/gran/synthetic_lock.receipt.txt S2 6 2 --budget 590 --worlds 9    --n1 8 --n0 4   # EXACT
+./target/release/level2 fixture probes/gran/synthetic_lock.receipt.txt S0 2 0 --budget 590 --worlds 200  --n1 8 --n0 4
+./target/release/level2 fixture probes/gran/synthetic_lock.receipt.txt S0 2 0 --budget 590 --worlds 200  --n1 8 --n0 4 --sub 1:2:6-4
+```
+
+Add `--field-level 0` for the level-1 control anywhere.
+
+
+What this round did not do
+--------------------------
+
+- **No live-seat run of `solver::act` at a tied node.** The tie-break rule is
+  reported from the CODE — `TieRule::LowestTileIndex`, `ActRoute::ExactTieLevel1`
+  routing to the level-1 fallback over the tied maxima, and `solver::best_of`'s
+  strict-improvement reduce keeping the first candidate in ascending-index order
+  — and not from an execution. There is no tied node in this position to run it
+  at; the tied nodes are in G2, and driving `act` at an arbitrary constructed
+  information state needs a harness this round did not build. The code reading is
+  a claim about the source, not a receipt, and should be checked against a run
+  before it is leaned on.
+- **No exact row at S2 tricks 1 or 2**, nor at S0's node. Fibers 46,558,512 /
+  594,594 / 17,153,136; the first is past the materialization cap and the others
+  were not spent. Those rows are 200-world estimates.
+- **No 800-world rows anywhere.** The exact rows made them redundant at tricks 3
+  to 6, and the S0 pair was run once at 200.
+- **No second construction with three sixes in Gran's hand**, and no variant
+  where an opponent holds a trump. The three positions built already establish
+  the mutual-exclusion result; more of them would not.
+- **No claim that this position resembles Jason's actual hand.** It is built from
+  a spoken description, and the description's own conjunction turns out to be
+  unrealizable, so the position is a probe of the objective, not a reconstruction
+  of a game.
