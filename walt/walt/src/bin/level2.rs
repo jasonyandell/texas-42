@@ -36,6 +36,27 @@
 //! may race the same transposed subtree before the memo fills,
 //! duplicating work).
 //!
+//! CARRIER IS A PARAMETER (added for the Gran G1 run, 2026-09-04). The
+//! solver never knew anything about receipt hand 8 except through five
+//! facts: the declaration, the viewer seat, the viewer's own initial
+//! hand, the public prefix, and which team declared at what bid. Those
+//! five are now a `Carrier`. `main`'s original argv path builds the
+//! FROZEN hand-8 carrier and its RESULT lines are byte-identical to the
+//! 2026-08-17 ladder; a second `fixture` subcommand builds a carrier
+//! from any `rules::receipt` anchor plus a decision point given as
+//! (trick, plies-already-played), with optional `--sub` overrides of the
+//! record's own tiles so a counterfactual history can be solved. The
+//! boundary may now sit MID-TRICK, which is what a non-leading seat's
+//! decision is.
+//!
+//! FIELD LEVEL IS A PARAMETER TOO. `--field-level 1` (the default) is
+//! the level-2 player of the 08-17 ladder: the field seats are level-1
+//! minds. `--field-level 0` makes the field seats level-0 minds, which
+//! is exactly level1.rs's model — the control run, over the SAME outer
+//! world sample from the same seed, so the only thing that moves is the
+//! model. It is not level1.rs's *binary*: this one carries the PiKey
+//! banked-totals correction that level1.rs still lacks.
+//!
 //! Arithmetic: integer counts and BigRational values. No floats.
 //! Nothing here is quotable above exploratory tier; not a P-A21 statement.
 
@@ -43,6 +64,7 @@ use std::collections::hash_map::DefaultHasher;
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::path::Path;
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
@@ -52,6 +74,8 @@ use num_traits::{One, Zero};
 use rayon::prelude::*;
 
 use walt::carrier::VIEWER;
+use walt::rules::receipt::{self, ReceiptHand};
+use walt::rules::replay::deal as receipt_deal;
 use walt::rules::rules::{legal_plays, Trick};
 use walt::rules::{Context, Decl, Domino, DominoSet, Pip, Seat, Team};
 
@@ -101,9 +125,51 @@ fn d(hi: u8, lo: u8) -> Domino {
     Domino::new(Pip::new(hi).expect("hi pip"), Pip::new(lo).expect("lo pip"))
 }
 
-/// Trump fives: the carrier declaration (receipt hand 8, "called P5").
+/// Trump fives: the FROZEN carrier's declaration (receipt hand 8, "called P5").
 fn decl() -> Decl {
     Decl::PipTrump(Pip::new(5).expect("pip 5 exists"))
+}
+
+/// Everything the solver needs to know about WHICH hand, WHICH chair and
+/// WHICH decision it is solving. The frozen hand-8 ladder is one value of
+/// this type; a Gran anchor plus a decision point is another. Nothing
+/// below this struct knows a hand number.
+struct Carrier {
+    dcl: Decl,
+    /// The seat whose best response we are computing.
+    viewer: Seat,
+    /// Which team declared, and the points it must bank to make.
+    declaring: Team,
+    bid: u8,
+    /// The viewer's tiles AS DEALT (a seat always sees its own hand).
+    viewer_initial: u32,
+    /// Seat that led trick 1.
+    first_leader: u8,
+    /// Complete public tricks before the boundary trick, in play order
+    /// from each trick's own leader.
+    prefix: Vec<[Domino; 4]>,
+    /// Plays already made in the BOUNDARY trick, in play order from its
+    /// leader. Empty when the boundary sits at a trick start.
+    partial: Vec<Domino>,
+    /// A one-line description of the carrier, echoed in the banner.
+    label: String,
+}
+
+/// The frozen 2026-08-17 ladder carrier: receipt hand 8, trump fives,
+/// P30 by T1, S1 the viewer, boundary at the start of trick `t`.
+fn frozen_hand8_carrier(t: usize) -> Carrier {
+    assert!((1..=4).contains(&t), "the frozen ladder walks t in 1..=4");
+    Carrier {
+        dcl: decl(),
+        viewer: VIEWER,
+        declaring: Team::T1,
+        bid: 30,
+        viewer_initial: s1_initial_mask(),
+        first_leader: VIEWER.index() as u8,
+        prefix: prefix_tricks().into_iter().take(t - 1).collect(),
+        partial: Vec::new(),
+        label: String::from("receipt hand 8, trump fives, P30 by T1, viewer S1"),
+    }
 }
 
 fn bit(dm: Domino) -> u32 {
@@ -166,28 +232,51 @@ fn s1_initial_mask() -> u32 {
     .fold(0, |a, b| a | b)
 }
 
-/// Public state of receipt hand 8 at the start of trick `t` (t in 1..=4).
+/// Public state of the carrier's hand at the decision point: trick `t`,
+/// after `plays` have been made in it.
 struct Boundary {
     t: usize,
+    viewer: Seat,
     leader: u8,
+    /// Tile indices already played in the boundary trick.
+    plays: Vec<u8>,
     played: u32,
     banked_t1: u8,
     banked_t0: u8,
-    s1_initial: u32,
+    viewer_initial: u32,
     pool: u32,
+    /// Every seat's hand size at the START of the boundary trick (8 - t).
     hand_size: usize,
+    /// Every seat's hand size at the boundary ROOT, after `plays`.
+    sizes: [usize; 4],
     voids: [u32; 4],
 }
 
-fn build_boundary(dcl: Decl, t: usize) -> Boundary {
-    assert!((1..=4).contains(&t));
-    let s1_initial = s1_initial_mask();
+impl Boundary {
+    /// The three non-viewer seats in play order after the viewer. This
+    /// rotation is the enumeration and shuffle order and is what keeps
+    /// the frozen viewer-S1 carrier's world sample byte-identical.
+    fn others(&self) -> [usize; 3] {
+        let v = self.viewer.index();
+        [(v + 1) % 4, (v + 2) % 4, (v + 3) % 4]
+    }
+}
+
+fn build_boundary(c: &Carrier) -> Boundary {
+    let dcl = c.dcl;
+    let t = c.prefix.len() + 1;
+    assert!((1..=7).contains(&t), "a boundary trick");
+    assert!(
+        c.partial.len() < 4,
+        "a boundary is a DECISION point, never a completed trick"
+    );
+    let viewer_initial = c.viewer_initial;
     let mut played = 0u32;
     let mut banked_t1 = 0u8;
     let mut banked_t0 = 0u8;
-    let mut leader = VIEWER.index() as u8;
+    let mut leader = c.first_leader;
     let mut voids = [0u32; 4];
-    for trick_doms in prefix_tricks().iter().take(t - 1) {
+    for trick_doms in c.prefix.iter() {
         let lead_seat = Seat::from_index(usize::from(leader)).expect("leader");
         let trick = Trick::new(lead_seat, *trick_doms).expect("distinct prefix tiles");
         let ctx = trick.led(dcl);
@@ -208,23 +297,55 @@ fn build_boundary(dcl: Decl, t: usize) -> Boundary {
         }
         leader = winner.index() as u8;
     }
-    let pool = FULL_MASK & !played & !s1_initial;
     let hand_size = 8 - t;
-    assert_eq!(pool.count_ones() as usize, 3 * hand_size, "pool tiles");
+    let mut sizes = [hand_size; 4];
+    let mut plays: Vec<u8> = Vec::with_capacity(c.partial.len());
+    let mut led_ctx: Option<Context> = None;
+    for (k, &tile) in c.partial.iter().enumerate() {
+        let seat = (usize::from(leader) + k) % 4;
+        assert_eq!(bit(tile) & played, 0, "a partial play is an unplayed tile");
+        assert_eq!(bit(tile) & voids[seat], 0, "void-consistent partial trick");
+        match led_ctx {
+            None => led_ctx = Some(dcl.led_context(tile)),
+            Some(ctx) => {
+                if !dcl.follows(tile, ctx) {
+                    voids[seat] |= mask_of(dcl.effective_incidence(ctx));
+                }
+            }
+        }
+        played |= bit(tile);
+        plays.push(tile.index() as u8);
+        sizes[seat] -= 1;
+    }
+    let pool = FULL_MASK & !played & !viewer_initial;
+    let viewer = c.viewer;
+    let others = [
+        (viewer.index() + 1) % 4,
+        (viewer.index() + 2) % 4,
+        (viewer.index() + 3) % 4,
+    ];
     assert_eq!(
-        (s1_initial & !played).count_ones() as usize,
-        hand_size,
-        "every seat holds 8 - t tiles at the boundary"
+        pool.count_ones() as usize,
+        others.iter().map(|&s| sizes[s]).sum::<usize>(),
+        "pool tiles fit the three hidden hands"
+    );
+    assert_eq!(
+        (viewer_initial & !played).count_ones() as usize,
+        sizes[viewer.index()],
+        "the viewer's remaining hand matches its derived size"
     );
     Boundary {
         t,
+        viewer,
         leader,
+        plays,
         played,
         banked_t1,
         banked_t0,
-        s1_initial,
+        viewer_initial,
         pool,
         hand_size,
+        sizes,
         voids,
     }
 }
@@ -258,21 +379,27 @@ fn combos(items: &[u8], k: usize, f: &mut impl FnMut(u32)) {
 /// assignment count if it exceeds the materialization cap.
 fn enumerate_support(b: &Boundary) -> Result<Vec<[u32; 4]>, u128> {
     let n = u128::from(b.pool.count_ones());
-    let hs = b.hand_size as u128;
-    let raw = binom(n, hs) * binom(n - hs, hs);
+    let [oa, ob, oc] = b.others();
+    let (sa, sb) = (b.sizes[oa] as u128, b.sizes[ob] as u128);
+    let raw = binom(n, sa) * binom(n - sa, sb);
     if raw > SUPPORT_CAP {
         return Err(raw);
     }
-    let s1_now = b.s1_initial & !b.played;
-    let s2_allowed = mask_bits(b.pool & !b.voids[2]);
+    let viewer_now = b.viewer_initial & !b.played;
+    let a_allowed = mask_bits(b.pool & !b.voids[oa]);
     let mut out: Vec<[u32; 4]> = Vec::new();
-    combos(&s2_allowed, b.hand_size, &mut |s2_mask| {
-        let rem = b.pool & !s2_mask;
-        let s3_allowed = mask_bits(rem & !b.voids[3]);
-        combos(&s3_allowed, b.hand_size, &mut |s3_mask| {
-            let s0_mask = rem & !s3_mask;
-            if s0_mask & b.voids[0] == 0 {
-                out.push([s0_mask, s1_now, s2_mask, s3_mask]);
+    combos(&a_allowed, b.sizes[oa], &mut |a_mask| {
+        let rem = b.pool & !a_mask;
+        let b_allowed = mask_bits(rem & !b.voids[ob]);
+        combos(&b_allowed, b.sizes[ob], &mut |b_mask| {
+            let c_mask = rem & !b_mask;
+            if c_mask & b.voids[oc] == 0 {
+                let mut w = [0u32; 4];
+                w[b.viewer.index()] = viewer_now;
+                w[oa] = a_mask;
+                w[ob] = b_mask;
+                w[oc] = c_mask;
+                out.push(w);
             }
         });
     });
@@ -281,21 +408,30 @@ fn enumerate_support(b: &Boundary) -> Result<Vec<[u32; 4]>, u128> {
 
 /// One void-consistent deal drawn uniformly by shuffle-and-reject.
 fn draw_world(b: &Boundary, tiles: &mut [u8], rng: &mut SplitMix64) -> [u32; 4] {
-    let s1_now = b.s1_initial & !b.played;
-    let hs = b.hand_size;
+    let viewer_now = b.viewer_initial & !b.played;
+    let others = b.others();
     let mask_slice = |sl: &[u8]| sl.iter().fold(0u32, |a, &x| a | (1u32 << x));
     loop {
         for i in (1..tiles.len()).rev() {
             let j = rng.below((i + 1) as u64) as usize;
             tiles.swap(i, j);
         }
-        let s2 = mask_slice(&tiles[0..hs]);
-        let s3 = mask_slice(&tiles[hs..2 * hs]);
-        let s0 = mask_slice(&tiles[2 * hs..3 * hs]);
-        if s2 & b.voids[2] != 0 || s3 & b.voids[3] != 0 || s0 & b.voids[0] != 0 {
+        let mut w = [0u32; 4];
+        w[b.viewer.index()] = viewer_now;
+        let mut off = 0;
+        let mut bad = false;
+        for &seat in others.iter() {
+            let m = mask_slice(&tiles[off..off + b.sizes[seat]]);
+            off += b.sizes[seat];
+            if m & b.voids[seat] != 0 {
+                bad = true;
+            }
+            w[seat] = m;
+        }
+        if bad {
             continue;
         }
-        return [s0, s1_now, s2, s3];
+        return w;
     }
 }
 
@@ -362,10 +498,16 @@ type PiShard = Mutex<HashMap<(u8, PiKey), u8>>;
 /// cross-level policy cache, and the per-level inner sample sizes.
 struct Shared {
     dcl: Decl,
+    /// The team that declared, and its bid. `pmake` is P(this team banks
+    /// at least `bid`); the two decided cutoffs are its make and its set.
+    declaring: Team,
+    bid: u8,
     /// n_inner[k] = belief sample size of a modeled level-k mind.
     n_inner: Vec<usize>,
     boundary_played: u32,
     boundary_hand_size: usize,
+    /// Plays already made in the boundary trick at the root (0..=3).
+    boundary_plays_len: usize,
     deadline: Instant,
     pi_cache: Vec<PiShard>,
     pi_calls: AtomicU64,
@@ -378,6 +520,15 @@ impl Shared {
         let mut h = DefaultHasher::new();
         (k, pk).hash(&mut h);
         &self.pi_cache[(h.finish() as usize) & (PI_SHARDS - 1)]
+    }
+
+    /// (banked by the declaring team, banked by its opponents).
+    fn split(&self, key: &Key) -> (u8, u8) {
+        if self.declaring == Team::T1 {
+            (key.banked_t1, key.banked_t0)
+        } else {
+            (key.banked_t0, key.banked_t1)
+        }
     }
 
     fn pi_cache_len(&self) -> usize {
@@ -541,10 +692,11 @@ impl Solver {
         if !self.bump_node() {
             return None;
         }
-        if key.banked_t1 >= 30 {
+        let (decl_banked, opp_banked) = self.sh.split(key);
+        if decl_banked >= self.sh.bid {
             return Some(BigRational::one());
         }
-        if key.banked_t0 > 12 {
+        if opp_banked > 42 - self.sh.bid {
             return Some(BigRational::zero());
         }
         if let Some(v) = self.memo.lock().expect("memo poisoned").get(key) {
@@ -710,6 +862,7 @@ impl Solver {
     fn hand_sizes_at(&self, key: &Key) -> [usize; 4] {
         let played_since = (key.played.count_ones() - self.sh.boundary_played.count_ones())
             as usize
+            + self.sh.boundary_plays_len
             - key.plays.len();
         assert_eq!(played_since % 4, 0, "completed tricks are whole");
         let completed = played_since / 4;
@@ -782,7 +935,7 @@ impl Solver {
         } else {
             (Field::Level(k - 1), Vec::new())
         };
-        let maximize = seat.team() == Team::T1;
+        let maximize = seat.team() == self.sh.declaring;
         let inner = Solver::new(
             Arc::clone(&self.sh),
             seat,
@@ -851,12 +1004,49 @@ fn show(v: &BigRational) -> String {
     )
 }
 
-fn run_boundary(dcl: Decl, t: usize, budget_secs: u64, n_outer: usize, n1: usize, n0: usize) {
-    println!(
-        "== boundary t={t}: LEVEL-2 solve from the start of trick {t}, n_outer={n_outer}, n1={n1}, n0={n0}"
-    );
-    let b = build_boundary(dcl, t);
-    assert_eq!(b.t, t, "boundary matches the requested trick");
+/// Floor of the value in parts per thousand. Exact integer arithmetic on
+/// the rational; no floats.
+fn permille(v: &BigRational) -> String {
+    (v * BigRational::from_integer(BigInt::from(1000)))
+        .to_integer()
+        .to_string()
+}
+
+fn tile_name(dm: Domino) -> String {
+    format!("{}{}", dm.hi().value(), dm.lo().value())
+}
+
+#[allow(clippy::too_many_arguments)]
+fn run_boundary(
+    c: &Carrier,
+    budget_secs: u64,
+    n_outer: usize,
+    n1: usize,
+    n0: usize,
+    field_level: usize,
+    fixture: bool,
+) {
+    let dcl = c.dcl;
+    let b = build_boundary(c);
+    let t = b.t;
+    let level = field_level + 1;
+    if b.plays.is_empty() {
+        println!(
+            "== boundary t={t}: LEVEL-{level} solve from the start of trick {t}, n_outer={n_outer}, n1={n1}, n0={n0}"
+        );
+    } else {
+        let so_far: Vec<String> = b
+            .plays
+            .iter()
+            .map(|&i| tile_name(Domino::from_index(usize::from(i)).expect("play index")))
+            .collect();
+        println!(
+            "== boundary t={t} ply {}: LEVEL-{level} solve at S{}'s decision inside trick {t} (already played: {}), n_outer={n_outer}, n1={n1}, n0={n0}",
+            b.plays.len(),
+            c.viewer.index(),
+            so_far.join(" ")
+        );
+    }
     let start = Instant::now();
     let mut rng = SplitMix64(OUTER_SEED ^ t as u64);
     let mut exact_support = false;
@@ -865,7 +1055,7 @@ fn run_boundary(dcl: Decl, t: usize, budget_secs: u64, n_outer: usize, n1: usize
             if n_outer >= support.len() {
                 exact_support = true;
                 println!(
-                    "  support: {} void-consistent deals — running ALL of them (deterministic level-1 field: no dice axis)",
+                    "  support: {} void-consistent deals — running ALL of them (deterministic level-{field_level} field: no dice axis)",
                     support.len()
                 );
                 support
@@ -892,7 +1082,7 @@ fn run_boundary(dcl: Decl, t: usize, budget_secs: u64, n_outer: usize, n1: usize
     };
     if exact_support {
         println!(
-            "  level-2 values are EXACT over the support GIVEN the level-1 field policy; approximations live inside the modeled minds (n1={n1}, n0={n0}, no-void inner beliefs)"
+            "  level-{level} values are EXACT over the support GIVEN the level-{field_level} field policy; approximations live inside the modeled minds (n1={n1}, n0={n0}, no-void inner beliefs)"
         );
     } else {
         println!(
@@ -902,9 +1092,12 @@ fn run_boundary(dcl: Decl, t: usize, budget_secs: u64, n_outer: usize, n1: usize
     }
     let sh = Arc::new(Shared {
         dcl,
+        declaring: c.declaring,
+        bid: c.bid,
         n_inner: vec![n0, n1],
         boundary_played: b.played,
         boundary_hand_size: b.hand_size,
+        boundary_plays_len: b.plays.len(),
         deadline: start + std::time::Duration::from_secs(budget_secs),
         pi_cache: (0..PI_SHARDS).map(|_| Mutex::new(HashMap::new())).collect(),
         pi_calls: AtomicU64::new(0),
@@ -914,18 +1107,18 @@ fn run_boundary(dcl: Decl, t: usize, budget_secs: u64, n_outer: usize, n1: usize
     let n_deals = outer_worlds.len();
     let solver = Solver::new(
         Arc::clone(&sh),
-        VIEWER,
-        b.s1_initial & !b.played,
-        true,
+        c.viewer,
+        b.viewer_initial & !b.played,
+        c.viewer.team() == c.declaring,
         outer_worlds,
         Vec::new(),
-        Field::Level(1),
+        Field::Level(field_level),
     )
     .parallel();
     let root = Key {
         played: b.played,
         leader: b.leader,
-        plays: Vec::new(),
+        plays: b.plays.clone(),
         banked_t1: b.banked_t1,
         banked_t0: b.banked_t0,
         alive: 0,
@@ -939,12 +1132,16 @@ fn run_boundary(dcl: Decl, t: usize, budget_secs: u64, n_outer: usize, n1: usize
         budget_secs,
         rayon::current_num_threads()
     );
-    if usize::from(b.leader) == VIEWER.index() {
-        let hand = b.s1_initial & !b.played;
-        let legal = legal_plays(dcl, set_of(hand), None);
+    let seat_to_act = (usize::from(b.leader) + b.plays.len()) % 4;
+    if seat_to_act == c.viewer.index() {
+        let hand = b.viewer_initial & !b.played;
+        let led: Option<Context> = b.plays.first().map(|&i| {
+            dcl.led_context(Domino::from_index(usize::from(i)).expect("led index"))
+        });
+        let legal = legal_plays(dcl, set_of(hand), led);
         let tiles: Vec<Domino> = legal.iter().collect();
-        // Root candidate leads have disjoint futures (the lead is in
-        // `played`), so they parallelize without memo interference.
+        // Root candidate plays have disjoint futures (the played tile is
+        // in `played`), so they parallelize without memo interference.
         let results: Vec<Option<BigRational>> = tiles
             .par_iter()
             .map(|&tile| {
@@ -967,12 +1164,12 @@ fn run_boundary(dcl: Decl, t: usize, budget_secs: u64, n_outer: usize, n1: usize
             .iter()
             .map(|(_, v)| v.clone())
             .max()
-            .expect("legal leads");
+            .expect("legal plays");
+        let word = if b.plays.is_empty() { "lead" } else { "play" };
         for (tile, v) in &values {
             println!(
-                "  lead {}{}  P(make) = {}{}",
-                tile.hi().value(),
-                tile.lo().value(),
+                "  {word} {}  P(make) = {}{}",
+                tile_name(*tile),
                 show(v),
                 if *v == best { "   <-- opt" } else { "" }
             );
@@ -980,18 +1177,43 @@ fn run_boundary(dcl: Decl, t: usize, budget_secs: u64, n_outer: usize, n1: usize
         let ties: Vec<String> = values
             .iter()
             .filter(|(_, v)| *v == best)
-            .map(|(tile, _)| format!("{}{}", tile.hi().value(), tile.lo().value()))
+            .map(|(tile, _)| tile_name(*tile))
             .collect();
         println!(
-            "  level-2 pmake play at trick {t}: {}{}",
+            "  level-{level} pmake play at trick {t}: {}{}",
             ties.join(" / "),
             if ties.len() > 1 { "  (tie)" } else { "" }
         );
+        if fixture {
+            println!(
+                "  RESULT-TABLE seat=S{} trick={t} ply={} field-level={field_level} worlds={n_deals} declaring={} bid={}",
+                c.viewer.index(),
+                b.plays.len(),
+                c.declaring,
+                c.bid
+            );
+            for (tile, v) in &values {
+                println!(
+                    "  RESULT {}  {}/{}  {}permille{}",
+                    tile_name(*tile),
+                    v.numer(),
+                    v.denom(),
+                    permille(v),
+                    if *v == best { "  <-- argmax" } else { "" }
+                );
+            }
+            println!("  RESULT-ARGMAX {}", ties.join(" / "));
+        }
     } else {
         let v = solver.solve(&root);
         solver.flush_nodes();
         match v {
-            Some(v) => println!("  P(make) before trick {t} = {}", show(&v)),
+            Some(v) => {
+                println!("  P(make) before trick {t} = {}", show(&v));
+                if fixture {
+                    println!("  RESULT-VALUE {}/{}  {}permille", v.numer(), v.denom(), permille(&v));
+                }
+            }
             None => {
                 report_death(&sh, t, start);
                 return;
@@ -1024,9 +1246,184 @@ fn report_death(sh: &Shared, t: usize, start: Instant) {
     println!();
 }
 
+/// `level2 fixture <anchor.txt> <SEAT> <trick> <ply> [flags]` — the
+/// carrier-as-a-parameter path. `trick` is 1-based; `ply` is how many
+/// plays of that trick are already on the table when the viewer decides
+/// (0 = the viewer leads). `--sub <trick>:<ply>:<hi>-<lo>` overrides one
+/// of the record's OWN tiles before truncation, which is how a
+/// counterfactual history is solved. Flags: `--budget`, `--worlds`,
+/// `--n1`, `--n0`, `--field-level`.
+fn run_fixture(args: &[String]) {
+    let path = args.first().expect("fixture <anchor.txt> <SEAT> <trick> <ply>");
+    let seat_tok = args.get(1).expect("a seat like S2");
+    let trick_no: usize = args.get(2).expect("a 1-based trick").parse().expect("trick");
+    let ply: usize = args.get(3).expect("plies already played").parse().expect("ply");
+    let mut budget_secs: u64 = 600;
+    let mut n_outer: usize = 200;
+    let mut n1: usize = 8;
+    let mut n0: usize = 4;
+    let mut field_level: usize = 1;
+    let mut subs: Vec<(usize, usize, Domino)> = Vec::new();
+    let mut i = 4;
+    while i < args.len() {
+        let flag = args[i].as_str();
+        let val = || args.get(i + 1).expect("a value for the flag").clone();
+        match flag {
+            "--budget" => budget_secs = val().parse().expect("budget seconds"),
+            "--worlds" => n_outer = val().parse().expect("outer deal count"),
+            "--n1" => n1 = val().parse().expect("level-1 mind sample size"),
+            "--n0" => n0 = val().parse().expect("level-0 mind sample size"),
+            "--field-level" => field_level = val().parse().expect("field level 0 or 1"),
+            "--sub" => {
+                let spec = val();
+                let parts: Vec<&str> = spec.split(':').collect();
+                assert_eq!(parts.len(), 3, "--sub <trick>:<ply>:<hi>-<lo>");
+                let pips: Vec<&str> = parts[2].split('-').collect();
+                assert_eq!(pips.len(), 2, "a tile like 6-4");
+                let hi: u8 = pips[0].parse().expect("hi pip");
+                let lo: u8 = pips[1].parse().expect("lo pip");
+                subs.push((
+                    parts[0].parse().expect("trick"),
+                    parts[1].parse().expect("ply"),
+                    d(hi, lo),
+                ));
+            }
+            other => panic!("unknown flag {other}"),
+        }
+        i += 2;
+    }
+    assert!(field_level <= 1, "the stack tops out at a level-1 field here");
+    let viewer = Seat::from_index(
+        seat_tok
+            .strip_prefix('S')
+            .expect("a seat like S2")
+            .parse()
+            .expect("a seat index"),
+    )
+    .expect("a seat index 0..4");
+
+    let parsed = receipt::parse_file(Path::new(path)).expect("the anchor parses");
+    assert_eq!(parsed.hands.len(), 1, "an anchor fixture holds ONE hand");
+    let hand: ReceiptHand = parsed.hands.into_iter().next().expect("one hand");
+    let full_deal = receipt_deal(&hand).expect("the anchor's deal is derivable");
+    let dcl = hand.decl;
+
+    // The record's tiles, trick by trick, in the record's own play order,
+    // with the substitutions applied.
+    let mut grid: Vec<(Seat, [Domino; 4])> = hand
+        .tricks
+        .iter()
+        .map(|tr| {
+            (
+                tr.plays[0].0,
+                [
+                    tr.plays[0].1,
+                    tr.plays[1].1,
+                    tr.plays[2].1,
+                    tr.plays[3].1,
+                ],
+            )
+        })
+        .collect();
+    for &(tn, pn, tile) in &subs {
+        assert!(tn >= 1 && tn <= grid.len(), "--sub names a recorded trick");
+        assert!(pn < 4, "--sub names a ply 0..=3");
+        let was = grid[tn - 1].1[pn];
+        grid[tn - 1].1[pn] = tile;
+        println!(
+            "  SUBSTITUTION trick {tn} ply {pn}: {} -> {} (counterfactual history)",
+            tile_name(was),
+            tile_name(tile)
+        );
+    }
+    assert!(trick_no >= 1 && trick_no <= grid.len(), "a recorded trick");
+    assert!(ply < 4, "a decision point, not a completed trick");
+
+    // Validate the truncated history against the deal: every play is a
+    // tile that seat actually holds AND a legal follow, and every trick's
+    // winner leads the next one exactly as the record has it.
+    let mut rem: [u32; 4] = [0; 4];
+    for st in Seat::ALL {
+        rem[st.index()] = mask_of(full_deal[st.index()]);
+    }
+    let mut leader = grid[0].0.index() as u8;
+    for (ti, (rec_leader, tiles)) in grid.iter().enumerate().take(trick_no) {
+        let plies = if ti + 1 == trick_no { ply } else { 4 };
+        assert_eq!(
+            rec_leader.index() as u8,
+            leader,
+            "trick {} is led by the seat the previous trick's winner is; a substitution moved it",
+            ti + 1
+        );
+        let mut led: Option<Context> = None;
+        for (k, &tile) in tiles.iter().enumerate().take(plies) {
+            let st = (usize::from(leader) + k) % 4;
+            assert_ne!(rem[st] & bit(tile), 0, "S{st} holds {}", tile_name(tile));
+            let lm = mask_of(legal_plays(dcl, set_of(rem[st]), led));
+            assert_ne!(
+                lm & bit(tile),
+                0,
+                "trick {} ply {k}: {} is a legal play for S{st}",
+                ti + 1,
+                tile_name(tile)
+            );
+            rem[st] &= !bit(tile);
+            if k == 0 {
+                led = Some(dcl.led_context(tile));
+            }
+        }
+        if plies == 4 {
+            let lead_seat = Seat::from_index(usize::from(leader)).expect("leader");
+            let trick = Trick::new(lead_seat, *tiles).expect("distinct tiles");
+            leader = trick.winner(dcl).index() as u8;
+        }
+    }
+
+    let carrier = Carrier {
+        dcl,
+        viewer,
+        declaring: hand.declaring_team,
+        bid: u8::try_from(hand.bid_points).expect("a points bid 30..=42"),
+        viewer_initial: mask_of(full_deal[viewer.index()]),
+        first_leader: grid[0].0.index() as u8,
+        prefix: grid.iter().take(trick_no - 1).map(|(_, t)| *t).collect(),
+        partial: grid[trick_no - 1].1.iter().copied().take(ply).collect(),
+        label: format!(
+            "{path}, {} {} by {} ({}), viewer S{}",
+            hand.decl, hand.bid_points, hand.bidder, hand.declaring_team, viewer.index()
+        ),
+    };
+    let hand_tiles: Vec<String> = full_deal[viewer.index()]
+        .iter()
+        .map(tile_name)
+        .collect();
+    println!("carrier: {}", carrier.label);
+    println!("  viewer S{} dealt: {}", viewer.index(), hand_tiles.join(" "));
+    println!(
+        "  history: tricks 1..{} complete, {ply} plies of trick {trick_no} on the table",
+        trick_no - 1
+    );
+    println!("  field model: LEVEL-{field_level} minds (so this is the LEVEL-{} player)", field_level + 1);
+    println!();
+    run_boundary(&carrier, budget_secs, n_outer, n1, n0, field_level, true);
+}
+
 fn main() {
-    let dcl = decl();
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some("fixture") {
+        println!("walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player");
+        println!(
+            "field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds."
+        );
+        println!("No seat at any level conditions on hidden cards — no strategy fusion anywhere.");
+        println!("ESTIMATES, never receipts; not a P-A21 statement.");
+        println!();
+        run_fixture(&args[2..]);
+        println!(
+            "nothing above exploratory tier; these values are never receipts; not a P-A21 statement"
+        );
+        return;
+    }
     let only_t: Option<usize> = args.get(1).map(|s| s.parse().expect("t in 1..=4"));
     let budget_secs: u64 = args
         .get(2)
@@ -1059,10 +1456,10 @@ fn main() {
     println!();
 
     match only_t {
-        Some(t) => run_boundary(dcl, t, budget_secs, n_outer, n1, n0),
+        Some(t) => run_boundary(&frozen_hand8_carrier(t), budget_secs, n_outer, n1, n0, 1, false),
         None => {
             for t in (1..=4).rev() {
-                run_boundary(dcl, t, budget_secs, n_outer, n1, n0);
+                run_boundary(&frozen_hand8_carrier(t), budget_secs, n_outer, n1, n0, 1, false);
             }
         }
     }
