@@ -258,6 +258,52 @@ trick 1 onward — S0 opens 4-4 rather than 6-6 — so the 26 is not a
 counterfactual "what if only the partner had been the waking seat". The
 replay run is the one that isolates the partner's seat.
 
+## The level-2 player on G1 — 2026-09-04
+
+**Full record: [`level2_g1.txt`](level2_g1.txt); raw stdout of every run in
+[`level2_g1_runs.txt`](level2_g1_runs.txt).** A DIFFERENT probe from
+everything above it and a DIFFERENT epoch: `walt/src/bin/level2.rs` at the
+2026-08-17 ladder's epoch (n_outer = 200, n1 = 8, n0 = 4, 18 threads), not
+the waking seat and not `solver::act`. **These numbers do not compose with
+the waking-seat census above**, which runs σ0 = `Level0 { n0 = 2 }` under
+`ActConfig::interactive`. They compose with
+`probes/m3/level2_results_2026-08-17.txt`.
+
+Jason's question: does the partner's behaviour change depending on whether
+the 6-4 is landed?
+
+- **At S2's trick-1 decision the level-2 player plays the 6-2 — it is Gran.**
+  815 against 730 per mille at 200 worlds. The level-1 control (the same
+  solver over the same 200 outer worlds, field model dropped one rung) also
+  plays 6-2, 900 against 830. The model upgrade does not touch this decision,
+  which sharpens the caveat already written above: the waking seat's 6-4 was
+  a baseline/epoch difference, not a partner-modelling win.
+- **The preference is thin and thinning.** Level 2's margin for the 6-2 is 85
+  per mille at 200 worlds and 22 at 800; level 1's is 70 and then 10. Refining
+  makes the 6-4 look better at both levels. Unsettled, not settled.
+- **Landing the 6-4 changes the declarer's game by making the decision stop
+  mattering.** The 6-4 is a ten-count tile, so the counterfactual trick 1 banks
+  11 instead of 1. At S0's trick-2 lead at 800 worlds the best lead goes 832 ->
+  996 per mille, the worst 622 -> 912, and the best-to-worst spread collapses
+  from 210 to 84. The leads that gain most are the cheap trumps: 6-3 by 343 per
+  mille and 6-1 by 265. The argmax does NOT cleanly move — 4-4 at 832 in the
+  record's branch, a 3-3 / 4-4 tie at 996 in the counterfactual. (At 200 worlds
+  it appeared to move; that was a four-way saturation tie at 1000/1000 and the
+  800-world row supersedes it.)
+- **From the partner's own chair the gain is invisible.** S2's trick-2 argmax is
+  4-1 in every branch at every world count, and the counterfactual reads only 32
+  per mille higher at 800 — against the 164 per mille the same ten counters are
+  worth from S0's chair. The seat that can see what landing the 6-4 buys is not
+  the seat making the choice.
+
+Two independent cross-checks that this is the same decision the waking seat
+faced: the trick-1 fiber is 46,558,512 and the trick-2 fiber 432,432, matching
+the replay table above exactly.
+
+The probe binary's frozen hand-8 carrier is unchanged: `level2 <t> 600 200 8 4`
+for t in 1..=4 is byte-identical before and after the carrier refactor on every
+line except `stats:`, whose counts drift run to run on the unmodified binary too.
+
 ## How to reproduce
 
 ```
@@ -281,6 +327,8 @@ python3 probes/gran/summarize.py probes/gran/g1-driven.jsonl
 | `summary-replay.txt` | `summarize.py` output, verbatim |
 | `summary-driven.txt` | `summarize.py` output, verbatim |
 | `summarize.py` | the summarizer (stdlib only, integers only) |
+| `level2_g1.txt` | the 2026-09-04 level-2 run on G1 (its OWN epoch — see above) |
+| `level2_g1_runs.txt` | raw stdout of all twelve level-2 / level-1 runs |
 
 ## What this round did not do
 

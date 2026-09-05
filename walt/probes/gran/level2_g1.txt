@@ -1,0 +1,259 @@
+the level-2 player on the Gran G1 hand — 2026-09-04
+====================================================
+
+EXPLORATORY tier. Sampled values are ESTIMATES, never receipts; nothing here is
+a P-A21 statement, and nothing here is cited by anything above the exploratory
+tier. Probe binary: walt/src/bin/level2.rs, carrier-parameterized (branch
+walt-g1-l2). Anchor: probes/gran/g1.receipt.txt, the real Plunge hand,
+`replay_hand`-validated. Raw stdout of every run below: probes/gran/level2_g1_runs.txt.
+
+The question (Jason, 2026-09-04): "partner behavior will change depending on
+whether the 6-4 is landed or not. I felt like I almost lost the game trying to
+dodge that 6-4. a Walt may not." Run the level-2 player on that hand at 200
+outer worlds and just measure it.
+
+
+What this means
+---------------
+
+FOUR THINGS, and the third is the one worth the run.
+
+**1. The level-2 player plays the 6-2. It is Gran.** At S2's trick-1 decision —
+the exact spot where the real walt partner hoarded — the level-2 player picks
+6-2 over 6-4, 815 against 730 per mille at 200 worlds. The level-1 control, the
+SAME solver over the SAME 200 worlds with only the field model dropped a rung,
+also picks 6-2, 900 against 830. The model upgrade does not touch this decision.
+So the waking seat's 6-4 (probes/gran/README.md) did not come from being
+smarter: it came from a different baseline at a different epoch, exactly as that
+record already said out loud.
+
+**2. But the preference is thin, and it thins as you look harder.** Level 2's
+margin for the 6-2 is 85 per mille at 200 worlds and 22 per mille at 800. Level
+1's is 70 and then 10. Both levels, both refinements, move the same direction:
+every extra world makes the 6-4 look better. Do not read "level 2 plays 6-2" as
+settled. It is a lean, and the lean is shrinking under refinement.
+
+**3. Your bet is right, and the mechanism is not the one you would guess.**
+Landing the 6-4 does change the declarer's game — but not by flipping which tile
+S0 leads. It changes how much the lead MATTERS. The 6-4 is a ten-count tile, so
+landing it on partner's won trick 1 banks 11 instead of 1. From your own chair
+at the trick-2 lead, at 800 worlds:
+
+  best lead        real branch 832 permille   →   6-4 branch 996 permille
+  worst lead       real branch 622 permille   →   6-4 branch 912 permille
+  spread           real branch 210 permille   →   6-4 branch  84 permille
+
+The decision gets two and a half times less consequential. And look at WHICH
+leads gain: 6-3 gains 343 per mille and 6-1 gains 265, against 164 for the 4-4
+you actually led. The cheap trumps are the tiles that go from unplayable to
+fine. That is the shape of "trying to dodge that 6-4" — with those ten counters
+still loose you cannot spend a low six, and the hand narrows to one line. With
+them banked, six of your six legal leads are above 912 per mille and it barely
+matters which you pick.
+
+**4. And here is why a partner hoards it: from the partner's own chair, the gain
+is invisible.** S2's trick-2 decision is 4-1 in every branch at every world
+count. Its P(make) reads 718 per mille in the real branch and 750 in the
+counterfactual at 800 worlds — that is, ONE PLY after declining the 6-4, the
+branch S2 rejected evaluates 32 per mille HIGHER from S2's own chair, against
+the 164 per mille it is worth from yours. The seat that can see what landing the
+6-4 buys is not the seat making the choice. A partner reasoning only from its
+own information set is not being stupid when it holds the tile; the number it
+is looking at genuinely does not move much. (Read the comparison loosely: the
+trick-1 numbers average over the model's continuation, the trick-2 numbers
+condition on the record's actual continuation. Different quantities, same
+direction.)
+
+One honest correction to the first read: at 200 worlds S0's argmax appeared to
+MOVE, 4-4 in the real branch to a 0-0 / 3-3 tie in the counterfactual. At 800
+worlds it does not — the counterfactual argmax is a 3-3 / 4-4 tie and 4-4 is
+still in it. The 200-world move was a saturation artifact of exactly the kind
+the 2026-08-17 ladder warns about (four leads at 1000/1000). The 800-world read
+supersedes it. What survives refinement is the collapse of the spread, not a
+flip of the argmax.
+
+
+Declared epoch, seeds, threads
+------------------------------
+
+The epoch of record of the 2026-08-17 level-2 ladder
+(probes/m3/level2_results_2026-08-17.txt), unchanged, so these numbers compose
+with that ladder:
+
+- n_outer = 200 (and a 800-world refinement row), n1 = 8, n0 = 4.
+- Modeled minds at every level keep the no-void size-consistent inner belief;
+  the OUTER solve conditions its worlds on the replayed boundary voids. No seat
+  at any level conditions on hidden cards — no strategy fusion anywhere.
+- Outer deal seed: OUTER_SEED ^ t, OUTER_SEED = 0x8CB92BA72F3D8DD7, so t=1 draws
+  from 0x8CB92BA72F3D8DD6 and t=2 from 0x8CB92BA72F3D8DD5. The level-1 control
+  and the level-2 run at the same boundary draw the SAME outer worlds from the
+  same stream; the only thing that differs between them is the field model.
+- Inner seed 0x243F6A8885A308D3 with the level tag; level-0 minds seed
+  bit-identically with level1.rs.
+- 18 rayon threads (6P+12E). RESULT lines are thread-count invariant (exact
+  rationals, key-deterministic policy cache); only node and pi-evaluation counts
+  drift between runs.
+- Declaration read from the anchor: P6 (sixes), bid 30 by S0, declaring team T0.
+  P(make) throughout is P(T0 banks at least 30).
+- The `--field-level 0` control is level1.rs's MODEL but not level1.rs's BINARY:
+  this solver carries the PiKey banked-totals correction that level1.rs still
+  lacks (see the 08-17 correction history). Declared, not hidden.
+- NO O5 flag anywhere. This is the epoch of record.
+
+Frozen-carrier pin: `level2 <t> 600 200 8 4` for t = 1, 2, 3, 4 is byte-identical
+between the pre-change and post-change builds on every line except `stats:`,
+whose node and pi-evaluation counts drift run to run on the UNMODIFIED binary
+too. t=1 reproduces the 08-17 record's three-way 11 / 31 / 55 saturation tie.
+
+
+R1 — the decision. S2's trick 1, after S0 6-6 and S1 6-0
+---------------------------------------------------------
+
+Legal set {6-2, 6-4}, the only two tiles S2 may play. Fiber 46,558,512
+void-consistent deals, over the 30,000,000 materialization cap, so the worlds are
+drawn directly. (That fiber matches probes/gran/README.md's trick-1 row exactly,
+which is an independent cross-check that this carrier is the same decision the
+waking seat faced.)
+
+| player  | worlds | 6-2 (exact)  | 6-2 permille | 6-4 (exact)  | 6-4 permille | argmax | wall     |
+| ---     | ---    | ---          | ---          | ---          | ---          | ---    | ---      |
+| level 2 | 200    | 163/200      | 815          | 73/100       | 730          | 6-2    | 15.388 s |
+| level 2 | 800    | 639/800      | 798          | 621/800      | 776          | 6-2    | 66.841 s |
+| level 1 | 200    | 9/10         | 900          | 83/100       | 830          | 6-2    | 0.174 s  |
+| level 1 | 800    | 347/400      | 867          | 343/400      | 857          | 6-2    | 0.726 s  |
+
+RESULT lines, verbatim:
+
+  == boundary t=1 ply 2: LEVEL-2 solve at S2's decision inside trick 1 (already played: 66 60), n_outer=200, n1=8, n0=4
+    play 62  P(make) = 163/200 (~81.50%)   <-- opt
+    play 64  P(make) = 73/100 (~73.00%)
+    level-2 pmake play at trick 1: 62
+
+  == boundary t=1 ply 2: LEVEL-1 solve at S2's decision inside trick 1 (already played: 66 60), n_outer=200, n1=8, n0=4
+    play 62  P(make) = 9/10 (~90.00%)   <-- opt
+    play 64  P(make) = 83/100 (~83.00%)
+    level-1 pmake play at trick 1: 62
+
+  == boundary t=1 ply 2: LEVEL-2 solve at S2's decision inside trick 1 (already played: 66 60), n_outer=800, n1=8, n0=4
+    play 62  P(make) = 639/800 (~79.87%)   <-- opt
+    play 64  P(make) = 621/800 (~77.62%)
+    level-2 pmake play at trick 1: 62
+
+  == boundary t=1 ply 2: LEVEL-1 solve at S2's decision inside trick 1 (already played: 66 60), n_outer=800, n1=8, n0=4
+    play 62  P(make) = 347/400 (~86.75%)   <-- opt
+    play 64  P(make) = 343/400 (~85.75%)
+    level-1 pmake play at trick 1: 62
+
+The level upgrade changes NOTHING at this decision: same argmax, same direction,
+smaller absolute values (a level-1 field defends better than a level-0 field, so
+every line is worth less). The margin narrows under refinement at both levels.
+
+
+R2 — Jason's bet. S0's trick-2 lead under both trick-1 histories
+----------------------------------------------------------------
+
+Branch (a) is the record: trick 1 = 6-6 / 6-0 / 6-2 / 3-1, S0 wins, +1, T0 banks 1.
+Branch (b) is the counterfactual: trick 1 = 6-6 / 6-0 / 6-4 / 3-1, S0 still wins
+(6-6 is the high trump either way, so the record's later seating is untouched and
+the substitution is legal), +11, T0 banks 11. The 6-4 is a ten-count tile; that
+is the whole 10-point difference.
+
+S0's hand at the trick-2 lead is the same in both branches: 0-0 2-1 3-3 4-4 6-1 6-3.
+Support 7,399,392 void-consistent deals (S3 showed a sixes void at trick 1),
+enumerated in full, 200 (then 800) drawn from it.
+
+Level 2, 200 worlds — walls 30.002 s (a) and 17.654 s (b):
+
+| lead | (a) real exact | (a) permille | (b) 6-4 landed exact | (b) permille | Δ permille |
+| ---  | ---            | ---          | ---                  | ---          | ---        |
+| 0-0  | 83/100         | 830          | 1/1                  | 1000         | +170       |
+| 2-1  | 31/40          | 775          | 97/100               | 970          | +195       |
+| 3-3  | 83/100         | 830          | 1/1                  | 1000         | +170       |
+| 4-4  | 169/200        | 845  <- opt  | 199/200              | 995          | +150       |
+| 6-1  | 33/50          | 660          | 181/200              | 905          | +245       |
+| 6-3  | 127/200        | 635          | 97/100               | 970          | +335       |
+
+argmax (a) 4-4; argmax (b) 0-0 / 3-3 (tie). APPARENTLY MOVED — but see the 800
+row: this is a saturation tie, four leads at 1000/1000, the artifact class the
+08-17 ladder flags. Refine, never index-break.
+
+Level 2, 800 worlds — walls 102.877 s (a) and 72.967 s (b):
+
+| lead | (a) real exact | (a) permille | (b) 6-4 landed exact | (b) permille | Δ permille |
+| ---  | ---            | ---          | ---                  | ---          | ---        |
+| 0-0  | 83/100         | 830          | 159/160              | 993          | +163       |
+| 2-1  | 307/400        | 767          | 773/800              | 966          | +199       |
+| 3-3  | 657/800        | 821          | 797/800              | 996  <- opt  | +175       |
+| 4-4  | 333/400        | 832  <- opt  | 797/800              | 996  <- opt  | +164       |
+| 6-1  | 259/400        | 647          | 73/80                | 912          | +265       |
+| 6-3  | 249/400        | 622          | 193/200              | 965          | +343       |
+
+argmax (a) 4-4; argmax (b) 3-3 / 4-4 (tie). The argmax DOES NOT cleanly move at
+800: 4-4 is still in it. What moves is the level and the spread — best-to-worst
+210 per mille in (a) against 84 in (b) — and the ordering below the top: 6-3
+climbs from last (622) to fourth (965), 6-1 from fifth (647) to last-but-not-
+disastrous (912).
+
+The real Gran line played 4-4 here. Both branches agree with it.
+
+
+R2 — the partner's own chair. S2's trick-2 decision, after S0 4-4 and S1 5-4
+-----------------------------------------------------------------------------
+
+The record's trick-2 plays ARE legal in the counterfactual branch — S2's hand
+there is 1-0 2-2 4-1 4-2 5-2 6-2 and both 4-1 and 4-2 still follow fours — so
+this sub-run runs in both branches. Legal set {4-1, 4-2}. Fiber 432,432, which
+again matches probes/gran/README.md's trick-2 row exactly.
+
+| worlds | branch          | 4-1 exact | 4-1 permille | 4-2 exact | 4-2 permille | argmax | wall     |
+| ---    | ---             | ---       | ---          | ---       | ---          | ---    | ---      |
+| 200    | (a) real        | 153/200   | 765          | 149/200   | 745          | 4-1    | 5.372 s  |
+| 200    | (b) 6-4 landed  | 31/40     | 775          | 37/50     | 740          | 4-1    | 5.238 s  |
+| 800    | (a) real        | 23/32     | 718          | 141/200   | 705          | 4-1    | 25.604 s |
+| 800    | (b) 6-4 landed  | 3/4       | 750          | 567/800   | 708          | 4-1    | 24.679 s |
+
+THE ARGMAX DOES NOT MOVE, at either world count. 4-1 in all four, which is what
+the real Gran played. From S2's own chair the 6-4 question is worth 10 per mille
+at 200 worlds and 32 at 800 — against the 164 it is worth from S0's chair one
+seat over. That asymmetry is finding 4 above.
+
+
+How to reproduce
+----------------
+
+```
+cargo build --release -p walt --bin level2
+cd walt
+./target/release/level2 fixture probes/gran/g1.receipt.txt S2 1 2 --budget 590 --worlds 200 --n1 8 --n0 4
+./target/release/level2 fixture probes/gran/g1.receipt.txt S2 1 2 --budget 590 --worlds 200 --n1 8 --n0 4 --field-level 0
+./target/release/level2 fixture probes/gran/g1.receipt.txt S0 2 0 --budget 590 --worlds 200 --n1 8 --n0 4
+./target/release/level2 fixture probes/gran/g1.receipt.txt S0 2 0 --budget 590 --worlds 200 --n1 8 --n0 4 --sub 1:2:6-4
+./target/release/level2 fixture probes/gran/g1.receipt.txt S2 2 2 --budget 590 --worlds 200 --n1 8 --n0 4
+./target/release/level2 fixture probes/gran/g1.receipt.txt S2 2 2 --budget 590 --worlds 200 --n1 8 --n0 4 --sub 1:2:6-4
+```
+
+`--worlds 800` for the refinement rows. The frozen 08-17 ladder is unchanged and
+still runs as `./target/release/level2 <t> 600 200 8 4`.
+
+`fixture <anchor> <SEAT> <trick> <ply>` names a decision point: trick is 1-based,
+ply is how many plays of that trick are already on the table. `--sub
+<trick>:<ply>:<hi>-<lo>` replaces one of the record's own tiles before the
+history is truncated. Every play of the truncated history is validated against
+the deal derived by `rules::replay::deal` — the seat must hold the tile and the
+tile must be a legal follow — and a substitution that would move a trick's
+winner, and so re-seat the record's later plays, is a hard error rather than a
+silently wrong line.
+
+
+What this round did not do
+--------------------------
+
+- No level-2 run at S1's or S3's chairs, and none past trick 2.
+- No comparison against the live Plunge seat's own sampler. Its panel numbers
+  (40 worlds, 6-2 at 90% against 6-4 at 80%) are a DIFFERENT sampler at a
+  DIFFERENT world count and do not compose with anything here.
+- No exact solve of the trick-1 decision. 46,558,512 deals is far past what this
+  probe materializes; every number above is an estimate on a sample.
+- No claim that the level-2 player is right to hold the 6-4. Finding 2 says the
+  margin is thin and thinning; the honest statement is that it is unsettled at
+  800 worlds, not that 6-2 is correct.
