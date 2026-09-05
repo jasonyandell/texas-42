@@ -410,28 +410,44 @@ the construction is not.
 Built to test Jason's hypothesis that a seat indifferent from its own chair
 while holding the 6-4 would show "100s at L1, not 100s at L2".
 
-**The conjunction cannot happen under a P(make) objective.** If every option
-reads 1000 per mille, then holding the 6-4 also makes the bid in every world she
-considers, so the 6-4 does not sink the declarer in her model and there is
-nothing for a partner model to see. If it does sink him in some world she
-considers, that world drags the hold below 1000 and the tie is already broken.
-Not a property of level 1 or level 2 — a property of maximizing a probability
-that pins at 1.
+**His mechanism is visible and points his way; his literal prediction was not
+testable here, because the precondition never held.** No node at either level
+reads 1000 across the board, so there were no 100s at L1 to lose. But the
+RELEASE MARGIN — the 6-4's value minus the best alternative at the same node —
+moves his way at four of the five decided nodes.
 
-Three constructions were built and all three refused to saturate. In the filed
-position the seat sits between 270 and 596 per mille at every discard, and
-**both levels put the 6-4 at or near the top at five of six nodes** — they
-release it. Bids across the whole admissible window (32 to 36) leave every value
-identical.
+| trick | rows | L1 margin | L2 margin | shift | argmax L1 -> L2 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 200 | -55 | -25 | +30 | 1-1 -> 4-0 |
+| 2 | 200 | +35 | +20 | -15 | 6-4 -> 6-4 |
+| 3 | EXACT | +0 | +40 | +40 | 6-4 -> 6-4 |
+| 4 | EXACT | +39 | +173 | +134 | 6-4 -> 6-4 |
+| 5 | EXACT | -39 | +4 | +43 | **2-1 -> 6-4** |
+| 6 | EXACT | +777 | +777 | +0 | 6-4 -> 6-4 |
 
-| trick | legal | fiber | rows | L1 argmax | L1 6-4 | L2 argmax | L2 6-4 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 7 | 46,558,512 | 200 | 1-1 325 | 270 last | 4-0 295 | 270 last |
-| 2 | 6 | 594,594 | 200 | 6-4 490 | TOP | 6-4 460 | TOP |
-| 3 | 5 | 6,930 | EXACT | 6-4 511 | TOP | 6-4 504 | TOP |
-| 4 | 4 | 1,260 | EXACT | 6-4 556 | TOP | 6-4 596 | TOP |
-| 5 | 3 | 210 | EXACT | 2-1 561 | 523 2nd | 6-4 509 | TOP |
-| 6 | 2 | 9 | EXACT | 6-4 1000 | TOP | 6-4 1000 | TOP |
+**Trick 5 is the clean instance, exact at both levels over the whole 210-deal
+support: level 1 HOLDS the 6-4 (2-1 at 561, 6-4 second at 523) and level 2
+RELEASES it (6-4 at 509, 2-1 at 504).** The argmax flips as predicted. The
+margin is one world in 210, so it is a direction, not a verdict.
+
+**Trick 4 is the strongest quantitative form**, exact over 1,260 deals: the 6-4
+line is the ONLY one that rises under the upgrade (556 -> 596) while every line
+that leaves the tile in her hand falls by about a hundred per mille (2-0
+490 -> 365, 2-1 479 -> 386, 4-0 516 -> 423). The release margin more than
+quadruples. That asymmetry is the mechanism in one table.
+
+A structural note, stated narrowly: within ONE fixed field model, saturation
+implies indifference. That is a single-model statement and does NOT reach
+across models, so it does not rule out Jason's case where saturation is present
+under one field model and absent under another. An earlier draft of this record
+used it as a refutation of his hypothesis; that was wrong and is withdrawn.
+
+To test the literal prediction, the declarer's trick-7 outcome must depend only
+on the modeled declarer's SKILL, not on the deal — any deal-uncertainty about
+whether the 6-4 gets captured un-saturates the hold line at both levels at once,
+which is what defeated all three constructions built here. That needs a prior
+measurement of how the level-0 and level-1 modeled declarers actually handle
+that decision, and was not run.
 
 **What the run does confirm is the cost to the partner.** At S0's trick-2 lead,
 level 2, 200 worlds, under the two histories: his best lead goes 975 -> 1000 and

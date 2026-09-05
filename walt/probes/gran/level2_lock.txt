@@ -22,32 +22,94 @@ at L2. maybe."
 WHAT THIS MEANS
 ---------------
 
-**The prediction is not confirmed, and the reason is more useful than a
-confirmation would have been: the conjunction Jason described cannot happen
-under a P(make) objective. Saturation and the 6-4 mattering are mutually
-exclusive.**
+**Jason's mechanism is visible and it points his way. His literal prediction was
+not testable here, because the precondition never held.**
 
-If every option really reads 1000 per mille from her chair, then by definition
-holding the 6-4 also makes the bid in every world she considers — so in her
-model the 6-4 does NOT sink the declarer, and there is nothing for a partner
-model to notice. If the 6-4 does sink the bid in some world she considers, that
-world drags the hold option below 1000 and the tie is already broken. You cannot
-have both at once. This is not a property of level 1 or level 2; it is a
-property of maximizing a probability that pins at 1.
+He predicted "100s at L1, not 100s at L2": a seat saturated under a level-0
+partner model, un-saturated once the partner is modeled as a level-1 mind who,
+not knowing where the ten is, mishandles the declarer's 6-1 off. The second half
+is what this position shows. The first half never happened — no node at either
+level reads 1000 across the board, so there were no 100s at L1 to lose.
 
-Three constructions were built to try to produce the conjunction anyway, and all
-three refused. In the filed position the walt seat sits between 270 and 596 per
-mille at every discard node — nowhere near a lock — and **both levels put the
-6-4 at or near the TOP of the table at five of the six nodes**, i.e. they
-release it, which is the opposite of hoarding. Varying the bid across the whole
-window the construction admits (32 through 36) does not move a single value.
+**The right statistic is the RELEASE MARGIN: the 6-4's value minus the best
+alternative at the same node, and how it moves from level 1 to level 2.**
 
-**So the two halves of Jason's memory are true from DIFFERENT chairs, and the
-run measures both.** From Gran's chair, once she is genuinely certain, the 6-4
-is by construction free. From his chair it is worth a great deal — and the
-measurement below names the exact tile he was dodging with.
+| trick | rows  | L1 margin    | L2 margin     | shift | argmax L1 -> L2 |
+| ---   | ---   | ---          | ---           | ---   | ---             |
+| 1     | 200   | -55 (vs 1-1) | -25 (vs 4-0)  | +30   | 1-1 -> 4-0      |
+| 2     | 200   | +35 (vs 1-1) | +20 (vs 2-1)  | -15   | 6-4 -> 6-4      |
+| 3     | EXACT | +0  (vs 1-1) | +40 (vs 2-0)  | +40   | 6-4 -> 6-4      |
+| 4     | EXACT | +39 (vs 4-0) | +173 (vs 4-0) | +134  | 6-4 -> 6-4      |
+| 5     | EXACT | -39 (vs 2-1) | +4  (vs 2-1)  | +43   | **2-1 -> 6-4**  |
+| 6     | EXACT | +777         | +777          | +0    | 6-4 -> 6-4      |
 
-At S0's trick-2 lead, level 2, 200 worlds, the same node under the two histories:
+All per mille. Five of six shifts are non-negative and four are strictly
+positive. The one negative is trick 2, at -15 on a 200-world sample whose
+standard error is near 35 — inside noise. **The level upgrade makes the model
+want to release the 6-4 more, at four of the five decided nodes.**
+
+**Trick 5 is the clean instance, and it is EXACT at both levels over the whole
+210-deal support, so there is no sampling anywhere in it:**
+
+  L1:  2-1  59/105 = 561  <-- argmax, HOLDS the 6-4
+       6-4  11/21  = 523
+       4-0  89/210 = 423
+
+  L2:  6-4  107/210 = 509  <-- argmax, RELEASES the 6-4
+       2-1  53/105 = 504
+       4-0  7/15   = 466
+
+Level 1 keeps the tile and plays the 2-1. Level 2 releases it. That is the
+argmax flip Jason predicted, on an exact support. The margin is 5 per mille,
+which on 210 deals is one world, so it is a direction and not a verdict — but
+it is the direction, and it is the only place in three constructions where the
+upgrade moves the tile across the argmax.
+
+**Trick 4 is the strongest quantitative form, also exact, over all 1,260 deals.
+Watch which lines move:**
+
+| play | L1 permille | L2 permille | move |
+| ---  | ---         | ---         | ---  |
+| 2-0  | 490         | 365         | -125 |
+| 2-1  | 479         | 386         | -93  |
+| 4-0  | 516         | 423         | -93  |
+| 6-4  | 556  <-opt  | 596  <-opt  | **+40** |
+
+The 6-4 line is the ONLY one that goes up. Every line that leaves the tile in her
+hand loses about a hundred per mille. That asymmetry is the mechanism in one
+table: under a level-1 field the modeled declarer handles his 6-1 worse while the
+ten is still loose, so banking it gains exactly what hoarding it costs. The
+release margin more than quadruples, +39 to +173.
+
+**What did NOT happen: saturation.** The seat sits between 270 and 596 per mille
+at every node except trick 6, the last-chance node where both levels correctly
+release at 1000 against 222. Three bids across the whole admissible window (32
+through 36) leave every value identical, and two further constructions (below)
+did not saturate either. So the literal test could not run.
+
+**A structural note, stated narrowly.** Within ONE fixed field model, saturation
+implies indifference: if every option reads 1000 then holding the 6-4 also makes
+the bid in every world she considers, so the tile does not sink the declarer in
+that model and there is nothing left for the objective to prefer. That is a
+single-model statement and nothing more. It does NOT rule out Jason's case, where
+the saturation is present under one field model and absent under another —
+different models, different value functions, and the argument does not reach
+across them. An earlier draft of this record used it as a refutation of his
+hypothesis. That was wrong and is withdrawn; the trick-5 flip and the trick-4
+asymmetry are evidence for him, not against.
+
+**What would be needed to test the literal prediction.** The declarer's trick-7
+outcome must stop depending on the DEAL and depend only on the modeled
+declarer's SKILL. Any deal-uncertainty about whether the 6-4 gets captured
+un-saturates the hold line at BOTH levels at once, which is what defeated all
+three constructions here. The position needs every world she considers to reach
+the same known decision with the 6-1, so that only the modeled declarer's
+handling of it varies. Building that requires first characterising how the
+level-0 and level-1 modeled declarers actually play that decision — a cheap
+measurement, but a different experiment, and it was not run here.
+
+**The cost to the partner is measured, and it is large.** At S0's trick-2 lead,
+level 2, 200 worlds, the same node under the two histories:
 
 | lead        | (a) Gran hoarded | (b) Gran released | Δ    |
 | ---         | ---              | ---               | ---  |
@@ -61,9 +123,9 @@ At S0's trick-2 lead, level 2, 200 worlds, the same node under the two histories
 **The 6-1 — Jason's "atrocious off" — is the tile that moves, by 305 per mille.**
 With the 6-4 still loose he cannot spend it; once it is landed he can lead it
 almost freely. His spread across six legal leads collapses from 290 per mille to
-10, and four of his six leads saturate at 1000/1000. That is "I felt like I
-almost lost the game trying to dodge that 6-4," quantified, and the dodge has a
-name: the 6-1.
+10, and four of his six leads saturate. That is "I felt like I almost lost the
+game trying to dodge that 6-4," quantified, and the dodge has a name. It is also
+the same 6-1 the mechanism above runs through, from the other chair.
 
 **And the "random chance" is not chance. It is a deterministic bias against
 exactly this tile.** Reading the live seat's code rather than guessing:
@@ -76,25 +138,20 @@ candidate order, and candidate order is legal-tile order, which is ascending
 domino index. The 6-4's index is 25 of 0..27 (index = hi*(hi+1)/2 + lo = 25);
 only the 6-5 and the 6-6 sit above it. **A tied seat therefore discards almost
 anything before it discards the 6-4.** Jason saw a coin that always lands the
-same way.
+same way. This is a SOURCE READING, not an execution — see "what this round did
+not do".
 
-Where that bites for real is not this synthetic position but G2, the made
-anchor, where probes/gran/level2_g2.txt records EXACT ties at certainty — four
-plays at 1/1 over all 6,930 deals at trick 3, all four at 1/1 over all 280 at
-trick 4. Those ties cannot be refined away (there are no worlds left to add), so
-the lowest-index rule decides them outright. Had the 6-4 been in that hand at
-that moment, it would have been kept, and no amount of partner modelling would
-have changed it.
+Where that bites hardest is G2, the made anchor, where probes/gran/level2_g2.txt
+records EXACT ties at certainty — four plays at 1/1 over all 6,930 deals at trick
+3, all four at 1/1 over all 280 at trick 4. Those ties cannot be refined away,
+so the lowest-index rule decides them outright.
 
-**The design conclusion is the same one G2 reached from the other direction.**
-Another rung of modelling is not the remedy. Level 2 changes WHO the seat
-models, not WHAT it optimizes; the seat still maximizes P(make) from its own
-information set, and the partner's difficulty never enters because from her
-chair the bid is safe. The fixable things are the objective (P(make) is Boolean
-and pins at 1 — a margin, or a partner-information term, would not) and the
-tie-break at exact indifference (lowest tile index is the worst possible rule
-for this failure, since count tiles are high-index by construction: 6-4 is 25
-and 5-5 is 20).
+**Two things are worth fixing regardless of how the literal prediction resolves:**
+the objective (P(make) is Boolean and pins at 1, so it goes flat exactly where
+the partner's information problem is sharpest; a margin or a partner-information
+term would not) and the tie-break at exact indifference (lowest tile index is the
+worst possible rule for this failure, since count tiles are high-index by
+construction: the 6-4 is 25 and the 5-5 is 20).
 
 
 THE CONSTRUCTION, AND WHY IT IS SHAPED THIS WAY
@@ -159,13 +216,11 @@ node below.
 | 7     | 1     | —          | forced  | 6-4        | forced      | 6-4        | forced      |
 
 NOT ONE NODE IS SATURATED except trick 6, the last-chance node, where both
-levels correctly release. Nowhere does the seat sit at 1000 across the board,
-and at five of six nodes the model RELEASES the 6-4 rather than hoarding it.
-Where the two levels disagree is trick 5: level 1 prefers the 2-1 and puts the
-6-4 second at 523, while level 2 puts the 6-4 first at 509. That is the ONE
-place in this position where the level upgrade moves the 6-4, and it moves it in
-Jason's predicted direction — but from second to first inside a five-per-mille
-band, on a 210-deal exact support, which is not a result to lean on.
+levels correctly release. Nowhere does the seat sit at 1000 across the board.
+The level upgrade moves the 6-4 across the argmax at trick 5 — level 1 holds
+(2-1 at 561, 6-4 second at 523), level 2 releases (6-4 at 509) — and it widens
+the release margin at four of the five decided nodes. See the release-margin
+table at the top; that is the load-bearing statistic, not the raw values.
 
 Exact tables, both levels, verbatim.
 
