@@ -1,0 +1,82 @@
+{
+  "schema": "response-ladder-smoke-v1",
+  "created": "2026-09-20T04:59:34.386761+00:00",
+  "binary": "/Users/jason/code/texas-42/experiments/response-ladder/target/release/response-player",
+  "binary_sha256": "006fa2d1f08fefc1e69726cbaf7cd6bb0f5deb3b85cadb9bd9d6e572b6286e10",
+  "fixtures": [
+    {
+      "seed": 930100,
+      "decl": 6,
+      "bidder": 0
+    },
+    {
+      "seed": 930101,
+      "decl": 6,
+      "bidder": 1
+    },
+    {
+      "seed": 930102,
+      "decl": 6,
+      "bidder": 2
+    },
+    {
+      "seed": 930103,
+      "decl": 6,
+      "bidder": 3
+    },
+    {
+      "seed": 930104,
+      "decl": 7,
+      "bidder": 0
+    },
+    {
+      "seed": 930105,
+      "decl": 7,
+      "bidder": 1
+    },
+    {
+      "seed": 930106,
+      "decl": 7,
+      "bidder": 2
+    },
+    {
+      "seed": 930107,
+      "decl": 7,
+      "bidder": 3
+    },
+    {
+      "seed": 930108,
+      "decl": 9,
+      "bidder": 0
+    },
+    {
+      "seed": 930109,
+      "decl": 9,
+      "bidder": 1
+    },
+    {
+      "seed": 930110,
+      "decl": 9,
+      "bidder": 2
+    },
+    {
+      "seed": 930111,
+      "decl": 9,
+      "bidder": 3
+    }
+  ],
+  "budget_ms_per_game": 500,
+  "arms": [
+    "declarer",
+    "defender"
+  ],
+  "config": {
+    "outer": 40,
+    "n0": 8,
+    "n1": 2,
+    "plans": 8,
+    "horizon": 7,
+    "field": "partner"
+  },
+  "interpretation": "Twelve mirrored pilot deals, descriptive only; exact serial v34 with canonical reserve is the comparator, not deployed wrapper. Equal team wall banks; all fallbacks retained. No strength claim."
+}

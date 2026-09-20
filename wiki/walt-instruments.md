@@ -65,6 +65,16 @@ comparison are maintained under `walt/`. The generic fallback remains available;
 completed-solve parity is distinct from wall-limited wrapper stage completion.
 
 
+**Response ladder prototype, 2026-09-20 — EXPLORATORY:** the
+[standalone instrument](../experiments/response-ladder/README.md) implements
+finite-bundle SUM/MAX with complete public-history policies, lawful off-sample
+defaults, independently priced lower witnesses, scenario-relaxed upper bounds,
+and interruption-safe root reports. Frozen v34 supplies modeled lower rungs.
+A separate stackless WGSL primitive scores fixed priority policies against Dice;
+it is not yet a GPU L2 player. The [checkpoint](../experiments/response-ladder/RESULTS.md)
+retains exact conformance checks, 24 independently replayed pilot games, and the
+measured CPU/GPU crossover. No stronger-play or full-game 100ms claim is made.
+
 **Whole-game contrast mining, 2026-09-18:** the
 [sampled extension](../experiments/kiln/whole-game-contrasts-v1/RESULTS.md)
 covers own-hand sizes seven through two using the existing exact capacity-DP
