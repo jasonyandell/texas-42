@@ -1,0 +1,38 @@
+{
+  "schema": "gpu-current-h2h-summary-v1",
+  "complete": true,
+  "pairs": 72,
+  "games": 144,
+  "plays": 4032,
+  "all_replay_checks_pass": true,
+  "wins": 4,
+  "losses": 5,
+  "ties": 63,
+  "mean_paired_delta": -0.013888888888888888,
+  "comparative_contract_fraction": 0.4930555555555556,
+  "fixed_n_hoeffding_95_interval": [
+    0.33300175700223544,
+    0.6531093541088757
+  ],
+  "gpu_compute": {
+    "batches": 5722,
+    "completed_batches": 5663,
+    "cancelled_batches": 59,
+    "epochs": 70369,
+    "lanes_submitted": 962000,
+    "completed_lanes": 945480,
+    "field_requests": 6960447,
+    "unique_field_queries": 6959695,
+    "modeled_unique_queries": 6813168,
+    "device_ms": 17848.619773000002,
+    "field_ms": 19832.82598900003,
+    "elapsed_ms": 39542.99577899996
+  },
+  "gpu_canonical_certified": 714,
+  "gpu_priced_decisions": 1007,
+  "partnership_latency_ratios": {
+    "mean_ms": 5.188662519968878,
+    "p95_ms": 3.4310126987387632
+  },
+  "proposed_10pct_latency_gate": false
+}

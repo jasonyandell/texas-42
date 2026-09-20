@@ -127,9 +127,24 @@ pub struct FieldQuery<'a> {
     pub public: &'a PublicState,
     pub tape: u64,
 }
+#[derive(Clone, Debug)]
+pub struct OwnedFieldQuery {
+    pub decl: Decl, pub bid: u8, pub seat: u8, pub hand: u32,
+    pub public: PublicState, pub tape: u64,
+}
+impl OwnedFieldQuery {
+    pub fn borrowed(&self) -> FieldQuery<'_> { FieldQuery { decl:self.decl, bid:self.bid,
+        seat:self.seat, hand:self.hand, public:&self.public, tape:self.tape } }
+}
 pub trait Field {
     fn revision(&self) -> &str;
     fn choose(&mut self, query: FieldQuery<'_>, budget: &mut Budget) -> Option<u8>;
+    fn choose_batch(&mut self, queries: &[OwnedFieldQuery], budget: &mut Budget) -> Option<Vec<u8>> {
+        queries.iter().map(|q| self.choose(q.borrowed(), budget)).collect()
+    }
+    /// Distinct modeled identities submitted by the last batch, when known.
+    /// Generic history/tape queries and modeled identities are different counts.
+    fn last_batch_modeled_queries(&self) -> Option<usize> { None }
 }
 
 pub struct Budget {

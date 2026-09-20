@@ -8,9 +8,9 @@ use std::time::{Duration, Instant};
 use wgpu::util::DeviceExt;
 
 pub struct DiceRollout {
-    device: wgpu::Device,
-    queue: wgpu::Queue,
-    rules: wgpu::Buffer,
+    pub(crate) device: wgpu::Device,
+    pub(crate) queue: wgpu::Queue,
+    pub(crate) rules: wgpu::Buffer,
     layout: wgpu::BindGroupLayout,
     payoff: wgpu::ComputePipeline,
     trace: wgpu::ComputePipeline,

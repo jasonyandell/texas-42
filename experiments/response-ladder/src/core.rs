@@ -294,11 +294,35 @@ impl<F: Field + ?Sized> Search<'_, F> {
 /// Solve one immutable response target. None-valued operations are aborted
 /// transactions: previous completed lower policies and upper facts survive.
 /// Err refuses a malformed problem, unlawful field, or changed field revision.
-pub fn solve<F: Field + ?Sized>(
-    problem: &Problem,
-    field: &mut F,
-    budget: &mut Budget,
-    config: &Config,
+/// A backend returns only complete policy prices, in the supplied row order.
+/// None cancels the entire batch; earlier batches remain usable incumbents.
+pub trait PolicyEvaluator {
+    fn prices(&mut self, problem: &Problem, policies: &[Policy], field: &mut dyn Field,
+        budget: &mut Budget) -> Result<Option<Vec<u64>>, String>;
+}
+
+pub struct CpuEvaluator;
+impl PolicyEvaluator for CpuEvaluator {
+    fn prices(&mut self, problem: &Problem, policies: &[Policy], field: &mut dyn Field,
+        budget: &mut Budget) -> Result<Option<Vec<u64>>, String> {
+        let mut values = Vec::with_capacity(policies.len());
+        for policy in policies {
+            let Some(value) = price(problem, policy, field, budget)? else { return Ok(None); };
+            values.push(value);
+        }
+        Ok(Some(values))
+    }
+}
+
+pub fn solve(problem: &Problem, field: &mut dyn Field, budget: &mut Budget,
+    config: &Config) -> Result<Report, String> {
+    solve_with_evaluator(problem, field, budget, config, None)
+}
+
+/// Batched pricing is used for complete rounds of lawful initial policies.
+/// CPU SUM/MAX refinement then improves the same fixed-bundle target.
+pub fn solve_with_evaluator(problem: &Problem, field: &mut dyn Field,
+    budget: &mut Budget, config: &Config, mut evaluator: Option<&mut dyn PolicyEvaluator>,
 ) -> Result<Report, String> {
     problem.validate()?;
     check_revision(problem, field)?;
@@ -343,19 +367,36 @@ pub fn solve<F: Field + ?Sized>(
             .collect();
         let rounds = pools.iter().map(Vec::len).max().unwrap_or(0);
         for rank in 0..rounds {
-            for (bound, pool) in report.actions.iter_mut().zip(&pools) {
-                let Some(priority) = pool.get(rank) else {
-                    continue;
-                };
-                let policy = Policy::forced(problem, bound.action, priority.clone());
-                let Some(value) = price(problem, &policy, field, budget)? else {
+            let rows: Vec<_> = report.actions.iter().zip(&pools).enumerate()
+                .filter_map(|(index, (bound, pool))| pool.get(rank).map(|priority|
+                    (index, Policy::forced(problem, bound.action, priority.clone())))).collect();
+            if let Some(backend) = evaluator.as_deref_mut() {
+                let policies: Vec<_> = rows.iter().map(|(_, policy)| policy.clone()).collect();
+                let Some(values) = backend.prices(problem, &policies, field, budget)? else {
                     report.interrupted = true;
                     break 'work;
                 };
-                if !bound.priced || value > bound.lower {
-                    bound.lower = value;
-                    bound.policy = policy;
-                    bound.priced = true;
+                check_revision(problem, field)?;
+                if values.len() != rows.len() || values.iter().any(|&v| v > problem.mass()) {
+                    return Err("invalid completed policy batch".into());
+                }
+                for ((index, policy), value) in rows.into_iter().zip(values) {
+                    let bound = &mut report.actions[index];
+                    if !bound.priced || value > bound.lower {
+                        bound.lower = value; bound.policy = policy; bound.priced = true;
+                    }
+                }
+            } else {
+                // Scalar cancellation preserves each previous complete row.
+                for (index, policy) in rows {
+                    let Some(value) = price(problem, &policy, field, budget)? else {
+                        report.interrupted = true;
+                        break 'work;
+                    };
+                    let bound = &mut report.actions[index];
+                    if !bound.priced || value > bound.lower {
+                        bound.lower = value; bound.policy = policy; bound.priced = true;
+                    }
                 }
             }
             report.refresh();

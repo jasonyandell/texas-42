@@ -1,4 +1,40 @@
-# First implementation checkpoint — 2026-09-20
+# Native GPU player checkpoint — 2026-09-20
+
+The GPU player is now wired through real modeled-field play from trick 1. GPU
+lanes execute full-history policies and physical continuations, pausing for
+batched exact CPU field queries. The CPU controller retains completed lower
+witnesses and refines lawful SUM/MAX bounds. Seven new modeled-epoch tests pass,
+including 1,480 full traces, adaptive policy overrides, canonical field state,
+cancelled device submissions and preservation of earlier completed batches.
+The previous core, adapter, rollout and portable CPU WASM checks also pass.
+
+The [actual-current-CPU H2H](results/gpu-current-h2h-v1/REPORT.md) is complete:
+72 paired deals, 144 games, 4,032 independently replayed legal plays, no reserve
+fallbacks on either side. The GPU player won **4**, lost **5** and tied **63**.
+Mean partnership thinking time was **358.83ms GPU versus 69.16ms CPU**—5.19×
+slower. The GPU received 100ms per move while the current CPU retained its
+normal 14,000ms allowance. This is not an equal-time strength test; there is
+no observed quality gain and no basis for production replacement.
+
+GPU computation was active throughout play: 5,663 completed modeled-field
+batches, 945,480 completed policy/scenario lanes, and 1,007 completely priced
+response reports. It is no longer a standalone Dice-only primitive. The current
+CPU still outperforms this implementation end to end. Its landed acceleration
+remains enabled in `/Users/jason/code/texas-42-partnership-launch` at `f1a0fb04`.
+
+The [implementation note](docs/GPU-PLAYER-IMPLEMENTATION.md) records the exact
+mathematical boundary, review, validation and remaining performance hypotheses.
+Native M5 execution and portable CPU compilation are verified; phone GPU
+plumbing and performance are not. `GPU-CHECKPOINT.json` pins this implementation;
+the older `CHECKPOINT.json` and the following historical section describe the
+first prototype only.
+
+---
+
+## Historical first implementation checkpoint
+
+The remainder of this file is the earlier prototype record, before modeled GPU
+epochs were connected. Its "current" and "next" statements are historical.
 
 The production CPU work is complete in `/Users/jason/code/texas-42-partnership-launch` at `f1a0fb04`, with existing experiment binaries rebuilt. Against that branch's preceding `5ab08bbc` implementation under matched compiler settings, the 12-game panel preserves every exact root vector and choice and reports a 13.13-fold median paired speedup (median complete game 1.830s to 0.143s). This is the accumulated implementation gain, not the earlier roughly 7% final increment. See the inherited [CPU guide](../../walt/CPU-SPEEDUPS.md).
 

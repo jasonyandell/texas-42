@@ -1,0 +1,16 @@
+   Compiling walt-response-ladder v0.1.0 (/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.81s
+     Running tests/epochs_contract.rs (experiments/response-ladder/target/debug/deps/epochs_contract-34ffcadac0fed4bb)
+
+running 7 tests
+test cancellation_publishes_no_partial_batch_and_persistent_device_recovers ... ok
+test completed_gpu_incumbents_survive_later_batch_cancellation ... ok
+test field_queries_carry_canonical_history_voids_scores_and_remaining_hand ... ok
+test materialized_adaptive_policy_and_gpu_seeded_core_reprice_exactly ... ok
+test modeled_epochs_match_full_cpu_traces_and_weighted_prices ... 1480 modeled full traces matched; stats EpochStats { batches: 72, completed_batches: 72, cancelled_batches: 0, epochs: 611, lanes_submitted: 1480, completed_lanes: 1480, field_requests: 9647, unique_field_queries: 7778, modeled_unique_queries: 5645, device_ms: 223.6315510000001, field_ms: 122.63432500000009, elapsed_ms: 384.286502 }
+ok
+test reachable_materialized_choice_overrides_priority_with_full_trace_parity ... ok
+test submitted_gpu_epoch_can_cancel_without_poisoning_the_next_batch ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+

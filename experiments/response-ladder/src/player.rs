@@ -28,6 +28,7 @@ pub struct Decision {
     pub reason: String,
     pub report: Option<Report>,
     pub exact_counts: Option<Vec<(u8, u64)>>,
+    pub reserve: Option<Box<Decision>>,
 }
 
 fn levels(config: &PlayerConfig, viewer: u8) -> Result<[usize; 4], String> {
@@ -47,6 +48,15 @@ fn levels(config: &PlayerConfig, viewer: u8) -> Result<[usize; 4], String> {
 pub fn decide(decl: walt::rules::Decl, bid: u8, viewer: u8, hand: u32,
     original_hand: u32, public: &PublicState, seed: u64, duration: Duration,
     exact: bool, config: &PlayerConfig) -> Result<Decision, String> {
+    decide_with_evaluator(decl, bid, viewer, hand, original_hand, public, seed,
+        duration, exact, config, None)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn decide_with_evaluator(decl: walt::rules::Decl, bid: u8, viewer: u8, hand: u32,
+    original_hand: u32, public: &PublicState, seed: u64, duration: Duration,
+    exact: bool, config: &PlayerConfig, evaluator: Option<&mut dyn core::PolicyEvaluator>,
+) -> Result<Decision, String> {
     let start = Instant::now();
     let mut budget = Budget::new(config.work, duration);
     if config.outer == 0 || config.n0 == 0 || config.n1 == 0 {
@@ -69,15 +79,28 @@ pub fn decide(decl: walt::rules::Decl, bid: u8, viewer: u8, hand: u32,
     let reserve = legal.trailing_zeros() as u8;
     let base = |reason: &str, fallback: bool| Decision { tile: reserve,
         elapsed_ms: start.elapsed().as_secs_f64()*1000., mode: if exact { "exact-v34" } else { "anytime" }.into(),
-        fallback, reason: reason.into(), report: None, exact_counts: None };
+        fallback, reason: reason.into(), report: None, exact_counts: None, reserve: None };
     if legal.count_ones() == 1 { return Ok(base("forced", false)); }
     if public.payoff(bid, viewer).is_some() { return Ok(base("contract-settled", false)); }
+    let mut reserve_evaluation = None;
+    let mut reserve_tile = reserve;
+    if evaluator.is_some() && !exact {
+        let reserve_config = PlayerConfig { field:"l0".into(),outer:8,n0:2,n1:2,
+            ..config.clone() };
+        let value = decide(decl,bid,viewer,hand,original_hand,public,seed,
+            duration.div_f64(4.0).min(Duration::from_millis(50)),true,&reserve_config)?;
+        reserve_tile = value.tile;
+        reserve_evaluation = Some(Box::new(value));
+    }
     let identity = if config.field == "dice" { "historical-dice-v1".into() }
         else { model::revision(field_levels, config.n0, config.n1) };
     let stream = seed ^ solver::mix(original_hand as u64) ^ solver::record_hash(&public.key());
     let problem = match model::sample_problem(decl, bid, viewer, hand, public,
         config.outer, stream, identity, &mut budget)? {
-        Some(p) => p, None => return Ok(base("sample-interrupted", true)),
+        Some(p) => p, None => {
+            let mut answer=base("sample-interrupted",true);answer.tile=reserve_tile;
+            answer.reserve=reserve_evaluation;return Ok(answer);
+        },
     };
     if exact {
         let (boundary, size, _) = model::frame(public)?;
@@ -103,16 +126,26 @@ pub fn decide(decl: walt::rules::Decl, bid: u8, viewer: u8, hand: u32,
     }
     let cfg = Config { max_horizon: config.horizon, priority_plans: config.plans,
         scenario_upper: true, stop_when_certified: true };
-    let report = if config.field == "dice" {
-        core::solve(&problem, &mut DiceField, &mut budget, &cfg)?
+    let mut report = if config.field == "dice" {
+        core::solve_with_evaluator(&problem, &mut DiceField, &mut budget, &cfg, evaluator)?
     } else {
         let mut field = FrozenModel::new(&problem, field_levels, config.n0, config.n1, budget.deadline)?;
-        core::solve(&problem, &mut field, &mut budget, &cfg)?
+        core::solve_with_evaluator(&problem, &mut field, &mut budget, &cfg, evaluator)?
     };
     let fallback = report.incumbent_value.is_none();
-    let mut answer = base(if fallback { "unpriced-lawful-reserve" } else { "bounded-response" }, fallback);
+    if fallback {
+        // Reserve belongs to a different sampled target: retain only a trivial
+        // floor on this bundle, never transplant its L1 value into these bounds.
+        let bound=report.actions.iter().find(|a|a.action==reserve_tile).unwrap();
+        report.chosen=reserve_tile;report.incumbent=bound.policy.clone();
+    }
+    let mut answer = base(if fallback {
+        if reserve_evaluation.as_ref().is_some_and(|r| !r.fallback) { "completed-l1-reserve" }
+        else { "unpriced-lawful-reserve" }
+    } else { "bounded-response" }, fallback);
     answer.tile = report.chosen;
     answer.report = Some(report);
+    answer.reserve = reserve_evaluation;
     answer.elapsed_ms = start.elapsed().as_secs_f64()*1000.;
     Ok(answer)
 }

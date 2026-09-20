@@ -7,3 +7,6 @@ pub mod rollout;
 pub mod gpu;
 pub mod model;
 pub mod player;
+
+#[cfg(feature = "gpu")]
+pub mod gpu_epochs;

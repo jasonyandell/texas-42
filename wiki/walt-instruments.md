@@ -65,15 +65,19 @@ comparison are maintained under `walt/`. The generic fallback remains available;
 completed-solve parity is distinct from wall-limited wrapper stage completion.
 
 
-**Response ladder prototype, 2026-09-20 — EXPLORATORY:** the
+**Native GPU response player, 2026-09-20 — EXPLORATORY:** the
 [standalone instrument](../experiments/response-ladder/README.md) implements
 finite-bundle SUM/MAX with complete public-history policies, lawful off-sample
 defaults, independently priced lower witnesses, scenario-relaxed upper bounds,
 and interruption-safe root reports. Frozen v34 supplies modeled lower rungs.
-A separate stackless WGSL primitive scores fixed priority policies against Dice;
-it is not yet a GPU L2 player. The [checkpoint](../experiments/response-ladder/RESULTS.md)
-retains exact conformance checks, 24 independently replayed pilot games, and the
-measured CPU/GPU crossover. No stronger-play or full-game 100ms claim is made.
+A stackless WGSL epoch engine now prices total policies against the modeled
+field, pausing for batched exact CPU lower-rung queries and resuming GPU lanes.
+The [checkpoint](../experiments/response-ladder/RESULTS.md) retains full-trace
+conformance and cancellation checks plus 144 full games against the actual
+current CPU wrapper. The GPU player won 4 paired deals, lost 5 and tied 63;
+mean partnership thinking time was 358.83ms versus 69.16ms CPU. The candidate
+has a 100ms per-move allowance; the CPU keeps its normal allowance. This does
+not support production replacement, stronger play, or a full-game 100ms claim.
 
 **Whole-game contrast mining, 2026-09-18:** the
 [sampled extension](../experiments/kiln/whole-game-contrasts-v1/RESULTS.md)

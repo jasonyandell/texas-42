@@ -1,6 +1,6 @@
-# Walt response ladder — first implementation
+# Walt response ladder — native GPU player
 
-This is the first executable stage of the accepted [GPU Walt design](docs/GPU-WALT-MATH-REDESIGN-DRAFT.md). It is an exploratory player and a separately measured GPU primitive. The production CPU acceleration landed independently in `texas-42-partnership-launch` at `f1a0fb04`. This worktree starts from that commit.
+This is the native M5 implementation of the accepted [GPU Walt design](docs/GPU-WALT-MATH-REDESIGN-DRAFT.md). The playable hybrid uses GPU policy/scenario continuations and exact CPU modeled-player queries. The production CPU acceleration landed independently in `texas-42-partnership-launch` at `f1a0fb04`. This worktree starts from that commit. [Implementation and verification](docs/GPU-PLAYER-IMPLEMENTATION.md) describe the current boundary; [results](RESULTS.md) distinguish current measurements from the earlier CPU-only pilot.
 
 The controller starts at trick 1 and responds to a frozen field using a finite ordered bundle of hidden deals and Dice tapes. Every future choice is shared by all scenarios with the same complete public history. It returns a total executable policy, an exact sampled value when that policy has been completely priced, and a valid remaining regret bound. An interrupted calculation preserves completed results. An unpriced reserve is explicitly marked and has only the trivial zero floor.
 
@@ -13,7 +13,23 @@ Initial priority policies are priced one per root before spending a second plan 
 
 `canonical_certified` certifies the least-tile optimal **root action**. It does not alone certify that the returned continuation is an exact best response. `regret_bound == 0` certifies the incumbent's optimal sampled value; `exact_vector` means every root value is exact. None of these eliminates sampling error or establishes stronger actual play.
 
-## Run
+## Run the GPU player and current-CPU comparison
+
+```sh
+python3 tools/prepare_reference.py
+RUSTFLAGS='-C target-cpu=native' cargo build --release --features gpu --bin response-player
+RAYON_NUM_THREADS=18 ./target/release/response-player worker-gpu
+```
+
+The persistent worker prints a readiness record containing the adapter, initialization time and actual CPU query thread count, then accepts the JSON interface below. GPU work now supports L0, L2 Partner and all-L1 fields as well as Dice. Each request creates fresh deadline-bearing modeled minds; the device and compiled pipelines survive requests.
+
+```sh
+python3 tools/h2h_current.py results/my-current-h2h --gpu-ms 100 --cpu-ms 14000 --threads 18
+```
+
+This harness calls the actual current `experiments/partnership/player.py` wrapper in `/Users/jason/code/texas-42-partnership-launch`; pass `--cpu-root` for another explicit checkout. It pins 72 fresh deals, two per declaration/bidder cell, swaps partnerships for 144 complete games, balances match order within cells, and independently replays all 4,032 physical plays. Both sides use Partner 40/8/2 Fixed/Fixed Voidless. The GPU receives a **per-move** 100ms allowance; the current CPU retains its normal 14,000ms allowance and staged reserves. This answers the current-player comparison, not equal-time strength. Both processes receive a recorded off-panel warmup. Source/binary identities, every fallback, complete move responses and measured partnership times are retained.
+
+## Earlier scalar pilot runner
 
 ```sh
 python3 tools/prepare_reference.py
@@ -40,9 +56,13 @@ The smoke protocol pins 12 new deals over pip, doubles and no trump, all bidder 
 {"decl":6,"bid":30,"bidder":1,"seat":1,"hand":[0,1,2,3,4,5,6],"original_hand":[0,1,2,3,4,5,6],"history":[],"seed":930100,"budget_ms":20}
 ```
 
-A response includes `tile`, elapsed time, whether a reserve was required, and the complete report/policy when a bundle was evaluated. The worker rejects unknown top-level fields. A completed sampled report is distinct from a partial sampling failure. The `work` cap counts controller/field-query operations; it does **not** count nested frozen pi search nodes. The wall deadline covers those queries. It is not a deterministic work-bounded approximation of a lower model.
+A response includes `tile`, elapsed time, whether a reserve was required, and the complete report/policy when a bundle was evaluated. `worker-gpu` additionally returns epoch/field statistics and its separately computed cheap L1 reserve. A completed reserve value belongs to that reserve's smaller, different model target and is never copied into the main L2 bounds. The worker rejects unknown top-level fields. A completed sampled report is distinct from a partial sampling failure. The `work` cap counts controller/field-query operations; it does **not** count nested frozen pi search nodes. The wall deadline covers those queries. It is not a deterministic work-bounded approximation of a lower model.
 
-## GPU primitive
+## GPU continuation engines
+
+`gpu_epochs::EpochEvaluator` runs one lane per `(total policy, original scenario)`. It executes viewer choices and physical game steps, pauses at nonforced field decisions, batches exact modeled queries on CPU, and resumes the device. Full-history adaptive decisions override the policy's lawful priority default. Only a complete, on-time batch may update the controller. The controller first prices a rank of initial policies across every root, then refines information-consistent SUM/MAX bounds on CPU.
+
+The GPU cache uses complete public state, own hand and outer tape for generic fields. `FrozenModel` separately deduplicates its lawful legacy modeled identity, including banked scores and excluding the unused outer tape, before resolving independent queries in parallel. `unique_field_queries` and `modeled_unique_queries` distinguish those two counts. Neither deduplication merges original scenario/payoff columns.
 
 ```sh
 cargo build --release --features gpu --bin rollout_bench
@@ -52,20 +72,21 @@ cargo test --features gpu --test rollout_contract
 
 `gpu::DiceRollout` runs a stackless physical continuation per `(priority policy, original scenario)` and returns a Boolean matrix. It supports the historical Dice field. Host setup is native Metal on the M5; the kernel is WGSL using WebGPU limits and no optional GPU features. Generic fixed-field scalar replay and a compact scalar backend provide independent correctness and performance controls.
 
-This primitive is not yet wired into the higher-level player's nested modeled queries. The full player currently uses CPU evaluation. GPU timing includes validation, packing, allocation, upload, dispatch, readback, row construction and the same weighted reduction as CPU; initialization is recorded separately. A restricted policy pool provides lower witnesses only. A column maximum becomes an unrestricted scenario-revealed upper only for a complete per-root permutation family, and still is not imperfect-information play.
+`DiceRollout` remains the separate dense-Dice benchmark; `EpochEvaluator` is the online player path. GPU batch timing includes validation, packing, allocation, upload, dispatch, readback and CPU field-query resolution; initialization is recorded separately. A restricted policy pool provides lower witnesses only. A column maximum becomes an unrestricted scenario-revealed upper only for a complete per-root permutation family, and still is not imperfect-information play.
 
 ## Verification and scope
 
 ```sh
 cargo test --tests --no-default-features
+cargo test --tests --features gpu -- --test-threads=1
 cargo check --lib --target wasm32-unknown-unknown --no-default-features
 ```
 
-The core tests compare complete root vectors with frozen Walt across all nine declarations and all partial-trick offsets, then independently replay each extracted policy. Directed witnesses cover adaptation beating the complete priority family, clairvoyant upper slack, strict canonical ties, weighted duplicates, timeout retention, off-sample defaults, and changed/illegal field refusals. Adapter tests compare the historical sampling stream and complete modeled-field responses. GPU tests compare full traces as well as payoffs and exercise historical u64 rejection arithmetic.
+The core tests compare complete root vectors with frozen Walt across all nine declarations and all partial-trick offsets, then independently replay each extracted policy. Directed witnesses cover adaptation beating the complete priority family, clairvoyant upper slack, strict canonical ties, weighted duplicates, timeout retention, off-sample defaults, and changed/illegal field refusals. Adapter tests compare the historical sampling stream and complete modeled-field responses. GPU tests compare full traces as well as payoffs and exercise historical u64 rejection arithmetic. The modeled epoch suite adds 1,480 full-trace comparisons, a reachable adaptive action differing from priority, canonical field-query reconstruction, post-submit cancellation/device reuse, and retention of a completed batch when a later batch aborts.
 
 The portable CPU library compiles for WASM; a browser host must install Walt's monotonic clock. The native CLI and Metal harness are not a browser/phone adapter. Phone performance remains unmeasured.
 
-This first controller recomputes completed horizon passes and refines roots in order. It has no reusable frontier scheduler, compact policy DAG, batched lower-rung demand graph, or compiled approximate lower field yet. Those are subsequent stages of the accepted design. The current prototype must earn deployment through measured latency and held-out play quality; CPU/GPU primitive speed alone does not establish either.
+The controller still recomputes completed horizon passes and refines roots in order. The current demand batches are the ready field frontier of complete-policy lanes; horizon search and nested modeled minds remain CPU work. A persistent horizon frontier, compact policy DAG and recursive GPU lower-mind engine remain possible performance extensions. The native player remains exploratory pending latency and play-quality evidence; CPU/GPU primitive speed alone does not establish either.
 
 ## Frozen authority
 

@@ -14,6 +14,7 @@ pub struct FrozenModel {
     levels: [usize; 4],
     decl: Decl,
     bid: u8,
+    last_batch_modeled_queries: usize,
 }
 impl FrozenModel {
     pub fn new(problem: &Problem, levels: [usize; 4], n0: usize, n1: usize,
@@ -28,7 +29,8 @@ impl FrozenModel {
         // frame. No outer scenarios are supplied to this adapter's Solver.
         let solver = Solver::new(shared, Seat::from_index(problem.viewer as usize).unwrap(),
             problem.hand, problem.viewer % 2 == 1, vec![], vec![], solver::Field::Dice);
-        Ok(Self { solver, identity, levels, decl: problem.decl, bid: problem.bid })
+        Ok(Self { solver, identity, levels, decl: problem.decl, bid: problem.bid,
+            last_batch_modeled_queries: 0 })
     }
 }
 impl Field for FrozenModel {
@@ -47,6 +49,46 @@ impl Field for FrozenModel {
         assert!(legal & (1 << tile) != 0);
         Some(tile)
     }
+    #[cfg(feature = "gpu")]
+    fn choose_batch(&mut self, queries: &[OwnedFieldQuery], budget: &mut Budget) -> Option<Vec<u8>> {
+        use rayon::prelude::*;
+        use std::collections::HashMap;
+        self.last_batch_modeled_queries = 0;
+        // Reserve controller work before releasing independent exact queries.
+        for _ in queries { budget.tick()?; }
+        // A frozen v34 mind ignores outer tape and uses the complete legacy Key,
+        // including both banked scores. The instance owns decl/bid/config/boundary.
+        // Keep the generic GPU cache history-sensitive; this quotient is specific
+        // to the declared frozen model and is not a viewer information quotient.
+        let mut ids = HashMap::new();
+        let mut unique = Vec::new();
+        let mut fanout = Vec::with_capacity(queries.len());
+        for q in queries {
+            assert_eq!((q.decl,q.bid), (self.decl,self.bid));
+            assert_eq!(q.public.actor(),q.seat);
+            let key=(self.levels[q.seat as usize],q.seat,q.hand,q.public.key());
+            let at=*ids.entry(key).or_insert_with(|| { let at=unique.len();unique.push(q);at });
+            fanout.push(at);
+        }
+        self.last_batch_modeled_queries = unique.len();
+        let deadline = budget.deadline;
+        let values: Vec<Option<u8>> = unique.par_iter().map(|q| {
+            if deadline.passed() { return None; }
+            assert_eq!((q.decl,q.bid), (self.decl,self.bid));
+            assert_eq!(q.public.actor(),q.seat);
+            let legal=q.public.legal(q.decl,q.hand);
+            if legal==0 { return None; }
+            let tile=if legal.count_ones()==1 { legal.trailing_zeros() as u8 } else {
+                self.solver.modeled_choice(self.levels[q.seat as usize], &q.public.key(),
+                    Seat::from_index(q.seat as usize).unwrap(),q.hand,legal)?
+            };
+            if deadline.passed() { None } else { Some(tile) }
+        }).collect();
+        if deadline.passed() { return None; }
+        let values:Vec<u8> = values.into_iter().collect::<Option<_>>()?;
+        Some(fanout.into_iter().map(|at|values[at]).collect())
+    }
+    fn last_batch_modeled_queries(&self) -> Option<usize> { Some(self.last_batch_modeled_queries) }
 }
 
 /// Boundary identity for frozen pi plus remaining per-seat capacities.

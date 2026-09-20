@@ -21,7 +21,7 @@ fn mask(ts: &[u8]) -> Result<u32,String> {
 fn decl(id: usize) -> Result<Decl,String> {
     if id <= 7 || id == 9 { Ok(decl_of(id)) } else { Err("declaration must be 0..7 or 9".into()) }
 }
-fn answer(req: Request) -> Result<player::Decision,String> {
+fn answer(req: Request, evaluator: Option<&mut dyn walt_response_ladder::core::PolicyEvaluator>) -> Result<player::Decision,String> {
     if req.bidder >= 4 || req.seat >= 4 || !req.budget_ms.is_finite()
         || !(0.0..=86_400_000.0).contains(&req.budget_ms) {
         return Err("invalid seat/budget".into());
@@ -37,19 +37,41 @@ fn answer(req: Request) -> Result<player::Decision,String> {
         public = public.after(decl, tile);
     }
     let remaining = Duration::from_secs_f64(req.budget_ms/1000.).saturating_sub(start.elapsed());
-    let mut result = player::decide(decl,req.bid,(req.seat+r)%4,mask(&req.hand)?,mask(&req.original_hand)?,
-        &public,req.seed,remaining,req.exact,&req.config)?;
+    let mut result = player::decide_with_evaluator(decl,req.bid,(req.seat+r)%4,mask(&req.hand)?,mask(&req.original_hand)?,
+        &public,req.seed,remaining,req.exact,&req.config,evaluator)?;
     result.elapsed_ms = start.elapsed().as_secs_f64()*1000.;
     Ok(result)
 }
 fn worker() -> Result<(),String> {
     for line in io::stdin().lock().lines() {
         let line = line.map_err(|e|e.to_string())?;
-        let value = serde_json::from_str::<Request>(&line).map_err(|e|e.to_string()).and_then(answer);
+        let value = serde_json::from_str::<Request>(&line).map_err(|e|e.to_string()).and_then(|r|answer(r,None));
         match value {
             Ok(v) => println!("{}",serde_json::to_string(&v).unwrap()),
             Err(e) => println!("{}",json!({"error":e})),
         }
+    }
+    Ok(())
+}
+#[cfg(feature = "gpu")]
+fn worker_gpu() -> Result<(), String> {
+    use std::io::Write;
+    let mut gpu = walt_response_ladder::gpu_epochs::EpochEvaluator::new()?;
+    println!("{}",json!({"ready":true,"backend":"gpu-epochs","adapter":gpu.adapter_name(),
+        "initialization_ms":gpu.initialization_ms,"cpu_query_threads":rayon::current_num_threads()}));
+    io::stdout().flush().map_err(|e|e.to_string())?;
+    for line in io::stdin().lock().lines() {
+        let line = line.map_err(|e|e.to_string())?;
+        gpu.reset_stats();
+        let result = serde_json::from_str::<Request>(&line).map_err(|e|e.to_string())
+            .and_then(|req|answer(req,Some(&mut gpu)));
+        let mut output = match result {
+            Ok(v) => serde_json::to_value(v).map_err(|e|e.to_string())?,
+            Err(e) => json!({"error":e}),
+        };
+        output["compute"] = json!({"backend":"gpu-epochs","stats":gpu.stats});
+        println!("{}",output);
+        io::stdout().flush().map_err(|e|e.to_string())?;
     }
     Ok(())
 }
@@ -124,7 +146,9 @@ fn main() {
     let args:Vec<String>=std::env::args().collect();
     let result=match args.get(1).map(String::as_str) {
         Some("worker")=>worker(), Some("game")=>game(&args[2..]),
-        _=>Err("usage: response-player worker | game [--seed N --decl 0..7|9 --bidder 0..3 --bid 30 --ms 500 --candidate-team both|declarer|defender|neither --field dice|l0|partner|all-l1 --outer 40 --n0 8 --n1 2 --plans 8 --horizon 7]".into())
+        #[cfg(feature = "gpu")]
+        Some("worker-gpu")=>worker_gpu(),
+        _=>Err("usage: response-player worker | worker-gpu (requires gpu feature) | game [--seed N --decl 0..7|9 --bidder 0..3 --bid 30 --ms 500 --candidate-team both|declarer|defender|neither --field dice|l0|partner|all-l1 --outer 40 --n0 8 --n1 2 --plans 8 --horizon 7]".into())
     };
     if let Err(e)=result { eprintln!("{e}"); std::process::exit(1); }
 }
