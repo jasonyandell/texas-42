@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Bounded, resumable DEVELOPMENT comparison for a compiled C0/C1 player.
+"""Bounded, resumable comparison for a compiled C0/C1 player.
+
+Defaults to DEVELOPMENT; confirmation requires a predeclared pinned protocol.
 
 The candidate and the maintained CPU partnership play the same mirrored
 fixtures.  Complete games are independently replayed before publication;
@@ -422,6 +424,15 @@ def analyze(output: Path, protocol: dict[str, Any], rules: Any) -> dict[str, Any
                "partnership_time": {name: stats[name]["partnership_time"] for name in stats},
                "compute": {"candidate": candidate_compute},
                "development_only": True, "promotion": "none", "scope": "paired calibration comparison"}
+    if protocol.get("confirmation_protocol"):
+        summary.update({
+            "development_only": False,
+            "data_role": protocol.get("data_role", "CONFIRMATION"),
+            "final_holdout": protocol.get("final_holdout", protocol["confirmation_protocol"].get("id")),
+            "promotion": protocol.get("promotion", "none"),
+            "scope": protocol.get("scope", "frozen confirmation comparison"),
+            "confirmation_protocol": protocol["confirmation_protocol"],
+        })
     atomic(output / "summary.json", summary)
     return summary
 
@@ -450,7 +461,70 @@ def load_config(path: str | None) -> tuple[dict[str, Any], dict[str, Any]]:
     return value, {"path": str(value_path), "sha256": digest(value_path)}
 
 
-def verify_frozen(output: Path, protocol: dict[str, Any], args: argparse.Namespace, identities: dict[str, Any], config_meta: dict[str, Any]) -> None:
+def load_confirmation_protocol(path_value: str) -> tuple[Path, dict[str, Any]]:
+    path = Path(path_value).expanduser().resolve()
+    try:
+        value = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"invalid confirmation protocol: {path}: {exc}") from exc
+    if not isinstance(value, dict) or value.get("schema") != "compiled-confirmation-protocol-v1":
+        raise SystemExit("confirmation protocol schema must be compiled-confirmation-protocol-v1")
+    if not isinstance(value.get("id"), str) or not value["id"]:
+        raise SystemExit("confirmation protocol id must be nonempty")
+    panels = value.get("panels")
+    if (not isinstance(panels, list) or not panels or
+            any(not isinstance(panel, str) or not panel for panel in panels) or len(set(panels)) != len(panels)):
+        raise SystemExit("confirmation protocol panels must be a nonempty list of unique names")
+    for key in ("deals_per_cell", "candidate_ms", "threads"):
+        if type(value.get(key)) is not int or value[key] < 1:
+            raise SystemExit(f"confirmation protocol {key} must be a positive integer")
+    if not isinstance(value.get("candidate_config"), dict):
+        raise SystemExit("confirmation protocol candidate_config must be an object")
+    required = ("candidate_command", "c0", "c1", "candidate_sources", "cpu_root",
+                "cpu_binary", "cpu_head", "cpu_sources")
+    identities = value.get("identities")
+    if not isinstance(identities, dict) or any(key not in identities for key in required):
+        raise SystemExit("confirmation protocol identities are incomplete")
+    if any(identities[key] is None for key in required):
+        raise SystemExit("confirmation protocol identities contain null values")
+    return path, value
+
+
+def validate_confirmation_protocol(spec: dict[str, Any], args: argparse.Namespace,
+                                   config: dict[str, Any], identities: dict[str, Any]) -> None:
+    if args.panel not in spec["panels"]:
+        raise SystemExit(f"panel {args.panel!r} is not nominated by confirmation protocol")
+    for key, actual in (("deals_per_cell", args.deals_per_cell), ("candidate_ms", args.candidate_ms),
+                        ("threads", args.threads)):
+        if spec[key] != actual:
+            raise SystemExit(f"confirmation protocol {key} drift: expected {spec[key]}, got {actual}")
+    if "cpu_ms" in spec and spec["cpu_ms"] != CPU_MS:
+        raise SystemExit(f"confirmation protocol cpu_ms drift: expected {CPU_MS}, got {spec['cpu_ms']}")
+    if spec["candidate_config"] != config:
+        raise SystemExit("confirmation protocol candidate config drift")
+    if "fixture_hashes" in spec:
+        hashes = spec["fixture_hashes"]
+        if not isinstance(hashes, dict) or args.panel not in hashes:
+            raise SystemExit(f"confirmation protocol fixture hash missing for {args.panel}")
+        actual_hash = hashlib.sha256(canonical(fixture_panel(args.panel, args.deals_per_cell)).encode()).hexdigest()
+        if hashes[args.panel] != actual_hash:
+            raise SystemExit(f"confirmation protocol fixture hash drift for {args.panel}")
+    if "authority_document" in spec:
+        authority = spec["authority_document"]
+        if (not isinstance(authority, dict) or not isinstance(authority.get("path"), str)
+                or not isinstance(authority.get("sha256"), str)):
+            raise SystemExit("confirmation protocol authority_document is malformed")
+        authority_path = Path(authority["path"]).expanduser().resolve()
+        if not authority_path.is_file() or digest(authority_path) != authority["sha256"]:
+            raise SystemExit("confirmation protocol authority document drift")
+    for key in ("candidate_command", "c0", "c1", "candidate_sources", "cpu_root",
+                "cpu_binary", "cpu_head", "cpu_sources"):
+        if identities.get(key) != spec["identities"][key]:
+            raise SystemExit(f"confirmation protocol identity drift for {key}")
+
+
+def verify_frozen(output: Path, protocol: dict[str, Any], args: argparse.Namespace, identities: dict[str, Any],
+                  config_meta: dict[str, Any], confirmation_meta: dict[str, Any] | None = None) -> None:
     expected = protocol["identities"]
     for key in ("candidate_command", "c0", "c1", "candidate_sources", "cpu_root", "cpu_binary", "cpu_head", "cpu_sources", "harness_sha256"):
         if identities.get(key) != expected.get(key):
@@ -459,6 +533,11 @@ def verify_frozen(output: Path, protocol: dict[str, Any], args: argparse.Namespa
             args.deals_per_cell != protocol["deals_per_cell"] or args.candidate_ms != protocol["candidate_ms"] or
             args.threads != protocol["threads"]):
         raise SystemExit("frozen panel/deals/candidate config drift; use a new output")
+    stored_confirmation = protocol.get("confirmation_protocol")
+    if bool(stored_confirmation) != bool(confirmation_meta):
+        raise SystemExit("confirmation mode drift; use the original confirmation protocol option")
+    if stored_confirmation and stored_confirmation != confirmation_meta:
+        raise SystemExit("confirmation protocol document drift; use a new output")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -474,6 +553,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--candidate-ms", type=int, default=5)
     parser.add_argument("--config-json")
     parser.add_argument("--threads", type=int, default=6)
+    parser.add_argument("--confirmation-protocol", help="frozen compiled-confirmation-protocol-v1 document")
     parser.add_argument("--analyze-only", action="store_true")
     args = parser.parse_args(argv)
     if args.deals_per_cell < 1 or args.candidate_ms < 1 or args.threads < 1:
@@ -484,6 +564,11 @@ def main(argv: list[str] | None = None) -> int:
     command, c0, c1 = (extract_actor_paths(shlex.split(args.candidate_command), args.actor_c0, args.actor_c1)
                         if args.candidate_command is not None else ([], None, None))
     config, config_meta = load_config(args.config_json)
+    if args.analyze_only and args.confirmation_protocol:
+        raise SystemExit("--confirmation-protocol cannot be combined with --analyze-only; use the stored protocol")
+    confirmation_path = confirmation_spec = None
+    if args.confirmation_protocol:
+        confirmation_path, confirmation_spec = load_confirmation_protocol(args.confirmation_protocol)
     sys.path.insert(0, str(args.cpu_root / "experiments/partnership"))
     import player as cpu
     import rules
@@ -499,12 +584,17 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     assert c0 is not None and c1 is not None
     identities = source_identities(args.cpu_root, cpu, command, c0, c1)
+    confirmation_meta = None
+    if confirmation_spec is not None:
+        validate_confirmation_protocol(confirmation_spec, args, config, identities)
+        confirmation_meta = {"path": str(confirmation_path), "sha256": digest(confirmation_path),
+                             "schema": confirmation_spec["schema"], "id": confirmation_spec["id"]}
     fixtures = fixture_panel(args.panel, args.deals_per_cell)
     if output.exists() and any(output.iterdir()):
         if not protocol_path.is_file():
             raise SystemExit("refusing to resume an output without protocol.json")
         protocol = json.loads(protocol_path.read_text())
-        verify_frozen(output, protocol, args, identities, config_meta)
+        verify_frozen(output, protocol, args, identities, config_meta, confirmation_meta)
         if protocol["candidate_config"] != config:
             raise SystemExit("candidate config drift; use a new output")
         if protocol["fixtures"] != fixture_panel(args.panel, args.deals_per_cell):
@@ -517,9 +607,15 @@ def main(argv: list[str] | None = None) -> int:
                     "config_source": config_meta, "fixtures": fixtures, "identities": identities,
                     "python": sys.version, "platform": platform.platform(),
                     "build_flags": os.environ.get("RUSTFLAGS", ""),
-                    "data_role": "DEVELOPMENT", "final_holdout": "none", "promotion": "none",
+                    "data_role": "CONFIRMATION" if confirmation_meta else "DEVELOPMENT",
+                    "final_holdout": confirmation_spec["id"] if confirmation_spec else "none",
+                    "promotion": "none",
+                    "development_only": False if confirmation_meta else True,
+                    "confirmation_protocol": confirmation_meta,
                     "cpu_profile": "current deployed L2 Partner 40/8/2 Fixed/Fixed Voidless, review off; actual reserve wrapper",
-                    "analysis": "Balanced DEVELOPMENT paired comparison; no final promotion or holdout claim.",
+                    "analysis": ("Frozen CONFIRMATION comparison; no automatic promotion." if confirmation_meta
+                                 else "Balanced DEVELOPMENT paired comparison; no final promotion or holdout claim."),
+                    "scope": ("frozen confirmation only" if confirmation_meta else "paired calibration comparison"),
                     "order": "declaring-first on even repeats, defending-first on odd repeats"}
         atomic(protocol_path, protocol)
     failed = set()
