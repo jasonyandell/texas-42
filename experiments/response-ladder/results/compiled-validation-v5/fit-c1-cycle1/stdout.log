@@ -1,0 +1,41 @@
+{
+  "actor": {
+    "schema": "scheme-role-actors-v1",
+    "declaring": {
+      "schema": "scheme-relational-lead-follow-v1",
+      "clauses": [
+        5,
+        14
+      ],
+      "lead_clauses": [
+        8
+      ]
+    },
+    "defending": {
+      "schema": "scheme-relational-lead-follow-v1",
+      "clauses": [
+        5,
+        14,
+        2
+      ],
+      "lead_clauses": [
+        8,
+        2,
+        6
+      ]
+    }
+  },
+  "elapsed_seconds": 0.591297917,
+  "role_mean_cost": {
+    "train": {
+      "numerator": 83157973,
+      "denominator": 1915550208,
+      "decimal": 0.043412056051939305
+    },
+    "development": {
+      "numerator": 2284135159,
+      "denominator": 44696171520,
+      "decimal": 0.05110359749666542
+    }
+  }
+}

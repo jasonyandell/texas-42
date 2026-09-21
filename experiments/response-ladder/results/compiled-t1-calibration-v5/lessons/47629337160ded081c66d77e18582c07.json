@@ -1,0 +1,255 @@
+{
+  "attempt": 1,
+  "group": "81d92e17c15f98a3:fixture-53:repeat-1",
+  "id": "47629337160ded081c66d77e18582c07",
+  "recorded_at": 1789972620.503362,
+  "request": {
+    "bid": 30,
+    "bidder": 1,
+    "decl": 4,
+    "hand": [
+      11,
+      12,
+      27
+    ],
+    "history": [
+      [
+        1,
+        20
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        22
+      ],
+      [
+        0,
+        18
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        2,
+        25
+      ],
+      [
+        3,
+        24
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        2,
+        17
+      ]
+    ],
+    "original_hand": [
+      3,
+      5,
+      11,
+      12,
+      22,
+      24,
+      27
+    ],
+    "seat": 3,
+    "seed": 486526189148751068
+  },
+  "response": {
+    "elapsed_ms": 0.002542,
+    "feature_schema": "scheme-relational-actor-v2",
+    "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,7,14],\"lead_clauses\":[8]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,7,14],\"lead_clauses\":[8]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]}]",
+    "mode": "compatible-t1",
+    "normalized_state": {
+      "bid": 30,
+      "decl": 4,
+      "hand": 134223872,
+      "public": {
+        "banked_t0": 16,
+        "banked_t1": 13,
+        "history": [
+          20,
+          16,
+          22,
+          18,
+          9,
+          25,
+          24,
+          8,
+          1,
+          3,
+          0,
+          4,
+          7,
+          2,
+          5,
+          6,
+          10,
+          17
+        ],
+        "leader": 1,
+        "played": 56035327,
+        "plays": [
+          10,
+          17
+        ],
+        "voids": [
+          4259990,
+          0,
+          51150784,
+          89621462
+        ]
+      },
+      "viewer": 3
+    },
+    "prior": "public-void-compatible-shuffle-reject",
+    "reason": "contract already settled",
+    "request": {
+      "bid": 30,
+      "bidder": 1,
+      "budget_ms": 50,
+      "decl": 4,
+      "hand": [
+        11,
+        12,
+        27
+      ],
+      "history": [
+        [
+          1,
+          20
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          3,
+          24
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          17
+        ]
+      ],
+      "n": 8,
+      "original_hand": [
+        3,
+        5,
+        11,
+        12,
+        22,
+        24,
+        27
+      ],
+      "seat": 3,
+      "seed": 486526189148751068
+    },
+    "revision": "t1-br-compiled-c0-v1",
+    "schema": "compiled-teacher-v2",
+    "seed_rule": "request-seed-v1",
+    "status": "settled",
+    "target": "compatible-root-reset-v1"
+  },
+  "split": "development",
+  "status": "settled"
+}

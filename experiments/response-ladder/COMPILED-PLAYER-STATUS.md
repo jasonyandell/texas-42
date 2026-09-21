@@ -356,3 +356,27 @@ and partial tricks, compose role guards, preserve explicit focal overrides,
 reject malformed programs and compare weighted full GPU traces with scalar
 replay. This is conformance/build evidence, not a phone benchmark. Protocol is
 `docs/COMPILED-V5-PROTOCOL.md`; no v5 game outcome is known yet.
+
+
+## V5 development result and nomination
+
+Lead/follow C0-v5 reproduced the frozen role/order diagnostic. T1-v5 completed
+all 2,266 requests (1,829 exact vectors and 437 settled roots), with no pending
+requests or refusals. C1-v5 declares with lead `[8]`, follow `[5,14]`, and
+defends with lead `[8,2,6]`, follow `[5,14,2]`.
+
+The CPU20 candidate completed 72 mirrored pairs / 144 games / 4,032 replayed
+plays: **8 wins, 5 losses, 59 ties**, mean paired difference +0.041667.
+Candidate partnership mean/p95 was 40.1669/70.5466ms, versus current Walt
+86.5495/207.7895ms. There were zero failed arms and zero fallbacks. Of 1,072
+bounded reports, 998 certified the optimal root, 985 the canonical root and
+109 were interrupted; 195 further reports were contract-settled.
+
+This is the first positive result on the repeatedly reused development panel;
+it is candidate nomination, not confirmation of stronger play. Freeze these
+C0/C1 actors, outer40/plans1/horizon7/work2,000,000, compiled focal tail and
+20ms move cap for two independent fresh panels. The unweakened current CPU
+keeps its ordinary 14,000ms per-move allowance and six threads. Compare actual
+complete-partnership latency. No fresh outcome has been observed at nomination.
+The historical-H0 diagnostic and further ladder teaching are deferred while
+this nominated candidate is tested. The user goal remains active.

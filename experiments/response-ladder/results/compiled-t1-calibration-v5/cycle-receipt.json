@@ -1,0 +1,86 @@
+{
+  "config": {
+    "binary": {
+      "argv": [
+        "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target/release/compiled-teacher",
+        "worker",
+        "--grammar",
+        "v2",
+        "--c0",
+        "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c0-v5/actor.json"
+      ],
+      "bytes": 6728224,
+      "inputs": {
+        "--c0": {
+          "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c0-v5/actor.json",
+          "sha256": "b56c6150d42b967a7e9b9655b2b0c703fe2f64cda55fed24821e56d566ae4b9f"
+        }
+      },
+      "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target/release/compiled-teacher",
+      "sha256": "77c6f716b065871bb9e0a1637dfe0e47ffd819ab0594279c110b222444a8263f"
+    },
+    "budget_ms": 50,
+    "handshake_timeout_ms": 5000,
+    "n": 8,
+    "response_timeout_ms": 10000
+  },
+  "counts": {
+    "completed_labels": 2266,
+    "completed_responses": 2266,
+    "pending": 0,
+    "refused": 0,
+    "total": 2266
+  },
+  "cycle_counts": {
+    "already_completed": 0,
+    "completed_labels": 2266,
+    "responses": 2266
+  },
+  "finished_at": 1789972623.0907981,
+  "manifest_sha256": "168c3c1c82b53cef64ab3c09e33b92be655ac7806dfb87b0cb569b039912215a",
+  "ready": {
+    "bundle": "ordered scenarios and Dice tapes retained",
+    "c0": {
+      "declaring": {
+        "clauses": [
+          5,
+          14,
+          2
+        ],
+        "lead_clauses": [
+          8,
+          2
+        ],
+        "schema": "scheme-relational-lead-follow-v1"
+      },
+      "defending": {
+        "clauses": [
+          5,
+          7,
+          14
+        ],
+        "lead_clauses": [
+          8
+        ],
+        "schema": "scheme-relational-lead-follow-v1"
+      },
+      "schema": "scheme-role-actors-v1"
+    },
+    "default_n": 8,
+    "feature_schema": "scheme-relational-actor-v2",
+    "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,7,14],\"lead_clauses\":[8]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,7,14],\"lead_clauses\":[8]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]}]",
+    "fixed_n": null,
+    "mode": "compatible-t1",
+    "prior": "public-void-compatible-shuffle-reject",
+    "ready": true,
+    "revision": "t1-br-compiled-c0-v1",
+    "schema": "compiled-teacher-v2",
+    "seed_rule": "request-seed-v1",
+    "target": "compatible-root-reset-v1"
+  },
+  "requests_sha256": "16bf03367b7b04e73cee2b1a07801d6887879c6f7ed3a88008b5434d88b14d2d",
+  "schema": "compiled-cycle-receipt-v1",
+  "seconds": 55.0,
+  "started_at": 1789972619.3944352,
+  "stop_reason": "exhausted"
+}
