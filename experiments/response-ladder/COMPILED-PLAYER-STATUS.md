@@ -380,3 +380,16 @@ keeps its ordinary 14,000ms per-move allowance and six threads. Compare actual
 complete-partnership latency. No fresh outcome has been observed at nomination.
 The historical-H0 diagnostic and further ladder teaching are deferred while
 this nominated candidate is tested. The user goal remains active.
+
+
+## Paused: fresh v5 confirmation did not transfer
+
+The user paused the goal for usage-budget reasons on 2026-09-21. Both frozen
+replacement panels had completed: C 63/83/430 and D 44/74/458 (wins/losses/ties).
+Combined 107/157/888 across 1,152 pairs, with candidate mean partnership time
+42.61ms versus current Walt 90.60ms. Both panels passed harness replay with
+zero failed arms/fallbacks and clean cycle identities. The candidate is faster
+but weaker; the positive development result did not generalize. No promotion.
+The additional independent final audit is staged, not executed. Complete
+state, retained gains, setup failure and restart boundaries are in
+[PAUSED-HANDOFF.md](PAUSED-HANDOFF.md). No further run is authorized while paused.

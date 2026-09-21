@@ -1,0 +1,352 @@
+{
+  "build_flags": "-C target-cpu=native",
+  "completed_arms": 1152,
+  "end_identities": {
+    "c0": {
+      "bytes": 367,
+      "kind": "file",
+      "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c0-v5/actor.json",
+      "sha256": "b56c6150d42b967a7e9b9655b2b0c703fe2f64cda55fed24821e56d566ae4b9f"
+    },
+    "c1": {
+      "bytes": 367,
+      "kind": "file",
+      "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c1-v5/actor.json",
+      "sha256": "0c5fde0e8862570a0825c6af37a33d6d3e28f8e260cea146e843735efd04ac7e"
+    },
+    "candidate_command": {
+      "argv": [
+        "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target/release/compiled-player",
+        "worker",
+        "--c0",
+        "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c0-v5/actor.json",
+        "--c1",
+        "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c1-v5/actor.json"
+      ],
+      "bytes": 4733760,
+      "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target/release/compiled-player",
+      "sha256": "df8c59280f81a5f1f19d4487395278de9c4c385698bd47d6ac2093c4567339f8"
+    },
+    "candidate_sources": {
+      "Cargo.lock": {
+        "bytes": 24490,
+        "kind": "file",
+        "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/Cargo.lock",
+        "sha256": "248a51a2a58b58dbff2dc4cb7d83259bef837d94c911fd4028d7cb8b982f0ac8"
+      },
+      "Cargo.toml": {
+        "bytes": 1156,
+        "kind": "file",
+        "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/Cargo.toml",
+        "sha256": "4dd8ce63e1b7afbdab967da0121ef17ddca9b85a9474ea2e006ed294e4ddf554"
+      },
+      "src": {
+        "files": [
+          {
+            "bytes": 3782,
+            "path": "bin/compiled-player.rs",
+            "sha256": "e72d70c344d291d03a28584b827267b54c42d29a68afbeaa11475e69f13eb98d"
+          },
+          {
+            "bytes": 52053,
+            "path": "bin/compiled-teacher.rs",
+            "sha256": "f8a8111fb3b3cec423c5709bda799f4384748c63d5d67c17cfa4afe45f244c4f"
+          },
+          {
+            "bytes": 8348,
+            "path": "bin/response-player.rs",
+            "sha256": "1a9f3d651abb131ee488dd82a37f85438529edd2d8fa789df43817e10a181fb3"
+          },
+          {
+            "bytes": 7696,
+            "path": "bin/rollout_bench.rs",
+            "sha256": "5385afd486ffbe667659a7b226c1968a5d28fcb73239242c75030f88c704ccac"
+          },
+          {
+            "bytes": 34090,
+            "path": "bin/trace_union_bench.rs",
+            "sha256": "bb580baceacd715e98c10863566a49bf1f9622d39e585b5f418f48a008bdc78a"
+          },
+          {
+            "bytes": 22658,
+            "path": "compiled.rs",
+            "sha256": "b548a5c191a6995190922ad08ce1733fc4905aed52aac6b773204a0b1ab6ed6b"
+          },
+          {
+            "bytes": 11873,
+            "path": "compiled_family.rs",
+            "sha256": "1f89b3f4bcc300b45ba141551b9c02beca2d041b48515c6e0045b66f39e8e346"
+          },
+          {
+            "bytes": 5414,
+            "path": "compiled_field.rs",
+            "sha256": "8c2fa772c47ad261e3aa1cbc74cab5bdad5692f33c3c5f2c6d0aa2ab521540a0"
+          },
+          {
+            "bytes": 6015,
+            "path": "compiled_player.rs",
+            "sha256": "7ab3cae0d4453bfa27c1c83adc4276d3dcac39ea903ec1c69c4ec48eaa6fbba1"
+          },
+          {
+            "bytes": 20854,
+            "path": "core.rs",
+            "sha256": "b72d0a4d342ffe18dc8a7a0ce6bb4389dadf0b63fbf71106af146d0f26827506"
+          },
+          {
+            "bytes": 7012,
+            "path": "epochs.wgsl",
+            "sha256": "f062c1d6c256916f31e4d2715b047e0714850518f76a821e291859f61130433b"
+          },
+          {
+            "bytes": 11721,
+            "path": "gpu.rs",
+            "sha256": "328e9be807e2d217cf0d4405d2c3dc2e139427248206e438d628fd49b58aa73e"
+          },
+          {
+            "bytes": 17300,
+            "path": "gpu_epochs.rs",
+            "sha256": "58f22d53195ecde5187179e2f1f224242d138e8b76146c88fd8c9705c9111d5f"
+          },
+          {
+            "bytes": 374,
+            "path": "lib.rs",
+            "sha256": "7b618d0debb0680c63eb7915887fc06f5eff2136294a7bf847b2130be162b02c"
+          },
+          {
+            "bytes": 7619,
+            "path": "mechanics.rs",
+            "sha256": "2baf1419970350e8ba6235839d423128d5bf49d88567db4b81dc7ca2a2e226a8"
+          },
+          {
+            "bytes": 7781,
+            "path": "model.rs",
+            "sha256": "f134bd50836edfa5fba0d928a87d34b576e3d34ce3bf1bad7a798bd190311cfa"
+          },
+          {
+            "bytes": 7322,
+            "path": "player.rs",
+            "sha256": "937449481f4455a5409decd56a1971c1594c595b9bd9942ec564c15ba0a674b1"
+          },
+          {
+            "bytes": 9655,
+            "path": "policy.rs",
+            "sha256": "c15c8aaae7e0dc900752bfe90e0d6f0371eca719ca572aa5735278966a9790cd"
+          },
+          {
+            "bytes": 10274,
+            "path": "rollout.rs",
+            "sha256": "5108f754bcd7446fa186aabf519f4fc414fbfd003906b694647588e24cd53412"
+          },
+          {
+            "bytes": 5351,
+            "path": "rollout.wgsl",
+            "sha256": "473d8060d2302f2bfda2c7714c9b36d82c74bfe232f15d9f573994e591daa3a0"
+          },
+          {
+            "bytes": 13683,
+            "path": "trace_union.rs",
+            "sha256": "cba9e43e7d3e0ea1e2b21b5727abeaea3bec2e2d642f0b7690ad184170e50221"
+          }
+        ],
+        "kind": "directory",
+        "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/src",
+        "sha256": "d0daf112531682a35da3710a7c373a1b166b9173a1ff2c4e0de9338643edaa3c"
+      }
+    },
+    "cpu_binary": {
+      "bytes": 6496352,
+      "kind": "file",
+      "path": "/Users/jason/code/texas-42-partnership-launch/walt/target/release/partnership",
+      "sha256": "e479c0215fc43e9ca187e23df2442907593c1966970b1158f28732dd484020a1"
+    },
+    "cpu_head": "d24eaefe41a53dd625453253e021251281939d19",
+    "cpu_root": "/Users/jason/code/texas-42-partnership-launch",
+    "cpu_sources": {
+      "experiments/partnership/player.py": "fe2c304c03807fcfac31c6d0d045a58535d4440e81de3d23c2297caf4a072cab",
+      "experiments/partnership/players.json": "45bcc4787adc224c40666dd6bffc6c8f1b95122012410bd9cc9dbcf62c09c9ca",
+      "experiments/partnership/rules.py": "eed6291d5d8244fd7667cc7c1de4fbb1c2a86858ec1abb98d3257286e0307541",
+      "experiments/partnership/runtime.py": "213b5760ab924949775cb0c7d40c1ed6ed2219625e8122408b96aa1591159b4f"
+    },
+    "harness_sha256": "6f8f8165be28270ae787b4a3d4cd6ccec1f5e5499492edf4c7493c48f238d244"
+  },
+  "failed_arms": 0,
+  "finished_at": 1789974480.0738912,
+  "identity_drift": false,
+  "planned_arms": 1152,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "schema": "compiled-h2h-cycle-v1",
+  "seconds": 55.0,
+  "start_identities": {
+    "c0": {
+      "bytes": 367,
+      "kind": "file",
+      "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c0-v5/actor.json",
+      "sha256": "b56c6150d42b967a7e9b9655b2b0c703fe2f64cda55fed24821e56d566ae4b9f"
+    },
+    "c1": {
+      "bytes": 367,
+      "kind": "file",
+      "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c1-v5/actor.json",
+      "sha256": "0c5fde0e8862570a0825c6af37a33d6d3e28f8e260cea146e843735efd04ac7e"
+    },
+    "candidate_command": {
+      "argv": [
+        "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target/release/compiled-player",
+        "worker",
+        "--c0",
+        "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c0-v5/actor.json",
+        "--c1",
+        "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c1-v5/actor.json"
+      ],
+      "bytes": 4733760,
+      "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target/release/compiled-player",
+      "sha256": "df8c59280f81a5f1f19d4487395278de9c4c385698bd47d6ac2093c4567339f8"
+    },
+    "candidate_sources": {
+      "Cargo.lock": {
+        "bytes": 24490,
+        "kind": "file",
+        "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/Cargo.lock",
+        "sha256": "248a51a2a58b58dbff2dc4cb7d83259bef837d94c911fd4028d7cb8b982f0ac8"
+      },
+      "Cargo.toml": {
+        "bytes": 1156,
+        "kind": "file",
+        "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/Cargo.toml",
+        "sha256": "4dd8ce63e1b7afbdab967da0121ef17ddca9b85a9474ea2e006ed294e4ddf554"
+      },
+      "src": {
+        "files": [
+          {
+            "bytes": 3782,
+            "path": "bin/compiled-player.rs",
+            "sha256": "e72d70c344d291d03a28584b827267b54c42d29a68afbeaa11475e69f13eb98d"
+          },
+          {
+            "bytes": 52053,
+            "path": "bin/compiled-teacher.rs",
+            "sha256": "f8a8111fb3b3cec423c5709bda799f4384748c63d5d67c17cfa4afe45f244c4f"
+          },
+          {
+            "bytes": 8348,
+            "path": "bin/response-player.rs",
+            "sha256": "1a9f3d651abb131ee488dd82a37f85438529edd2d8fa789df43817e10a181fb3"
+          },
+          {
+            "bytes": 7696,
+            "path": "bin/rollout_bench.rs",
+            "sha256": "5385afd486ffbe667659a7b226c1968a5d28fcb73239242c75030f88c704ccac"
+          },
+          {
+            "bytes": 34090,
+            "path": "bin/trace_union_bench.rs",
+            "sha256": "bb580baceacd715e98c10863566a49bf1f9622d39e585b5f418f48a008bdc78a"
+          },
+          {
+            "bytes": 22658,
+            "path": "compiled.rs",
+            "sha256": "b548a5c191a6995190922ad08ce1733fc4905aed52aac6b773204a0b1ab6ed6b"
+          },
+          {
+            "bytes": 11873,
+            "path": "compiled_family.rs",
+            "sha256": "1f89b3f4bcc300b45ba141551b9c02beca2d041b48515c6e0045b66f39e8e346"
+          },
+          {
+            "bytes": 5414,
+            "path": "compiled_field.rs",
+            "sha256": "8c2fa772c47ad261e3aa1cbc74cab5bdad5692f33c3c5f2c6d0aa2ab521540a0"
+          },
+          {
+            "bytes": 6015,
+            "path": "compiled_player.rs",
+            "sha256": "7ab3cae0d4453bfa27c1c83adc4276d3dcac39ea903ec1c69c4ec48eaa6fbba1"
+          },
+          {
+            "bytes": 20854,
+            "path": "core.rs",
+            "sha256": "b72d0a4d342ffe18dc8a7a0ce6bb4389dadf0b63fbf71106af146d0f26827506"
+          },
+          {
+            "bytes": 7012,
+            "path": "epochs.wgsl",
+            "sha256": "f062c1d6c256916f31e4d2715b047e0714850518f76a821e291859f61130433b"
+          },
+          {
+            "bytes": 11721,
+            "path": "gpu.rs",
+            "sha256": "328e9be807e2d217cf0d4405d2c3dc2e139427248206e438d628fd49b58aa73e"
+          },
+          {
+            "bytes": 17300,
+            "path": "gpu_epochs.rs",
+            "sha256": "58f22d53195ecde5187179e2f1f224242d138e8b76146c88fd8c9705c9111d5f"
+          },
+          {
+            "bytes": 374,
+            "path": "lib.rs",
+            "sha256": "7b618d0debb0680c63eb7915887fc06f5eff2136294a7bf847b2130be162b02c"
+          },
+          {
+            "bytes": 7619,
+            "path": "mechanics.rs",
+            "sha256": "2baf1419970350e8ba6235839d423128d5bf49d88567db4b81dc7ca2a2e226a8"
+          },
+          {
+            "bytes": 7781,
+            "path": "model.rs",
+            "sha256": "f134bd50836edfa5fba0d928a87d34b576e3d34ce3bf1bad7a798bd190311cfa"
+          },
+          {
+            "bytes": 7322,
+            "path": "player.rs",
+            "sha256": "937449481f4455a5409decd56a1971c1594c595b9bd9942ec564c15ba0a674b1"
+          },
+          {
+            "bytes": 9655,
+            "path": "policy.rs",
+            "sha256": "c15c8aaae7e0dc900752bfe90e0d6f0371eca719ca572aa5735278966a9790cd"
+          },
+          {
+            "bytes": 10274,
+            "path": "rollout.rs",
+            "sha256": "5108f754bcd7446fa186aabf519f4fc414fbfd003906b694647588e24cd53412"
+          },
+          {
+            "bytes": 5351,
+            "path": "rollout.wgsl",
+            "sha256": "473d8060d2302f2bfda2c7714c9b36d82c74bfe232f15d9f573994e591daa3a0"
+          },
+          {
+            "bytes": 13683,
+            "path": "trace_union.rs",
+            "sha256": "cba9e43e7d3e0ea1e2b21b5727abeaea3bec2e2d642f0b7690ad184170e50221"
+          }
+        ],
+        "kind": "directory",
+        "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/src",
+        "sha256": "d0daf112531682a35da3710a7c373a1b166b9173a1ff2c4e0de9338643edaa3c"
+      }
+    },
+    "cpu_binary": {
+      "bytes": 6496352,
+      "kind": "file",
+      "path": "/Users/jason/code/texas-42-partnership-launch/walt/target/release/partnership",
+      "sha256": "e479c0215fc43e9ca187e23df2442907593c1966970b1158f28732dd484020a1"
+    },
+    "cpu_head": "d24eaefe41a53dd625453253e021251281939d19",
+    "cpu_root": "/Users/jason/code/texas-42-partnership-launch",
+    "cpu_sources": {
+      "experiments/partnership/player.py": "fe2c304c03807fcfac31c6d0d045a58535d4440e81de3d23c2297caf4a072cab",
+      "experiments/partnership/players.json": "45bcc4787adc224c40666dd6bffc6c8f1b95122012410bd9cc9dbcf62c09c9ca",
+      "experiments/partnership/rules.py": "eed6291d5d8244fd7667cc7c1de4fbb1c2a86858ec1abb98d3257286e0307541",
+      "experiments/partnership/runtime.py": "213b5760ab924949775cb0c7d40c1ed6ed2219625e8122408b96aa1591159b4f"
+    },
+    "harness_sha256": "6f8f8165be28270ae787b4a3d4cd6ccec1f5e5499492edf4c7493c48f238d244"
+  },
+  "started_at": 1789974457.090772,
+  "stop_reason": "exhausted",
+  "summary_complete": true,
+  "threads": 6
+}

@@ -1,0 +1,5371 @@
+{
+  "arm": "defending",
+  "balanced_order": [
+    "declaring",
+    "defending"
+  ],
+  "balancedorder": [
+    "declaring",
+    "defending"
+  ],
+  "declaring_made": false,
+  "elapsed_ms": 192.85637499999808,
+  "fixture": {
+    "balanced_order": [
+      "declaring",
+      "defending"
+    ],
+    "bidder": 2,
+    "decl": 6,
+    "hands": [
+      [
+        2,
+        3,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      [
+        9,
+        11,
+        13,
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        1,
+        4,
+        5,
+        15,
+        17,
+        19,
+        21
+      ],
+      [
+        0,
+        6,
+        7,
+        8,
+        10,
+        12,
+        23
+      ]
+    ],
+    "index": 424,
+    "pairgroup": "compiled-v5-confirm-c-20260921:decl-6:bidder-2",
+    "policy_seed": 16575801865781464050,
+    "repeat": 8
+  },
+  "independent_replay_passed": true,
+  "moves": [
+    {
+      "actor": 2,
+      "elapsed_ms": 118.02616700000002,
+      "legal": [
+        1,
+        4,
+        5,
+        15,
+        17,
+        19,
+        21
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          1,
+          4,
+          5,
+          15,
+          17,
+          19,
+          21
+        ],
+        "plays": [],
+        "seat": 2,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 5,
+        "elapsed_us": 118023,
+        "evaluation": {
+          "choice": 5,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            3181952,
+            20404
+          ],
+          "leader": 2,
+          "legal": [
+            1,
+            4,
+            5,
+            15,
+            17,
+            19,
+            21
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 27126044,
+          "options": [
+            [
+              1,
+              "3",
+              "8"
+            ],
+            [
+              4,
+              "13",
+              "40"
+            ],
+            [
+              5,
+              "23",
+              "40"
+            ],
+            [
+              15,
+              "9",
+              "40"
+            ],
+            [
+              17,
+              "17",
+              "40"
+            ],
+            [
+              19,
+              "21",
+              "40"
+            ],
+            [
+              21,
+              "2",
+              "5"
+            ]
+          ],
+          "outer_draw_attempts": 40,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            397744,
+            10202
+          ],
+          "points": [
+            0,
+            0
+          ],
+          "selection": "fixed",
+          "solver_us": 113180,
+          "trick": 1
+        },
+        "fallback_evaluation": {
+          "choice": 4,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            11436,
+            0
+          ],
+          "leader": 2,
+          "legal": [
+            1,
+            4,
+            5,
+            15,
+            17,
+            19,
+            21
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 174104,
+          "options": [
+            [
+              1,
+              "3",
+              "8"
+            ],
+            [
+              4,
+              "1",
+              "2"
+            ],
+            [
+              5,
+              "1",
+              "2"
+            ],
+            [
+              15,
+              "1",
+              "8"
+            ],
+            [
+              17,
+              "1",
+              "8"
+            ],
+            [
+              19,
+              "3",
+              "8"
+            ],
+            [
+              21,
+              "1",
+              "2"
+            ]
+          ],
+          "outer_draw_attempts": 8,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            5718,
+            0
+          ],
+          "points": [
+            0,
+            0
+          ],
+          "selection": "fixed",
+          "solver_us": 4449,
+          "trick": 1
+        },
+        "inner_belief": "voidless",
+        "leader": 2,
+        "legal": [
+          1,
+          4,
+          5,
+          15,
+          17,
+          19,
+          21
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 38,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 4487,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 113237,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          0,
+          0
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 1
+      },
+      "tile": 5,
+      "trick": 1
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 1.7713750000005746,
+      "legal": [
+        8,
+        12
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          0,
+          6,
+          7,
+          8,
+          10,
+          12,
+          23
+        ],
+        "history": [
+          [
+            2,
+            5
+          ]
+        ],
+        "original_hand": [
+          0,
+          6,
+          7,
+          8,
+          10,
+          12,
+          23
+        ],
+        "seat": 3,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 1.702334,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 8,
+              "lower": 18,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 8,
+                    "history": [
+                      5
+                    ]
+                  }
+                ],
+                "priority": [
+                  0,
+                  6,
+                  7,
+                  10,
+                  12,
+                  23
+                ],
+                "viewer": 0
+              },
+              "priced": true,
+              "upper": 18
+            },
+            {
+              "action": 12,
+              "lower": 22,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 12,
+                    "history": [
+                      5
+                    ]
+                  }
+                ],
+                "priority": [
+                  0,
+                  6,
+                  7,
+                  8,
+                  10,
+                  23
+                ],
+                "viewer": 0
+              },
+              "priced": true,
+              "upper": 22
+            }
+          ],
+          "canonical_certified": true,
+          "chosen": 12,
+          "completed_horizon": 0,
+          "completed_rounds": 1,
+          "exact_vector": true,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,7,14],\"lead_clauses\":[8]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2,6]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]}]",
+          "incumbent": {
+            "compiled_tail": {
+              "clauses": [
+                5,
+                14,
+                2
+              ],
+              "lead_clauses": [
+                8,
+                2,
+                6
+              ],
+              "schema": "scheme-relational-lead-follow-v1"
+            },
+            "decisions": [
+              {
+                "action": 12,
+                "history": [
+                  5
+                ]
+              }
+            ],
+            "priority": [
+              0,
+              6,
+              7,
+              8,
+              10,
+              23
+            ],
+            "viewer": 0
+          },
+          "incumbent_value": 22,
+          "interrupted": false,
+          "mass": 40,
+          "optimal_certified": true,
+          "regret_bound": 0,
+          "work_used": 16713
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 12
+      },
+      "tile": 12,
+      "trick": 1
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 0.2763750000021048,
+      "legal": [
+        3
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          2,
+          3,
+          14,
+          16,
+          18,
+          20,
+          22
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12
+        ],
+        "seat": 0,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 3,
+        "elapsed_us": 274,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 2,
+        "legal": [
+          3
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 38,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          0,
+          0
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 1
+      },
+      "tile": 3,
+      "trick": 1
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.7778750000007051,
+      "legal": [
+        9,
+        11,
+        13,
+        24,
+        25,
+        26,
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          9,
+          11,
+          13,
+          24,
+          25,
+          26,
+          27
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "original_hand": [
+          9,
+          11,
+          13,
+          24,
+          25,
+          26,
+          27
+        ],
+        "seat": 1,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.714666,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 9,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 9,
+                    "history": [
+                      5,
+                      12,
+                      3
+                    ]
+                  }
+                ],
+                "priority": [
+                  11,
+                  13,
+                  24,
+                  25,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 11,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 11,
+                    "history": [
+                      5,
+                      12,
+                      3
+                    ]
+                  }
+                ],
+                "priority": [
+                  9,
+                  13,
+                  24,
+                  25,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 13,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 13,
+                    "history": [
+                      5,
+                      12,
+                      3
+                    ]
+                  }
+                ],
+                "priority": [
+                  9,
+                  11,
+                  24,
+                  25,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 24,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 24,
+                    "history": [
+                      5,
+                      12,
+                      3
+                    ]
+                  }
+                ],
+                "priority": [
+                  9,
+                  11,
+                  13,
+                  25,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 25,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 25,
+                    "history": [
+                      5,
+                      12,
+                      3
+                    ]
+                  }
+                ],
+                "priority": [
+                  9,
+                  11,
+                  13,
+                  24,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 26,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 26,
+                    "history": [
+                      5,
+                      12,
+                      3
+                    ]
+                  }
+                ],
+                "priority": [
+                  9,
+                  11,
+                  13,
+                  24,
+                  25,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 27,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 27,
+                    "history": [
+                      5,
+                      12,
+                      3
+                    ]
+                  }
+                ],
+                "priority": [
+                  9,
+                  11,
+                  13,
+                  24,
+                  25,
+                  26
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            }
+          ],
+          "canonical_certified": true,
+          "chosen": 9,
+          "completed_horizon": 0,
+          "completed_rounds": 0,
+          "exact_vector": true,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2,6]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,7,14],\"lead_clauses\":[8]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]}]",
+          "incumbent": {
+            "compiled_tail": {
+              "clauses": [
+                5,
+                14,
+                2
+              ],
+              "lead_clauses": [
+                8,
+                2,
+                6
+              ],
+              "schema": "scheme-relational-lead-follow-v1"
+            },
+            "decisions": [
+              {
+                "action": 9,
+                "history": [
+                  5,
+                  12,
+                  3
+                ]
+              }
+            ],
+            "priority": [
+              11,
+              13,
+              24,
+              25,
+              26,
+              27
+            ],
+            "viewer": 2
+          },
+          "incumbent_value": 40,
+          "interrupted": false,
+          "mass": 40,
+          "optimal_certified": true,
+          "regret_bound": 0,
+          "work_used": 6524
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 9
+      },
+      "tile": 9,
+      "trick": 1
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 28.802332999998015,
+      "legal": [
+        1,
+        4,
+        15,
+        17,
+        19,
+        21
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          1,
+          4,
+          5,
+          15,
+          17,
+          19,
+          21
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9
+        ],
+        "seat": 2,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 21,
+        "elapsed_us": 28800,
+        "evaluation": {
+          "choice": 21,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            664240,
+            4714
+          ],
+          "leader": 2,
+          "legal": [
+            1,
+            4,
+            15,
+            17,
+            19,
+            21
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 5581430,
+          "options": [
+            [
+              1,
+              "13",
+              "40"
+            ],
+            [
+              4,
+              "11",
+              "40"
+            ],
+            [
+              15,
+              "11",
+              "40"
+            ],
+            [
+              17,
+              "11",
+              "40"
+            ],
+            [
+              19,
+              "13",
+              "40"
+            ],
+            [
+              21,
+              "3",
+              "8"
+            ]
+          ],
+          "outer_draw_attempts": 60,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            83030,
+            2357
+          ],
+          "points": [
+            1,
+            0
+          ],
+          "selection": "fixed",
+          "solver_us": 26467,
+          "trick": 2
+        },
+        "fallback_evaluation": {
+          "choice": 4,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            4650,
+            0
+          ],
+          "leader": 2,
+          "legal": [
+            1,
+            4,
+            15,
+            17,
+            19,
+            21
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 53866,
+          "options": [
+            [
+              1,
+              "1",
+              "8"
+            ],
+            [
+              4,
+              "1",
+              "4"
+            ],
+            [
+              15,
+              "0",
+              "1"
+            ],
+            [
+              17,
+              "1",
+              "4"
+            ],
+            [
+              19,
+              "1",
+              "4"
+            ],
+            [
+              21,
+              "1",
+              "4"
+            ]
+          ],
+          "outer_draw_attempts": 13,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            2325,
+            0
+          ],
+          "points": [
+            1,
+            0
+          ],
+          "selection": "fixed",
+          "solver_us": 2013,
+          "trick": 2
+        },
+        "inner_belief": "voidless",
+        "leader": 2,
+        "legal": [
+          1,
+          4,
+          15,
+          17,
+          19,
+          21
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 31,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 2049,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 26516,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          1,
+          0
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 2
+      },
+      "tile": 21,
+      "trick": 2
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 0.040417000001014,
+      "legal": [
+        23
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          0,
+          6,
+          7,
+          8,
+          10,
+          23
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ]
+        ],
+        "original_hand": [
+          0,
+          6,
+          7,
+          8,
+          10,
+          12,
+          23
+        ],
+        "seat": 3,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.002291,
+        "fallback": false,
+        "reason": "forced",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 23
+      },
+      "tile": 23,
+      "trick": 2
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 0.1973339999992163,
+      "legal": [
+        22
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          2,
+          3,
+          14,
+          16,
+          18,
+          20,
+          22
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9,
+          2,
+          21,
+          3,
+          23
+        ],
+        "seat": 0,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 22,
+        "elapsed_us": 195,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 2,
+        "legal": [
+          22
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 39,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          1,
+          0
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 2
+      },
+      "tile": 22,
+      "trick": 2
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.35079199999898947,
+      "legal": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          11,
+          13,
+          24,
+          25,
+          26,
+          27
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            0,
+            22
+          ]
+        ],
+        "original_hand": [
+          9,
+          11,
+          13,
+          24,
+          25,
+          26,
+          27
+        ],
+        "seat": 1,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.290334,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 24,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 24,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22
+                    ]
+                  }
+                ],
+                "priority": [
+                  11,
+                  13,
+                  25,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 25,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 25,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22
+                    ]
+                  }
+                ],
+                "priority": [
+                  11,
+                  13,
+                  24,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 26,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 26,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22
+                    ]
+                  }
+                ],
+                "priority": [
+                  11,
+                  13,
+                  24,
+                  25,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 27,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 27,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22
+                    ]
+                  }
+                ],
+                "priority": [
+                  11,
+                  13,
+                  24,
+                  25,
+                  26
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            }
+          ],
+          "canonical_certified": true,
+          "chosen": 24,
+          "completed_horizon": 0,
+          "completed_rounds": 0,
+          "exact_vector": true,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2,6]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,7,14],\"lead_clauses\":[8]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]}]",
+          "incumbent": {
+            "compiled_tail": {
+              "clauses": [
+                5,
+                14,
+                2
+              ],
+              "lead_clauses": [
+                8,
+                2,
+                6
+              ],
+              "schema": "scheme-relational-lead-follow-v1"
+            },
+            "decisions": [
+              {
+                "action": 24,
+                "history": [
+                  5,
+                  12,
+                  3,
+                  9,
+                  21,
+                  23,
+                  22
+                ]
+              }
+            ],
+            "priority": [
+              11,
+              13,
+              25,
+              26,
+              27
+            ],
+            "viewer": 2
+          },
+          "incumbent_value": 40,
+          "interrupted": false,
+          "mass": 40,
+          "optimal_certified": true,
+          "regret_bound": 0,
+          "work_used": 2623
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 24
+      },
+      "tile": 24,
+      "trick": 2
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.45566600000057633,
+      "legal": [
+        11,
+        13,
+        25,
+        26,
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          11,
+          13,
+          25,
+          26,
+          27
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            1,
+            24
+          ]
+        ],
+        "original_hand": [
+          9,
+          11,
+          13,
+          24,
+          25,
+          26,
+          27
+        ],
+        "seat": 1,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.39575,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 11,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 11,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24
+                    ]
+                  }
+                ],
+                "priority": [
+                  13,
+                  25,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 13,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 13,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24
+                    ]
+                  }
+                ],
+                "priority": [
+                  11,
+                  25,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 25,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 25,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24
+                    ]
+                  }
+                ],
+                "priority": [
+                  11,
+                  13,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 26,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 26,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24
+                    ]
+                  }
+                ],
+                "priority": [
+                  11,
+                  13,
+                  25,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 27,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 27,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24
+                    ]
+                  }
+                ],
+                "priority": [
+                  11,
+                  13,
+                  25,
+                  26
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            }
+          ],
+          "canonical_certified": true,
+          "chosen": 11,
+          "completed_horizon": 0,
+          "completed_rounds": 0,
+          "exact_vector": true,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2,6]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,7,14],\"lead_clauses\":[8]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]}]",
+          "incumbent": {
+            "compiled_tail": {
+              "clauses": [
+                5,
+                14,
+                2
+              ],
+              "lead_clauses": [
+                8,
+                2,
+                6
+              ],
+              "schema": "scheme-relational-lead-follow-v1"
+            },
+            "decisions": [
+              {
+                "action": 11,
+                "history": [
+                  5,
+                  12,
+                  3,
+                  9,
+                  21,
+                  23,
+                  22,
+                  24
+                ]
+              }
+            ],
+            "priority": [
+              13,
+              25,
+              26,
+              27
+            ],
+            "viewer": 2
+          },
+          "incumbent_value": 40,
+          "interrupted": false,
+          "mass": 40,
+          "optimal_certified": true,
+          "regret_bound": 0,
+          "work_used": 3770
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 11
+      },
+      "tile": 11,
+      "trick": 3
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.1660000000001105,
+      "legal": [
+        19
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          1,
+          4,
+          5,
+          15,
+          17,
+          19,
+          21
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9,
+          2,
+          21,
+          3,
+          23,
+          0,
+          22,
+          1,
+          24,
+          1,
+          11
+        ],
+        "seat": 2,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 19,
+        "elapsed_us": 164,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          19
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 38,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          1,
+          1
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 3
+      },
+      "tile": 19,
+      "trick": 3
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 0.02958299999988867,
+      "legal": [
+        10
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          0,
+          6,
+          7,
+          8,
+          10
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            19
+          ]
+        ],
+        "original_hand": [
+          0,
+          6,
+          7,
+          8,
+          10,
+          12,
+          23
+        ],
+        "seat": 3,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.002833,
+        "fallback": false,
+        "reason": "forced",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 10
+      },
+      "tile": 10,
+      "trick": 3
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 0.14437500000141767,
+      "legal": [
+        14
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          2,
+          3,
+          14,
+          16,
+          18,
+          20,
+          22
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9,
+          2,
+          21,
+          3,
+          23,
+          0,
+          22,
+          1,
+          24,
+          1,
+          11,
+          2,
+          19,
+          3,
+          10
+        ],
+        "seat": 0,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 14,
+        "elapsed_us": 142,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          14
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 41,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          1,
+          1
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 3
+      },
+      "tile": 14,
+      "trick": 3
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 2.2871670000021993,
+      "legal": [
+        2,
+        16,
+        18,
+        20
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          2,
+          3,
+          14,
+          16,
+          18,
+          20,
+          22
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9,
+          2,
+          21,
+          3,
+          23,
+          0,
+          22,
+          1,
+          24,
+          1,
+          11,
+          2,
+          19,
+          3,
+          10,
+          0,
+          14
+        ],
+        "seat": 0,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 2,
+        "elapsed_us": 2285,
+        "evaluation": {
+          "choice": 2,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            62112,
+            1192
+          ],
+          "leader": 0,
+          "legal": [
+            2,
+            16,
+            18,
+            20
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 299388,
+          "options": [
+            [
+              2,
+              "9",
+              "20"
+            ],
+            [
+              16,
+              "1",
+              "4"
+            ],
+            [
+              18,
+              "7",
+              "20"
+            ],
+            [
+              20,
+              "9",
+              "20"
+            ]
+          ],
+          "outer_draw_attempts": 145,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            7764,
+            596
+          ],
+          "points": [
+            7,
+            1
+          ],
+          "selection": "fixed",
+          "solver_us": 1728,
+          "trick": 4
+        },
+        "fallback_evaluation": {
+          "choice": 2,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            744,
+            0
+          ],
+          "leader": 0,
+          "legal": [
+            2,
+            16,
+            18,
+            20
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 5654,
+          "options": [
+            [
+              2,
+              "3",
+              "8"
+            ],
+            [
+              16,
+              "3",
+              "8"
+            ],
+            [
+              18,
+              "3",
+              "8"
+            ],
+            [
+              20,
+              "3",
+              "8"
+            ]
+          ],
+          "outer_draw_attempts": 23,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            372,
+            0
+          ],
+          "points": [
+            7,
+            1
+          ],
+          "selection": "fixed",
+          "solver_us": 331,
+          "trick": 4
+        },
+        "inner_belief": "voidless",
+        "leader": 0,
+        "legal": [
+          2,
+          16,
+          18,
+          20
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 37,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 374,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 1770,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          7,
+          1
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 4
+      },
+      "tile": 2,
+      "trick": 4
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.32870799999784595,
+      "legal": [
+        13,
+        25,
+        26,
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          13,
+          25,
+          26,
+          27
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            19
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "original_hand": [
+          9,
+          11,
+          13,
+          24,
+          25,
+          26,
+          27
+        ],
+        "seat": 1,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.265875,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 13,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 13,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24,
+                      11,
+                      19,
+                      10,
+                      14,
+                      2
+                    ]
+                  }
+                ],
+                "priority": [
+                  25,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 25,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 25,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24,
+                      11,
+                      19,
+                      10,
+                      14,
+                      2
+                    ]
+                  }
+                ],
+                "priority": [
+                  13,
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 26,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 26,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24,
+                      11,
+                      19,
+                      10,
+                      14,
+                      2
+                    ]
+                  }
+                ],
+                "priority": [
+                  13,
+                  25,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 27,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 27,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24,
+                      11,
+                      19,
+                      10,
+                      14,
+                      2
+                    ]
+                  }
+                ],
+                "priority": [
+                  13,
+                  25,
+                  26
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            }
+          ],
+          "canonical_certified": true,
+          "chosen": 13,
+          "completed_horizon": 0,
+          "completed_rounds": 0,
+          "exact_vector": true,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2,6]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,7,14],\"lead_clauses\":[8]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]}]",
+          "incumbent": {
+            "compiled_tail": {
+              "clauses": [
+                5,
+                14,
+                2
+              ],
+              "lead_clauses": [
+                8,
+                2,
+                6
+              ],
+              "schema": "scheme-relational-lead-follow-v1"
+            },
+            "decisions": [
+              {
+                "action": 13,
+                "history": [
+                  5,
+                  12,
+                  3,
+                  9,
+                  21,
+                  23,
+                  22,
+                  24,
+                  11,
+                  19,
+                  10,
+                  14,
+                  2
+                ]
+              }
+            ],
+            "priority": [
+              25,
+              26,
+              27
+            ],
+            "viewer": 2
+          },
+          "incumbent_value": 40,
+          "interrupted": false,
+          "mass": 40,
+          "optimal_certified": true,
+          "regret_bound": 0,
+          "work_used": 2689
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 13
+      },
+      "tile": 13,
+      "trick": 4
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.9727089999991279,
+      "legal": [
+        1,
+        4
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          1,
+          4,
+          5,
+          15,
+          17,
+          19,
+          21
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9,
+          2,
+          21,
+          3,
+          23,
+          0,
+          22,
+          1,
+          24,
+          1,
+          11,
+          2,
+          19,
+          3,
+          10,
+          0,
+          14,
+          0,
+          2,
+          1,
+          13
+        ],
+        "seat": 2,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 4,
+        "elapsed_us": 971,
+        "evaluation": {
+          "choice": 4,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            13992,
+            370
+          ],
+          "leader": 0,
+          "legal": [
+            1,
+            4
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 62023,
+          "options": [
+            [
+              1,
+              "7",
+              "40"
+            ],
+            [
+              4,
+              "9",
+              "40"
+            ]
+          ],
+          "outer_draw_attempts": 135,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            1749,
+            185
+          ],
+          "points": [
+            7,
+            1
+          ],
+          "selection": "fixed",
+          "solver_us": 598,
+          "trick": 4
+        },
+        "fallback_evaluation": {
+          "choice": 1,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            230,
+            0
+          ],
+          "leader": 0,
+          "legal": [
+            1,
+            4
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 1650,
+          "options": [
+            [
+              1,
+              "0",
+              "1"
+            ],
+            [
+              4,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 18,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            115,
+            0
+          ],
+          "points": [
+            7,
+            1
+          ],
+          "selection": "fixed",
+          "solver_us": 152,
+          "trick": 4
+        },
+        "inner_belief": "voidless",
+        "leader": 0,
+        "legal": [
+          1,
+          4
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 43,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 197,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 645,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          7,
+          1
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 4
+      },
+      "tile": 4,
+      "trick": 4
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 0.04183300000093482,
+      "legal": [
+        7
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            19
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "original_hand": [
+          0,
+          6,
+          7,
+          8,
+          10,
+          12,
+          23
+        ],
+        "seat": 3,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.003542,
+        "fallback": false,
+        "reason": "forced",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 7
+      },
+      "tile": 7,
+      "trick": 4
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 0.7233339999999089,
+      "legal": [
+        16,
+        18,
+        20
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          2,
+          3,
+          14,
+          16,
+          18,
+          20,
+          22
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9,
+          2,
+          21,
+          3,
+          23,
+          0,
+          22,
+          1,
+          24,
+          1,
+          11,
+          2,
+          19,
+          3,
+          10,
+          0,
+          14,
+          0,
+          2,
+          1,
+          13,
+          2,
+          4,
+          3,
+          7
+        ],
+        "seat": 0,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 20,
+        "elapsed_us": 721,
+        "evaluation": {
+          "choice": 20,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            7872,
+            282
+          ],
+          "leader": 0,
+          "legal": [
+            16,
+            18,
+            20
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 19079,
+          "options": [
+            [
+              16,
+              "1",
+              "20"
+            ],
+            [
+              18,
+              "3",
+              "20"
+            ],
+            [
+              20,
+              "1",
+              "5"
+            ]
+          ],
+          "outer_draw_attempts": 164,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            984,
+            141
+          ],
+          "points": [
+            8,
+            1
+          ],
+          "selection": "fixed",
+          "solver_us": 385,
+          "trick": 5
+        },
+        "fallback_evaluation": {
+          "choice": 16,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            216,
+            0
+          ],
+          "leader": 0,
+          "legal": [
+            16,
+            18,
+            20
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 1028,
+          "options": [
+            [
+              16,
+              "1",
+              "8"
+            ],
+            [
+              18,
+              "1",
+              "8"
+            ],
+            [
+              20,
+              "1",
+              "8"
+            ]
+          ],
+          "outer_draw_attempts": 40,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            108,
+            0
+          ],
+          "points": [
+            8,
+            1
+          ],
+          "selection": "fixed",
+          "solver_us": 122,
+          "trick": 5
+        },
+        "inner_belief": "voidless",
+        "leader": 0,
+        "legal": [
+          16,
+          18,
+          20
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 39,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 169,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 429,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          8,
+          1
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 5
+      },
+      "tile": 20,
+      "trick": 5
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.16308300000034137,
+      "legal": [
+        25,
+        26,
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          25,
+          26,
+          27
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            19
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "original_hand": [
+          9,
+          11,
+          13,
+          24,
+          25,
+          26,
+          27
+        ],
+        "seat": 1,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.10425,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 25,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 25,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24,
+                      11,
+                      19,
+                      10,
+                      14,
+                      2,
+                      13,
+                      4,
+                      7,
+                      20
+                    ]
+                  }
+                ],
+                "priority": [
+                  26,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 26,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 26,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24,
+                      11,
+                      19,
+                      10,
+                      14,
+                      2,
+                      13,
+                      4,
+                      7,
+                      20
+                    ]
+                  }
+                ],
+                "priority": [
+                  25,
+                  27
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 27,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 27,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24,
+                      11,
+                      19,
+                      10,
+                      14,
+                      2,
+                      13,
+                      4,
+                      7,
+                      20
+                    ]
+                  }
+                ],
+                "priority": [
+                  25,
+                  26
+                ],
+                "viewer": 2
+              },
+              "priced": true,
+              "upper": 40
+            }
+          ],
+          "canonical_certified": true,
+          "chosen": 25,
+          "completed_horizon": 0,
+          "completed_rounds": 0,
+          "exact_vector": true,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2,6]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,7,14],\"lead_clauses\":[8]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]}]",
+          "incumbent": {
+            "compiled_tail": {
+              "clauses": [
+                5,
+                14,
+                2
+              ],
+              "lead_clauses": [
+                8,
+                2,
+                6
+              ],
+              "schema": "scheme-relational-lead-follow-v1"
+            },
+            "decisions": [
+              {
+                "action": 25,
+                "history": [
+                  5,
+                  12,
+                  3,
+                  9,
+                  21,
+                  23,
+                  22,
+                  24,
+                  11,
+                  19,
+                  10,
+                  14,
+                  2,
+                  13,
+                  4,
+                  7,
+                  20
+                ]
+              }
+            ],
+            "priority": [
+              26,
+              27
+            ],
+            "viewer": 2
+          },
+          "incumbent_value": 40,
+          "interrupted": false,
+          "mass": 40,
+          "optimal_certified": true,
+          "regret_bound": 0,
+          "work_used": 944
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 25
+      },
+      "tile": 25,
+      "trick": 5
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.27158299999996416,
+      "legal": [
+        15,
+        17
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          1,
+          4,
+          5,
+          15,
+          17,
+          19,
+          21
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9,
+          2,
+          21,
+          3,
+          23,
+          0,
+          22,
+          1,
+          24,
+          1,
+          11,
+          2,
+          19,
+          3,
+          10,
+          0,
+          14,
+          0,
+          2,
+          1,
+          13,
+          2,
+          4,
+          3,
+          7,
+          0,
+          20,
+          1,
+          25
+        ],
+        "seat": 2,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 15,
+        "elapsed_us": 270,
+        "evaluation": {
+          "choice": 15,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            80,
+            0
+          ],
+          "leader": 0,
+          "legal": [
+            15,
+            17
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 16,
+          "options": [
+            [
+              15,
+              "0",
+              "1"
+            ],
+            [
+              17,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 141,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            10,
+            0
+          ],
+          "points": [
+            8,
+            1
+          ],
+          "selection": "fixed",
+          "solver_us": 31,
+          "trick": 5
+        },
+        "fallback_evaluation": {
+          "choice": 15,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            12,
+            0
+          ],
+          "leader": 0,
+          "legal": [
+            15,
+            17
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 12,
+          "options": [
+            [
+              15,
+              "0",
+              "1"
+            ],
+            [
+              17,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 24,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            6,
+            0
+          ],
+          "points": [
+            8,
+            1
+          ],
+          "selection": "fixed",
+          "solver_us": 38,
+          "trick": 5
+        },
+        "inner_belief": "voidless",
+        "leader": 0,
+        "legal": [
+          15,
+          17
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 40,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 83,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 76,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          8,
+          1
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 5
+      },
+      "tile": 15,
+      "trick": 5
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 0.10787500000120076,
+      "legal": [
+        0,
+        6,
+        8
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          0,
+          6,
+          8
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            19
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            2,
+            15
+          ]
+        ],
+        "original_hand": [
+          0,
+          6,
+          7,
+          8,
+          10,
+          12,
+          23
+        ],
+        "seat": 3,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.051625000000000004,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 0,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 0,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24,
+                      11,
+                      19,
+                      10,
+                      14,
+                      2,
+                      13,
+                      4,
+                      7,
+                      20,
+                      25,
+                      15
+                    ]
+                  }
+                ],
+                "priority": [
+                  6,
+                  8
+                ],
+                "viewer": 0
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 6,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 6,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24,
+                      11,
+                      19,
+                      10,
+                      14,
+                      2,
+                      13,
+                      4,
+                      7,
+                      20,
+                      25,
+                      15
+                    ]
+                  }
+                ],
+                "priority": [
+                  0,
+                  8
+                ],
+                "viewer": 0
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 8,
+              "lower": 40,
+              "policy": {
+                "compiled_tail": {
+                  "clauses": [
+                    5,
+                    14,
+                    2
+                  ],
+                  "lead_clauses": [
+                    8,
+                    2,
+                    6
+                  ],
+                  "schema": "scheme-relational-lead-follow-v1"
+                },
+                "decisions": [
+                  {
+                    "action": 8,
+                    "history": [
+                      5,
+                      12,
+                      3,
+                      9,
+                      21,
+                      23,
+                      22,
+                      24,
+                      11,
+                      19,
+                      10,
+                      14,
+                      2,
+                      13,
+                      4,
+                      7,
+                      20,
+                      25,
+                      15
+                    ]
+                  }
+                ],
+                "priority": [
+                  0,
+                  6
+                ],
+                "viewer": 0
+              },
+              "priced": true,
+              "upper": 40
+            }
+          ],
+          "canonical_certified": true,
+          "chosen": 0,
+          "completed_horizon": 0,
+          "completed_rounds": 0,
+          "exact_vector": true,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,7,14],\"lead_clauses\":[8]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2,6]},{\"schema\":\"scheme-relational-lead-follow-v1\",\"clauses\":[5,14,2],\"lead_clauses\":[8,2]}]",
+          "incumbent": {
+            "compiled_tail": {
+              "clauses": [
+                5,
+                14,
+                2
+              ],
+              "lead_clauses": [
+                8,
+                2,
+                6
+              ],
+              "schema": "scheme-relational-lead-follow-v1"
+            },
+            "decisions": [
+              {
+                "action": 0,
+                "history": [
+                  5,
+                  12,
+                  3,
+                  9,
+                  21,
+                  23,
+                  22,
+                  24,
+                  11,
+                  19,
+                  10,
+                  14,
+                  2,
+                  13,
+                  4,
+                  7,
+                  20,
+                  25,
+                  15
+                ]
+              }
+            ],
+            "priority": [
+              6,
+              8
+            ],
+            "viewer": 0
+          },
+          "incumbent_value": 40,
+          "interrupted": false,
+          "mass": 40,
+          "optimal_certified": true,
+          "regret_bound": 0,
+          "work_used": 240
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 0
+      },
+      "tile": 0,
+      "trick": 5
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.03591700000171727,
+      "legal": [
+        26,
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          26,
+          27
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            19
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "original_hand": [
+          9,
+          11,
+          13,
+          24,
+          25,
+          26,
+          27
+        ],
+        "seat": 1,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.004417,
+        "fallback": false,
+        "reason": "contract-settled",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 27
+      },
+      "tile": 27,
+      "trick": 6
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.24154200000126025,
+      "legal": [
+        1,
+        17
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          1,
+          4,
+          5,
+          15,
+          17,
+          19,
+          21
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9,
+          2,
+          21,
+          3,
+          23,
+          0,
+          22,
+          1,
+          24,
+          1,
+          11,
+          2,
+          19,
+          3,
+          10,
+          0,
+          14,
+          0,
+          2,
+          1,
+          13,
+          2,
+          4,
+          3,
+          7,
+          0,
+          20,
+          1,
+          25,
+          2,
+          15,
+          3,
+          0,
+          1,
+          27
+        ],
+        "seat": 2,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 1,
+        "elapsed_us": 239,
+        "evaluation": {
+          "choice": 1,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 1,
+          "legal": [
+            1,
+            17
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 2,
+          "options": [
+            [
+              1,
+              "0",
+              "1"
+            ],
+            [
+              17,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 785,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            8,
+            27
+          ],
+          "selection": "fixed",
+          "solver_us": 23,
+          "trick": 6
+        },
+        "fallback_evaluation": {
+          "choice": 1,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 1,
+          "legal": [
+            1,
+            17
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 2,
+          "options": [
+            [
+              1,
+              "0",
+              "1"
+            ],
+            [
+              17,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 134,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            8,
+            27
+          ],
+          "selection": "fixed",
+          "solver_us": 18,
+          "trick": 6
+        },
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          1,
+          17
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 37,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 62,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 70,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          8,
+          27
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 6
+      },
+      "tile": 1,
+      "trick": 6
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 0.03854200000219521,
+      "legal": [
+        6,
+        8
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          6,
+          8
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            19
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "original_hand": [
+          0,
+          6,
+          7,
+          8,
+          10,
+          12,
+          23
+        ],
+        "seat": 3,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.00475,
+        "fallback": false,
+        "reason": "contract-settled",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 8
+      },
+      "tile": 8,
+      "trick": 6
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 0.24162499999746956,
+      "legal": [
+        16,
+        18
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          2,
+          3,
+          14,
+          16,
+          18,
+          20,
+          22
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9,
+          2,
+          21,
+          3,
+          23,
+          0,
+          22,
+          1,
+          24,
+          1,
+          11,
+          2,
+          19,
+          3,
+          10,
+          0,
+          14,
+          0,
+          2,
+          1,
+          13,
+          2,
+          4,
+          3,
+          7,
+          0,
+          20,
+          1,
+          25,
+          2,
+          15,
+          3,
+          0,
+          1,
+          27,
+          2,
+          1,
+          3,
+          8
+        ],
+        "seat": 0,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 16,
+        "elapsed_us": 240,
+        "evaluation": {
+          "choice": 16,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 1,
+          "legal": [
+            16,
+            18
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 2,
+          "options": [
+            [
+              16,
+              "0",
+              "1"
+            ],
+            [
+              18,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 301,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            8,
+            27
+          ],
+          "selection": "fixed",
+          "solver_us": 16,
+          "trick": 6
+        },
+        "fallback_evaluation": {
+          "choice": 16,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 1,
+          "legal": [
+            16,
+            18
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 2,
+          "options": [
+            [
+              16,
+              "0",
+              "1"
+            ],
+            [
+              18,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 61,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            8,
+            27
+          ],
+          "selection": "fixed",
+          "solver_us": 19,
+          "trick": 6
+        },
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          16,
+          18
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 38,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 63,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 61,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          8,
+          27
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 6
+      },
+      "tile": 16,
+      "trick": 6
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.04179199999754246,
+      "legal": [
+        26
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          26
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            19
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            16
+          ]
+        ],
+        "original_hand": [
+          9,
+          11,
+          13,
+          24,
+          25,
+          26,
+          27
+        ],
+        "seat": 1,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.006125,
+        "fallback": false,
+        "reason": "forced",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 26
+      },
+      "tile": 26,
+      "trick": 7
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.12166700000193487,
+      "legal": [
+        17
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          1,
+          4,
+          5,
+          15,
+          17,
+          19,
+          21
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9,
+          2,
+          21,
+          3,
+          23,
+          0,
+          22,
+          1,
+          24,
+          1,
+          11,
+          2,
+          19,
+          3,
+          10,
+          0,
+          14,
+          0,
+          2,
+          1,
+          13,
+          2,
+          4,
+          3,
+          7,
+          0,
+          20,
+          1,
+          25,
+          2,
+          15,
+          3,
+          0,
+          1,
+          27,
+          2,
+          1,
+          3,
+          8,
+          0,
+          16,
+          1,
+          26
+        ],
+        "seat": 2,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 17,
+        "elapsed_us": 120,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          17
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 39,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          8,
+          33
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 7
+      },
+      "tile": 17,
+      "trick": 7
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 0.03866599999824416,
+      "legal": [
+        6
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "budget_ms": 20,
+        "config": {
+          "compiled_tail": true,
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 6,
+        "hand": [
+          6
+        ],
+        "history": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            19
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            27
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            1,
+            26
+          ],
+          [
+            2,
+            17
+          ]
+        ],
+        "original_hand": [
+          0,
+          6,
+          7,
+          8,
+          10,
+          12,
+          23
+        ],
+        "seat": 3,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "elapsed_ms": 0.005959,
+        "fallback": false,
+        "reason": "forced",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 6
+      },
+      "tile": 6,
+      "trick": 7
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 0.12579099999854293,
+      "legal": [
+        18
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 2,
+        "decl": 6,
+        "hand": [
+          2,
+          3,
+          14,
+          16,
+          18,
+          20,
+          22
+        ],
+        "plays": [
+          2,
+          5,
+          3,
+          12,
+          0,
+          3,
+          1,
+          9,
+          2,
+          21,
+          3,
+          23,
+          0,
+          22,
+          1,
+          24,
+          1,
+          11,
+          2,
+          19,
+          3,
+          10,
+          0,
+          14,
+          0,
+          2,
+          1,
+          13,
+          2,
+          4,
+          3,
+          7,
+          0,
+          20,
+          1,
+          25,
+          2,
+          15,
+          3,
+          0,
+          1,
+          27,
+          2,
+          1,
+          3,
+          8,
+          0,
+          16,
+          1,
+          26,
+          2,
+          17,
+          3,
+          6
+        ],
+        "seat": 0,
+        "seed": 16575801865781464050
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 18,
+        "elapsed_us": 124,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          18
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 38,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          8,
+          33
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 7
+      },
+      "tile": 18,
+      "trick": 7
+    }
+  ],
+  "pairgroup": "compiled-v5-confirm-c-20260921:decl-6:bidder-2",
+  "points": [
+    8,
+    34
+  ],
+  "record": [
+    2,
+    5,
+    3,
+    12,
+    0,
+    3,
+    1,
+    9,
+    2,
+    21,
+    3,
+    23,
+    0,
+    22,
+    1,
+    24,
+    1,
+    11,
+    2,
+    19,
+    3,
+    10,
+    0,
+    14,
+    0,
+    2,
+    1,
+    13,
+    2,
+    4,
+    3,
+    7,
+    0,
+    20,
+    1,
+    25,
+    2,
+    15,
+    3,
+    0,
+    1,
+    27,
+    2,
+    1,
+    3,
+    8,
+    0,
+    16,
+    1,
+    26,
+    2,
+    17,
+    3,
+    6,
+    0,
+    18
+  ],
+  "schema": "compiled-h2h-game-v1"
+}
