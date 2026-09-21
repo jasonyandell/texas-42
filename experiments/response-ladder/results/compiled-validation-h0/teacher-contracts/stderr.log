@@ -1,0 +1,9 @@
+   Compiling walt-response-ladder v0.1.0 (/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder)
+error[E0277]: `Key` doesn't implement `Debug`
+    --> src/bin/compiled-teacher.rs:1198:17
+     |
+1198 |                 assert_eq!(historical.root.key(), compatible.root.key());
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Key`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `walt-response-ladder` (bin "compiled-teacher" test) due to 2 previous errors

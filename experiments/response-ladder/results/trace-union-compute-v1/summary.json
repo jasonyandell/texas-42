@@ -1,0 +1,1284 @@
+{
+  "schema": "trace-union-compute-summary-v1",
+  "identity": {
+    "git_commit": "635547d0c31eb53c5d80c80f16c81f56bb41997c",
+    "binary_sha256": "993c2567584a36ce98f946bd44c4904d5d74a56d8e36cba4d17e74e730d7c0e8",
+    "rustflags": "-C target-cpu=native",
+    "c0_sha256": "c6a06b5bbf01b5a5db39e64652bc3d25569679699f6513f3a68088f8fc2b0c4a",
+    "c1_sha256": "5ce94f18d2133da78b7fdfebda6e498e560118225e2478f9b7d47fee3eaa0b52",
+    "cargo_lock_sha256": "248a51a2a58b58dbff2dc4cb7d83259bef837d94c911fd4028d7cb8b982f0ac8"
+  },
+  "sessions": [
+    {
+      "cycle_seconds": 55,
+      "device_initialization": {
+        "adapter": "Apple M5 Max / Metal",
+        "elapsed_us": 13770,
+        "reported_initialization_ms": 13.769665999999999,
+        "status": "complete"
+      },
+      "elapsed_us": 5287386,
+      "end_identity_verification": {
+        "actual": {
+          "binary_sha256": "993c2567584a36ce98f946bd44c4904d5d74a56d8e36cba4d17e74e730d7c0e8",
+          "c0_sha256": "c6a06b5bbf01b5a5db39e64652bc3d25569679699f6513f3a68088f8fc2b0c4a",
+          "c1_sha256": "5ce94f18d2133da78b7fdfebda6e498e560118225e2478f9b7d47fee3eaa0b52",
+          "source_sha256": "dfd22f210e328046517b13dc51acc650051ac2955c1a647310cc8cd681275581"
+        },
+        "changed": [],
+        "status": "passed"
+      },
+      "gpu_batches": 36,
+      "schema": "trace-union-compute-control-v1",
+      "session": "1789971003734-96423",
+      "status": "cycle_finished"
+    }
+  ],
+  "all": {
+    "count": 36,
+    "cpu_status": {
+      "complete": 36
+    },
+    "gpu_status": {
+      "complete": 36
+    },
+    "parity": {
+      "passed": 36
+    },
+    "gpu_faster_count": 13,
+    "cpu_solve_us": {
+      "count": 36,
+      "sum": 466344,
+      "mean": 12954,
+      "median": 3394.5,
+      "min": 8,
+      "max": 91057
+    },
+    "gpu_solve_us": {
+      "count": 36,
+      "sum": 811566,
+      "mean": 22543.5,
+      "median": 4608.0,
+      "min": 870,
+      "max": 111811
+    },
+    "paired_sum_gpu_over_cpu": 1.7402732746641965,
+    "gpu": {
+      "plan_preparation_us": {
+        "count": 36,
+        "sum": 2309,
+        "mean": 64.13888888888889,
+        "median": 13.0,
+        "min": 1,
+        "max": 305
+      },
+      "rollout_readback_us": {
+        "count": 36,
+        "sum": 254103,
+        "mean": 7058.416666666667,
+        "median": 2104.0,
+        "min": 860,
+        "max": 29147
+      },
+      "fold_extract_us": {
+        "count": 36,
+        "sum": 553887,
+        "mean": 15385.75,
+        "median": 2884.5,
+        "min": 5,
+        "max": 84132
+      },
+      "lanes": {
+        "count": 36,
+        "sum": 1590960,
+        "mean": 44193.333333333336,
+        "median": 4800.0,
+        "min": 240,
+        "max": 201600
+      },
+      "unique_nodes": {
+        "count": 36,
+        "sum": 1223035,
+        "mean": 33973.194444444445,
+        "median": 11274.0,
+        "min": 1,
+        "max": 278077
+      },
+      "trace_tile_bytes": {
+        "count": 36,
+        "sum": 29611968,
+        "mean": 822554.6666666666,
+        "median": 77620.0,
+        "min": 0,
+        "max": 4201660
+      },
+      "lane_state_bytes": {
+        "count": 36,
+        "sum": 254553600,
+        "mean": 7070933.333333333,
+        "median": 768000.0,
+        "min": 38400,
+        "max": 32256000
+      }
+    },
+    "preparation": {
+      "generation_us": {
+        "count": 36,
+        "sum": 173,
+        "mean": 4.805555555555555,
+        "median": 3.0,
+        "min": 2,
+        "max": 53
+      },
+      "sampling_us": {
+        "count": 36,
+        "sum": 188,
+        "mean": 5.222222222222222,
+        "median": 4.0,
+        "min": 2,
+        "max": 25
+      },
+      "preparation_us": {
+        "count": 36,
+        "sum": 392,
+        "mean": 10.88888888888889,
+        "median": 7.0,
+        "min": 5,
+        "max": 79
+      },
+      "elapsed_including_identity_us": {
+        "count": 36,
+        "sum": 285668,
+        "mean": 7935.222222222223,
+        "median": 7865.0,
+        "min": 7389,
+        "max": 8804
+      }
+    },
+    "cpu_reprice_us": {
+      "count": 36,
+      "sum": 3603,
+      "mean": 100.08333333333333,
+      "median": 110.0,
+      "min": 2,
+      "max": 193
+    },
+    "gpu_reprice_us": {
+      "count": 36,
+      "sum": 3797,
+      "mean": 105.47222222222223,
+      "median": 121.5,
+      "min": 2,
+      "max": 197
+    }
+  },
+  "unsettled": {
+    "count": 31,
+    "cpu_status": {
+      "complete": 31
+    },
+    "gpu_status": {
+      "complete": 31
+    },
+    "parity": {
+      "passed": 31
+    },
+    "gpu_faster_count": 13,
+    "cpu_solve_us": {
+      "count": 31,
+      "sum": 466256,
+      "mean": 15040.516129032258,
+      "median": 5650,
+      "min": 100,
+      "max": 91057
+    },
+    "gpu_solve_us": {
+      "count": 31,
+      "sum": 803438,
+      "mean": 25917.354838709678,
+      "median": 8400,
+      "min": 1315,
+      "max": 111811
+    },
+    "paired_sum_gpu_over_cpu": 1.723169246079407,
+    "gpu": {
+      "plan_preparation_us": {
+        "count": 31,
+        "sum": 2281,
+        "mean": 73.58064516129032,
+        "median": 18,
+        "min": 2,
+        "max": 305
+      },
+      "rollout_readback_us": {
+        "count": 31,
+        "sum": 246210,
+        "mean": 7942.258064516129,
+        "median": 2769,
+        "min": 1109,
+        "max": 29147
+      },
+      "fold_extract_us": {
+        "count": 31,
+        "sum": 553704,
+        "mean": 17861.41935483871,
+        "median": 5604,
+        "min": 130,
+        "max": 84132
+      },
+      "lanes": {
+        "count": 31,
+        "sum": 1579200,
+        "mean": 50941.93548387097,
+        "median": 9600,
+        "min": 960,
+        "max": 201600
+      },
+      "unique_nodes": {
+        "count": 31,
+        "sum": 1223030,
+        "mean": 39452.58064516129,
+        "median": 16192,
+        "min": 303,
+        "max": 278077
+      },
+      "trace_tile_bytes": {
+        "count": 31,
+        "sum": 29611968,
+        "mean": 955224.7741935484,
+        "median": 173552,
+        "min": 3644,
+        "max": 4201660
+      },
+      "lane_state_bytes": {
+        "count": 31,
+        "sum": 252672000,
+        "mean": 8150709.677419355,
+        "median": 1536000,
+        "min": 153600,
+        "max": 32256000
+      }
+    },
+    "preparation": {
+      "generation_us": {
+        "count": 31,
+        "sum": 104,
+        "mean": 3.3548387096774195,
+        "median": 3,
+        "min": 2,
+        "max": 7
+      },
+      "sampling_us": {
+        "count": 31,
+        "sum": 146,
+        "mean": 4.709677419354839,
+        "median": 4,
+        "min": 2,
+        "max": 17
+      },
+      "preparation_us": {
+        "count": 31,
+        "sum": 277,
+        "mean": 8.935483870967742,
+        "median": 7,
+        "min": 5,
+        "max": 22
+      },
+      "elapsed_including_identity_us": {
+        "count": 31,
+        "sum": 246861,
+        "mean": 7963.258064516129,
+        "median": 7866,
+        "min": 7590,
+        "max": 8804
+      }
+    },
+    "cpu_reprice_us": {
+      "count": 31,
+      "sum": 3591,
+      "mean": 115.83870967741936,
+      "median": 120,
+      "min": 27,
+      "max": 193
+    },
+    "gpu_reprice_us": {
+      "count": 31,
+      "sum": 3783,
+      "mean": 122.03225806451613,
+      "median": 130,
+      "min": 27,
+      "max": 197
+    }
+  },
+  "settled": {
+    "count": 5,
+    "cpu_status": {
+      "complete": 5
+    },
+    "gpu_status": {
+      "complete": 5
+    },
+    "parity": {
+      "passed": 5
+    },
+    "gpu_faster_count": 0,
+    "cpu_solve_us": {
+      "count": 5,
+      "sum": 88,
+      "mean": 17.6,
+      "median": 12,
+      "min": 8,
+      "max": 43
+    },
+    "gpu_solve_us": {
+      "count": 5,
+      "sum": 8128,
+      "mean": 1625.6,
+      "median": 1075,
+      "min": 870,
+      "max": 4174
+    },
+    "paired_sum_gpu_over_cpu": 92.36363636363636,
+    "gpu": {
+      "plan_preparation_us": {
+        "count": 5,
+        "sum": 28,
+        "mean": 5.6,
+        "median": 4,
+        "min": 1,
+        "max": 10
+      },
+      "rollout_readback_us": {
+        "count": 5,
+        "sum": 7893,
+        "mean": 1578.6,
+        "median": 989,
+        "min": 860,
+        "max": 4146
+      },
+      "fold_extract_us": {
+        "count": 5,
+        "sum": 183,
+        "mean": 36.6,
+        "median": 20,
+        "min": 5,
+        "max": 71
+      },
+      "lanes": {
+        "count": 5,
+        "sum": 11760,
+        "mean": 2352,
+        "median": 960,
+        "min": 240,
+        "max": 4800
+      },
+      "unique_nodes": {
+        "count": 5,
+        "sum": 5,
+        "mean": 1,
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "trace_tile_bytes": {
+        "count": 5,
+        "sum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "lane_state_bytes": {
+        "count": 5,
+        "sum": 1881600,
+        "mean": 376320,
+        "median": 153600,
+        "min": 38400,
+        "max": 768000
+      }
+    },
+    "preparation": {
+      "generation_us": {
+        "count": 5,
+        "sum": 69,
+        "mean": 13.8,
+        "median": 4,
+        "min": 3,
+        "max": 53
+      },
+      "sampling_us": {
+        "count": 5,
+        "sum": 42,
+        "mean": 8.4,
+        "median": 6,
+        "min": 2,
+        "max": 25
+      },
+      "preparation_us": {
+        "count": 5,
+        "sum": 115,
+        "mean": 23,
+        "median": 11,
+        "min": 6,
+        "max": 79
+      },
+      "elapsed_including_identity_us": {
+        "count": 5,
+        "sum": 38807,
+        "mean": 7761.4,
+        "median": 7513,
+        "min": 7389,
+        "max": 8419
+      }
+    },
+    "cpu_reprice_us": {
+      "count": 5,
+      "sum": 12,
+      "mean": 2.4,
+      "median": 2,
+      "min": 2,
+      "max": 3
+    },
+    "gpu_reprice_us": {
+      "count": 5,
+      "sum": 14,
+      "mean": 2.8,
+      "median": 3,
+      "min": 2,
+      "max": 3
+    }
+  },
+  "unsettled_by_depth": {
+    "4": {
+      "count": 7,
+      "cpu_status": {
+        "complete": 7
+      },
+      "gpu_status": {
+        "complete": 7
+      },
+      "parity": {
+        "passed": 7
+      },
+      "gpu_faster_count": 3,
+      "cpu_solve_us": {
+        "count": 7,
+        "sum": 9771,
+        "mean": 1395.857142857143,
+        "median": 1269,
+        "min": 116,
+        "max": 2800
+      },
+      "gpu_solve_us": {
+        "count": 7,
+        "sum": 11902,
+        "mean": 1700.2857142857142,
+        "median": 1716,
+        "min": 1315,
+        "max": 1940
+      },
+      "paired_sum_gpu_over_cpu": 1.2180943608637806,
+      "gpu": {
+        "plan_preparation_us": {
+          "count": 7,
+          "sum": 27,
+          "mean": 3.857142857142857,
+          "median": 4,
+          "min": 2,
+          "max": 7
+        },
+        "rollout_readback_us": {
+          "count": 7,
+          "sum": 8553,
+          "mean": 1221.857142857143,
+          "median": 1179,
+          "min": 1109,
+          "max": 1513
+        },
+        "fold_extract_us": {
+          "count": 7,
+          "sum": 3296,
+          "mean": 470.85714285714283,
+          "median": 531,
+          "min": 130,
+          "max": 711
+        },
+        "lanes": {
+          "count": 7,
+          "sum": 6720,
+          "mean": 960,
+          "median": 960,
+          "min": 960,
+          "max": 960
+        },
+        "unique_nodes": {
+          "count": 7,
+          "sum": 18532,
+          "mean": 2647.4285714285716,
+          "median": 2935,
+          "min": 303,
+          "max": 4462
+        },
+        "trace_tile_bytes": {
+          "count": 7,
+          "sum": 64372,
+          "mean": 9196,
+          "median": 10424,
+          "min": 3644,
+          "max": 12132
+        },
+        "lane_state_bytes": {
+          "count": 7,
+          "sum": 1075200,
+          "mean": 153600,
+          "median": 153600,
+          "min": 153600,
+          "max": 153600
+        }
+      },
+      "preparation": {
+        "generation_us": {
+          "count": 7,
+          "sum": 36,
+          "mean": 5.142857142857143,
+          "median": 5,
+          "min": 4,
+          "max": 7
+        },
+        "sampling_us": {
+          "count": 7,
+          "sum": 47,
+          "mean": 6.714285714285714,
+          "median": 6,
+          "min": 4,
+          "max": 10
+        },
+        "preparation_us": {
+          "count": 7,
+          "sum": 89,
+          "mean": 12.714285714285714,
+          "median": 13,
+          "min": 8,
+          "max": 16
+        },
+        "elapsed_including_identity_us": {
+          "count": 7,
+          "sum": 55054,
+          "mean": 7864.857142857143,
+          "median": 7862,
+          "min": 7590,
+          "max": 8161
+        }
+      },
+      "cpu_reprice_us": {
+        "count": 7,
+        "sum": 438,
+        "mean": 62.57142857142857,
+        "median": 78,
+        "min": 27,
+        "max": 93
+      },
+      "gpu_reprice_us": {
+        "count": 7,
+        "sum": 456,
+        "mean": 65.14285714285714,
+        "median": 74,
+        "min": 27,
+        "max": 98
+      }
+    },
+    "5": {
+      "count": 6,
+      "cpu_status": {
+        "complete": 6
+      },
+      "gpu_status": {
+        "complete": 6
+      },
+      "parity": {
+        "passed": 6
+      },
+      "gpu_faster_count": 4,
+      "cpu_solve_us": {
+        "count": 6,
+        "sum": 20638,
+        "mean": 3439.6666666666665,
+        "median": 4012.0,
+        "min": 100,
+        "max": 5727
+      },
+      "gpu_solve_us": {
+        "count": 6,
+        "sum": 19726,
+        "mean": 3287.6666666666665,
+        "median": 3308.0,
+        "min": 1675,
+        "max": 4714
+      },
+      "paired_sum_gpu_over_cpu": 0.9558096714797946,
+      "gpu": {
+        "plan_preparation_us": {
+          "count": 6,
+          "sum": 58,
+          "mean": 9.666666666666666,
+          "median": 10.0,
+          "min": 4,
+          "max": 18
+        },
+        "rollout_readback_us": {
+          "count": 6,
+          "sum": 9131,
+          "mean": 1521.8333333333333,
+          "median": 1579.0,
+          "min": 1247,
+          "max": 1719
+        },
+        "fold_extract_us": {
+          "count": 6,
+          "sum": 10502,
+          "mean": 1750.3333333333333,
+          "median": 1709.0,
+          "min": 420,
+          "max": 2977
+        },
+        "lanes": {
+          "count": 6,
+          "sum": 22080,
+          "mean": 3680,
+          "median": 4800.0,
+          "min": 960,
+          "max": 4800
+        },
+        "unique_nodes": {
+          "count": 6,
+          "sum": 47597,
+          "mean": 7932.833333333333,
+          "median": 7178.0,
+          "min": 1822,
+          "max": 16192
+        },
+        "trace_tile_bytes": {
+          "count": 6,
+          "sum": 298300,
+          "mean": 49716.666666666664,
+          "median": 52082.0,
+          "min": 10928,
+          "max": 80984
+        },
+        "lane_state_bytes": {
+          "count": 6,
+          "sum": 3532800,
+          "mean": 588800,
+          "median": 768000.0,
+          "min": 153600,
+          "max": 768000
+        }
+      },
+      "preparation": {
+        "generation_us": {
+          "count": 6,
+          "sum": 23,
+          "mean": 3.8333333333333335,
+          "median": 4.0,
+          "min": 3,
+          "max": 4
+        },
+        "sampling_us": {
+          "count": 6,
+          "sum": 36,
+          "mean": 6,
+          "median": 4.0,
+          "min": 2,
+          "max": 17
+        },
+        "preparation_us": {
+          "count": 6,
+          "sum": 64,
+          "mean": 10.666666666666666,
+          "median": 8.5,
+          "min": 6,
+          "max": 22
+        },
+        "elapsed_including_identity_us": {
+          "count": 6,
+          "sum": 47994,
+          "mean": 7999,
+          "median": 8020.0,
+          "min": 7671,
+          "max": 8303
+        }
+      },
+      "cpu_reprice_us": {
+        "count": 6,
+        "sum": 607,
+        "mean": 101.16666666666667,
+        "median": 110.0,
+        "min": 52,
+        "max": 129
+      },
+      "gpu_reprice_us": {
+        "count": 6,
+        "sum": 679,
+        "mean": 113.16666666666667,
+        "median": 125.5,
+        "min": 61,
+        "max": 136
+      }
+    },
+    "6": {
+      "count": 9,
+      "cpu_status": {
+        "complete": 9
+      },
+      "gpu_status": {
+        "complete": 9
+      },
+      "parity": {
+        "passed": 9
+      },
+      "gpu_faster_count": 6,
+      "cpu_solve_us": {
+        "count": 9,
+        "sum": 140113,
+        "mean": 15568.111111111111,
+        "median": 16955,
+        "min": 2091,
+        "max": 25913
+      },
+      "gpu_solve_us": {
+        "count": 9,
+        "sum": 115485,
+        "mean": 12831.666666666666,
+        "median": 15603,
+        "min": 2741,
+        "max": 17845
+      },
+      "paired_sum_gpu_over_cpu": 0.8242275877327585,
+      "gpu": {
+        "plan_preparation_us": {
+          "count": 9,
+          "sum": 305,
+          "mean": 33.888888888888886,
+          "median": 41,
+          "min": 11,
+          "max": 47
+        },
+        "rollout_readback_us": {
+          "count": 9,
+          "sum": 37525,
+          "mean": 4169.444444444444,
+          "median": 4760,
+          "min": 1693,
+          "max": 5674
+        },
+        "fold_extract_us": {
+          "count": 9,
+          "sum": 77496,
+          "mean": 8610.666666666666,
+          "median": 10012,
+          "min": 1030,
+          "max": 12842
+        },
+        "lanes": {
+          "count": 9,
+          "sum": 196800,
+          "mean": 21866.666666666668,
+          "median": 28800,
+          "min": 4800,
+          "max": 28800
+        },
+        "unique_nodes": {
+          "count": 9,
+          "sum": 275513,
+          "mean": 30612.555555555555,
+          "median": 32280,
+          "min": 2320,
+          "max": 52871
+        },
+        "trace_tile_bytes": {
+          "count": 9,
+          "sum": 3217892,
+          "mean": 357543.55555555556,
+          "median": 447252,
+          "min": 41856,
+          "max": 547976
+        },
+        "lane_state_bytes": {
+          "count": 9,
+          "sum": 31488000,
+          "mean": 3498666.6666666665,
+          "median": 4608000,
+          "min": 768000,
+          "max": 4608000
+        }
+      },
+      "preparation": {
+        "generation_us": {
+          "count": 9,
+          "sum": 25,
+          "mean": 2.7777777777777777,
+          "median": 3,
+          "min": 2,
+          "max": 3
+        },
+        "sampling_us": {
+          "count": 9,
+          "sum": 30,
+          "mean": 3.3333333333333335,
+          "median": 3,
+          "min": 2,
+          "max": 6
+        },
+        "preparation_us": {
+          "count": 9,
+          "sum": 64,
+          "mean": 7.111111111111111,
+          "median": 7,
+          "min": 5,
+          "max": 9
+        },
+        "elapsed_including_identity_us": {
+          "count": 9,
+          "sum": 72753,
+          "mean": 8083.666666666667,
+          "median": 8010,
+          "min": 7610,
+          "max": 8804
+        }
+      },
+      "cpu_reprice_us": {
+        "count": 9,
+        "sum": 1138,
+        "mean": 126.44444444444444,
+        "median": 120,
+        "min": 84,
+        "max": 169
+      },
+      "gpu_reprice_us": {
+        "count": 9,
+        "sum": 1132,
+        "mean": 125.77777777777777,
+        "median": 122,
+        "min": 91,
+        "max": 151
+      }
+    },
+    "7": {
+      "count": 9,
+      "cpu_status": {
+        "complete": 9
+      },
+      "gpu_status": {
+        "complete": 9
+      },
+      "parity": {
+        "passed": 9
+      },
+      "gpu_faster_count": 0,
+      "cpu_solve_us": {
+        "count": 9,
+        "sum": 295734,
+        "mean": 32859.333333333336,
+        "median": 32188,
+        "min": 182,
+        "max": 91057
+      },
+      "gpu_solve_us": {
+        "count": 9,
+        "sum": 656325,
+        "mean": 72925,
+        "median": 89090,
+        "min": 14621,
+        "max": 111811
+      },
+      "paired_sum_gpu_over_cpu": 2.219308567834608,
+      "gpu": {
+        "plan_preparation_us": {
+          "count": 9,
+          "sum": 1891,
+          "mean": 210.11111111111111,
+          "median": 264,
+          "min": 46,
+          "max": 305
+        },
+        "rollout_readback_us": {
+          "count": 9,
+          "sum": 191001,
+          "mean": 21222.333333333332,
+          "median": 27264,
+          "min": 5221,
+          "max": 29147
+        },
+        "fold_extract_us": {
+          "count": 9,
+          "sum": 462410,
+          "mean": 51378.88888888889,
+          "median": 60589,
+          "min": 9333,
+          "max": 84132
+        },
+        "lanes": {
+          "count": 9,
+          "sum": 1353600,
+          "mean": 150400,
+          "median": 201600,
+          "min": 28800,
+          "max": 201600
+        },
+        "unique_nodes": {
+          "count": 9,
+          "sum": 881388,
+          "mean": 97932,
+          "median": 64903,
+          "min": 5253,
+          "max": 278077
+        },
+        "trace_tile_bytes": {
+          "count": 9,
+          "sum": 26031404,
+          "mean": 2892378.222222222,
+          "median": 3773552,
+          "min": 619208,
+          "max": 4201660
+        },
+        "lane_state_bytes": {
+          "count": 9,
+          "sum": 216576000,
+          "mean": 24064000,
+          "median": 32256000,
+          "min": 4608000,
+          "max": 32256000
+        }
+      },
+      "preparation": {
+        "generation_us": {
+          "count": 9,
+          "sum": 20,
+          "mean": 2.2222222222222223,
+          "median": 2,
+          "min": 2,
+          "max": 3
+        },
+        "sampling_us": {
+          "count": 9,
+          "sum": 33,
+          "mean": 3.6666666666666665,
+          "median": 4,
+          "min": 3,
+          "max": 5
+        },
+        "preparation_us": {
+          "count": 9,
+          "sum": 60,
+          "mean": 6.666666666666667,
+          "median": 6,
+          "min": 6,
+          "max": 9
+        },
+        "elapsed_including_identity_us": {
+          "count": 9,
+          "sum": 71060,
+          "mean": 7895.555555555556,
+          "median": 7835,
+          "min": 7626,
+          "max": 8528
+        }
+      },
+      "cpu_reprice_us": {
+        "count": 9,
+        "sum": 1408,
+        "mean": 156.44444444444446,
+        "median": 160,
+        "min": 126,
+        "max": 193
+      },
+      "gpu_reprice_us": {
+        "count": 9,
+        "sum": 1516,
+        "mean": 168.44444444444446,
+        "median": 173,
+        "min": 132,
+        "max": 197
+      }
+    }
+  },
+  "settled_by_depth": {
+    "4": {
+      "count": 2,
+      "cpu_status": {
+        "complete": 2
+      },
+      "gpu_status": {
+        "complete": 2
+      },
+      "parity": {
+        "passed": 2
+      },
+      "gpu_faster_count": 0,
+      "cpu_solve_us": {
+        "count": 2,
+        "sum": 51,
+        "mean": 25.5,
+        "median": 25.5,
+        "min": 8,
+        "max": 43
+      },
+      "gpu_solve_us": {
+        "count": 2,
+        "sum": 5044,
+        "mean": 2522,
+        "median": 2522.0,
+        "min": 870,
+        "max": 4174
+      },
+      "paired_sum_gpu_over_cpu": 98.90196078431373,
+      "gpu": {
+        "plan_preparation_us": {
+          "count": 2,
+          "sum": 5,
+          "mean": 2.5,
+          "median": 2.5,
+          "min": 1,
+          "max": 4
+        },
+        "rollout_readback_us": {
+          "count": 2,
+          "sum": 5006,
+          "mean": 2503,
+          "median": 2503.0,
+          "min": 860,
+          "max": 4146
+        },
+        "fold_extract_us": {
+          "count": 2,
+          "sum": 25,
+          "mean": 12.5,
+          "median": 12.5,
+          "min": 5,
+          "max": 20
+        },
+        "lanes": {
+          "count": 2,
+          "sum": 1200,
+          "mean": 600,
+          "median": 600.0,
+          "min": 240,
+          "max": 960
+        },
+        "unique_nodes": {
+          "count": 2,
+          "sum": 2,
+          "mean": 1,
+          "median": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "trace_tile_bytes": {
+          "count": 2,
+          "sum": 0,
+          "mean": 0,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "lane_state_bytes": {
+          "count": 2,
+          "sum": 192000,
+          "mean": 96000,
+          "median": 96000.0,
+          "min": 38400,
+          "max": 153600
+        }
+      },
+      "preparation": {
+        "generation_us": {
+          "count": 2,
+          "sum": 57,
+          "mean": 28.5,
+          "median": 28.5,
+          "min": 4,
+          "max": 53
+        },
+        "sampling_us": {
+          "count": 2,
+          "sum": 31,
+          "mean": 15.5,
+          "median": 15.5,
+          "min": 6,
+          "max": 25
+        },
+        "preparation_us": {
+          "count": 2,
+          "sum": 90,
+          "mean": 45,
+          "median": 45.0,
+          "min": 11,
+          "max": 79
+        },
+        "elapsed_including_identity_us": {
+          "count": 2,
+          "sum": 16394,
+          "mean": 8197,
+          "median": 8197.0,
+          "min": 7975,
+          "max": 8419
+        }
+      },
+      "cpu_reprice_us": {
+        "count": 2,
+        "sum": 6,
+        "mean": 3,
+        "median": 3.0,
+        "min": 3,
+        "max": 3
+      },
+      "gpu_reprice_us": {
+        "count": 2,
+        "sum": 6,
+        "mean": 3,
+        "median": 3.0,
+        "min": 3,
+        "max": 3
+      }
+    },
+    "5": {
+      "count": 3,
+      "cpu_status": {
+        "complete": 3
+      },
+      "gpu_status": {
+        "complete": 3
+      },
+      "parity": {
+        "passed": 3
+      },
+      "gpu_faster_count": 0,
+      "cpu_solve_us": {
+        "count": 3,
+        "sum": 37,
+        "mean": 12.333333333333334,
+        "median": 12,
+        "min": 10,
+        "max": 15
+      },
+      "gpu_solve_us": {
+        "count": 3,
+        "sum": 3084,
+        "mean": 1028,
+        "median": 1075,
+        "min": 893,
+        "max": 1116
+      },
+      "paired_sum_gpu_over_cpu": 83.35135135135135,
+      "gpu": {
+        "plan_preparation_us": {
+          "count": 3,
+          "sum": 23,
+          "mean": 7.666666666666667,
+          "median": 10,
+          "min": 3,
+          "max": 10
+        },
+        "rollout_readback_us": {
+          "count": 3,
+          "sum": 2887,
+          "mean": 962.3333333333334,
+          "median": 989,
+          "min": 869,
+          "max": 1029
+        },
+        "fold_extract_us": {
+          "count": 3,
+          "sum": 158,
+          "mean": 52.666666666666664,
+          "median": 70,
+          "min": 17,
+          "max": 71
+        },
+        "lanes": {
+          "count": 3,
+          "sum": 10560,
+          "mean": 3520,
+          "median": 4800,
+          "min": 960,
+          "max": 4800
+        },
+        "unique_nodes": {
+          "count": 3,
+          "sum": 3,
+          "mean": 1,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "trace_tile_bytes": {
+          "count": 3,
+          "sum": 0,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "lane_state_bytes": {
+          "count": 3,
+          "sum": 1689600,
+          "mean": 563200,
+          "median": 768000,
+          "min": 153600,
+          "max": 768000
+        }
+      },
+      "preparation": {
+        "generation_us": {
+          "count": 3,
+          "sum": 12,
+          "mean": 4,
+          "median": 4,
+          "min": 3,
+          "max": 5
+        },
+        "sampling_us": {
+          "count": 3,
+          "sum": 11,
+          "mean": 3.6666666666666665,
+          "median": 2,
+          "min": 2,
+          "max": 7
+        },
+        "preparation_us": {
+          "count": 3,
+          "sum": 25,
+          "mean": 8.333333333333334,
+          "median": 7,
+          "min": 6,
+          "max": 12
+        },
+        "elapsed_including_identity_us": {
+          "count": 3,
+          "sum": 22413,
+          "mean": 7471,
+          "median": 7511,
+          "min": 7389,
+          "max": 7513
+        }
+      },
+      "cpu_reprice_us": {
+        "count": 3,
+        "sum": 6,
+        "mean": 2,
+        "median": 2,
+        "min": 2,
+        "max": 2
+      },
+      "gpu_reprice_us": {
+        "count": 3,
+        "sum": 8,
+        "mean": 2.6666666666666665,
+        "median": 3,
+        "min": 2,
+        "max": 3
+      }
+    }
+  },
+  "interpretation": "Single frozen 36-fixture descriptive compute control; node/lane counts are work evidence, not CPU-equivalent units. No performance replication, full-game latency claim, model-quality claim, or phone/browser claim. Device initialization excluded from solve timing; first GPU batch retained, not filtered."
+}

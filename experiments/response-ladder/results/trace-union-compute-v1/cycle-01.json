@@ -1,0 +1,29 @@
+{
+  "label": "cycle-01",
+  "command": [
+    "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target/release/trace_union_bench",
+    "--output",
+    "results/trace-union-compute-v1",
+    "--c0",
+    "results/compiled-c0-v3/actor.json",
+    "--c1",
+    "results/compiled-c1-v3/actor.json",
+    "--seconds",
+    "55",
+    "--n",
+    "40",
+    "--depths",
+    "4,5,6,7",
+    "--seed",
+    "960901",
+    "--per-backend-ms",
+    "1000"
+  ],
+  "cwd": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder",
+  "watchdog_seconds": 60,
+  "timeout": false,
+  "exit_code": 0,
+  "wall_seconds": 5.581939875000001,
+  "user_cpu_seconds": 1.9886400000000002,
+  "system_cpu_seconds": 1.830504
+}

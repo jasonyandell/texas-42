@@ -245,3 +245,89 @@ reach defending focal seats. Its measured run has not yet begun.
 The next v3 CPU/GPU panels use the same 20ms configuration and development
 namespace. No outcome for this representation is known yet. No fresh final
 holdout has started; the user goal remains active.
+
+## Completed v3 development panels
+
+Both panels completed all 72 mirrored pairs / 144 games / 4,032 independently
+replayed plays, with zero failed arms, zero fallbacks and stable pinned inputs.
+
+| Candidate | Paired W/L/T | Candidate mean / p95 | CPU mean / p95 |
+| --- | --- | --- | --- |
+| Role-aware CPU20 | 1 / 10 / 61 | 44.126 / 79.023 ms | 87.564 / 209.621 ms |
+| Role-aware GPU20 | 1 / 11 / 60 | 49.329 / 83.366 ms | 87.984 / 208.386 ms |
+
+The lower local teaching cost did not transfer to better whole-game outcomes
+on this reused development panel. GPU completed 1,059 batches / 161,800 lanes,
+with 1,131.259ms device time and 1,272.097ms compute elapsed across the panel.
+This remains faster but weaker play than the current CPU anchor; no promotion.
+
+Next is the separately frozen trace-union compute control, followed by the
+larger-bundle teaching control in `docs/COMPILED-V4-PROTOCOL.md`. The latter
+keeps representation and online cost fixed. Compare old/new actors on the
+same new label corpus, never raw cost scales across different finite targets.
+No fresh final holdout has started; the user goal remains active.
+
+## Exact trace-union compute result
+
+The frozen 36-fixture n40 control completed in one bounded cycle, with full
+vector, canonical-choice and independent-policy-repricing parity in every
+case. There were zero timeouts, refusals or failures; end identities passed.
+Five already-settled roots are separate from the 31 unsettled roots.
+
+| Remaining tiles | Unsettled fixtures | CPU mean solve | GPU plus fold mean solve |
+| --- | --- | --- | --- |
+| 4 | 7 | 1.396 ms | 1.700 ms |
+| 5 | 6 | 3.440 ms | 3.288 ms |
+| 6 | 9 | 15.568 ms | 12.832 ms |
+| 7 | 9 | 32.859 ms | 72.925 ms |
+
+At seven tiles, the mean 150,400 lanes yielded 97,932 public trie nodes;
+rollout/readback took 21.222ms and fold/extraction 51.379ms. GPU was faster
+in 13/31 unsettled fixtures, none at depth seven. Separate cold initialization
+was 13.770ms. These are exact fixed-problem compute comparisons, not new
+whole-game quality or phone-performance evidence. Full receipts, aggregation
+script and report: `results/trace-union-compute-v1/`.
+
+## Larger-bundle teaching and v4 development result
+
+The n32 T0 and n8 T1 runs each retained 1,829 complete vectors, 437 settled
+roots and zero refusals/errors. C0 v4 declares `[5,14,8]` and defends
+`[5,7,14]`; C1 v4 declares `[5,14,8]` and defends `[5,14,2]`. The declaring
+actors are unchanged from v3. Old and new raw cost scales are different
+finite targets and must not be compared as improvements.
+
+V4 CPU20 completed 72 pairs / 144 games / 4,032 replayed plays, zero failed
+arms and zero fallbacks: **4 wins / 7 losses / 61 ties**. Candidate partnership
+mean/p95 was 40.519/74.561ms; current Walt was 85.982/215.220ms. This recovered
+some of v3's loss on reused development deals, but still fails the quality
+goal. No GPU v4 panel or fresh final holdout has begun.
+
+The separate same-label cross-scoring script initially reported unnormalized
+integer count loss as cost; those diagnostic outputs are retained as invalid.
+The corrected report divides by original mass, uses exact rational group
+weights, and matches every authoritative role/split fit cost exactly.
+On the same new development labels, equal-role costs changed from 0.044703
+to 0.044313 for C0 and 0.055238 to 0.054783 for C1 (old v3 to new v4 actors).
+This did not affect teaching, the authoritative fits, actor artifacts, or H2H.
+Next controls address public trick order, outer sample count (separately frozen
+protocol), and the distinction between compatible teachers and historical
+native lower minds. The user goal remains active.
+
+The role/order diagnostic completed in 4.087s, with exact baseline audit
+agreement and independent public replay. Leading/following partitions reduced
+T0 local development cost from 0.044313 to 0.040420, and T1 from 0.054783 to
+0.052520. Four separate trick offsets reduced T0 but worsened T1 to 0.058097.
+Thus the smaller leading/following extension is the next representation
+candidate. T0 leading actors are declaring `[8,2]`, defending `[8]`; following
+actors are declaring `[5,14,2]`, defending `[5,7,14]`. A new C1 teacher must
+respond to that newly frozen C0 before any whole-game claim.
+
+The historical-H0 diagnostic modes are implemented separately: fixed native
+eight-world Voidless H0, and compatible worlds with the identical H0 seed.
+Twelve teacher contracts and five fitter contracts passed, including both-team
+native-choice parity, no-void ordered-world/tape/vector parity for partial
+hands, and explicit target identity. Two test-construction failures (missing
+Key Debug formatting and missing mocked-row metadata) are retained with their
+fixes. No historical-H0 lesson campaign has run. This is diagnostic machinery,
+not evidence that the historical target is better. Source changes are confined
+to the teacher/fitter; the immutable reference remains unchanged.

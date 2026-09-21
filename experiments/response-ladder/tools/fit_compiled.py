@@ -21,6 +21,41 @@ def atomic(path, value):
     tmp.replace(path)
 
 
+# Explicit finite teaching contracts. Changing a target or its prior is not a
+# larger sample of the same teacher. Old compatible receipts remain readable.
+TEACHER_CONTRACTS = {
+    ('compatible-root-reset-v1', 't0-dice-exact-v1'):
+        ('compatible-t0', 'public-void-compatible-shuffle-reject', 'request-seed-v1'),
+    ('compatible-root-reset-v1', 't1-br-compiled-c0-v1'):
+        ('compatible-t1', 'public-void-compatible-shuffle-reject', 'request-seed-v1'),
+    ('historical-voidless-h0-v1', 'h0-native-dice-exact-v1'):
+        ('historical-h0', 'historical-voidless', 'native-h0-seat-current-hand-record-v1'),
+    ('compatible-root-h0-seed-v1', 't0-h0-seed-dice-exact-v1'):
+        ('compatible-h0-seed', 'public-void-compatible-shuffle-reject', 'native-h0-seat-current-hand-record-v1'),
+}
+
+
+def teacher_contract(response):
+    pair = response.get('target'), response.get('revision')
+    expected = TEACHER_CONTRACTS.get(pair)
+    if expected is None:
+        raise ValueError('unrecognized teacher contract')
+    metadata = dict(zip(('mode', 'prior', 'seed_rule'), expected))
+    historical_seed = expected[2] == 'native-h0-seat-current-hand-record-v1'
+    for key, value in metadata.items():
+        if response.get(key, None if historical_seed else value) != value:
+            raise ValueError('teacher mode/prior/seed identity disagrees with target')
+    field = response.get('field_revision')
+    if pair[1] == 't1-br-compiled-c0-v1':
+        if not isinstance(field, str) or not field.startswith('compiled-field-v1/'):
+            raise ValueError('compiled T1 requires its frozen C0 field identity')
+    elif field != 'historical-dice-v1':
+        raise ValueError('Dice teacher has a different field')
+    if historical_seed and response.get('request', {}).get('n', 8) != 8:
+        raise ValueError('native-H0 diagnostic requires fixed n=8')
+    return dict(target=pair[0], revision=pair[1], field_revision=field, **metadata)
+
+
 def read_rows(directory):
     rows, statuses, sources = [], Counter(), {}
     identities, seen, splits = set(), set(), defaultdict(set)
@@ -36,14 +71,33 @@ def read_rows(directory):
         splits[str(item['group'])].add(item['split'])
         statuses[status] += 1
         sources[str(path.relative_to(directory))] = digest(path)
+        # Even censored identified labels cannot silently come from another
+        # prior/field. Unidentified JSON parse errors remain censored receipts.
         if status != 'complete':
+            if 'target' in response:
+                contract = teacher_contract(response)
+                identities.add((json.dumps(contract, sort_keys=True),
+                                response.get('feature_schema', 'scheme-relational-actor-v1'),
+                                response.get('request', {}).get('n', 8)))
             continue
         feature_schema = response.get('feature_schema', 'scheme-relational-actor-v1')
         clause_count = {'scheme-relational-actor-v1': 14, 'scheme-relational-actor-v2': 16}.get(feature_schema)
         expected_schema = 'compiled-teacher-v2' if clause_count == 16 else 'compiled-teacher-v1'
-        if not clause_count or response.get('schema') != expected_schema or response.get('target') != 'compatible-root-reset-v1':
+        if not clause_count or response.get('schema') != expected_schema:
             raise ValueError('unrecognized teacher contract')
-        identities.add((response['revision'], response['field_revision'], feature_schema, response['request'].get('n')))
+        contract = teacher_contract(response)
+        identities.add((json.dumps(contract, sort_keys=True), feature_schema, response['request'].get('n', 8)))
+        if contract['seed_rule'] == 'native-h0-seat-current-hand-record-v1':
+            bundle = response.get('bundle', {})
+            if any(bundle.get(k) != v for k, v in contract.items()):
+                raise ValueError('bundle teacher identity disagrees with lesson')
+            if bundle.get('n') != 8 or bundle.get('mass') != 8 or response.get('mass') != 8:
+                raise ValueError('native-H0 diagnostic bundle must have eight unit columns')
+            if type(bundle.get('seed')) is not int or not 0 <= bundle['seed'] < 2**64:
+                raise ValueError('missing effective native-H0 seed')
+            scenarios = bundle.get('scenarios', [])
+            if len(scenarios) != 8 or any(s.get('weight') != 1 for s in scenarios):
+                raise ValueError('native-H0 diagnostic must retain all original columns')
         if any(response['request'].get(k) != v for k, v in item['request'].items()):
             raise ValueError('teacher response belongs to a different request')
         values = response['action_counts']
@@ -73,7 +127,7 @@ def read_rows(directory):
         rows.append(dict(id=item['id'], group=str(item['group']), split=item['split'],
                          mass=mass, costs={a: best - n for a, n in counts.items()},
                          actions=tuple(actions), fallback=min(counts),
-                         request=item['request'], feature_schema=feature_schema))
+                         request=item['request'], feature_schema=feature_schema, teacher_contract=contract))
     if not rows:
         raise ValueError('no complete lessons')
     if len(identities) != 1:
@@ -195,6 +249,7 @@ def main():
     else:
         actor, result = fit_programs(rows)
     result.update({'schema': 'compiled-exhaustive-audit-v2',
+              'teacher_contract': rows[0]['teacher_contract'],
               'source_statuses': dict(statuses), 'source_lesson_hashes': sources,
               'campaign_authority_hashes': {name: digest(args.campaign / name) for name in ['manifest.json', 'requests.jsonl', 'teacher-config.json']},
               'fitter_sha256': digest(__file__), 'elapsed_seconds': time.monotonic() - started,

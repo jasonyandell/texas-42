@@ -1,0 +1,3232 @@
+{
+  "actors": {
+    "c0": {
+      "v3": {
+        "declaring": {
+          "clauses": [
+            5,
+            14,
+            8
+          ],
+          "schema": "scheme-relational-actor-v2"
+        },
+        "defending": {
+          "clauses": [
+            1,
+            12,
+            14
+          ],
+          "schema": "scheme-relational-actor-v2"
+        },
+        "schema": "scheme-role-actors-v1"
+      },
+      "v4": {
+        "declaring": {
+          "clauses": [
+            5,
+            14,
+            8
+          ],
+          "schema": "scheme-relational-actor-v2"
+        },
+        "defending": {
+          "clauses": [
+            5,
+            7,
+            14
+          ],
+          "schema": "scheme-relational-actor-v2"
+        },
+        "schema": "scheme-role-actors-v1"
+      }
+    },
+    "c1": {
+      "v3": {
+        "declaring": {
+          "clauses": [
+            5,
+            14,
+            8
+          ],
+          "schema": "scheme-relational-actor-v2"
+        },
+        "defending": {
+          "clauses": [
+            14,
+            2,
+            6
+          ],
+          "schema": "scheme-relational-actor-v2"
+        },
+        "schema": "scheme-role-actors-v1"
+      },
+      "v4": {
+        "declaring": {
+          "clauses": [
+            5,
+            14,
+            8
+          ],
+          "schema": "scheme-relational-actor-v2"
+        },
+        "defending": {
+          "clauses": [
+            5,
+            14,
+            2
+          ],
+          "schema": "scheme-relational-actor-v2"
+        },
+        "schema": "scheme-role-actors-v1"
+      }
+    }
+  },
+  "campaigns": {
+    "c0": {
+      "manifest_sha256": "168c3c1c82b53cef64ab3c09e33b92be655ac7806dfb87b0cb569b039912215a",
+      "path": "results/compiled-calibration-v4",
+      "requests_sha256": "16bf03367b7b04e73cee2b1a07801d6887879c6f7ed3a88008b5434d88b14d2d",
+      "rows_complete": 1829,
+      "statuses": {
+        "complete": 1829,
+        "settled": 437
+      }
+    },
+    "c1": {
+      "manifest_sha256": "168c3c1c82b53cef64ab3c09e33b92be655ac7806dfb87b0cb569b039912215a",
+      "path": "results/compiled-t1-calibration-v4",
+      "requests_sha256": "16bf03367b7b04e73cee2b1a07801d6887879c6f7ed3a88008b5434d88b14d2d",
+      "rows_complete": 1829,
+      "statuses": {
+        "complete": 1829,
+        "settled": 437
+      }
+    }
+  },
+  "schema": "compiled-v4-same-label-cross-score-v1",
+  "scope": "same completed v4 calibration labels; v3 and v4 role actors are compared only within each target campaign; costs are local teacher costs, not game regret",
+  "scores": {
+    "c0": {
+      "all": {
+        "all": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 4,
+              "0->20": 3,
+              "0->8": 2,
+              "1->11": 1,
+              "1->15": 3,
+              "1->8": 1,
+              "10->11": 2,
+              "10->14": 1,
+              "10->15": 1,
+              "12->25": 2,
+              "14->11": 1,
+              "14->15": 1,
+              "14->20": 2,
+              "14->25": 1,
+              "15->1": 1,
+              "17->20": 3,
+              "17->26": 1,
+              "17->8": 1,
+              "18->20": 1,
+              "18->25": 1,
+              "19->18": 1,
+              "19->20": 1,
+              "19->25": 1,
+              "2->11": 5,
+              "2->20": 1,
+              "20->17": 1,
+              "21->10": 1,
+              "21->25": 2,
+              "21->27": 1,
+              "22->1": 1,
+              "22->25": 1,
+              "23->12": 1,
+              "23->25": 1,
+              "24->18": 1,
+              "24->21": 1,
+              "24->26": 2,
+              "24->7": 1,
+              "25->11": 1,
+              "25->22": 1,
+              "25->24": 1,
+              "26->19": 1,
+              "27->20": 1,
+              "27->25": 1,
+              "27->9": 5,
+              "3->11": 1,
+              "3->15": 1,
+              "3->22": 1,
+              "3->5": 1,
+              "4->20": 2,
+              "4->8": 1,
+              "5->10": 1,
+              "5->15": 1,
+              "5->20": 2,
+              "5->22": 1,
+              "5->25": 1,
+              "6->19": 1,
+              "6->25": 1,
+              "6->8": 5,
+              "6->9": 1,
+              "7->11": 2,
+              "7->8": 1,
+              "9->11": 1,
+              "9->20": 1
+            },
+            "actor_action_differences": 93,
+            "canonical_status_changes": 82,
+            "rows": 1829
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 8.829990893463712,
+                "equal_group_weighted_cost": 8.829990893463712,
+                "groups": 52,
+                "nonoptimal": 44,
+                "optimal_set_hit_rate": 0.7904761904761904,
+                "optimal_set_hits": 166,
+                "rows": 210,
+                "tie_differences": 25
+              },
+              "3": {
+                "cost": 18.01664136664851,
+                "equal_group_weighted_cost": 18.01664136664851,
+                "groups": 65,
+                "nonoptimal": 115,
+                "optimal_set_hit_rate": 0.6006944444444444,
+                "optimal_set_hits": 173,
+                "rows": 288,
+                "tie_differences": 15
+              },
+              "4": {
+                "cost": 16.40665673373719,
+                "equal_group_weighted_cost": 16.40665673373719,
+                "groups": 69,
+                "nonoptimal": 126,
+                "optimal_set_hit_rate": 0.6086956521739131,
+                "optimal_set_hits": 196,
+                "rows": 322,
+                "tie_differences": 24
+              },
+              "5": {
+                "cost": 18.320697788325162,
+                "equal_group_weighted_cost": 18.320697788325162,
+                "groups": 70,
+                "nonoptimal": 133,
+                "optimal_set_hit_rate": 0.6088235294117647,
+                "optimal_set_hits": 207,
+                "rows": 340,
+                "tie_differences": 33
+              },
+              "6": {
+                "cost": 15.383296195835515,
+                "equal_group_weighted_cost": 15.383296195835515,
+                "groups": 72,
+                "nonoptimal": 120,
+                "optimal_set_hit_rate": 0.6774193548387096,
+                "optimal_set_hits": 252,
+                "rows": 372,
+                "tie_differences": 34
+              },
+              "7": {
+                "cost": 14.874070351099267,
+                "equal_group_weighted_cost": 14.874070351099267,
+                "groups": 72,
+                "nonoptimal": 96,
+                "optimal_set_hit_rate": 0.6767676767676768,
+                "optimal_set_hits": 201,
+                "rows": 297,
+                "tie_differences": 38
+              }
+            },
+            "canonical_tie_differences": 169,
+            "equal_group_weighted_cost": 1.2754354629043019,
+            "groups": 72,
+            "nonoptimal_choices": 634,
+            "optimal_set_hit_rate": 0.6533624931656643,
+            "optimal_set_hits": 1195,
+            "rows": 1829
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 8.350072731382362,
+                "equal_group_weighted_cost": 8.350072731382362,
+                "groups": 52,
+                "nonoptimal": 42,
+                "optimal_set_hit_rate": 0.8,
+                "optimal_set_hits": 168,
+                "rows": 210,
+                "tie_differences": 26
+              },
+              "3": {
+                "cost": 18.074454345923723,
+                "equal_group_weighted_cost": 18.074454345923723,
+                "groups": 65,
+                "nonoptimal": 116,
+                "optimal_set_hit_rate": 0.5972222222222222,
+                "optimal_set_hits": 172,
+                "rows": 288,
+                "tie_differences": 19
+              },
+              "4": {
+                "cost": 15.773985411027509,
+                "equal_group_weighted_cost": 15.773985411027509,
+                "groups": 69,
+                "nonoptimal": 125,
+                "optimal_set_hit_rate": 0.6118012422360248,
+                "optimal_set_hits": 197,
+                "rows": 322,
+                "tie_differences": 26
+              },
+              "5": {
+                "cost": 18.04958935612405,
+                "equal_group_weighted_cost": 18.04958935612405,
+                "groups": 70,
+                "nonoptimal": 133,
+                "optimal_set_hit_rate": 0.6088235294117647,
+                "optimal_set_hits": 207,
+                "rows": 340,
+                "tie_differences": 38
+              },
+              "6": {
+                "cost": 15.08666639045571,
+                "equal_group_weighted_cost": 15.08666639045571,
+                "groups": 72,
+                "nonoptimal": 117,
+                "optimal_set_hit_rate": 0.6854838709677419,
+                "optimal_set_hits": 255,
+                "rows": 372,
+                "tie_differences": 41
+              },
+              "7": {
+                "cost": 14.788626451317132,
+                "equal_group_weighted_cost": 14.788626451317132,
+                "groups": 72,
+                "nonoptimal": 95,
+                "optimal_set_hit_rate": 0.6801346801346801,
+                "optimal_set_hits": 202,
+                "rows": 297,
+                "tie_differences": 41
+              }
+            },
+            "canonical_tie_differences": 191,
+            "equal_group_weighted_cost": 1.2517138150865394,
+            "groups": 72,
+            "nonoptimal_choices": 628,
+            "optimal_set_hit_rate": 0.6566429743028978,
+            "optimal_set_hits": 1201,
+            "rows": 1829
+          }
+        },
+        "declaring": {
+          "choice_comparison": {
+            "action_transitions": {},
+            "actor_action_differences": 0,
+            "canonical_status_changes": 0,
+            "rows": 912
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 7.168137315041339,
+                "equal_group_weighted_cost": 7.168137315041339,
+                "groups": 50,
+                "nonoptimal": 22,
+                "optimal_set_hit_rate": 0.7821782178217822,
+                "optimal_set_hits": 79,
+                "rows": 101,
+                "tie_differences": 17
+              },
+              "3": {
+                "cost": 20.66958651943172,
+                "equal_group_weighted_cost": 20.66958651943172,
+                "groups": 65,
+                "nonoptimal": 62,
+                "optimal_set_hit_rate": 0.5724137931034483,
+                "optimal_set_hits": 83,
+                "rows": 145,
+                "tie_differences": 11
+              },
+              "4": {
+                "cost": 20.713680802341795,
+                "equal_group_weighted_cost": 20.713680802341795,
+                "groups": 69,
+                "nonoptimal": 74,
+                "optimal_set_hit_rate": 0.5515151515151515,
+                "optimal_set_hits": 91,
+                "rows": 165,
+                "tie_differences": 15
+              },
+              "5": {
+                "cost": 20.770164205419622,
+                "equal_group_weighted_cost": 20.770164205419622,
+                "groups": 69,
+                "nonoptimal": 71,
+                "optimal_set_hit_rate": 0.5798816568047337,
+                "optimal_set_hits": 98,
+                "rows": 169,
+                "tie_differences": 15
+              },
+              "6": {
+                "cost": 23.27415432864349,
+                "equal_group_weighted_cost": 23.27415432864349,
+                "groups": 69,
+                "nonoptimal": 73,
+                "optimal_set_hit_rate": 0.6096256684491979,
+                "optimal_set_hits": 114,
+                "rows": 187,
+                "tie_differences": 14
+              },
+              "7": {
+                "cost": 24.48949604317251,
+                "equal_group_weighted_cost": 24.48949604317251,
+                "groups": 72,
+                "nonoptimal": 64,
+                "optimal_set_hit_rate": 0.5586206896551724,
+                "optimal_set_hits": 81,
+                "rows": 145,
+                "tie_differences": 9
+              }
+            },
+            "canonical_tie_differences": 81,
+            "equal_group_weighted_cost": 1.626183600195147,
+            "groups": 72,
+            "nonoptimal_choices": 366,
+            "optimal_set_hit_rate": 0.5986842105263158,
+            "optimal_set_hits": 546,
+            "rows": 912
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 7.168137315041339,
+                "equal_group_weighted_cost": 7.168137315041339,
+                "groups": 50,
+                "nonoptimal": 22,
+                "optimal_set_hit_rate": 0.7821782178217822,
+                "optimal_set_hits": 79,
+                "rows": 101,
+                "tie_differences": 17
+              },
+              "3": {
+                "cost": 20.66958651943172,
+                "equal_group_weighted_cost": 20.66958651943172,
+                "groups": 65,
+                "nonoptimal": 62,
+                "optimal_set_hit_rate": 0.5724137931034483,
+                "optimal_set_hits": 83,
+                "rows": 145,
+                "tie_differences": 11
+              },
+              "4": {
+                "cost": 20.713680802341795,
+                "equal_group_weighted_cost": 20.713680802341795,
+                "groups": 69,
+                "nonoptimal": 74,
+                "optimal_set_hit_rate": 0.5515151515151515,
+                "optimal_set_hits": 91,
+                "rows": 165,
+                "tie_differences": 15
+              },
+              "5": {
+                "cost": 20.770164205419622,
+                "equal_group_weighted_cost": 20.770164205419622,
+                "groups": 69,
+                "nonoptimal": 71,
+                "optimal_set_hit_rate": 0.5798816568047337,
+                "optimal_set_hits": 98,
+                "rows": 169,
+                "tie_differences": 15
+              },
+              "6": {
+                "cost": 23.27415432864349,
+                "equal_group_weighted_cost": 23.27415432864349,
+                "groups": 69,
+                "nonoptimal": 73,
+                "optimal_set_hit_rate": 0.6096256684491979,
+                "optimal_set_hits": 114,
+                "rows": 187,
+                "tie_differences": 14
+              },
+              "7": {
+                "cost": 24.48949604317251,
+                "equal_group_weighted_cost": 24.48949604317251,
+                "groups": 72,
+                "nonoptimal": 64,
+                "optimal_set_hit_rate": 0.5586206896551724,
+                "optimal_set_hits": 81,
+                "rows": 145,
+                "tie_differences": 9
+              }
+            },
+            "canonical_tie_differences": 81,
+            "equal_group_weighted_cost": 1.626183600195147,
+            "groups": 72,
+            "nonoptimal_choices": 366,
+            "optimal_set_hit_rate": 0.5986842105263158,
+            "optimal_set_hits": 546,
+            "rows": 912
+          }
+        },
+        "defending": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 4,
+              "0->20": 3,
+              "0->8": 2,
+              "1->11": 1,
+              "1->15": 3,
+              "1->8": 1,
+              "10->11": 2,
+              "10->14": 1,
+              "10->15": 1,
+              "12->25": 2,
+              "14->11": 1,
+              "14->15": 1,
+              "14->20": 2,
+              "14->25": 1,
+              "15->1": 1,
+              "17->20": 3,
+              "17->26": 1,
+              "17->8": 1,
+              "18->20": 1,
+              "18->25": 1,
+              "19->18": 1,
+              "19->20": 1,
+              "19->25": 1,
+              "2->11": 5,
+              "2->20": 1,
+              "20->17": 1,
+              "21->10": 1,
+              "21->25": 2,
+              "21->27": 1,
+              "22->1": 1,
+              "22->25": 1,
+              "23->12": 1,
+              "23->25": 1,
+              "24->18": 1,
+              "24->21": 1,
+              "24->26": 2,
+              "24->7": 1,
+              "25->11": 1,
+              "25->22": 1,
+              "25->24": 1,
+              "26->19": 1,
+              "27->20": 1,
+              "27->25": 1,
+              "27->9": 5,
+              "3->11": 1,
+              "3->15": 1,
+              "3->22": 1,
+              "3->5": 1,
+              "4->20": 2,
+              "4->8": 1,
+              "5->10": 1,
+              "5->15": 1,
+              "5->20": 2,
+              "5->22": 1,
+              "5->25": 1,
+              "6->19": 1,
+              "6->25": 1,
+              "6->8": 5,
+              "6->9": 1,
+              "7->11": 2,
+              "7->8": 1,
+              "9->11": 1,
+              "9->20": 1
+            },
+            "actor_action_differences": 93,
+            "canonical_status_changes": 82,
+            "rows": 917
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 10.611742832331066,
+                "equal_group_weighted_cost": 10.611742832331066,
+                "groups": 52,
+                "nonoptimal": 22,
+                "optimal_set_hit_rate": 0.7981651376146789,
+                "optimal_set_hits": 87,
+                "rows": 109,
+                "tie_differences": 8
+              },
+              "3": {
+                "cost": 15.190404852285655,
+                "equal_group_weighted_cost": 15.190404852285655,
+                "groups": 64,
+                "nonoptimal": 53,
+                "optimal_set_hit_rate": 0.6293706293706294,
+                "optimal_set_hits": 90,
+                "rows": 143,
+                "tie_differences": 4
+              },
+              "4": {
+                "cost": 12.065389594066062,
+                "equal_group_weighted_cost": 12.065389594066062,
+                "groups": 66,
+                "nonoptimal": 52,
+                "optimal_set_hit_rate": 0.6687898089171974,
+                "optimal_set_hits": 105,
+                "rows": 157,
+                "tie_differences": 9
+              },
+              "5": {
+                "cost": 15.185309625015503,
+                "equal_group_weighted_cost": 15.185309625015503,
+                "groups": 66,
+                "nonoptimal": 62,
+                "optimal_set_hit_rate": 0.6374269005847953,
+                "optimal_set_hits": 109,
+                "rows": 171,
+                "tie_differences": 18
+              },
+              "6": {
+                "cost": 8.526024014685001,
+                "equal_group_weighted_cost": 8.526024014685001,
+                "groups": 69,
+                "nonoptimal": 47,
+                "optimal_set_hit_rate": 0.745945945945946,
+                "optimal_set_hits": 138,
+                "rows": 185,
+                "tie_differences": 20
+              },
+              "7": {
+                "cost": 6.0315660646542995,
+                "equal_group_weighted_cost": 6.0315660646542995,
+                "groups": 64,
+                "nonoptimal": 32,
+                "optimal_set_hit_rate": 0.7894736842105263,
+                "optimal_set_hits": 120,
+                "rows": 152,
+                "tie_differences": 29
+              }
+            },
+            "canonical_tie_differences": 88,
+            "equal_group_weighted_cost": 0.9390338469866342,
+            "groups": 72,
+            "nonoptimal_choices": 268,
+            "optimal_set_hit_rate": 0.707742639040349,
+            "optimal_set_hits": 649,
+            "rows": 917
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 9.665909498997735,
+                "equal_group_weighted_cost": 9.665909498997735,
+                "groups": 52,
+                "nonoptimal": 20,
+                "optimal_set_hit_rate": 0.8165137614678899,
+                "optimal_set_hits": 89,
+                "rows": 109,
+                "tie_differences": 9
+              },
+              "3": {
+                "cost": 15.555250790661008,
+                "equal_group_weighted_cost": 15.555250790661008,
+                "groups": 64,
+                "nonoptimal": 54,
+                "optimal_set_hit_rate": 0.6223776223776224,
+                "optimal_set_hits": 89,
+                "rows": 143,
+                "tie_differences": 8
+              },
+              "4": {
+                "cost": 10.944796848318518,
+                "equal_group_weighted_cost": 10.944796848318518,
+                "groups": 66,
+                "nonoptimal": 51,
+                "optimal_set_hit_rate": 0.6751592356687898,
+                "optimal_set_hits": 106,
+                "rows": 157,
+                "tie_differences": 11
+              },
+              "5": {
+                "cost": 14.48808740279328,
+                "equal_group_weighted_cost": 14.48808740279328,
+                "groups": 66,
+                "nonoptimal": 62,
+                "optimal_set_hit_rate": 0.6374269005847953,
+                "optimal_set_hits": 109,
+                "rows": 171,
+                "tie_differences": 23
+              },
+              "6": {
+                "cost": 7.89699712052653,
+                "equal_group_weighted_cost": 7.89699712052653,
+                "groups": 69,
+                "nonoptimal": 44,
+                "optimal_set_hit_rate": 0.7621621621621621,
+                "optimal_set_hits": 141,
+                "rows": 185,
+                "tie_differences": 27
+              },
+              "7": {
+                "cost": 5.850476321064556,
+                "equal_group_weighted_cost": 5.850476321064556,
+                "groups": 64,
+                "nonoptimal": 31,
+                "optimal_set_hit_rate": 0.7960526315789473,
+                "optimal_set_hits": 121,
+                "rows": 152,
+                "tie_differences": 32
+              }
+            },
+            "canonical_tie_differences": 110,
+            "equal_group_weighted_cost": 0.8944655275328007,
+            "groups": 72,
+            "nonoptimal_choices": 262,
+            "optimal_set_hit_rate": 0.7142857142857143,
+            "optimal_set_hits": 655,
+            "rows": 917
+          }
+        }
+      },
+      "development": {
+        "all": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 3,
+              "0->20": 1,
+              "0->8": 1,
+              "1->11": 1,
+              "1->15": 3,
+              "1->8": 1,
+              "10->15": 1,
+              "14->15": 1,
+              "15->1": 1,
+              "17->20": 3,
+              "17->8": 1,
+              "18->20": 1,
+              "19->18": 1,
+              "19->25": 1,
+              "2->11": 1,
+              "2->20": 1,
+              "20->17": 1,
+              "21->10": 1,
+              "21->27": 1,
+              "23->12": 1,
+              "24->21": 1,
+              "25->11": 1,
+              "27->20": 1,
+              "27->9": 2,
+              "3->15": 1,
+              "3->5": 1,
+              "4->20": 2,
+              "4->8": 1,
+              "5->10": 1,
+              "5->20": 1,
+              "6->8": 5,
+              "7->8": 1,
+              "9->11": 1
+            },
+            "actor_action_differences": 45,
+            "canonical_status_changes": 38,
+            "rows": 889
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 6.345109919060147,
+                "equal_group_weighted_cost": 6.345109919060147,
+                "groups": 26,
+                "nonoptimal": 29,
+                "optimal_set_hit_rate": 0.7521367521367521,
+                "optimal_set_hits": 88,
+                "rows": 117,
+                "tie_differences": 12
+              },
+              "3": {
+                "cost": 9.979753320228083,
+                "equal_group_weighted_cost": 9.979753320228083,
+                "groups": 31,
+                "nonoptimal": 57,
+                "optimal_set_hit_rate": 0.5869565217391305,
+                "optimal_set_hits": 81,
+                "rows": 138,
+                "tie_differences": 5
+              },
+              "4": {
+                "cost": 10.658391663021458,
+                "equal_group_weighted_cost": 10.658391663021458,
+                "groups": 34,
+                "nonoptimal": 72,
+                "optimal_set_hit_rate": 0.558282208588957,
+                "optimal_set_hits": 91,
+                "rows": 163,
+                "tie_differences": 11
+              },
+              "5": {
+                "cost": 9.992202091743387,
+                "equal_group_weighted_cost": 9.992202091743387,
+                "groups": 34,
+                "nonoptimal": 68,
+                "optimal_set_hit_rate": 0.575,
+                "optimal_set_hits": 92,
+                "rows": 160,
+                "tie_differences": 12
+              },
+              "6": {
+                "cost": 7.556852851940482,
+                "equal_group_weighted_cost": 7.556852851940482,
+                "groups": 36,
+                "nonoptimal": 58,
+                "optimal_set_hit_rate": 0.6685714285714286,
+                "optimal_set_hits": 117,
+                "rows": 175,
+                "tie_differences": 14
+              },
+              "7": {
+                "cost": 6.873747438063255,
+                "equal_group_weighted_cost": 6.873747438063255,
+                "groups": 36,
+                "nonoptimal": 46,
+                "optimal_set_hit_rate": 0.6617647058823529,
+                "optimal_set_hits": 90,
+                "rows": 136,
+                "tie_differences": 18
+              }
+            },
+            "canonical_tie_differences": 72,
+            "equal_group_weighted_cost": 1.4279460356682467,
+            "groups": 36,
+            "nonoptimal_choices": 330,
+            "optimal_set_hit_rate": 0.6287964004499438,
+            "optimal_set_hits": 559,
+            "rows": 889
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 6.129897639331736,
+                "equal_group_weighted_cost": 6.129897639331736,
+                "groups": 26,
+                "nonoptimal": 28,
+                "optimal_set_hit_rate": 0.7606837606837606,
+                "optimal_set_hits": 89,
+                "rows": 117,
+                "tie_differences": 12
+              },
+              "3": {
+                "cost": 10.202776723137633,
+                "equal_group_weighted_cost": 10.202776723137633,
+                "groups": 31,
+                "nonoptimal": 58,
+                "optimal_set_hit_rate": 0.5797101449275363,
+                "optimal_set_hits": 80,
+                "rows": 138,
+                "tie_differences": 7
+              },
+              "4": {
+                "cost": 10.577313477566674,
+                "equal_group_weighted_cost": 10.577313477566674,
+                "groups": 34,
+                "nonoptimal": 72,
+                "optimal_set_hit_rate": 0.558282208588957,
+                "optimal_set_hits": 91,
+                "rows": 163,
+                "tie_differences": 13
+              },
+              "5": {
+                "cost": 9.872667629051032,
+                "equal_group_weighted_cost": 9.872667629051032,
+                "groups": 34,
+                "nonoptimal": 70,
+                "optimal_set_hit_rate": 0.5625,
+                "optimal_set_hits": 90,
+                "rows": 160,
+                "tie_differences": 14
+              },
+              "6": {
+                "cost": 7.282723046560677,
+                "equal_group_weighted_cost": 7.282723046560677,
+                "groups": 36,
+                "nonoptimal": 55,
+                "optimal_set_hit_rate": 0.6857142857142857,
+                "optimal_set_hits": 120,
+                "rows": 175,
+                "tie_differences": 15
+              },
+              "7": {
+                "cost": 6.81492390865149,
+                "equal_group_weighted_cost": 6.81492390865149,
+                "groups": 36,
+                "nonoptimal": 45,
+                "optimal_set_hit_rate": 0.6691176470588235,
+                "optimal_set_hits": 91,
+                "rows": 136,
+                "tie_differences": 17
+              }
+            },
+            "canonical_tie_differences": 78,
+            "equal_group_weighted_cost": 1.4133417340083143,
+            "groups": 36,
+            "nonoptimal_choices": 328,
+            "optimal_set_hit_rate": 0.6310461192350956,
+            "optimal_set_hits": 561,
+            "rows": 889
+          }
+        },
+        "declaring": {
+          "choice_comparison": {
+            "action_transitions": {},
+            "actor_action_differences": 0,
+            "canonical_status_changes": 0,
+            "rows": 455
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 4.6531384250424495,
+                "equal_group_weighted_cost": 4.6531384250424495,
+                "groups": 26,
+                "nonoptimal": 15,
+                "optimal_set_hit_rate": 0.7413793103448276,
+                "optimal_set_hits": 43,
+                "rows": 58,
+                "tie_differences": 9
+              },
+              "3": {
+                "cost": 12.706043689712418,
+                "equal_group_weighted_cost": 12.706043689712418,
+                "groups": 31,
+                "nonoptimal": 30,
+                "optimal_set_hit_rate": 0.5652173913043478,
+                "optimal_set_hits": 39,
+                "rows": 69,
+                "tie_differences": 4
+              },
+              "4": {
+                "cost": 13.639308279439856,
+                "equal_group_weighted_cost": 13.639308279439856,
+                "groups": 34,
+                "nonoptimal": 43,
+                "optimal_set_hit_rate": 0.49411764705882355,
+                "optimal_set_hits": 42,
+                "rows": 85,
+                "tie_differences": 6
+              },
+              "5": {
+                "cost": 11.333881860313749,
+                "equal_group_weighted_cost": 11.333881860313749,
+                "groups": 33,
+                "nonoptimal": 37,
+                "optimal_set_hit_rate": 0.5432098765432098,
+                "optimal_set_hits": 44,
+                "rows": 81,
+                "tie_differences": 6
+              },
+              "6": {
+                "cost": 10.629386922846674,
+                "equal_group_weighted_cost": 10.629386922846674,
+                "groups": 35,
+                "nonoptimal": 30,
+                "optimal_set_hit_rate": 0.6703296703296703,
+                "optimal_set_hits": 61,
+                "rows": 91,
+                "tie_differences": 7
+              },
+              "7": {
+                "cost": 10.379997371909134,
+                "equal_group_weighted_cost": 10.379997371909134,
+                "groups": 36,
+                "nonoptimal": 30,
+                "optimal_set_hit_rate": 0.5774647887323944,
+                "optimal_set_hits": 41,
+                "rows": 71,
+                "tie_differences": 5
+              }
+            },
+            "canonical_tie_differences": 37,
+            "equal_group_weighted_cost": 1.7594932374795642,
+            "groups": 36,
+            "nonoptimal_choices": 185,
+            "optimal_set_hit_rate": 0.5934065934065934,
+            "optimal_set_hits": 270,
+            "rows": 455
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 4.6531384250424495,
+                "equal_group_weighted_cost": 4.6531384250424495,
+                "groups": 26,
+                "nonoptimal": 15,
+                "optimal_set_hit_rate": 0.7413793103448276,
+                "optimal_set_hits": 43,
+                "rows": 58,
+                "tie_differences": 9
+              },
+              "3": {
+                "cost": 12.706043689712418,
+                "equal_group_weighted_cost": 12.706043689712418,
+                "groups": 31,
+                "nonoptimal": 30,
+                "optimal_set_hit_rate": 0.5652173913043478,
+                "optimal_set_hits": 39,
+                "rows": 69,
+                "tie_differences": 4
+              },
+              "4": {
+                "cost": 13.639308279439856,
+                "equal_group_weighted_cost": 13.639308279439856,
+                "groups": 34,
+                "nonoptimal": 43,
+                "optimal_set_hit_rate": 0.49411764705882355,
+                "optimal_set_hits": 42,
+                "rows": 85,
+                "tie_differences": 6
+              },
+              "5": {
+                "cost": 11.333881860313749,
+                "equal_group_weighted_cost": 11.333881860313749,
+                "groups": 33,
+                "nonoptimal": 37,
+                "optimal_set_hit_rate": 0.5432098765432098,
+                "optimal_set_hits": 44,
+                "rows": 81,
+                "tie_differences": 6
+              },
+              "6": {
+                "cost": 10.629386922846674,
+                "equal_group_weighted_cost": 10.629386922846674,
+                "groups": 35,
+                "nonoptimal": 30,
+                "optimal_set_hit_rate": 0.6703296703296703,
+                "optimal_set_hits": 61,
+                "rows": 91,
+                "tie_differences": 7
+              },
+              "7": {
+                "cost": 10.379997371909134,
+                "equal_group_weighted_cost": 10.379997371909134,
+                "groups": 36,
+                "nonoptimal": 30,
+                "optimal_set_hit_rate": 0.5774647887323944,
+                "optimal_set_hits": 41,
+                "rows": 71,
+                "tie_differences": 5
+              }
+            },
+            "canonical_tie_differences": 37,
+            "equal_group_weighted_cost": 1.7594932374795642,
+            "groups": 36,
+            "nonoptimal_choices": 185,
+            "optimal_set_hit_rate": 0.5934065934065934,
+            "optimal_set_hits": 270,
+            "rows": 455
+          }
+        },
+        "defending": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 3,
+              "0->20": 1,
+              "0->8": 1,
+              "1->11": 1,
+              "1->15": 3,
+              "1->8": 1,
+              "10->15": 1,
+              "14->15": 1,
+              "15->1": 1,
+              "17->20": 3,
+              "17->8": 1,
+              "18->20": 1,
+              "19->18": 1,
+              "19->25": 1,
+              "2->11": 1,
+              "2->20": 1,
+              "20->17": 1,
+              "21->10": 1,
+              "21->27": 1,
+              "23->12": 1,
+              "24->21": 1,
+              "25->11": 1,
+              "27->20": 1,
+              "27->9": 2,
+              "3->15": 1,
+              "3->5": 1,
+              "4->20": 2,
+              "4->8": 1,
+              "5->10": 1,
+              "5->20": 1,
+              "6->8": 5,
+              "7->8": 1,
+              "9->11": 1
+            },
+            "actor_action_differences": 45,
+            "canonical_status_changes": 38,
+            "rows": 434
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 8.39756216006216,
+                "equal_group_weighted_cost": 8.39756216006216,
+                "groups": 26,
+                "nonoptimal": 14,
+                "optimal_set_hit_rate": 0.7627118644067796,
+                "optimal_set_hits": 45,
+                "rows": 59,
+                "tie_differences": 3
+              },
+              "3": {
+                "cost": 7.301615051615051,
+                "equal_group_weighted_cost": 7.301615051615051,
+                "groups": 31,
+                "nonoptimal": 27,
+                "optimal_set_hit_rate": 0.6086956521739131,
+                "optimal_set_hits": 42,
+                "rows": 69,
+                "tie_differences": 1
+              },
+              "4": {
+                "cost": 7.384174159174158,
+                "equal_group_weighted_cost": 7.384174159174158,
+                "groups": 33,
+                "nonoptimal": 29,
+                "optimal_set_hit_rate": 0.6282051282051282,
+                "optimal_set_hits": 49,
+                "rows": 78,
+                "tie_differences": 5
+              },
+              "5": {
+                "cost": 7.745994283494283,
+                "equal_group_weighted_cost": 7.745994283494283,
+                "groups": 30,
+                "nonoptimal": 31,
+                "optimal_set_hit_rate": 0.6075949367088608,
+                "optimal_set_hits": 48,
+                "rows": 79,
+                "tie_differences": 6
+              },
+              "6": {
+                "cost": 5.100557775557776,
+                "equal_group_weighted_cost": 5.100557775557776,
+                "groups": 33,
+                "nonoptimal": 28,
+                "optimal_set_hit_rate": 0.6666666666666666,
+                "optimal_set_hits": 56,
+                "rows": 84,
+                "tie_differences": 7
+              },
+              "7": {
+                "cost": 3.7239177489177484,
+                "equal_group_weighted_cost": 3.7239177489177484,
+                "groups": 29,
+                "nonoptimal": 16,
+                "optimal_set_hit_rate": 0.7538461538461538,
+                "optimal_set_hits": 49,
+                "rows": 65,
+                "tie_differences": 13
+              }
+            },
+            "canonical_tie_differences": 35,
+            "equal_group_weighted_cost": 1.1014950327450328,
+            "groups": 36,
+            "nonoptimal_choices": 145,
+            "optimal_set_hit_rate": 0.6658986175115207,
+            "optimal_set_hits": 289,
+            "rows": 434
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 7.951728826728827,
+                "equal_group_weighted_cost": 7.951728826728827,
+                "groups": 26,
+                "nonoptimal": 13,
+                "optimal_set_hit_rate": 0.7796610169491526,
+                "optimal_set_hits": 46,
+                "rows": 59,
+                "tie_differences": 3
+              },
+              "3": {
+                "cost": 8.018281718281719,
+                "equal_group_weighted_cost": 8.018281718281719,
+                "groups": 31,
+                "nonoptimal": 28,
+                "optimal_set_hit_rate": 0.5942028985507246,
+                "optimal_set_hits": 41,
+                "rows": 69,
+                "tie_differences": 3
+              },
+              "4": {
+                "cost": 7.268265068265067,
+                "equal_group_weighted_cost": 7.268265068265067,
+                "groups": 33,
+                "nonoptimal": 29,
+                "optimal_set_hit_rate": 0.6282051282051282,
+                "optimal_set_hits": 49,
+                "rows": 78,
+                "tie_differences": 7
+              },
+              "5": {
+                "cost": 7.407105394605395,
+                "equal_group_weighted_cost": 7.407105394605395,
+                "groups": 30,
+                "nonoptimal": 33,
+                "optimal_set_hit_rate": 0.5822784810126582,
+                "optimal_set_hits": 46,
+                "rows": 79,
+                "tie_differences": 8
+              },
+              "6": {
+                "cost": 4.510127372627372,
+                "equal_group_weighted_cost": 4.510127372627372,
+                "groups": 33,
+                "nonoptimal": 25,
+                "optimal_set_hit_rate": 0.7023809523809523,
+                "optimal_set_hits": 59,
+                "rows": 84,
+                "tie_differences": 8
+              },
+              "7": {
+                "cost": 3.5989177489177493,
+                "equal_group_weighted_cost": 3.5989177489177493,
+                "groups": 29,
+                "nonoptimal": 15,
+                "optimal_set_hit_rate": 0.7692307692307693,
+                "optimal_set_hits": 50,
+                "rows": 65,
+                "tie_differences": 12
+              }
+            },
+            "canonical_tie_differences": 41,
+            "equal_group_weighted_cost": 1.0765118369285038,
+            "groups": 36,
+            "nonoptimal_choices": 143,
+            "optimal_set_hit_rate": 0.6705069124423964,
+            "optimal_set_hits": 291,
+            "rows": 434
+          }
+        }
+      },
+      "train": {
+        "all": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 1,
+              "0->20": 2,
+              "0->8": 1,
+              "10->11": 2,
+              "10->14": 1,
+              "12->25": 2,
+              "14->11": 1,
+              "14->20": 2,
+              "14->25": 1,
+              "17->26": 1,
+              "18->25": 1,
+              "19->20": 1,
+              "2->11": 4,
+              "21->25": 2,
+              "22->1": 1,
+              "22->25": 1,
+              "23->25": 1,
+              "24->18": 1,
+              "24->26": 2,
+              "24->7": 1,
+              "25->22": 1,
+              "25->24": 1,
+              "26->19": 1,
+              "27->25": 1,
+              "27->9": 3,
+              "3->11": 1,
+              "3->22": 1,
+              "5->15": 1,
+              "5->20": 1,
+              "5->22": 1,
+              "5->25": 1,
+              "6->19": 1,
+              "6->25": 1,
+              "6->9": 1,
+              "7->11": 2,
+              "9->20": 1
+            },
+            "actor_action_differences": 48,
+            "canonical_status_changes": 44,
+            "rows": 940
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.4848809744035685,
+                "equal_group_weighted_cost": 2.4848809744035685,
+                "groups": 26,
+                "nonoptimal": 15,
+                "optimal_set_hit_rate": 0.8387096774193549,
+                "optimal_set_hits": 78,
+                "rows": 93,
+                "tie_differences": 13
+              },
+              "3": {
+                "cost": 8.036888046420426,
+                "equal_group_weighted_cost": 8.036888046420426,
+                "groups": 34,
+                "nonoptimal": 58,
+                "optimal_set_hit_rate": 0.6133333333333333,
+                "optimal_set_hits": 92,
+                "rows": 150,
+                "tie_differences": 10
+              },
+              "4": {
+                "cost": 5.748265070715739,
+                "equal_group_weighted_cost": 5.748265070715739,
+                "groups": 35,
+                "nonoptimal": 54,
+                "optimal_set_hit_rate": 0.660377358490566,
+                "optimal_set_hits": 105,
+                "rows": 159,
+                "tie_differences": 13
+              },
+              "5": {
+                "cost": 8.328495696581777,
+                "equal_group_weighted_cost": 8.328495696581777,
+                "groups": 36,
+                "nonoptimal": 65,
+                "optimal_set_hit_rate": 0.6388888888888888,
+                "optimal_set_hits": 115,
+                "rows": 180,
+                "tie_differences": 21
+              },
+              "6": {
+                "cost": 7.826443343895036,
+                "equal_group_weighted_cost": 7.826443343895036,
+                "groups": 36,
+                "nonoptimal": 62,
+                "optimal_set_hit_rate": 0.6852791878172588,
+                "optimal_set_hits": 135,
+                "rows": 197,
+                "tie_differences": 20
+              },
+              "7": {
+                "cost": 8.000322913036012,
+                "equal_group_weighted_cost": 8.000322913036012,
+                "groups": 36,
+                "nonoptimal": 50,
+                "optimal_set_hit_rate": 0.6894409937888198,
+                "optimal_set_hits": 111,
+                "rows": 161,
+                "tie_differences": 20
+              }
+            },
+            "canonical_tie_differences": 97,
+            "equal_group_weighted_cost": 1.1229248901403501,
+            "groups": 36,
+            "nonoptimal_choices": 304,
+            "optimal_set_hit_rate": 0.676595744680851,
+            "optimal_set_hits": 636,
+            "rows": 940
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.220175092050627,
+                "equal_group_weighted_cost": 2.220175092050627,
+                "groups": 26,
+                "nonoptimal": 14,
+                "optimal_set_hit_rate": 0.8494623655913979,
+                "optimal_set_hits": 79,
+                "rows": 93,
+                "tie_differences": 14
+              },
+              "3": {
+                "cost": 7.871677622786091,
+                "equal_group_weighted_cost": 7.871677622786091,
+                "groups": 34,
+                "nonoptimal": 58,
+                "optimal_set_hit_rate": 0.6133333333333333,
+                "optimal_set_hits": 92,
+                "rows": 150,
+                "tie_differences": 12
+              },
+              "4": {
+                "cost": 5.196671933460836,
+                "equal_group_weighted_cost": 5.196671933460836,
+                "groups": 35,
+                "nonoptimal": 53,
+                "optimal_set_hit_rate": 0.6666666666666666,
+                "optimal_set_hits": 106,
+                "rows": 159,
+                "tie_differences": 13
+              },
+              "5": {
+                "cost": 8.176921727073026,
+                "equal_group_weighted_cost": 8.176921727073026,
+                "groups": 36,
+                "nonoptimal": 63,
+                "optimal_set_hit_rate": 0.65,
+                "optimal_set_hits": 117,
+                "rows": 180,
+                "tie_differences": 24
+              },
+              "6": {
+                "cost": 7.803943343895036,
+                "equal_group_weighted_cost": 7.803943343895036,
+                "groups": 36,
+                "nonoptimal": 62,
+                "optimal_set_hit_rate": 0.6852791878172588,
+                "optimal_set_hits": 135,
+                "rows": 197,
+                "tie_differences": 26
+              },
+              "7": {
+                "cost": 7.9737025426656425,
+                "equal_group_weighted_cost": 7.9737025426656425,
+                "groups": 36,
+                "nonoptimal": 50,
+                "optimal_set_hit_rate": 0.6894409937888198,
+                "optimal_set_hits": 111,
+                "rows": 161,
+                "tie_differences": 24
+              }
+            },
+            "canonical_tie_differences": 113,
+            "equal_group_weighted_cost": 1.0900858961647582,
+            "groups": 36,
+            "nonoptimal_choices": 300,
+            "optimal_set_hit_rate": 0.6808510638297872,
+            "optimal_set_hits": 640,
+            "rows": 940
+          }
+        },
+        "declaring": {
+          "choice_comparison": {
+            "action_transitions": {},
+            "actor_action_differences": 0,
+            "canonical_status_changes": 0,
+            "rows": 457
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.51499888999889,
+                "equal_group_weighted_cost": 2.51499888999889,
+                "groups": 24,
+                "nonoptimal": 7,
+                "optimal_set_hit_rate": 0.8372093023255814,
+                "optimal_set_hits": 36,
+                "rows": 43,
+                "tie_differences": 8
+              },
+              "3": {
+                "cost": 7.963542829719299,
+                "equal_group_weighted_cost": 7.963542829719299,
+                "groups": 34,
+                "nonoptimal": 32,
+                "optimal_set_hit_rate": 0.5789473684210527,
+                "optimal_set_hits": 44,
+                "rows": 76,
+                "tie_differences": 7
+              },
+              "4": {
+                "cost": 7.0743725229019345,
+                "equal_group_weighted_cost": 7.0743725229019345,
+                "groups": 35,
+                "nonoptimal": 31,
+                "optimal_set_hit_rate": 0.6125,
+                "optimal_set_hits": 49,
+                "rows": 80,
+                "tie_differences": 9
+              },
+              "5": {
+                "cost": 9.436282345105873,
+                "equal_group_weighted_cost": 9.436282345105873,
+                "groups": 36,
+                "nonoptimal": 34,
+                "optimal_set_hit_rate": 0.6136363636363636,
+                "optimal_set_hits": 54,
+                "rows": 88,
+                "tie_differences": 9
+              },
+              "6": {
+                "cost": 12.644767405796816,
+                "equal_group_weighted_cost": 12.644767405796816,
+                "groups": 34,
+                "nonoptimal": 43,
+                "optimal_set_hit_rate": 0.5520833333333334,
+                "optimal_set_hits": 53,
+                "rows": 96,
+                "tie_differences": 7
+              },
+              "7": {
+                "cost": 14.109498671263374,
+                "equal_group_weighted_cost": 14.109498671263374,
+                "groups": 36,
+                "nonoptimal": 34,
+                "optimal_set_hit_rate": 0.5405405405405406,
+                "optimal_set_hits": 40,
+                "rows": 74,
+                "tie_differences": 4
+              }
+            },
+            "canonical_tie_differences": 44,
+            "equal_group_weighted_cost": 1.4928739629107277,
+            "groups": 36,
+            "nonoptimal_choices": 181,
+            "optimal_set_hit_rate": 0.6039387308533917,
+            "optimal_set_hits": 276,
+            "rows": 457
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.51499888999889,
+                "equal_group_weighted_cost": 2.51499888999889,
+                "groups": 24,
+                "nonoptimal": 7,
+                "optimal_set_hit_rate": 0.8372093023255814,
+                "optimal_set_hits": 36,
+                "rows": 43,
+                "tie_differences": 8
+              },
+              "3": {
+                "cost": 7.963542829719299,
+                "equal_group_weighted_cost": 7.963542829719299,
+                "groups": 34,
+                "nonoptimal": 32,
+                "optimal_set_hit_rate": 0.5789473684210527,
+                "optimal_set_hits": 44,
+                "rows": 76,
+                "tie_differences": 7
+              },
+              "4": {
+                "cost": 7.0743725229019345,
+                "equal_group_weighted_cost": 7.0743725229019345,
+                "groups": 35,
+                "nonoptimal": 31,
+                "optimal_set_hit_rate": 0.6125,
+                "optimal_set_hits": 49,
+                "rows": 80,
+                "tie_differences": 9
+              },
+              "5": {
+                "cost": 9.436282345105873,
+                "equal_group_weighted_cost": 9.436282345105873,
+                "groups": 36,
+                "nonoptimal": 34,
+                "optimal_set_hit_rate": 0.6136363636363636,
+                "optimal_set_hits": 54,
+                "rows": 88,
+                "tie_differences": 9
+              },
+              "6": {
+                "cost": 12.644767405796816,
+                "equal_group_weighted_cost": 12.644767405796816,
+                "groups": 34,
+                "nonoptimal": 43,
+                "optimal_set_hit_rate": 0.5520833333333334,
+                "optimal_set_hits": 53,
+                "rows": 96,
+                "tie_differences": 7
+              },
+              "7": {
+                "cost": 14.109498671263374,
+                "equal_group_weighted_cost": 14.109498671263374,
+                "groups": 36,
+                "nonoptimal": 34,
+                "optimal_set_hit_rate": 0.5405405405405406,
+                "optimal_set_hits": 40,
+                "rows": 74,
+                "tie_differences": 4
+              }
+            },
+            "canonical_tie_differences": 44,
+            "equal_group_weighted_cost": 1.4928739629107277,
+            "groups": 36,
+            "nonoptimal_choices": 181,
+            "optimal_set_hit_rate": 0.6039387308533917,
+            "optimal_set_hits": 276,
+            "rows": 457
+          }
+        },
+        "defending": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 1,
+              "0->20": 2,
+              "0->8": 1,
+              "10->11": 2,
+              "10->14": 1,
+              "12->25": 2,
+              "14->11": 1,
+              "14->20": 2,
+              "14->25": 1,
+              "17->26": 1,
+              "18->25": 1,
+              "19->20": 1,
+              "2->11": 4,
+              "21->25": 2,
+              "22->1": 1,
+              "22->25": 1,
+              "23->25": 1,
+              "24->18": 1,
+              "24->26": 2,
+              "24->7": 1,
+              "25->22": 1,
+              "25->24": 1,
+              "26->19": 1,
+              "27->25": 1,
+              "27->9": 3,
+              "3->11": 1,
+              "3->22": 1,
+              "5->15": 1,
+              "5->20": 1,
+              "5->22": 1,
+              "5->25": 1,
+              "6->19": 1,
+              "6->25": 1,
+              "6->9": 1,
+              "7->11": 2,
+              "9->20": 1
+            },
+            "actor_action_differences": 48,
+            "canonical_status_changes": 44,
+            "rows": 483
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.2141806722689075,
+                "equal_group_weighted_cost": 2.2141806722689075,
+                "groups": 26,
+                "nonoptimal": 8,
+                "optimal_set_hit_rate": 0.84,
+                "optimal_set_hits": 42,
+                "rows": 50,
+                "tie_differences": 5
+              },
+              "3": {
+                "cost": 7.888789800670604,
+                "equal_group_weighted_cost": 7.888789800670604,
+                "groups": 33,
+                "nonoptimal": 26,
+                "optimal_set_hit_rate": 0.6486486486486487,
+                "optimal_set_hits": 48,
+                "rows": 74,
+                "tie_differences": 3
+              },
+              "4": {
+                "cost": 4.6812154348919055,
+                "equal_group_weighted_cost": 4.6812154348919055,
+                "groups": 33,
+                "nonoptimal": 23,
+                "optimal_set_hit_rate": 0.7088607594936709,
+                "optimal_set_hits": 56,
+                "rows": 79,
+                "tie_differences": 4
+              },
+              "5": {
+                "cost": 7.4393153415212225,
+                "equal_group_weighted_cost": 7.4393153415212225,
+                "groups": 36,
+                "nonoptimal": 31,
+                "optimal_set_hit_rate": 0.6630434782608695,
+                "optimal_set_hits": 61,
+                "rows": 92,
+                "tie_differences": 12
+              },
+              "6": {
+                "cost": 3.4254662391272297,
+                "equal_group_weighted_cost": 3.4254662391272297,
+                "groups": 36,
+                "nonoptimal": 19,
+                "optimal_set_hit_rate": 0.8118811881188119,
+                "optimal_set_hits": 82,
+                "rows": 101,
+                "tie_differences": 13
+              },
+              "7": {
+                "cost": 2.307648315736551,
+                "equal_group_weighted_cost": 2.307648315736551,
+                "groups": 35,
+                "nonoptimal": 16,
+                "optimal_set_hit_rate": 0.8160919540229885,
+                "optimal_set_hits": 71,
+                "rows": 87,
+                "tie_differences": 16
+              }
+            },
+            "canonical_tie_differences": 53,
+            "equal_group_weighted_cost": 0.7765726612282339,
+            "groups": 36,
+            "nonoptimal_choices": 123,
+            "optimal_set_hit_rate": 0.7453416149068323,
+            "optimal_set_hits": 360,
+            "rows": 483
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 1.7141806722689075,
+                "equal_group_weighted_cost": 1.7141806722689075,
+                "groups": 26,
+                "nonoptimal": 7,
+                "optimal_set_hit_rate": 0.86,
+                "optimal_set_hits": 43,
+                "rows": 50,
+                "tie_differences": 6
+              },
+              "3": {
+                "cost": 7.5369690723792875,
+                "equal_group_weighted_cost": 7.5369690723792875,
+                "groups": 33,
+                "nonoptimal": 26,
+                "optimal_set_hit_rate": 0.6486486486486487,
+                "optimal_set_hits": 48,
+                "rows": 74,
+                "tie_differences": 5
+              },
+              "4": {
+                "cost": 3.6765317800534523,
+                "equal_group_weighted_cost": 3.6765317800534523,
+                "groups": 33,
+                "nonoptimal": 22,
+                "optimal_set_hit_rate": 0.7215189873417721,
+                "optimal_set_hits": 57,
+                "rows": 79,
+                "tie_differences": 4
+              },
+              "5": {
+                "cost": 7.080982008187888,
+                "equal_group_weighted_cost": 7.080982008187888,
+                "groups": 36,
+                "nonoptimal": 29,
+                "optimal_set_hit_rate": 0.6847826086956522,
+                "optimal_set_hits": 63,
+                "rows": 92,
+                "tie_differences": 15
+              },
+              "6": {
+                "cost": 3.3868697478991594,
+                "equal_group_weighted_cost": 3.3868697478991594,
+                "groups": 36,
+                "nonoptimal": 19,
+                "optimal_set_hit_rate": 0.8118811881188119,
+                "optimal_set_hits": 82,
+                "rows": 101,
+                "tie_differences": 19
+              },
+              "7": {
+                "cost": 2.2515585721468074,
+                "equal_group_weighted_cost": 2.2515585721468074,
+                "groups": 35,
+                "nonoptimal": 16,
+                "optimal_set_hit_rate": 0.8160919540229885,
+                "optimal_set_hits": 71,
+                "rows": 87,
+                "tie_differences": 20
+              }
+            },
+            "canonical_tie_differences": 69,
+            "equal_group_weighted_cost": 0.7124192181370973,
+            "groups": 36,
+            "nonoptimal_choices": 119,
+            "optimal_set_hit_rate": 0.7536231884057971,
+            "optimal_set_hits": 364,
+            "rows": 483
+          }
+        }
+      }
+    },
+    "c1": {
+      "all": {
+        "all": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 4,
+              "0->8": 2,
+              "1->15": 3,
+              "1->8": 1,
+              "10->11": 2,
+              "10->8": 1,
+              "12->8": 2,
+              "13->11": 2,
+              "14->11": 1,
+              "14->15": 1,
+              "16->11": 1,
+              "16->15": 1,
+              "17->8": 1,
+              "18->15": 2,
+              "2->11": 3,
+              "20->15": 3,
+              "21->15": 1,
+              "23->8": 1,
+              "25->11": 1,
+              "25->8": 1,
+              "27->8": 3,
+              "3->11": 1,
+              "3->15": 1,
+              "4->8": 1,
+              "6->11": 1,
+              "6->8": 3,
+              "7->11": 2,
+              "7->15": 1,
+              "7->8": 1,
+              "9->11": 1
+            },
+            "actor_action_differences": 49,
+            "canonical_status_changes": 41,
+            "rows": 1829
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.573871937493729,
+                "equal_group_weighted_cost": 2.573871937493729,
+                "groups": 52,
+                "nonoptimal": 24,
+                "optimal_set_hit_rate": 0.8857142857142857,
+                "optimal_set_hits": 186,
+                "rows": 210,
+                "tie_differences": 34
+              },
+              "3": {
+                "cost": 5.566081008811707,
+                "equal_group_weighted_cost": 5.566081008811707,
+                "groups": 65,
+                "nonoptimal": 74,
+                "optimal_set_hit_rate": 0.7430555555555556,
+                "optimal_set_hits": 214,
+                "rows": 288,
+                "tie_differences": 35
+              },
+              "4": {
+                "cost": 4.729646378476937,
+                "equal_group_weighted_cost": 4.729646378476937,
+                "groups": 69,
+                "nonoptimal": 85,
+                "optimal_set_hit_rate": 0.7360248447204969,
+                "optimal_set_hits": 237,
+                "rows": 322,
+                "tie_differences": 44
+              },
+              "5": {
+                "cost": 5.768836137005375,
+                "equal_group_weighted_cost": 5.768836137005375,
+                "groups": 70,
+                "nonoptimal": 88,
+                "optimal_set_hit_rate": 0.7411764705882353,
+                "optimal_set_hits": 252,
+                "rows": 340,
+                "tie_differences": 50
+              },
+              "6": {
+                "cost": 5.998471324685791,
+                "equal_group_weighted_cost": 5.998471324685791,
+                "groups": 72,
+                "nonoptimal": 101,
+                "optimal_set_hit_rate": 0.728494623655914,
+                "optimal_set_hits": 271,
+                "rows": 372,
+                "tie_differences": 47
+              },
+              "7": {
+                "cost": 4.590592889037615,
+                "equal_group_weighted_cost": 4.590592889037615,
+                "groups": 72,
+                "nonoptimal": 69,
+                "optimal_set_hit_rate": 0.7676767676767676,
+                "optimal_set_hits": 228,
+                "rows": 297,
+                "tie_differences": 45
+              }
+            },
+            "canonical_tie_differences": 255,
+            "equal_group_weighted_cost": 0.40593749549321156,
+            "groups": 72,
+            "nonoptimal_choices": 441,
+            "optimal_set_hit_rate": 0.7588846364133406,
+            "optimal_set_hits": 1388,
+            "rows": 1829
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.846586118474039,
+                "equal_group_weighted_cost": 2.846586118474039,
+                "groups": 52,
+                "nonoptimal": 25,
+                "optimal_set_hit_rate": 0.8809523809523809,
+                "optimal_set_hits": 185,
+                "rows": 210,
+                "tie_differences": 33
+              },
+              "3": {
+                "cost": 5.55354182385873,
+                "equal_group_weighted_cost": 5.55354182385873,
+                "groups": 65,
+                "nonoptimal": 74,
+                "optimal_set_hit_rate": 0.7430555555555556,
+                "optimal_set_hits": 214,
+                "rows": 288,
+                "tie_differences": 37
+              },
+              "4": {
+                "cost": 4.755724809849485,
+                "equal_group_weighted_cost": 4.755724809849485,
+                "groups": 69,
+                "nonoptimal": 85,
+                "optimal_set_hit_rate": 0.7360248447204969,
+                "optimal_set_hits": 237,
+                "rows": 322,
+                "tie_differences": 47
+              },
+              "5": {
+                "cost": 5.602326720495959,
+                "equal_group_weighted_cost": 5.602326720495959,
+                "groups": 70,
+                "nonoptimal": 86,
+                "optimal_set_hit_rate": 0.7470588235294118,
+                "optimal_set_hits": 254,
+                "rows": 340,
+                "tie_differences": 47
+              },
+              "6": {
+                "cost": 5.687657138871603,
+                "equal_group_weighted_cost": 5.687657138871603,
+                "groups": 72,
+                "nonoptimal": 99,
+                "optimal_set_hit_rate": 0.7338709677419355,
+                "optimal_set_hits": 273,
+                "rows": 372,
+                "tie_differences": 50
+              },
+              "7": {
+                "cost": 4.50667680512153,
+                "equal_group_weighted_cost": 4.50667680512153,
+                "groups": 72,
+                "nonoptimal": 67,
+                "optimal_set_hit_rate": 0.7744107744107744,
+                "optimal_set_hits": 230,
+                "rows": 297,
+                "tie_differences": 47
+              }
+            },
+            "canonical_tie_differences": 261,
+            "equal_group_weighted_cost": 0.4021182418982143,
+            "groups": 72,
+            "nonoptimal_choices": 436,
+            "optimal_set_hit_rate": 0.7616183706943686,
+            "optimal_set_hits": 1393,
+            "rows": 1829
+          }
+        },
+        "declaring": {
+          "choice_comparison": {
+            "action_transitions": {},
+            "actor_action_differences": 0,
+            "canonical_status_changes": 0,
+            "rows": 912
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.4215114950409062,
+                "equal_group_weighted_cost": 2.4215114950409062,
+                "groups": 50,
+                "nonoptimal": 12,
+                "optimal_set_hit_rate": 0.8811881188118812,
+                "optimal_set_hits": 89,
+                "rows": 101,
+                "tie_differences": 18
+              },
+              "3": {
+                "cost": 6.148395004548255,
+                "equal_group_weighted_cost": 6.148395004548255,
+                "groups": 65,
+                "nonoptimal": 40,
+                "optimal_set_hit_rate": 0.7241379310344828,
+                "optimal_set_hits": 105,
+                "rows": 145,
+                "tie_differences": 21
+              },
+              "4": {
+                "cost": 6.06895432568807,
+                "equal_group_weighted_cost": 6.06895432568807,
+                "groups": 69,
+                "nonoptimal": 53,
+                "optimal_set_hit_rate": 0.6787878787878788,
+                "optimal_set_hits": 112,
+                "rows": 165,
+                "tie_differences": 24
+              },
+              "5": {
+                "cost": 6.3525263736951025,
+                "equal_group_weighted_cost": 6.3525263736951025,
+                "groups": 69,
+                "nonoptimal": 54,
+                "optimal_set_hit_rate": 0.6804733727810651,
+                "optimal_set_hits": 115,
+                "rows": 169,
+                "tie_differences": 21
+              },
+              "6": {
+                "cost": 8.304225083482047,
+                "equal_group_weighted_cost": 8.304225083482047,
+                "groups": 69,
+                "nonoptimal": 63,
+                "optimal_set_hit_rate": 0.6631016042780749,
+                "optimal_set_hits": 124,
+                "rows": 187,
+                "tie_differences": 20
+              },
+              "7": {
+                "cost": 8.087093397658407,
+                "equal_group_weighted_cost": 8.087093397658407,
+                "groups": 72,
+                "nonoptimal": 56,
+                "optimal_set_hit_rate": 0.6137931034482759,
+                "optimal_set_hits": 89,
+                "rows": 145,
+                "tie_differences": 18
+              }
+            },
+            "canonical_tie_differences": 122,
+            "equal_group_weighted_cost": 0.5192042455571223,
+            "groups": 72,
+            "nonoptimal_choices": 278,
+            "optimal_set_hit_rate": 0.6951754385964912,
+            "optimal_set_hits": 634,
+            "rows": 912
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.4215114950409062,
+                "equal_group_weighted_cost": 2.4215114950409062,
+                "groups": 50,
+                "nonoptimal": 12,
+                "optimal_set_hit_rate": 0.8811881188118812,
+                "optimal_set_hits": 89,
+                "rows": 101,
+                "tie_differences": 18
+              },
+              "3": {
+                "cost": 6.148395004548255,
+                "equal_group_weighted_cost": 6.148395004548255,
+                "groups": 65,
+                "nonoptimal": 40,
+                "optimal_set_hit_rate": 0.7241379310344828,
+                "optimal_set_hits": 105,
+                "rows": 145,
+                "tie_differences": 21
+              },
+              "4": {
+                "cost": 6.06895432568807,
+                "equal_group_weighted_cost": 6.06895432568807,
+                "groups": 69,
+                "nonoptimal": 53,
+                "optimal_set_hit_rate": 0.6787878787878788,
+                "optimal_set_hits": 112,
+                "rows": 165,
+                "tie_differences": 24
+              },
+              "5": {
+                "cost": 6.3525263736951025,
+                "equal_group_weighted_cost": 6.3525263736951025,
+                "groups": 69,
+                "nonoptimal": 54,
+                "optimal_set_hit_rate": 0.6804733727810651,
+                "optimal_set_hits": 115,
+                "rows": 169,
+                "tie_differences": 21
+              },
+              "6": {
+                "cost": 8.304225083482047,
+                "equal_group_weighted_cost": 8.304225083482047,
+                "groups": 69,
+                "nonoptimal": 63,
+                "optimal_set_hit_rate": 0.6631016042780749,
+                "optimal_set_hits": 124,
+                "rows": 187,
+                "tie_differences": 20
+              },
+              "7": {
+                "cost": 8.087093397658407,
+                "equal_group_weighted_cost": 8.087093397658407,
+                "groups": 72,
+                "nonoptimal": 56,
+                "optimal_set_hit_rate": 0.6137931034482759,
+                "optimal_set_hits": 89,
+                "rows": 145,
+                "tie_differences": 18
+              }
+            },
+            "canonical_tie_differences": 122,
+            "equal_group_weighted_cost": 0.5192042455571223,
+            "groups": 72,
+            "nonoptimal_choices": 278,
+            "optimal_set_hit_rate": 0.6951754385964912,
+            "optimal_set_hits": 634,
+            "rows": 912
+          }
+        },
+        "defending": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 4,
+              "0->8": 2,
+              "1->15": 3,
+              "1->8": 1,
+              "10->11": 2,
+              "10->8": 1,
+              "12->8": 2,
+              "13->11": 2,
+              "14->11": 1,
+              "14->15": 1,
+              "16->11": 1,
+              "16->15": 1,
+              "17->8": 1,
+              "18->15": 2,
+              "2->11": 3,
+              "20->15": 3,
+              "21->15": 1,
+              "23->8": 1,
+              "25->11": 1,
+              "25->8": 1,
+              "27->8": 3,
+              "3->11": 1,
+              "3->15": 1,
+              "4->8": 1,
+              "6->11": 1,
+              "6->8": 3,
+              "7->11": 2,
+              "7->15": 1,
+              "7->8": 1,
+              "9->11": 1
+            },
+            "actor_action_differences": 49,
+            "canonical_status_changes": 41,
+            "rows": 917
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.656042568542568,
+                "equal_group_weighted_cost": 2.656042568542568,
+                "groups": 52,
+                "nonoptimal": 12,
+                "optimal_set_hit_rate": 0.8899082568807339,
+                "optimal_set_hits": 97,
+                "rows": 109,
+                "tie_differences": 16
+              },
+              "3": {
+                "cost": 4.801080537109949,
+                "equal_group_weighted_cost": 4.801080537109949,
+                "groups": 64,
+                "nonoptimal": 34,
+                "optimal_set_hit_rate": 0.7622377622377622,
+                "optimal_set_hits": 109,
+                "rows": 143,
+                "tie_differences": 14
+              },
+              "4": {
+                "cost": 3.0507666138471095,
+                "equal_group_weighted_cost": 3.0507666138471095,
+                "groups": 66,
+                "nonoptimal": 32,
+                "optimal_set_hit_rate": 0.7961783439490446,
+                "optimal_set_hits": 125,
+                "rows": 157,
+                "tie_differences": 20
+              },
+              "5": {
+                "cost": 4.760417768506005,
+                "equal_group_weighted_cost": 4.760417768506005,
+                "groups": 66,
+                "nonoptimal": 34,
+                "optimal_set_hit_rate": 0.8011695906432749,
+                "optimal_set_hits": 137,
+                "rows": 171,
+                "tie_differences": 29
+              },
+              "6": {
+                "cost": 3.927531352376554,
+                "equal_group_weighted_cost": 3.927531352376554,
+                "groups": 69,
+                "nonoptimal": 38,
+                "optimal_set_hit_rate": 0.7945945945945946,
+                "optimal_set_hits": 147,
+                "rows": 185,
+                "tie_differences": 27
+              },
+              "7": {
+                "cost": 1.2855311355311354,
+                "equal_group_weighted_cost": 1.2855311355311354,
+                "groups": 64,
+                "nonoptimal": 13,
+                "optimal_set_hit_rate": 0.9144736842105263,
+                "optimal_set_hits": 139,
+                "rows": 152,
+                "tie_differences": 27
+              }
+            },
+            "canonical_tie_differences": 133,
+            "equal_group_weighted_cost": 0.28446347188768484,
+            "groups": 72,
+            "nonoptimal_choices": 163,
+            "optimal_set_hit_rate": 0.822246455834242,
+            "optimal_set_hits": 754,
+            "rows": 917
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 3.197113997113996,
+                "equal_group_weighted_cost": 3.197113997113996,
+                "groups": 52,
+                "nonoptimal": 13,
+                "optimal_set_hit_rate": 0.8807339449541285,
+                "optimal_set_hits": 96,
+                "rows": 109,
+                "tie_differences": 15
+              },
+              "3": {
+                "cost": 4.812109948874654,
+                "equal_group_weighted_cost": 4.812109948874654,
+                "groups": 64,
+                "nonoptimal": 34,
+                "optimal_set_hit_rate": 0.7622377622377622,
+                "optimal_set_hits": 109,
+                "rows": 143,
+                "tie_differences": 16
+              },
+              "4": {
+                "cost": 3.1132666138471095,
+                "equal_group_weighted_cost": 3.1132666138471095,
+                "groups": 66,
+                "nonoptimal": 32,
+                "optimal_set_hit_rate": 0.7961783439490446,
+                "optimal_set_hits": 125,
+                "rows": 157,
+                "tie_differences": 23
+              },
+              "5": {
+                "cost": 4.423238281326517,
+                "equal_group_weighted_cost": 4.423238281326517,
+                "groups": 66,
+                "nonoptimal": 32,
+                "optimal_set_hit_rate": 0.8128654970760234,
+                "optimal_set_hits": 139,
+                "rows": 171,
+                "tie_differences": 26
+              },
+              "6": {
+                "cost": 3.2784928908380926,
+                "equal_group_weighted_cost": 3.2784928908380926,
+                "groups": 69,
+                "nonoptimal": 36,
+                "optimal_set_hit_rate": 0.8054054054054054,
+                "optimal_set_hits": 149,
+                "rows": 185,
+                "tie_differences": 30
+              },
+              "7": {
+                "cost": 1.1371794871794871,
+                "equal_group_weighted_cost": 1.1371794871794871,
+                "groups": 64,
+                "nonoptimal": 11,
+                "optimal_set_hit_rate": 0.9276315789473685,
+                "optimal_set_hits": 141,
+                "rows": 152,
+                "tie_differences": 29
+              }
+            },
+            "canonical_tie_differences": 139,
+            "equal_group_weighted_cost": 0.2772416835997201,
+            "groups": 72,
+            "nonoptimal_choices": 158,
+            "optimal_set_hit_rate": 0.8276990185387132,
+            "optimal_set_hits": 759,
+            "rows": 917
+          }
+        }
+      },
+      "development": {
+        "all": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 3,
+              "0->8": 1,
+              "1->15": 3,
+              "1->8": 1,
+              "10->8": 1,
+              "12->8": 2,
+              "14->15": 1,
+              "16->11": 1,
+              "17->8": 1,
+              "18->15": 1,
+              "2->11": 1,
+              "20->15": 3,
+              "23->8": 1,
+              "25->11": 1,
+              "27->8": 3,
+              "3->15": 1,
+              "4->8": 1,
+              "6->8": 3,
+              "7->8": 1,
+              "9->11": 1
+            },
+            "actor_action_differences": 31,
+            "canonical_status_changes": 25,
+            "rows": 889
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 1.786711634776151,
+                "equal_group_weighted_cost": 1.786711634776151,
+                "groups": 26,
+                "nonoptimal": 18,
+                "optimal_set_hit_rate": 0.8461538461538461,
+                "optimal_set_hits": 99,
+                "rows": 117,
+                "tie_differences": 17
+              },
+              "3": {
+                "cost": 3.0412273257335833,
+                "equal_group_weighted_cost": 3.0412273257335833,
+                "groups": 31,
+                "nonoptimal": 41,
+                "optimal_set_hit_rate": 0.7028985507246377,
+                "optimal_set_hits": 97,
+                "rows": 138,
+                "tie_differences": 14
+              },
+              "4": {
+                "cost": 2.7348129263060192,
+                "equal_group_weighted_cost": 2.7348129263060192,
+                "groups": 34,
+                "nonoptimal": 46,
+                "optimal_set_hit_rate": 0.7177914110429447,
+                "optimal_set_hits": 117,
+                "rows": 163,
+                "tie_differences": 24
+              },
+              "5": {
+                "cost": 3.620666542567979,
+                "equal_group_weighted_cost": 3.620666542567979,
+                "groups": 34,
+                "nonoptimal": 49,
+                "optimal_set_hit_rate": 0.69375,
+                "optimal_set_hits": 111,
+                "rows": 160,
+                "tie_differences": 20
+              },
+              "6": {
+                "cost": 2.8099830917536712,
+                "equal_group_weighted_cost": 2.8099830917536712,
+                "groups": 36,
+                "nonoptimal": 39,
+                "optimal_set_hit_rate": 0.7771428571428571,
+                "optimal_set_hits": 136,
+                "rows": 175,
+                "tie_differences": 21
+              },
+              "7": {
+                "cost": 2.2649192321834324,
+                "equal_group_weighted_cost": 2.2649192321834324,
+                "groups": 36,
+                "nonoptimal": 32,
+                "optimal_set_hit_rate": 0.7647058823529411,
+                "optimal_set_hits": 104,
+                "rows": 136,
+                "tie_differences": 15
+              }
+            },
+            "canonical_tie_differences": 111,
+            "equal_group_weighted_cost": 0.4516200209255785,
+            "groups": 36,
+            "nonoptimal_choices": 225,
+            "optimal_set_hit_rate": 0.7469066366704162,
+            "optimal_set_hits": 664,
+            "rows": 889
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 1.9031758157564609,
+                "equal_group_weighted_cost": 1.9031758157564609,
+                "groups": 26,
+                "nonoptimal": 19,
+                "optimal_set_hit_rate": 0.8376068376068376,
+                "optimal_set_hits": 98,
+                "rows": 117,
+                "tie_differences": 17
+              },
+              "3": {
+                "cost": 3.1321364166426746,
+                "equal_group_weighted_cost": 3.1321364166426746,
+                "groups": 31,
+                "nonoptimal": 42,
+                "optimal_set_hit_rate": 0.6956521739130435,
+                "optimal_set_hits": 96,
+                "rows": 138,
+                "tie_differences": 15
+              },
+              "4": {
+                "cost": 2.760891357678568,
+                "equal_group_weighted_cost": 2.760891357678568,
+                "groups": 34,
+                "nonoptimal": 46,
+                "optimal_set_hit_rate": 0.7177914110429447,
+                "optimal_set_hits": 117,
+                "rows": 163,
+                "tie_differences": 26
+              },
+              "5": {
+                "cost": 3.580780502681939,
+                "equal_group_weighted_cost": 3.580780502681939,
+                "groups": 34,
+                "nonoptimal": 49,
+                "optimal_set_hit_rate": 0.69375,
+                "optimal_set_hits": 111,
+                "rows": 160,
+                "tie_differences": 17
+              },
+              "6": {
+                "cost": 2.5408355726061527,
+                "equal_group_weighted_cost": 2.5408355726061527,
+                "groups": 36,
+                "nonoptimal": 38,
+                "optimal_set_hit_rate": 0.7828571428571428,
+                "optimal_set_hits": 137,
+                "rows": 175,
+                "tie_differences": 20
+              },
+              "7": {
+                "cost": 2.1810031482673486,
+                "equal_group_weighted_cost": 2.1810031482673486,
+                "groups": 36,
+                "nonoptimal": 30,
+                "optimal_set_hit_rate": 0.7794117647058824,
+                "optimal_set_hits": 106,
+                "rows": 136,
+                "tie_differences": 18
+              }
+            },
+            "canonical_tie_differences": 113,
+            "equal_group_weighted_cost": 0.4471895226009204,
+            "groups": 36,
+            "nonoptimal_choices": 224,
+            "optimal_set_hit_rate": 0.7480314960629921,
+            "optimal_set_hits": 665,
+            "rows": 889
+          }
+        },
+        "declaring": {
+          "choice_comparison": {
+            "action_transitions": {},
+            "actor_action_differences": 0,
+            "canonical_status_changes": 0,
+            "rows": 455
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 1.532622606152018,
+                "equal_group_weighted_cost": 1.532622606152018,
+                "groups": 26,
+                "nonoptimal": 10,
+                "optimal_set_hit_rate": 0.8275862068965517,
+                "optimal_set_hits": 48,
+                "rows": 58,
+                "tie_differences": 10
+              },
+              "3": {
+                "cost": 3.1715968027500527,
+                "equal_group_weighted_cost": 3.1715968027500527,
+                "groups": 31,
+                "nonoptimal": 20,
+                "optimal_set_hit_rate": 0.7101449275362319,
+                "optimal_set_hits": 49,
+                "rows": 69,
+                "tie_differences": 10
+              },
+              "4": {
+                "cost": 3.355588688057729,
+                "equal_group_weighted_cost": 3.355588688057729,
+                "groups": 34,
+                "nonoptimal": 27,
+                "optimal_set_hit_rate": 0.6823529411764706,
+                "optimal_set_hits": 58,
+                "rows": 85,
+                "tie_differences": 13
+              },
+              "5": {
+                "cost": 3.943741286233547,
+                "equal_group_weighted_cost": 3.943741286233547,
+                "groups": 33,
+                "nonoptimal": 30,
+                "optimal_set_hit_rate": 0.6296296296296297,
+                "optimal_set_hits": 51,
+                "rows": 81,
+                "tie_differences": 8
+              },
+              "6": {
+                "cost": 3.5283614046771943,
+                "equal_group_weighted_cost": 3.5283614046771943,
+                "groups": 35,
+                "nonoptimal": 22,
+                "optimal_set_hit_rate": 0.7582417582417582,
+                "optimal_set_hits": 69,
+                "rows": 91,
+                "tie_differences": 10
+              },
+              "7": {
+                "cost": 4.093554175442721,
+                "equal_group_weighted_cost": 4.093554175442721,
+                "groups": 36,
+                "nonoptimal": 25,
+                "optimal_set_hit_rate": 0.647887323943662,
+                "optimal_set_hits": 46,
+                "rows": 71,
+                "tie_differences": 7
+              }
+            },
+            "canonical_tie_differences": 58,
+            "equal_group_weighted_cost": 0.5451518045364796,
+            "groups": 36,
+            "nonoptimal_choices": 134,
+            "optimal_set_hit_rate": 0.7054945054945055,
+            "optimal_set_hits": 321,
+            "rows": 455
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 1.532622606152018,
+                "equal_group_weighted_cost": 1.532622606152018,
+                "groups": 26,
+                "nonoptimal": 10,
+                "optimal_set_hit_rate": 0.8275862068965517,
+                "optimal_set_hits": 48,
+                "rows": 58,
+                "tie_differences": 10
+              },
+              "3": {
+                "cost": 3.1715968027500527,
+                "equal_group_weighted_cost": 3.1715968027500527,
+                "groups": 31,
+                "nonoptimal": 20,
+                "optimal_set_hit_rate": 0.7101449275362319,
+                "optimal_set_hits": 49,
+                "rows": 69,
+                "tie_differences": 10
+              },
+              "4": {
+                "cost": 3.355588688057729,
+                "equal_group_weighted_cost": 3.355588688057729,
+                "groups": 34,
+                "nonoptimal": 27,
+                "optimal_set_hit_rate": 0.6823529411764706,
+                "optimal_set_hits": 58,
+                "rows": 85,
+                "tie_differences": 13
+              },
+              "5": {
+                "cost": 3.943741286233547,
+                "equal_group_weighted_cost": 3.943741286233547,
+                "groups": 33,
+                "nonoptimal": 30,
+                "optimal_set_hit_rate": 0.6296296296296297,
+                "optimal_set_hits": 51,
+                "rows": 81,
+                "tie_differences": 8
+              },
+              "6": {
+                "cost": 3.5283614046771943,
+                "equal_group_weighted_cost": 3.5283614046771943,
+                "groups": 35,
+                "nonoptimal": 22,
+                "optimal_set_hit_rate": 0.7582417582417582,
+                "optimal_set_hits": 69,
+                "rows": 91,
+                "tie_differences": 10
+              },
+              "7": {
+                "cost": 4.093554175442721,
+                "equal_group_weighted_cost": 4.093554175442721,
+                "groups": 36,
+                "nonoptimal": 25,
+                "optimal_set_hit_rate": 0.647887323943662,
+                "optimal_set_hits": 46,
+                "rows": 71,
+                "tie_differences": 7
+              }
+            },
+            "canonical_tie_differences": 58,
+            "equal_group_weighted_cost": 0.5451518045364796,
+            "groups": 36,
+            "nonoptimal_choices": 134,
+            "optimal_set_hit_rate": 0.7054945054945055,
+            "optimal_set_hits": 321,
+            "rows": 455
+          }
+        },
+        "defending": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 3,
+              "0->8": 1,
+              "1->15": 3,
+              "1->8": 1,
+              "10->8": 1,
+              "12->8": 2,
+              "14->15": 1,
+              "16->11": 1,
+              "17->8": 1,
+              "18->15": 1,
+              "2->11": 1,
+              "20->15": 3,
+              "23->8": 1,
+              "25->11": 1,
+              "27->8": 3,
+              "3->15": 1,
+              "4->8": 1,
+              "6->8": 3,
+              "7->8": 1,
+              "9->11": 1
+            },
+            "actor_action_differences": 31,
+            "canonical_status_changes": 25,
+            "rows": 434
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.0449314574314577,
+                "equal_group_weighted_cost": 2.0449314574314577,
+                "groups": 26,
+                "nonoptimal": 8,
+                "optimal_set_hit_rate": 0.864406779661017,
+                "optimal_set_hits": 51,
+                "rows": 59,
+                "tie_differences": 7
+              },
+              "3": {
+                "cost": 2.784708347208347,
+                "equal_group_weighted_cost": 2.784708347208347,
+                "groups": 31,
+                "nonoptimal": 21,
+                "optimal_set_hit_rate": 0.6956521739130435,
+                "optimal_set_hits": 48,
+                "rows": 69,
+                "tie_differences": 4
+              },
+              "4": {
+                "cost": 1.7222444222444222,
+                "equal_group_weighted_cost": 1.7222444222444222,
+                "groups": 33,
+                "nonoptimal": 19,
+                "optimal_set_hit_rate": 0.7564102564102564,
+                "optimal_set_hits": 59,
+                "rows": 78,
+                "tie_differences": 11
+              },
+              "5": {
+                "cost": 2.8712828837828837,
+                "equal_group_weighted_cost": 2.8712828837828837,
+                "groups": 30,
+                "nonoptimal": 19,
+                "optimal_set_hit_rate": 0.759493670886076,
+                "optimal_set_hits": 60,
+                "rows": 79,
+                "tie_differences": 12
+              },
+              "6": {
+                "cost": 2.240655178155178,
+                "equal_group_weighted_cost": 2.240655178155178,
+                "groups": 33,
+                "nonoptimal": 17,
+                "optimal_set_hit_rate": 0.7976190476190477,
+                "optimal_set_hits": 67,
+                "rows": 84,
+                "tie_differences": 11
+              },
+              "7": {
+                "cost": 0.5275183150183149,
+                "equal_group_weighted_cost": 0.5275183150183149,
+                "groups": 29,
+                "nonoptimal": 7,
+                "optimal_set_hit_rate": 0.8923076923076924,
+                "optimal_set_hits": 58,
+                "rows": 65,
+                "tie_differences": 8
+              }
+            },
+            "canonical_tie_differences": 53,
+            "equal_group_weighted_cost": 0.3386483501066835,
+            "groups": 36,
+            "nonoptimal_choices": 91,
+            "optimal_set_hit_rate": 0.7903225806451613,
+            "optimal_set_hits": 343,
+            "rows": 434
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 2.324098124098124,
+                "equal_group_weighted_cost": 2.324098124098124,
+                "groups": 26,
+                "nonoptimal": 9,
+                "optimal_set_hit_rate": 0.847457627118644,
+                "optimal_set_hits": 50,
+                "rows": 59,
+                "tie_differences": 7
+              },
+              "3": {
+                "cost": 2.972208347208347,
+                "equal_group_weighted_cost": 2.972208347208347,
+                "groups": 31,
+                "nonoptimal": 22,
+                "optimal_set_hit_rate": 0.6811594202898551,
+                "optimal_set_hits": 47,
+                "rows": 69,
+                "tie_differences": 5
+              },
+              "4": {
+                "cost": 1.784744422244422,
+                "equal_group_weighted_cost": 1.784744422244422,
+                "groups": 33,
+                "nonoptimal": 19,
+                "optimal_set_hit_rate": 0.7564102564102564,
+                "optimal_set_hits": 59,
+                "rows": 78,
+                "tie_differences": 13
+              },
+              "5": {
+                "cost": 2.8007700632700634,
+                "equal_group_weighted_cost": 2.8007700632700634,
+                "groups": 30,
+                "nonoptimal": 19,
+                "optimal_set_hit_rate": 0.759493670886076,
+                "optimal_set_hits": 60,
+                "rows": 79,
+                "tie_differences": 9
+              },
+              "6": {
+                "cost": 1.6685397935397934,
+                "equal_group_weighted_cost": 1.6685397935397934,
+                "groups": 33,
+                "nonoptimal": 16,
+                "optimal_set_hit_rate": 0.8095238095238095,
+                "optimal_set_hits": 68,
+                "rows": 84,
+                "tie_differences": 10
+              },
+              "7": {
+                "cost": 0.37916666666666665,
+                "equal_group_weighted_cost": 0.37916666666666665,
+                "groups": 29,
+                "nonoptimal": 5,
+                "optimal_set_hit_rate": 0.9230769230769231,
+                "optimal_set_hits": 60,
+                "rows": 65,
+                "tie_differences": 11
+              }
+            },
+            "canonical_tie_differences": 55,
+            "equal_group_weighted_cost": 0.3313757615840949,
+            "groups": 36,
+            "nonoptimal_choices": 90,
+            "optimal_set_hit_rate": 0.7926267281105991,
+            "optimal_set_hits": 344,
+            "rows": 434
+          }
+        }
+      },
+      "train": {
+        "all": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 1,
+              "0->8": 1,
+              "10->11": 2,
+              "13->11": 2,
+              "14->11": 1,
+              "16->15": 1,
+              "18->15": 1,
+              "2->11": 2,
+              "21->15": 1,
+              "25->8": 1,
+              "3->11": 1,
+              "6->11": 1,
+              "7->11": 2,
+              "7->15": 1
+            },
+            "actor_action_differences": 18,
+            "canonical_status_changes": 16,
+            "rows": 940
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 0.7871603027175782,
+                "equal_group_weighted_cost": 0.7871603027175782,
+                "groups": 26,
+                "nonoptimal": 6,
+                "optimal_set_hit_rate": 0.9354838709677419,
+                "optimal_set_hits": 87,
+                "rows": 93,
+                "tie_differences": 17
+              },
+              "3": {
+                "cost": 2.524853683078124,
+                "equal_group_weighted_cost": 2.524853683078124,
+                "groups": 34,
+                "nonoptimal": 33,
+                "optimal_set_hit_rate": 0.78,
+                "optimal_set_hits": 117,
+                "rows": 150,
+                "tie_differences": 21
+              },
+              "4": {
+                "cost": 1.9948334521709206,
+                "equal_group_weighted_cost": 1.9948334521709206,
+                "groups": 35,
+                "nonoptimal": 39,
+                "optimal_set_hit_rate": 0.7547169811320755,
+                "optimal_set_hits": 120,
+                "rows": 159,
+                "tie_differences": 20
+              },
+              "5": {
+                "cost": 2.1481695944373977,
+                "equal_group_weighted_cost": 2.1481695944373977,
+                "groups": 36,
+                "nonoptimal": 39,
+                "optimal_set_hit_rate": 0.7833333333333333,
+                "optimal_set_hits": 141,
+                "rows": 180,
+                "tie_differences": 30
+              },
+              "6": {
+                "cost": 3.188488232932115,
+                "equal_group_weighted_cost": 3.188488232932115,
+                "groups": 36,
+                "nonoptimal": 62,
+                "optimal_set_hit_rate": 0.6852791878172588,
+                "optimal_set_hits": 135,
+                "rows": 197,
+                "tie_differences": 26
+              },
+              "7": {
+                "cost": 2.325673656854183,
+                "equal_group_weighted_cost": 2.325673656854183,
+                "groups": 36,
+                "nonoptimal": 37,
+                "optimal_set_hit_rate": 0.7701863354037267,
+                "optimal_set_hits": 124,
+                "rows": 161,
+                "tie_differences": 30
+              }
+            },
+            "canonical_tie_differences": 144,
+            "equal_group_weighted_cost": 0.3602549700608419,
+            "groups": 36,
+            "nonoptimal_choices": 216,
+            "optimal_set_hit_rate": 0.7702127659574468,
+            "optimal_set_hits": 724,
+            "rows": 940
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 0.9434103027175782,
+                "equal_group_weighted_cost": 0.9434103027175782,
+                "groups": 26,
+                "nonoptimal": 6,
+                "optimal_set_hit_rate": 0.9354838709677419,
+                "optimal_set_hits": 87,
+                "rows": 93,
+                "tie_differences": 16
+              },
+              "3": {
+                "cost": 2.4214054072160547,
+                "equal_group_weighted_cost": 2.4214054072160547,
+                "groups": 34,
+                "nonoptimal": 32,
+                "optimal_set_hit_rate": 0.7866666666666666,
+                "optimal_set_hits": 118,
+                "rows": 150,
+                "tie_differences": 22
+              },
+              "4": {
+                "cost": 1.9948334521709206,
+                "equal_group_weighted_cost": 1.9948334521709206,
+                "groups": 35,
+                "nonoptimal": 39,
+                "optimal_set_hit_rate": 0.7547169811320755,
+                "optimal_set_hits": 120,
+                "rows": 159,
+                "tie_differences": 21
+              },
+              "5": {
+                "cost": 2.021546217814021,
+                "equal_group_weighted_cost": 2.021546217814021,
+                "groups": 36,
+                "nonoptimal": 37,
+                "optimal_set_hit_rate": 0.7944444444444444,
+                "optimal_set_hits": 143,
+                "rows": 180,
+                "tie_differences": 30
+              },
+              "6": {
+                "cost": 3.1468215662654484,
+                "equal_group_weighted_cost": 3.1468215662654484,
+                "groups": 36,
+                "nonoptimal": 61,
+                "optimal_set_hit_rate": 0.6903553299492385,
+                "optimal_set_hits": 136,
+                "rows": 197,
+                "tie_differences": 30
+              },
+              "7": {
+                "cost": 2.325673656854183,
+                "equal_group_weighted_cost": 2.325673656854183,
+                "groups": 36,
+                "nonoptimal": 37,
+                "optimal_set_hit_rate": 0.7701863354037267,
+                "optimal_set_hits": 124,
+                "rows": 161,
+                "tie_differences": 29
+              }
+            },
+            "canonical_tie_differences": 148,
+            "equal_group_weighted_cost": 0.35704696119550544,
+            "groups": 36,
+            "nonoptimal_choices": 212,
+            "optimal_set_hit_rate": 0.774468085106383,
+            "optimal_set_hits": 728,
+            "rows": 940
+          }
+        },
+        "declaring": {
+          "choice_comparison": {
+            "action_transitions": {},
+            "actor_action_differences": 0,
+            "canonical_status_changes": 0,
+            "rows": 457
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 0.8888888888888888,
+                "equal_group_weighted_cost": 0.8888888888888888,
+                "groups": 24,
+                "nonoptimal": 2,
+                "optimal_set_hit_rate": 0.9534883720930233,
+                "optimal_set_hits": 41,
+                "rows": 43,
+                "tie_differences": 8
+              },
+              "3": {
+                "cost": 2.976798201798202,
+                "equal_group_weighted_cost": 2.976798201798202,
+                "groups": 34,
+                "nonoptimal": 20,
+                "optimal_set_hit_rate": 0.7368421052631579,
+                "optimal_set_hits": 56,
+                "rows": 76,
+                "tie_differences": 11
+              },
+              "4": {
+                "cost": 2.713365637630344,
+                "equal_group_weighted_cost": 2.713365637630344,
+                "groups": 35,
+                "nonoptimal": 26,
+                "optimal_set_hit_rate": 0.675,
+                "optimal_set_hits": 54,
+                "rows": 80,
+                "tie_differences": 11
+              },
+              "5": {
+                "cost": 2.4087850874615584,
+                "equal_group_weighted_cost": 2.4087850874615584,
+                "groups": 36,
+                "nonoptimal": 24,
+                "optimal_set_hit_rate": 0.7272727272727273,
+                "optimal_set_hits": 64,
+                "rows": 88,
+                "tie_differences": 13
+              },
+              "6": {
+                "cost": 4.775863678804857,
+                "equal_group_weighted_cost": 4.775863678804857,
+                "groups": 34,
+                "nonoptimal": 41,
+                "optimal_set_hit_rate": 0.5729166666666666,
+                "optimal_set_hits": 55,
+                "rows": 96,
+                "tie_differences": 10
+              },
+              "7": {
+                "cost": 3.9935392222156936,
+                "equal_group_weighted_cost": 3.9935392222156936,
+                "groups": 36,
+                "nonoptimal": 31,
+                "optimal_set_hit_rate": 0.581081081081081,
+                "optimal_set_hits": 43,
+                "rows": 74,
+                "tie_differences": 11
+              }
+            },
+            "canonical_tie_differences": 64,
+            "equal_group_weighted_cost": 0.493256686577765,
+            "groups": 36,
+            "nonoptimal_choices": 144,
+            "optimal_set_hit_rate": 0.6849015317286652,
+            "optimal_set_hits": 313,
+            "rows": 457
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 0.8888888888888888,
+                "equal_group_weighted_cost": 0.8888888888888888,
+                "groups": 24,
+                "nonoptimal": 2,
+                "optimal_set_hit_rate": 0.9534883720930233,
+                "optimal_set_hits": 41,
+                "rows": 43,
+                "tie_differences": 8
+              },
+              "3": {
+                "cost": 2.976798201798202,
+                "equal_group_weighted_cost": 2.976798201798202,
+                "groups": 34,
+                "nonoptimal": 20,
+                "optimal_set_hit_rate": 0.7368421052631579,
+                "optimal_set_hits": 56,
+                "rows": 76,
+                "tie_differences": 11
+              },
+              "4": {
+                "cost": 2.713365637630344,
+                "equal_group_weighted_cost": 2.713365637630344,
+                "groups": 35,
+                "nonoptimal": 26,
+                "optimal_set_hit_rate": 0.675,
+                "optimal_set_hits": 54,
+                "rows": 80,
+                "tie_differences": 11
+              },
+              "5": {
+                "cost": 2.4087850874615584,
+                "equal_group_weighted_cost": 2.4087850874615584,
+                "groups": 36,
+                "nonoptimal": 24,
+                "optimal_set_hit_rate": 0.7272727272727273,
+                "optimal_set_hits": 64,
+                "rows": 88,
+                "tie_differences": 13
+              },
+              "6": {
+                "cost": 4.775863678804857,
+                "equal_group_weighted_cost": 4.775863678804857,
+                "groups": 34,
+                "nonoptimal": 41,
+                "optimal_set_hit_rate": 0.5729166666666666,
+                "optimal_set_hits": 55,
+                "rows": 96,
+                "tie_differences": 10
+              },
+              "7": {
+                "cost": 3.9935392222156936,
+                "equal_group_weighted_cost": 3.9935392222156936,
+                "groups": 36,
+                "nonoptimal": 31,
+                "optimal_set_hit_rate": 0.581081081081081,
+                "optimal_set_hits": 43,
+                "rows": 74,
+                "tie_differences": 11
+              }
+            },
+            "canonical_tie_differences": 64,
+            "equal_group_weighted_cost": 0.493256686577765,
+            "groups": 36,
+            "nonoptimal_choices": 144,
+            "optimal_set_hit_rate": 0.6849015317286652,
+            "optimal_set_hits": 313,
+            "rows": 457
+          }
+        },
+        "defending": {
+          "choice_comparison": {
+            "action_transitions": {
+              "0->11": 1,
+              "0->8": 1,
+              "10->11": 2,
+              "13->11": 2,
+              "14->11": 1,
+              "16->15": 1,
+              "18->15": 1,
+              "2->11": 2,
+              "21->15": 1,
+              "25->8": 1,
+              "3->11": 1,
+              "6->11": 1,
+              "7->11": 2,
+              "7->15": 1
+            },
+            "actor_action_differences": 18,
+            "canonical_status_changes": 16,
+            "rows": 483
+          },
+          "v3": {
+            "by_handsize": {
+              "2": {
+                "cost": 0.611111111111111,
+                "equal_group_weighted_cost": 0.611111111111111,
+                "groups": 26,
+                "nonoptimal": 4,
+                "optimal_set_hit_rate": 0.92,
+                "optimal_set_hits": 46,
+                "rows": 50,
+                "tie_differences": 9
+              },
+              "3": {
+                "cost": 2.0163721899016016,
+                "equal_group_weighted_cost": 2.0163721899016016,
+                "groups": 33,
+                "nonoptimal": 13,
+                "optimal_set_hit_rate": 0.8243243243243243,
+                "optimal_set_hits": 61,
+                "rows": 74,
+                "tie_differences": 10
+              },
+              "4": {
+                "cost": 1.328522191602687,
+                "equal_group_weighted_cost": 1.328522191602687,
+                "groups": 33,
+                "nonoptimal": 13,
+                "optimal_set_hit_rate": 0.8354430379746836,
+                "optimal_set_hits": 66,
+                "rows": 79,
+                "tie_differences": 9
+              },
+              "5": {
+                "cost": 1.8891348847231202,
+                "equal_group_weighted_cost": 1.8891348847231202,
+                "groups": 36,
+                "nonoptimal": 15,
+                "optimal_set_hit_rate": 0.8369565217391305,
+                "optimal_set_hits": 77,
+                "rows": 92,
+                "tie_differences": 17
+              },
+              "6": {
+                "cost": 1.6868761742213754,
+                "equal_group_weighted_cost": 1.6868761742213754,
+                "groups": 36,
+                "nonoptimal": 21,
+                "optimal_set_hit_rate": 0.7920792079207921,
+                "optimal_set_hits": 80,
+                "rows": 101,
+                "tie_differences": 16
+              },
+              "7": {
+                "cost": 0.7580128205128205,
+                "equal_group_weighted_cost": 0.7580128205128205,
+                "groups": 35,
+                "nonoptimal": 6,
+                "optimal_set_hit_rate": 0.9310344827586207,
+                "optimal_set_hits": 81,
+                "rows": 87,
+                "tie_differences": 19
+              }
+            },
+            "canonical_tie_differences": 80,
+            "equal_group_weighted_cost": 0.23027859366868636,
+            "groups": 36,
+            "nonoptimal_choices": 72,
+            "optimal_set_hit_rate": 0.8509316770186336,
+            "optimal_set_hits": 411,
+            "rows": 483
+          },
+          "v4": {
+            "by_handsize": {
+              "2": {
+                "cost": 0.873015873015873,
+                "equal_group_weighted_cost": 0.873015873015873,
+                "groups": 26,
+                "nonoptimal": 4,
+                "optimal_set_hit_rate": 0.92,
+                "optimal_set_hits": 46,
+                "rows": 50,
+                "tie_differences": 8
+              },
+              "3": {
+                "cost": 1.8399016016663075,
+                "equal_group_weighted_cost": 1.8399016016663075,
+                "groups": 33,
+                "nonoptimal": 12,
+                "optimal_set_hit_rate": 0.8378378378378378,
+                "optimal_set_hits": 62,
+                "rows": 74,
+                "tie_differences": 11
+              },
+              "4": {
+                "cost": 1.328522191602687,
+                "equal_group_weighted_cost": 1.328522191602687,
+                "groups": 33,
+                "nonoptimal": 13,
+                "optimal_set_hit_rate": 0.8354430379746836,
+                "optimal_set_hits": 66,
+                "rows": 79,
+                "tie_differences": 10
+              },
+              "5": {
+                "cost": 1.6224682180564534,
+                "equal_group_weighted_cost": 1.6224682180564534,
+                "groups": 36,
+                "nonoptimal": 13,
+                "optimal_set_hit_rate": 0.8586956521739131,
+                "optimal_set_hits": 79,
+                "rows": 92,
+                "tie_differences": 17
+              },
+              "6": {
+                "cost": 1.6099530972982985,
+                "equal_group_weighted_cost": 1.6099530972982985,
+                "groups": 36,
+                "nonoptimal": 20,
+                "optimal_set_hit_rate": 0.801980198019802,
+                "optimal_set_hits": 81,
+                "rows": 101,
+                "tie_differences": 20
+              },
+              "7": {
+                "cost": 0.7580128205128205,
+                "equal_group_weighted_cost": 0.7580128205128205,
+                "groups": 35,
+                "nonoptimal": 6,
+                "optimal_set_hit_rate": 0.9310344827586207,
+                "optimal_set_hits": 81,
+                "rows": 87,
+                "tie_differences": 18
+              }
+            },
+            "canonical_tie_differences": 84,
+            "equal_group_weighted_cost": 0.2231076056153454,
+            "groups": 36,
+            "nonoptimal_choices": 68,
+            "optimal_set_hit_rate": 0.8592132505175983,
+            "optimal_set_hits": 415,
+            "rows": 483
+          }
+        }
+      }
+    }
+  },
+  "script_sha256": "c5ef16c22995d966994c3999eed5fc0e81e26d9165dac2b6bdb90b25f494ce69",
+  "weighting": "equal physical group weighting; rows within a physical group share its weight"
+}

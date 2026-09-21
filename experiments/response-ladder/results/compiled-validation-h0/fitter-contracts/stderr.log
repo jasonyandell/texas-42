@@ -1,0 +1,15 @@
+E....
+======================================================================
+ERROR: test_extended_vocabulary_and_role_fit_ignore_development_preferences (test_fit_compiled.FitterMathTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/tools/test_fit_compiled.py", line 128, in test_extended_vocabulary_and_role_fit_ignore_development_preferences
+    FIT.main()
+  File "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/tools/fit_compiled.py", line 252, in main
+    'teacher_contract': rows[0]['teacher_contract'],
+KeyError: 'teacher_contract'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+FAILED (errors=1)

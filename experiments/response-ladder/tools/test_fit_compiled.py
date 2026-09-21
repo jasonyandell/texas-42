@@ -29,10 +29,86 @@ def row(row_id, group, mass, actions, costs, fallback=0):
         "costs": dict(costs),
         "fallback": fallback,
         "request": {},
+        "teacher_contract": FIT.teacher_contract({
+            "target": "compatible-root-reset-v1",
+            "revision": "t0-dice-exact-v1",
+            "field_revision": "historical-dice-v1",
+        }),
     }
 
 
 class FitterMathTests(unittest.TestCase):
+    def test_historical_contract_is_explicit_and_cannot_mix_with_compatible_labels(self):
+        def lesson(identifier, target, revision):
+            contract = FIT.TEACHER_CONTRACTS[(target, revision)]
+            metadata = dict(zip(('mode', 'prior', 'seed_rule'), contract))
+            request = {'seat': 1, 'bidder': 1, 'n': 8}
+            response = {
+                'schema': 'compiled-teacher-v2', 'feature_schema': 'scheme-relational-actor-v2',
+                'status': 'complete', 'target': target, 'revision': revision,
+                'field_revision': 'historical-dice-v1', **metadata, 'request': request,
+                'mass': 8, 'denominator': 8, 'maxcount': 8, 'canonical_action': 2,
+                'action_counts': [[1, 7], [2, 8]],
+                'costs': [{'action': 1, 'numerator': 1, 'denominator': 8},
+                          {'action': 2, 'numerator': 0, 'denominator': 8}],
+                'clause_actions': [2] + [None] * 15,
+                'bundle': {'target': target, 'revision': revision,
+                           'field_revision': 'historical-dice-v1', **metadata,
+                           'mass': 8, 'n': 8, 'seed': 17,
+                           'scenarios': [{'hands': [127, 16256, 2080768, 266338304],
+                                          'tape': i, 'weight': 1} for i in range(8)]},
+            }
+            return {'id': identifier, 'group': identifier, 'split': 'train',
+                    'request': request, 'response': response}
+
+        historical = lesson('h0', 'historical-voidless-h0-v1', 'h0-native-dice-exact-v1')
+        compatible = lesson('t0', 'compatible-root-reset-v1', 't0-dice-exact-v1')
+        diagnostic = lesson('diag', 'compatible-root-h0-seed-v1', 't0-h0-seed-dice-exact-v1')
+        with tempfile.TemporaryDirectory() as temporary:
+            campaign = Path(temporary)
+            lessons = campaign / 'lessons'; lessons.mkdir()
+            path = lessons / 'first.json'
+            for accepted in (historical, compatible, diagnostic):
+                path.write_text(json.dumps(accepted))
+                rows, statuses, _ = FIT.read_rows(campaign)
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(statuses['complete'], 1)
+                self.assertEqual(rows[0]['teacher_contract']['target'], accepted['response']['target'])
+            path.write_text(json.dumps(historical))
+            (lessons / 'second.json').write_text(json.dumps(compatible))
+            with self.assertRaisesRegex(ValueError, 'mixed teacher'):
+                FIT.read_rows(campaign)
+            # Censoring a differently targeted row must not hide the mixture.
+            mixed_refusal = json.loads(json.dumps(compatible))
+            mixed_refusal['response']['status'] = 'refused'
+            (lessons / 'second.json').write_text(json.dumps(mixed_refusal))
+            with self.assertRaisesRegex(ValueError, 'mixed teacher'):
+                FIT.read_rows(campaign)
+            (lessons / 'second.json').unlink()
+            mutations = [
+                ('target', 'historical-but-undeclared'),
+                ('revision', 't0-dice-exact-v1'),
+                ('prior', 'public-void-compatible-shuffle-reject'),
+                ('seed_rule', 'request-seed-v1'),
+                ('field_revision', 'unknown-dice'),
+            ]
+            for key, value in mutations:
+                invalid = json.loads(json.dumps(historical))
+                invalid['response'][key] = value
+                path.write_text(json.dumps(invalid))
+                with self.assertRaises(ValueError, msg=key):
+                    FIT.read_rows(campaign)
+            invalid = json.loads(json.dumps(historical))
+            invalid['response']['bundle']['scenarios'].pop()
+            path.write_text(json.dumps(invalid))
+            with self.assertRaisesRegex(ValueError, 'original columns'):
+                FIT.read_rows(campaign)
+            invalid = json.loads(json.dumps(historical))
+            invalid['response']['request']['n'] = 32
+            path.write_text(json.dumps(invalid))
+            with self.assertRaisesRegex(ValueError, 'fixed n=8'):
+                FIT.read_rows(campaign)
+
     def test_extended_vocabulary_and_role_fit_ignore_development_preferences(self):
         rows = []
         for seat in (0, 1):

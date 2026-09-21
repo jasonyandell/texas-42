@@ -1,0 +1,20 @@
+{
+  "label": "build",
+  "command": [
+    "cargo",
+    "build",
+    "--offline",
+    "--release",
+    "--features",
+    "gpu",
+    "--bin",
+    "trace_union_bench"
+  ],
+  "cwd": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder",
+  "watchdog_seconds": 60,
+  "timeout": false,
+  "exit_code": 0,
+  "wall_seconds": 7.059400042,
+  "user_cpu_seconds": 19.183418,
+  "system_cpu_seconds": 0.447465
+}

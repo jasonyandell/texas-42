@@ -1,8 +1,10 @@
-//! Persistent exact T0/T1 teacher for the compatible-root-reset-v1 target.
+//! Exact finite-bundle teachers with explicitly distinct sampling targets.
 //!
 //! The worker accepts one public-information request per JSON line.  It
-//! samples an ordered compatible root bundle and prices every legal root
-//! action against the historical Dice field with the frozen native Solver.
+//! The default retains compatible-root-reset-v1. Optional historical H0
+//! and compatible-H0-seed diagnostics use the native H0 seed and fixed n=8.
+//! Historical inner worlds are deliberately Voidless, while observations
+//! remain lawful. They are evaluated only by the frozen native Dice Solver.
 //! A deadline at any point produces a refusal; no incomplete vector is
 //! serialized as a lesson.
 
@@ -31,6 +33,8 @@ const WORK_LIMIT: u64 = u64::MAX / 2;
 
 enum TeacherMode {
     T0,
+    HistoricalH0,
+    CompatibleH0Seed,
     T1 {
         actor: Family,
         field_revision: String,
@@ -39,19 +43,48 @@ enum TeacherMode {
 
 impl TeacherMode {
     fn target(&self) -> String {
-        TARGET.into()
+        match self {
+            Self::HistoricalH0 => "historical-voidless-h0-v1",
+            Self::CompatibleH0Seed => "compatible-root-h0-seed-v1",
+            _ => TARGET,
+        }.into()
     }
 
     fn revision(&self) -> String {
         match self {
             Self::T0 => "t0-dice-exact-v1".into(),
+            Self::HistoricalH0 => "h0-native-dice-exact-v1".into(),
+            Self::CompatibleH0Seed => "t0-h0-seed-dice-exact-v1".into(),
             Self::T1 { .. } => "t1-br-compiled-c0-v1".into(),
         }
     }
 
+    fn mode_name(&self) -> &'static str {
+        match self {
+            Self::T0 => "compatible-t0",
+            Self::HistoricalH0 => "historical-h0",
+            Self::CompatibleH0Seed => "compatible-h0-seed",
+            Self::T1 { .. } => "compatible-t1",
+        }
+    }
+
+    fn prior(&self) -> &'static str {
+        if matches!(self, Self::HistoricalH0) { "historical-voidless" }
+        else { "public-void-compatible-shuffle-reject" }
+    }
+
+    fn native_h0_seed(&self) -> bool {
+        matches!(self, Self::HistoricalH0 | Self::CompatibleH0Seed)
+    }
+
+    fn seed_rule(&self) -> &'static str {
+        if self.native_h0_seed() { "native-h0-seat-current-hand-record-v1" }
+        else { "request-seed-v1" }
+    }
+
     fn field_revision(&self) -> &str {
         match self {
-            Self::T0 => FIELD_REVISION,
+            Self::T0 | Self::HistoricalH0 | Self::CompatibleH0Seed => FIELD_REVISION,
             Self::T1 { field_revision, .. } => field_revision,
         }
     }
@@ -92,6 +125,10 @@ struct Bundle {
     target: String,
     revision: String,
     field_revision: String,
+    mode: &'static str,
+    prior: &'static str,
+    seed_rule: &'static str,
+    /// Effective sampling seed; request.seed remains separately in the receipt.
     seed: u64,
     n: usize,
     mass: u64,
@@ -117,6 +154,9 @@ struct Output {
     target: String,
     revision: String,
     field_revision: String,
+    mode: &'static str,
+    prior: &'static str,
+    seed_rule: &'static str,
     #[serde(skip_serializing_if = "Option::is_none")]
     bundle: Option<Bundle>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -155,6 +195,9 @@ fn base(request: Value, start: Instant, status: &'static str, mode: &TeacherMode
         target: mode.target(),
         revision: mode.revision(),
         field_revision: mode.field_revision().into(),
+        mode: mode.mode_name(),
+        prior: mode.prior(),
+        seed_rule: mode.seed_rule(),
         bundle: None,
         action: None,
         action_counts: None,
@@ -246,18 +289,58 @@ fn bundle_identity(problem: &Problem, seed: u64) -> String {
 fn bundle(problem: &Problem, seed: u64, mode: &TeacherMode) -> Bundle {
     let identity = match mode {
         TeacherMode::T0 => bundle_identity(problem, seed),
-        TeacherMode::T1 { .. } => format!("{}-{}", mode.revision(), bundle_identity(problem, seed)),
+        TeacherMode::T1 { .. } | TeacherMode::HistoricalH0 | TeacherMode::CompatibleH0Seed => {
+            format!("{}-{}", mode.revision(), bundle_identity(problem, seed))
+        },
     };
     Bundle {
         identity,
         target: mode.target(),
         revision: mode.revision(),
         field_revision: mode.field_revision().into(),
+        mode: mode.mode_name(),
+        prior: mode.prior(),
+        seed_rule: mode.seed_rule(),
         seed,
         n: problem.scenarios.len(),
         mass: problem.mass(),
         scenarios: problem.scenarios.clone(),
     }
+}
+
+/// Exact native H0 stream: no request seed, original hand, banked score, or
+/// public void coordinate enters this seed. Those scores still affect utility.
+fn h0_seed(viewer: u8, hand: u32, public: &PublicState) -> u64 {
+    solver::INNER_SEED ^ solver::mix(u64::from(viewer))
+        ^ solver::mix(u64::from(hand)) ^ solver::record_hash(&public.key())
+}
+
+#[allow(clippy::too_many_arguments)]
+fn sample_teacher_problem(mode: &TeacherMode, decl: Decl, bid: u8, viewer: u8,
+    hand: u32, public: &PublicState, n: usize, seed: u64, budget: &mut Budget,
+) -> Result<Option<Problem>, String> {
+    if !matches!(mode, TeacherMode::HistoricalH0) {
+        return model::sample_problem(decl, bid, viewer, hand, public, n, seed,
+            mode.field_revision().into(), budget);
+    }
+    let (_, _, sizes) = model::frame(public)?;
+    let mut rng = solver::SplitMix64(seed);
+    let Some(worlds) = solver::InnerBelief::Voidless.sample(
+        decl, walt::rules::Seat::from_index(viewer as usize).ok_or("invalid seat")?,
+        hand, &public.key(), sizes, n, &mut rng, budget.deadline,
+    ) else { return Ok(None); };
+    // Keep original IDs and all duplicate worlds. Tapes are drawn only after
+    // every in-place shuffle, exactly as native pi(0).
+    let scenarios = worlds.into_iter().map(|hands| Scenario {
+        hands, tape: rng.next_u64(), weight: 1,
+    }).collect();
+    if budget.deadline.passed() { return Ok(None); }
+    let problem = Problem { decl, bid, viewer, hand, root: public.clone(), scenarios,
+        field_revision: mode.field_revision().into() };
+    // This validator checks mechanical capacities/conservation, not historical
+    // void compatibility. Counterfactual inner worlds are not compiled inputs.
+    problem.validate()?;
+    Ok(Some(problem))
 }
 
 fn own_count(value: &BigRational, mass: u64, maximize: bool) -> Result<u64, String> {
@@ -308,6 +391,10 @@ fn answer_with_schema(request: Value, req: Request, mode: &TeacherMode, feature_
         output.feature_schema = Some(compiled::SCHEMA_V2);
     }
 
+    if mode.native_h0_seed() && req.n != DEFAULT_N {
+        output.reason = Some("native-H0 diagnostic modes require fixed n=8".into());
+        return output;
+    }
     if req.bid != 30 {
         output.reason = Some("compiled teacher accepts bid 30 only".into());
         return output;
@@ -359,6 +446,10 @@ fn answer_with_schema(request: Value, req: Request, mode: &TeacherMode, feature_
             return output;
         }
         let internal_actor = (*actor + rotation) % 4;
+        if mode.native_h0_seed() && public.voids[internal_actor as usize] & (1u32 << tile) != 0 {
+            output.reason = Some("public history contradicts an earlier failure to follow".into());
+            return output;
+        }
         let in_original = original_hand & (1u32 << tile) != 0;
         if in_original != (internal_actor == viewer) {
             output.reason = Some("public history disagrees with original_hand".into());
@@ -400,6 +491,20 @@ fn answer_with_schema(request: Value, req: Request, mode: &TeacherMode, feature_
         output.reason = Some("hand disagrees with public frame".into());
         return output;
     }
+    if mode.native_h0_seed() {
+        // Validate the actual observation, independently of the intentionally
+        // relaxed hidden completions used by the historical inner mind.
+        if let Err(error) = solver::belief_frame_feasibility(
+            viewer as usize, hand, public.played, sizes, public.voids,
+        ) {
+            output.reason = Some(format!("infeasible public observation: {error:?}"));
+            return output;
+        }
+        if let Err(error) = compiled::clause_actions_for_schema(feature_schema, decl, viewer, hand, &public) {
+            output.reason = Some(error);
+            return output;
+        }
+    }
     let legal = tiles(public.legal(decl, hand));
     if legal.is_empty() {
         output.reason = Some("no legal play".into());
@@ -421,16 +526,9 @@ fn answer_with_schema(request: Value, req: Request, mode: &TeacherMode, feature_
 
     let duration = Duration::from_secs_f64(req.budget_ms / 1000.0);
     let mut budget = Budget::new(WORK_LIMIT, duration);
-    let problem = match model::sample_problem(
-        decl,
-        req.bid,
-        viewer,
-        hand,
-        &public,
-        req.n,
-        req.seed,
-        mode.field_revision().into(),
-        &mut budget,
+    let effective_seed = if mode.native_h0_seed() { h0_seed(viewer, hand, &public) } else { req.seed };
+    let problem = match sample_teacher_problem(
+        mode, decl, req.bid, viewer, hand, &public, req.n, effective_seed, &mut budget,
     ) {
         Ok(Some(problem)) => problem,
         Ok(None) => return refusal(output, "deadline_or_budget_during_sampling", start, &budget),
@@ -441,13 +539,13 @@ fn answer_with_schema(request: Value, req: Request, mode: &TeacherMode, feature_
             return output;
         }
     };
-    output.bundle = Some(bundle(&problem, req.seed, mode));
+    output.bundle = Some(bundle(&problem, effective_seed, mode));
 
     let mass = problem.mass();
     let maximize = viewer % 2 == 1;
     let counts: Result<Vec<(u8, u64)>, String> =
         match mode {
-            TeacherMode::T0 => {
+            TeacherMode::T0 | TeacherMode::HistoricalH0 | TeacherMode::CompatibleH0Seed => {
                 let (boundary, size, _) = match model::frame(&public) {
                     Ok(frame) => frame,
                     Err(reason) => return refusal(output, reason, start, &budget),
@@ -623,6 +721,10 @@ fn worker(mode: TeacherMode, feature_schema: &'static str) -> Result<(), String>
         "feature_schema": feature_schema,
         "target": mode.target(),
         "revision": mode.revision(),
+        "mode": mode.mode_name(),
+        "prior": mode.prior(),
+        "seed_rule": mode.seed_rule(),
+        "fixed_n": if mode.native_h0_seed() { Some(DEFAULT_N) } else { None },
         "field_revision": mode.field_revision(),
         "default_n": DEFAULT_N,
         "bundle": "ordered scenarios and Dice tapes retained",
@@ -642,10 +744,11 @@ fn worker(mode: TeacherMode, feature_schema: &'static str) -> Result<(), String>
 }
 
 fn usage() {
-    println!("usage: compiled-teacher worker [--c0 PATH] [--grammar v1|v2]");
+    println!("usage: compiled-teacher worker [--c0 PATH | --mode historical-h0 | --mode compatible-h0-seed] [--grammar v1|v2]");
     println!("       compiled-teacher --help");
     println!("default worker teaches exact T0 against historical Dice");
     println!("--c0 PATH teaches exact T1 best response against an immutable compiled C0");
+    println!("--mode historical-h0 teaches native fixed-n8 Voidless H0; compatible-h0-seed changes only its prior");
 }
 
 fn main() {
@@ -654,10 +757,20 @@ fn main() {
     match args.next().as_deref() {
         Some("worker") => {
             let mut c0_path = None;
+            let mut diagnostic_mode = None;
             let mut feature_schema = compiled::SCHEMA;
             while let Some(arg) = args.next() {
                 if arg == "--c0" {
                     c0_path = Some(args.next().ok_or_else(|| "missing --c0 path".to_owned()));
+                } else if arg == "--mode" {
+                    if diagnostic_mode.is_some() {
+                        eprintln!("--mode may be supplied once"); std::process::exit(2);
+                    }
+                    diagnostic_mode = Some(match args.next().as_deref() {
+                        Some("historical-h0") => TeacherMode::HistoricalH0,
+                        Some("compatible-h0-seed") => TeacherMode::CompatibleH0Seed,
+                        _ => { eprintln!("--mode requires historical-h0 or compatible-h0-seed"); std::process::exit(2); }
+                    });
                 } else if arg == "--grammar" {
                     feature_schema = match args.next().as_deref() {
                         Some("v1") => compiled::SCHEMA,
@@ -670,10 +783,12 @@ fn main() {
                     std::process::exit(2);
                 }
             }
-            let mode = match c0_path {
-                None => Ok(TeacherMode::T0),
-                Some(Ok(path)) => load_c0(&path),
-                Some(Err(error)) => Err(error),
+            let mode = match (c0_path, diagnostic_mode) {
+                (Some(_), Some(_)) => Err("--c0 and --mode are mutually exclusive".into()),
+                (None, Some(mode)) => Ok(mode),
+                (None, None) => Ok(TeacherMode::T0),
+                (Some(Ok(path)), None) => load_c0(&path),
+                (Some(Err(error)), None) => Err(error),
             };
             if let Err(error) = mode.and_then(|mode| worker(mode, feature_schema)) {
                 eprintln!("{error}");
@@ -1005,4 +1120,175 @@ mod tests {
         assert!(result.costs.is_none());
         assert_eq!(result.revision, "t1-br-compiled-c0-v1");
     }
+    /// Deterministic test fixture search only; teaching never resamples requests
+    /// by outcome. Every prefix is played legally from a complete physical deal.
+    fn diagnostic_request(partial: usize, role: u8, completed_plays: usize,
+                          require_no_voids: bool) -> (Value, Request) {
+        for seed in 1..4096 {
+            let mut rng = SplitMix64(seed);
+            let mut deck: Vec<u8> = (0..28).collect();
+            for i in (1..deck.len()).rev() {
+                deck.swap(i, rng.below((i + 1) as u64) as usize);
+            }
+            let originals: [u32; 4] = std::array::from_fn(|seat| {
+                deck[seat * 7..seat * 7 + 7].iter().fold(0, |h, &t| h | (1 << t))
+            });
+            let mut public = PublicState::opening(1);
+            let mut history = Vec::new();
+            for _ in 0..completed_plays + partial {
+                let actor = public.actor();
+                let hand = originals[actor as usize] & !public.played;
+                let legal = tiles(public.legal(Decl::NoTrump, hand));
+                let tile = legal[rng.below(legal.len() as u64) as usize];
+                history.push([actor, tile]);
+                public = public.after(Decl::NoTrump, tile);
+            }
+            let viewer = public.actor();
+            let hand = originals[viewer as usize] & !public.played;
+            if viewer % 2 != role || public.payoff(30, viewer).is_some()
+                || public.legal(Decl::NoTrump, hand).count_ones() < 2
+                || (require_no_voids && public.voids != [0; 4]) { continue; }
+            let raw = json!({"decl":9,"bid":30,"bidder":1,"seat":viewer,
+                "hand":tiles(hand),"original_hand":tiles(originals[viewer as usize]),
+                "history":history,"seed":991827,"budget_ms":5000.0,"n":8});
+            return (raw.clone(), serde_json::from_value(raw).unwrap());
+        }
+        panic!("no lawful diagnostic fixture: partial={partial}, role={role}");
+    }
+
+    fn request_public(req: &Request) -> PublicState {
+        let mut public = PublicState::opening(req.bidder);
+        for &[actor, tile] in &req.history {
+            assert_eq!(actor, public.actor());
+            public = public.after(Decl::NoTrump, tile);
+        }
+        public
+    }
+
+    fn direct_values(problem: &Problem) -> Vec<(u8, BigRational)> {
+        let (boundary, size, _) = model::frame(&problem.root).unwrap();
+        let shared = Arc::new(Shared::new(problem.decl, problem.bid, vec![8],
+            boundary, size, Deadline::after(Duration::from_secs(10))));
+        Solver::new(shared, Seat::from_index(problem.viewer as usize).unwrap(),
+            problem.hand, problem.viewer % 2 == 1,
+            problem.scenarios.iter().map(|s| s.hands).collect(),
+            problem.scenarios.iter().map(|s| s.tape).collect(), solver::Field::Dice)
+            .action_values(&problem.root.key(), &tiles(problem.root.legal(problem.decl, problem.hand)))
+            .expect("complete exact diagnostic vector")
+    }
+
+    #[test]
+    fn no_void_native_seed_matches_compatible_worlds_tapes_and_vectors_in_partial_frames() {
+        for partial in 0..4 {
+            for role in 0..2 {
+                // One completed trick ensures partially depleted hands; seats
+                // already acting in the partial trick have one less tile again.
+                let (_, req) = diagnostic_request(partial, role, 4, true);
+                let public = request_public(&req);
+                assert_eq!(public.plays.len(), partial);
+                assert_eq!(public.voids, [0; 4]);
+                let hand = mask(&req.hand).unwrap();
+                let seed = h0_seed(req.seat, hand, &public);
+                let sample = |mode: &TeacherMode| sample_teacher_problem(mode,
+                    Decl::NoTrump, 30, req.seat, hand, &public, 8, seed,
+                    &mut Budget::new(WORK_LIMIT, Duration::from_secs(10)))
+                    .unwrap().unwrap();
+                let historical = sample(&TeacherMode::HistoricalH0);
+                let compatible = sample(&TeacherMode::CompatibleH0Seed);
+                assert!(historical.root.key() == compatible.root.key());
+                assert_eq!(model::frame(&historical.root), model::frame(&compatible.root));
+                assert_eq!(serde_json::to_value(&historical.scenarios).unwrap(),
+                           serde_json::to_value(&compatible.scenarios).unwrap());
+                assert_eq!(direct_values(&historical), direct_values(&compatible));
+            }
+        }
+    }
+
+    #[test]
+    fn historical_h0_teacher_matches_native_choice_for_both_roles_and_partial_hands() {
+        for partial in 0..4 {
+            for role in 0..2 {
+                let (raw, req) = diagnostic_request(partial, role, 20, false);
+                let result = answer_with_schema(raw, req.clone(), &TeacherMode::HistoricalH0, compiled::SCHEMA_V2);
+                assert_eq!(result.status, "complete", "{:?}", result.reason);
+                assert_eq!(result.target, "historical-voidless-h0-v1");
+                assert_eq!(result.revision, "h0-native-dice-exact-v1");
+                assert_eq!(result.clause_actions.as_ref().unwrap().len(), 16);
+                assert_eq!(result.mass, Some(8));
+                let public = request_public(&req);
+                let hand = mask(&req.hand).unwrap();
+                let (boundary, size, _) = model::frame(&public).unwrap();
+                assert_eq!(hand.count_ones(), 2);
+                let sh = Arc::new(Shared::new(Decl::NoTrump, 30, vec![8], boundary, size,
+                    Deadline::after(Duration::from_secs(10))));
+                let seat = Seat::from_index(req.seat as usize).unwrap();
+                let solver = Solver::new(sh, seat, hand, role == 1, vec![], vec![], solver::Field::Dice);
+                assert_eq!(result.canonical_action,
+                    solver.modeled_choice(0, &public.key(), seat, hand, public.legal(Decl::NoTrump, hand)));
+                let bundle = result.bundle.unwrap();
+                assert_eq!(bundle.seed, h0_seed(req.seat, hand, &public));
+                assert_eq!(bundle.prior, "historical-voidless");
+                let problem = Problem { decl: Decl::NoTrump, bid: 30, viewer: req.seat,
+                    hand, root: public, scenarios: bundle.scenarios, field_revision: FIELD_REVISION.into() };
+                let native = direct_values(&problem);
+                assert_eq!(result.action_counts.unwrap(), native.iter().map(|(a,v)|
+                    (*a, own_count(v, 8, role == 1).unwrap())).collect::<Vec<_>>());
+            }
+        }
+    }
+
+    #[test]
+    fn diagnostic_modes_have_distinct_identity_fixed_n_and_seed_authority() {
+        let (raw, req) = diagnostic_request(1, 0, 20, false);
+        let first = answer_with_schema(raw.clone(), req.clone(), &TeacherMode::HistoricalH0, compiled::SCHEMA_V2);
+        let mut changed = req.clone(); changed.seed ^= u64::MAX;
+        let mut changed_raw = raw.clone(); changed_raw["seed"] = json!(changed.seed);
+        let second = answer_with_schema(changed_raw, changed, &TeacherMode::HistoricalH0, compiled::SCHEMA_V2);
+        assert_eq!(first.status, "complete"); assert_eq!(second.status, "complete");
+        assert_eq!(first.action_counts, second.action_counts);
+        assert_eq!(first.bundle.unwrap().identity, second.bundle.unwrap().identity);
+        let compatible = answer_with_schema(raw.clone(), req.clone(), &TeacherMode::CompatibleH0Seed, compiled::SCHEMA_V2);
+        assert_eq!(compatible.target, "compatible-root-h0-seed-v1");
+        assert_eq!(compatible.revision, "t0-h0-seed-dice-exact-v1");
+        let existing = answer_with_schema(raw.clone(), req.clone(), &TeacherMode::T0, compiled::SCHEMA_V2);
+        assert_eq!(existing.status, "complete");
+        assert_eq!(existing.target, TARGET);
+        assert_eq!(existing.revision, "t0-dice-exact-v1");
+        assert_eq!(existing.bundle.unwrap().seed, req.seed);
+        for mode in [TeacherMode::HistoricalH0, TeacherMode::CompatibleH0Seed] {
+            let mut bad = req.clone(); bad.n = 32;
+            let value = answer_with_schema(raw.clone(), bad, &mode, compiled::SCHEMA_V2);
+            assert_eq!(value.status, "error"); assert!(value.action_counts.is_none());
+            let mut zero = req.clone(); zero.budget_ms = 0.0;
+            let value = answer_with_schema(raw.clone(), zero, &mode, compiled::SCHEMA_V2);
+            assert_eq!(value.status, "refused"); assert!(value.costs.is_none());
+        }
+    }
+
+    #[test]
+    fn historical_mode_retains_strict_observation_checks() {
+        let (raw, req) = diagnostic_request(2, 1, 20, false);
+        for mode in [TeacherMode::HistoricalH0, TeacherMode::CompatibleH0Seed] {
+            let mut bad = req.clone(); bad.history[0][0] = (bad.history[0][0] + 1) % 4;
+            assert_eq!(answer_with_schema(raw.clone(), bad, &mode, compiled::SCHEMA_V2).status, "error");
+            let mut bad = req.clone(); bad.hand.pop();
+            assert_eq!(answer_with_schema(raw.clone(), bad, &mode, compiled::SCHEMA_V2).status, "error");
+            let mut bad = req.clone(); bad.seat = (bad.seat + 1) % 4;
+            assert_eq!(answer_with_schema(raw.clone(), bad, &mode, compiled::SCHEMA_V2).status, "error");
+            let hand = (1u32 << 7) - 1;
+            let (lead, illegal) = (7..28).find_map(|lead| {
+                let public = PublicState::opening(0).after(Decl::NoTrump, lead);
+                let legal = public.legal(Decl::NoTrump, hand);
+                (legal != hand).then(|| (lead, (hand & !legal).trailing_zeros() as u8))
+            }).unwrap();
+            let invalid = json!({"decl":9,"bid":30,"bidder":0,"seat":1,
+                "hand":tiles(hand & !(1 << illegal)),"original_hand":tiles(hand),
+                "history":[[0,lead],[1,illegal]],"seed":1,"budget_ms":1000.0,"n":8});
+            let result = answer_with_schema(invalid.clone(), serde_json::from_value(invalid).unwrap(),
+                &mode, compiled::SCHEMA_V2);
+            assert_eq!(result.status, "error");
+            assert!(result.reason.unwrap().contains("illegal follow"));
+        }
+    }
+
 }
