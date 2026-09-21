@@ -1,0 +1,213 @@
+{
+  "attempt": 1,
+  "group": "81d92e17c15f98a3:fixture-35:repeat-0",
+  "id": "fb2a195373060c7eba17550584d51f3a",
+  "recorded_at": 1789967099.207708,
+  "request": {
+    "bid": 30,
+    "bidder": 3,
+    "decl": 9,
+    "hand": [
+      0,
+      4,
+      6,
+      18,
+      19,
+      24,
+      26
+    ],
+    "history": [
+      [
+        3,
+        23
+      ],
+      [
+        0,
+        25
+      ],
+      [
+        1,
+        21
+      ]
+    ],
+    "original_hand": [
+      0,
+      4,
+      6,
+      18,
+      19,
+      24,
+      26
+    ],
+    "seat": 2,
+    "seed": 8041030402523712262
+  },
+  "response": {
+    "action": 26,
+    "action_counts": [
+      [
+        24,
+        1
+      ],
+      [
+        26,
+        2
+      ]
+    ],
+    "budget_used": 690,
+    "bundle": {
+      "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]}]",
+      "identity": "t1-br-compiled-c0-v1-ordered-scenarios-v1-8c1806072fc35918",
+      "mass": 2,
+      "n": 2,
+      "revision": "t1-br-compiled-c0-v1",
+      "scenarios": [
+        {
+          "hands": [
+            4235306,
+            1182592,
+            84672593,
+            134304772
+          ],
+          "tape": 10160165985779638091,
+          "weight": 1
+        },
+        {
+          "hands": [
+            25866,
+            135399940,
+            84672593,
+            4296864
+          ],
+          "tape": 5305256871214274442,
+          "weight": 1
+        }
+      ],
+      "seed": 8041030402523712262,
+      "target": "compatible-root-reset-v1"
+    },
+    "canonical_action": 26,
+    "clause_actions": [
+      24,
+      24,
+      24,
+      24,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      24,
+      24,
+      null,
+      null
+    ],
+    "costs": [
+      {
+        "action": 24,
+        "denominator": 2,
+        "numerator": 1
+      },
+      {
+        "action": 26,
+        "denominator": 2,
+        "numerator": 0
+      }
+    ],
+    "denominator": 2,
+    "elapsed_ms": 0.100041,
+    "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]}]",
+    "mass": 2,
+    "maxcount": 2,
+    "normalized_state": {
+      "bid": 30,
+      "decl": 9,
+      "hand": 84672593,
+      "public": {
+        "banked_t0": 0,
+        "banked_t1": 0,
+        "history": [
+          23,
+          25,
+          21
+        ],
+        "leader": 3,
+        "played": 44040192,
+        "plays": [
+          23,
+          25,
+          21
+        ],
+        "voids": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "viewer": 2
+    },
+    "objective": {
+      "denominator": 2,
+      "own_utility": [
+        [
+          24,
+          1
+        ],
+        [
+          26,
+          2
+        ]
+      ],
+      "team": "defending"
+    },
+    "request": {
+      "bid": 30,
+      "bidder": 3,
+      "budget_ms": 50,
+      "decl": 9,
+      "hand": [
+        0,
+        4,
+        6,
+        18,
+        19,
+        24,
+        26
+      ],
+      "history": [
+        [
+          3,
+          23
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          1,
+          21
+        ]
+      ],
+      "n": 2,
+      "original_hand": [
+        0,
+        4,
+        6,
+        18,
+        19,
+        24,
+        26
+      ],
+      "seat": 2,
+      "seed": 8041030402523712262
+    },
+    "revision": "t1-br-compiled-c0-v1",
+    "schema": "compiled-teacher-v1",
+    "status": "complete",
+    "target": "compatible-root-reset-v1"
+  },
+  "split": "train",
+  "status": "complete"
+}

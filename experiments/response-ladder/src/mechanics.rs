@@ -139,6 +139,9 @@ impl OwnedFieldQuery {
 pub trait Field {
     fn revision(&self) -> &str;
     fn choose(&mut self, query: FieldQuery<'_>, budget: &mut Budget) -> Option<u8>;
+    /// Optional immutable four-seat compiled actor table for direct GPU field
+    /// execution. `None` retains the ordinary CPU field-query epoch path.
+    fn compiled_actors(&self) -> Option<&[crate::compiled::Actor; 4]> { None }
     fn choose_batch(&mut self, queries: &[OwnedFieldQuery], budget: &mut Budget) -> Option<Vec<u8>> {
         queries.iter().map(|q| self.choose(q.borrowed(), budget)).collect()
     }

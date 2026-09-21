@@ -1,0 +1,142 @@
+# Compiled player campaign
+
+Active user objective: realize the compiled-rung player and demonstrate that it
+beats current Walt head to head at similar measured wall time. Use short
+one-minute work cycles, preserving completed work and failures. A working actor,
+a faster kernel, or an inconclusive tournament does not complete this goal.
+
+## Initial state
+
+- Implementation base: `5bb579d4`, branch `codex/walt-response-ladder`.
+- Design: `docs/COMPILED-LOWER-RUNGS-DRAFT.md`.
+- Production anchor checkout: `/Users/jason/code/texas-42-partnership-launch`,
+  observed `d24eaefe`; pin its executable and source identities before comparisons.
+- Original v34 reference stays immutable. New actor and teacher adapters live in
+  this standalone instrument and reuse its frozen Scheme/native authority.
+- The old 72-deal GPU/CPU comparison may supply **calibration** observations.
+  Those deals cannot become a new final holdout. All observations and mirrored
+  arms of one physical source deal stay in one split.
+
+## Evidence required for completion
+
+The candidate must be a total lawful trick-1 player, with frozen compiled lower
+rungs, complete-game execution, and CPU/GPU conformance for the same compiled
+program. Model approximations are explicit; the field cannot change during a
+bounded outer comparison. Every sampled witness retains its original columns,
+weights and tapes. Small CPU jobs remain allowed in the hybrid.
+
+Before final quality evaluation, freeze the player, configuration and independent
+source-deal namespaces. The initial working confirmation plan is two independent
+panels of 576 paired deals each (16 per nine declarations/four bidder cells),
+bid 30, mirrored partnerships and balanced order. Require a positive paired
+make/set difference in each panel and a pooled one-sided exact discordant-pair
+binomial probability at most 0.01. Ties, all fallback games and any failures are
+retained; source deals are the independent units. This is a bid-30 claim, not a
+claim about every auction or opponent.
+
+The working similar-time gate is candidate mean and p95 partnership wall time
+no more than 1.10 times the current CPU anchor, under otherwise matched machine
+conditions. Give CPU its ordinary configuration rather than weakening it to
+manufacture a win. Report candidate budgets, actual charged time, cold loading,
+tail latency and every overrun. Separate matched-budget diagnostic games from
+this unweakened current-player comparison. The 100ms whole-game target remains
+a separate goal, never replaced by a 100ms-per-move allowance.
+
+Development panels can guide iteration. A final failure cannot be converted to
+a pass by deleting deals or selecting a favorable prefix. Any revised final
+protocol must be saved before its fresh outcomes are observed, and repeated
+final attempts must disclose selection and use a predeclared error-control
+schedule. No final panel is currently started or inspected.
+
+## Current implementation slice
+
+1. Both-team compatible-root T0 teaching with eight original Dice scenarios;
+   full integer action vectors or explicit refusal.
+2. The existing fourteen Scheme clauses as a scalar compiled actor, with strict
+   differential conformance to Scheme's reference evaluator.
+3. All 2,381 ordered programs of zero through three nonrepeated clauses, with
+   exact local cost accounting and a signature-collision diagnostic.
+4. One-minute resumable generation/teaching; source manifests and complete
+   atomic per-query receipts precede model fitting.
+
+## First completed calibration cycle
+
+The corrected source adapter prepared 2,266 nonforced requests from the old 144
+game receipts: 1,200 train and 1,066 development, grouped by 72 physical deals.
+The CPU source format is flat **seat,tile pairs**, not flat tiles. Preparation
+checks both request forms against the authoritative chronological move prefix.
+
+T0 generation finished in 1.927 seconds, including the Python runner and worker
+startup: 1,829 exact eight-world action vectors, 437 already settled positions,
+zero refusals or errors. All original scenario columns and tapes are retained in
+`results/compiled-calibration-v1/`; all data is calibration, not a final holdout.
+
+The exhaustive 2,381-program fit selected C0 clauses `[5,8,2]`: partner-winning
+count-5, master, then count-0, with least-legal fallback. Physical-deal-weighted
+local teacher cost is 0.065939 train and 0.074248 development, versus 0.070432 and
+0.088799 for the empty actor. This is local finite-bundle cost, not game regret
+or a playing-strength result. `results/compiled-c0-v1/` retains the actor and
+audit, including hashes of every lesson.
+
+The grammar cannot emit any teacher-optimal tile at 190/940 train and 177/889
+development positions. The per-row available-action loss floors are 0.041136
+and 0.039217; enforcing identical outputs for identical fourteen-clause
+signatures raises the optimistic floors to 0.048619 and 0.048770. These are
+empirical representation diagnostics; teacher sampling noise remains present.
+
+Scalar verification passed fourteen-clause Scheme action/provenance comparisons
+over nine declarations, four initial leaders, and 28 plays; the actor field and
+online player tests also passed. Teacher tests include independent full-horizon
+defender parity, malformed history, illegal following, cancellation, and a lawful
+endgame. Two failed teacher-test construction attempts are retained in
+`results/compiled-validation-v1/`; their fixture errors were corrected before
+the corpus was generated.
+
+T1 generation against frozen C0 also completed: 1,829 exact two-world vectors,
+437 settled positions, zero refusals, 2.294 seconds for the complete runner.
+The selected C1 is `[12,1,8]` (boss-led, partner-winning legal, master). Local
+cost is 0.060670 train and 0.093909 development, versus empty actor 0.066520 and
+0.096724. These values describe the T1 target and must not be compared as play
+quality against the different T0 cost scale.
+
+The direct compiled GPU path passed 504 declaration/partial/clause batches with
+full CPU/GPU trace parity, weighted duplicate scenarios, zero field queries,
+one dispatch per complete batch, and cancellation/device recovery. The combined
+36-test run passed, including legacy epoch and exact SUM/MAX contracts. See
+`results/compiled-validation-v1/gpu-tests/`. A T1 test-build type annotation
+failure is also retained; it did not affect the teacher executable, and the
+completed T1 tests subsequently passed.
+
+The online `compiled-player` uses frozen C0 for opponents, C1 for partner, a
+compatible outer bundle, and the existing bounded SUM/MAX core. C1 provides a
+legal unpriced reserve. The first baseline still uses one canonical priority
+tail per root, forty worlds, full permitted focal horizon, and 5ms per move.
+
+## Completed development panels
+
+All four panels used the same `compiled-v1-dev001` namespace, 72 paired deals,
+144 complete games / 4,032 independently replayed plays each. All had zero
+candidate/CPU fallbacks and zero failures. Current CPU kept its ordinary 14s
+allowance and six threads. Each cycle had 55 seconds plus a 60-second outer
+watchdog; per-move checkpoints preserved games at normal cycle boundaries.
+
+| Candidate | Paired W/L/T | Candidate partnership mean / p95 | CPU mean / p95 |
+| --- | --- | --- | --- |
+| CPU, 5ms/move | 0 / 8 / 64 | 19.895 / 29.916 ms | 85.545 / 210.209 ms |
+| GPU, 5ms/move | 2 / 8 / 62 | 21.640 / 31.938 ms | 85.750 / 213.583 ms |
+| CPU, 20ms/move | 3 / 9 / 60 | 52.546 / 87.908 ms | 88.676 / 211.342 ms |
+| GPU, 20ms/move | 5 / 8 / 59 | 54.808 / 90.551 ms | 88.801 / 216.146 ms |
+
+These are repeat development comparisons, not independent confirmatory tests.
+They show inexpensive play and insufficient playing strength, not goal success.
+The 20ms GPU run had 193 interrupted decisions, 462 exact root vectors and 856
+canonical root certifications. Its completed pricing covered 158,880 GPU lanes;
+device time totaled 792.534ms. Certification concerns the frozen sampled model,
+not accuracy of that model against current Walt.
+
+Next bounded controls: unchanged 40ms/move pilots to measure remaining comparable
+time headroom; then a learned C1 focal continuation and an allocation-free
+compiled actor path, with backend/legacy compatibility tests. Do not build,
+edit pinned sources, or run competing benchmarks while a panel is in flight.
+No final holdout has started. The goal is still active; no H2H improvement has
+yet been established.

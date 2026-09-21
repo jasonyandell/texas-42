@@ -1,0 +1,23 @@
+{
+  "binary": {
+    "argv": [
+      "experiments/response-ladder/target/release/compiled-teacher",
+      "worker",
+      "--c0",
+      "experiments/response-ladder/results/compiled-c0-v1/actor.json"
+    ],
+    "bytes": 6589984,
+    "inputs": {
+      "--c0": {
+        "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c0-v1/actor.json",
+        "sha256": "54bdc706889d1ae85f66d9c29d8ff6eb32748495d8921b42c3cbbd2efb879999"
+      }
+    },
+    "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target/release/compiled-teacher",
+    "sha256": "df583a14aa945b4dc291741e635b85c85794d4e3bd4de8df261927fe68e69326"
+  },
+  "budget_ms": 50,
+  "handshake_timeout_ms": 5000,
+  "n": 2,
+  "response_timeout_ms": 10000
+}

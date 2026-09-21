@@ -1,0 +1,61 @@
+{
+  "config": {
+    "binary": {
+      "argv": [
+        "experiments/response-ladder/target/release/compiled-teacher",
+        "worker",
+        "--c0",
+        "experiments/response-ladder/results/compiled-c0-v1/actor.json"
+      ],
+      "bytes": 6589984,
+      "inputs": {
+        "--c0": {
+          "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/results/compiled-c0-v1/actor.json",
+          "sha256": "54bdc706889d1ae85f66d9c29d8ff6eb32748495d8921b42c3cbbd2efb879999"
+        }
+      },
+      "path": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target/release/compiled-teacher",
+      "sha256": "df583a14aa945b4dc291741e635b85c85794d4e3bd4de8df261927fe68e69326"
+    },
+    "budget_ms": 50,
+    "handshake_timeout_ms": 5000,
+    "n": 2,
+    "response_timeout_ms": 10000
+  },
+  "counts": {
+    "completed_labels": 2266,
+    "completed_responses": 2266,
+    "pending": 0,
+    "refused": 0,
+    "total": 2266
+  },
+  "cycle_counts": {
+    "already_completed": 0,
+    "completed_labels": 2266,
+    "responses": 2266
+  },
+  "finished_at": 1789967099.374088,
+  "manifest_sha256": "168c3c1c82b53cef64ab3c09e33b92be655ac7806dfb87b0cb569b039912215a",
+  "ready": {
+    "bundle": "ordered scenarios and Dice tapes retained",
+    "c0": {
+      "clauses": [
+        5,
+        8,
+        2
+      ],
+      "schema": "scheme-relational-actor-v1"
+    },
+    "default_n": 8,
+    "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]}]",
+    "ready": true,
+    "revision": "t1-br-compiled-c0-v1",
+    "schema": "compiled-teacher-v1",
+    "target": "compatible-root-reset-v1"
+  },
+  "requests_sha256": "16bf03367b7b04e73cee2b1a07801d6887879c6f7ed3a88008b5434d88b14d2d",
+  "schema": "compiled-cycle-receipt-v1",
+  "seconds": 55.0,
+  "started_at": 1789967097.183535,
+  "stop_reason": "exhausted"
+}

@@ -1,0 +1,22 @@
+
+running 5 tests
+test tests::defender_counts_are_the_complement_of_minimizing_solver_values ... ok
+test tests::malformed_history_actor_and_original_hand_are_rejected ... ok
+test tests::small_lawful_endgame_can_return_a_complete_teacher_vector ... ok
+test tests::viewer_renege_in_history_is_rejected ... FAILED
+test tests::zero_budget_is_an_explicit_refusal ... ok
+
+failures:
+
+---- tests::viewer_renege_in_history_is_rejected stdout ----
+
+thread 'tests::viewer_renege_in_history_is_rejected' (17356162) panicked at src/bin/compiled-teacher.rs:725:17:
+fixed deal should produce a viewer follow opportunity
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::viewer_renege_in_history_is_rejected
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

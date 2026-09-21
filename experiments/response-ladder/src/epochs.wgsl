@@ -45,6 +45,64 @@ fn policy_action(base:u32, trace:u32, count:u32, mask:u32)->u32 {
     }
     return firstTrailingBit(mask);
 }
+
+// The packet's optional compiled block stores four [length,c0,c1,c2] actor
+// records followed by 28 THREAT masks and 8*28 BEATS masks.  These masks are
+// derived by the host from the frozen rule algebra; the shader only performs
+// the bounded relational scan.
+fn compiled_partner_winning(di:u32, seat:u32, s:State)->bool {
+    if s.len==0u {return false;}
+    let q=rules[di*260u+(s.plays&31u)];
+    var best=0u;var winner=0u;
+    for(var i=0u;i<3u;i++) {
+        if i>=s.len {break;}
+        let tile=(s.plays>>(5u*i))&31u;
+        let strength=rules[di*260u+36u+q*28u+tile];
+        if i==0u || strength>best {best=strength;winner=i;}
+    }
+    return ((s.leader+winner)&3u)==((seat+2u)&3u);
+}
+
+fn compiled_action(di:u32, actors:u32, seat:u32, s:State, mask:u32)->u32 {
+    let base=actors+seat*4u;
+    let live=0x0fffffffu^s.played;
+    let partner=compiled_partner_winning(di,seat,s);
+    var led=0xffffffffu;
+    if s.len>0u {led=rules[di*260u+(s.plays&31u)];}
+    for(var position=0u;position<3u;position++) {
+        if position>=packet[base] {break;}
+        let clause=packet[base+1u+position];
+        if (clause&1u)==1u && !partner {continue;}
+        let selector=clause>>1u;
+        var candidates=mask;
+        loop {
+            if candidates==0u {break;}
+            let tile=firstTrailingBit(candidates);
+            candidates&=candidates-1u;
+            var matches=false;
+            if selector==0u {
+                matches=true;
+            } else if selector==1u {
+                matches=rules[2340u+tile]==0u;
+            } else if selector==2u {
+                matches=rules[2340u+tile]==5u;
+            } else if selector==3u {
+                matches=rules[2340u+tile]==10u;
+            } else if selector==4u {
+                matches=(packet[actors+16u+tile]&live)==0u;
+            } else if selector==5u {
+                matches=led!=0xffffffffu && (rules[di*260u+28u+led]&(1u<<tile))!=0u;
+            } else if selector==6u {
+                matches=led!=0xffffffffu
+                    && (rules[di*260u+28u+led]&(1u<<tile))!=0u
+                    && (packet[actors+16u+28u+led*28u+tile]&live)==0u;
+            }
+            if matches {return tile;}
+        }
+    }
+    return firstTrailingBit(mask);
+}
+
 @compute @workgroup_size(64)
 fn epoch(@builtin(global_invocation_id) gid:vec3<u32>) {
     let n=packet[10u];let p=packet[11u];let lane=gid.x+gid.y*packet[12u];
@@ -70,6 +128,9 @@ fn epoch(@builtin(global_invocation_id) gid:vec3<u32>) {
         if mask==0u {lanes[b]=3u;break;}
         var tile=0xffffffffu;
         if seat==viewer {tile=policy_action(pb,b+12u,step,mask);}
+        else if packet[14u]!=0u {
+            tile=compiled_action(di,packet[14u],seat,s,mask);
+        }
         else if countOneBits(mask)==1u {tile=firstTrailingBit(mask);}
         else if supplied {tile=answers[lane];supplied=false;}
         else {lanes[b]=1u;break;}

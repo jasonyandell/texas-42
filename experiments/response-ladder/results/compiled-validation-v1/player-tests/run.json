@@ -1,0 +1,30 @@
+{
+  "schema": "texas42-partnership-run-v1",
+  "started_utc": "2026-09-21T04:59:48.342137+00:00",
+  "cwd": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42",
+  "command": [
+    "env",
+    "RUSTFLAGS=-Ctarget-cpu=native",
+    "cargo",
+    "test",
+    "--release",
+    "--manifest-path",
+    "experiments/response-ladder/Cargo.toml",
+    "--test",
+    "compiled_player_contract",
+    "--",
+    "--test-threads=1"
+  ],
+  "allowance_seconds": 60.0,
+  "experiment_ceiling_seconds": 300,
+  "elapsed_seconds": 3.961121,
+  "status": "completed",
+  "child_pid": 11431,
+  "child_returncode": 0,
+  "runner_returncode": 0,
+  "interruption_signal": null,
+  "error": null,
+  "cleanup_errors": [],
+  "stdout": "stdout.log",
+  "stderr": "stderr.log"
+}

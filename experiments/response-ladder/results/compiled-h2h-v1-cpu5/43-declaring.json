@@ -1,0 +1,7957 @@
+{
+  "arm": "declaring",
+  "balanced_order": [
+    "defending",
+    "declaring"
+  ],
+  "balancedorder": [
+    "defending",
+    "declaring"
+  ],
+  "declaring_made": false,
+  "elapsed_ms": 105.16716599999754,
+  "fixture": {
+    "balanced_order": [
+      "defending",
+      "declaring"
+    ],
+    "bidder": 1,
+    "decl": 5,
+    "hands": [
+      [
+        2,
+        3,
+        4,
+        10,
+        16,
+        17,
+        24
+      ],
+      [
+        1,
+        7,
+        9,
+        12,
+        20,
+        23,
+        26
+      ],
+      [
+        0,
+        6,
+        11,
+        15,
+        18,
+        19,
+        22
+      ],
+      [
+        5,
+        8,
+        13,
+        14,
+        21,
+        25,
+        27
+      ]
+    ],
+    "index": 43,
+    "pairgroup": "compiled-v1-dev001:decl-5:bidder-1",
+    "policy_seed": 2864697802196510263,
+    "repeat": 1
+  },
+  "independent_replay_passed": true,
+  "moves": [
+    {
+      "actor": 1,
+      "elapsed_ms": 5.07004199999983,
+      "legal": [
+        1,
+        7,
+        9,
+        12,
+        20,
+        23,
+        26
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          1,
+          7,
+          9,
+          12,
+          20,
+          23,
+          26
+        ],
+        "history": [],
+        "original_hand": [
+          1,
+          7,
+          9,
+          12,
+          20,
+          23,
+          26
+        ],
+        "seat": 1,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 5.0019160000000005,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 1,
+              "lower": 18,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 1,
+                    "history": []
+                  }
+                ],
+                "priority": [
+                  7,
+                  9,
+                  12,
+                  20,
+                  23,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 39
+            },
+            {
+              "action": 7,
+              "lower": 17,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 7,
+                    "history": []
+                  }
+                ],
+                "priority": [
+                  1,
+                  9,
+                  12,
+                  20,
+                  23,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 33
+            },
+            {
+              "action": 9,
+              "lower": 22,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 9,
+                    "history": []
+                  }
+                ],
+                "priority": [
+                  1,
+                  7,
+                  12,
+                  20,
+                  23,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 12,
+              "lower": 18,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 12,
+                    "history": []
+                  }
+                ],
+                "priority": [
+                  1,
+                  7,
+                  9,
+                  20,
+                  23,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 31
+            },
+            {
+              "action": 20,
+              "lower": 13,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 20,
+                    "history": []
+                  }
+                ],
+                "priority": [
+                  1,
+                  7,
+                  9,
+                  12,
+                  23,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 23,
+              "lower": 22,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 23,
+                    "history": []
+                  }
+                ],
+                "priority": [
+                  1,
+                  7,
+                  9,
+                  12,
+                  20,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 40
+            },
+            {
+              "action": 26,
+              "lower": 12,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 26,
+                    "history": []
+                  }
+                ],
+                "priority": [
+                  1,
+                  7,
+                  9,
+                  12,
+                  20,
+                  23
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 40
+            }
+          ],
+          "canonical_certified": false,
+          "chosen": 9,
+          "completed_horizon": 0,
+          "completed_rounds": 0,
+          "exact_vector": false,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[12,1,8]}]",
+          "incumbent": {
+            "decisions": [
+              {
+                "action": 9,
+                "history": []
+              }
+            ],
+            "priority": [
+              1,
+              7,
+              12,
+              20,
+              23,
+              26
+            ],
+            "viewer": 1
+          },
+          "incumbent_value": 22,
+          "interrupted": true,
+          "mass": 40,
+          "optimal_certified": false,
+          "regret_bound": 18,
+          "work_used": 26729
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 9
+      },
+      "tile": 9,
+      "trick": 1
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.2481249999988222,
+      "legal": [
+        6
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          0,
+          6,
+          11,
+          15,
+          18,
+          19,
+          22
+        ],
+        "plays": [
+          1,
+          9
+        ],
+        "seat": 2,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 6,
+        "elapsed_us": 246,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          6
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 35,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          0,
+          0
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 1
+      },
+      "tile": 6,
+      "trick": 1
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 5.050833999998616,
+      "legal": [
+        8,
+        13
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          5,
+          8,
+          13,
+          14,
+          21,
+          25,
+          27
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "original_hand": [
+          5,
+          8,
+          13,
+          14,
+          21,
+          25,
+          27
+        ],
+        "seat": 3,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 5.002333,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 8,
+              "lower": 12,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 8,
+                    "history": [
+                      9,
+                      6
+                    ]
+                  }
+                ],
+                "priority": [
+                  5,
+                  13,
+                  14,
+                  21,
+                  25,
+                  27
+                ],
+                "viewer": 3
+              },
+              "priced": true,
+              "upper": 15
+            },
+            {
+              "action": 13,
+              "lower": 11,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6
+                    ]
+                  }
+                ],
+                "priority": [
+                  5,
+                  8,
+                  14,
+                  21,
+                  25,
+                  27
+                ],
+                "viewer": 3
+              },
+              "priced": true,
+              "upper": 14
+            }
+          ],
+          "canonical_certified": false,
+          "chosen": 8,
+          "completed_horizon": 0,
+          "completed_rounds": 1,
+          "exact_vector": false,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[12,1,8]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]}]",
+          "incumbent": {
+            "decisions": [
+              {
+                "action": 8,
+                "history": [
+                  9,
+                  6
+                ]
+              }
+            ],
+            "priority": [
+              5,
+              13,
+              14,
+              21,
+              25,
+              27
+            ],
+            "viewer": 3
+          },
+          "incumbent_value": 12,
+          "interrupted": true,
+          "mass": 40,
+          "optimal_certified": false,
+          "regret_bound": 3,
+          "work_used": 30573
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 8
+      },
+      "tile": 8,
+      "trick": 1
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 0.21741600000169115,
+      "legal": [
+        24
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          2,
+          3,
+          4,
+          10,
+          16,
+          17,
+          24
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8
+        ],
+        "seat": 0,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 24,
+        "elapsed_us": 215,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          24
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 39,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          0,
+          0
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 1
+      },
+      "tile": 24,
+      "trick": 1
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 5.0589999999992585,
+      "legal": [
+        1,
+        7,
+        12,
+        20,
+        23,
+        26
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          1,
+          7,
+          12,
+          20,
+          23,
+          26
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ]
+        ],
+        "original_hand": [
+          1,
+          7,
+          9,
+          12,
+          20,
+          23,
+          26
+        ],
+        "seat": 1,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 5.0019160000000005,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 1,
+              "lower": 25,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 1,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24
+                    ]
+                  }
+                ],
+                "priority": [
+                  7,
+                  12,
+                  20,
+                  23,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 35
+            },
+            {
+              "action": 7,
+              "lower": 22,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 7,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24
+                    ]
+                  }
+                ],
+                "priority": [
+                  1,
+                  12,
+                  20,
+                  23,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 31
+            },
+            {
+              "action": 12,
+              "lower": 25,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24
+                    ]
+                  }
+                ],
+                "priority": [
+                  1,
+                  7,
+                  20,
+                  23,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 30
+            },
+            {
+              "action": 20,
+              "lower": 20,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 20,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24
+                    ]
+                  }
+                ],
+                "priority": [
+                  1,
+                  7,
+                  12,
+                  23,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 37
+            },
+            {
+              "action": 23,
+              "lower": 30,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 23,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24
+                    ]
+                  }
+                ],
+                "priority": [
+                  1,
+                  7,
+                  12,
+                  20,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 33
+            },
+            {
+              "action": 26,
+              "lower": 19,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 26,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24
+                    ]
+                  }
+                ],
+                "priority": [
+                  1,
+                  7,
+                  12,
+                  20,
+                  23
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 37
+            }
+          ],
+          "canonical_certified": false,
+          "chosen": 23,
+          "completed_horizon": 0,
+          "completed_rounds": 1,
+          "exact_vector": false,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[12,1,8]}]",
+          "incumbent": {
+            "decisions": [
+              {
+                "action": 23,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24
+                ]
+              }
+            ],
+            "priority": [
+              1,
+              7,
+              12,
+              20,
+              26
+            ],
+            "viewer": 1
+          },
+          "incumbent_value": 30,
+          "interrupted": true,
+          "mass": 40,
+          "optimal_certified": false,
+          "regret_bound": 7,
+          "work_used": 28355
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 23
+      },
+      "tile": 23,
+      "trick": 2
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.18366700000171932,
+      "legal": [
+        22
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          0,
+          6,
+          11,
+          15,
+          18,
+          19,
+          22
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23
+        ],
+        "seat": 2,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 22,
+        "elapsed_us": 182,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          22
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 34,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          0,
+          6
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 2
+      },
+      "tile": 22,
+      "trick": 2
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 5.155792000000048,
+      "legal": [
+        21,
+        25,
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          5,
+          13,
+          14,
+          21,
+          25,
+          27
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            22
+          ]
+        ],
+        "original_hand": [
+          5,
+          8,
+          13,
+          14,
+          21,
+          25,
+          27
+        ],
+        "seat": 3,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 5.001666999999999,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 21,
+              "lower": 14,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 21,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      1,
+                      7
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      1,
+                      7,
+                      5,
+                      11,
+                      2,
+                      16,
+                      20
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      1,
+                      7,
+                      5,
+                      11,
+                      3,
+                      4,
+                      20
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      2,
+                      1,
+                      5,
+                      7,
+                      4,
+                      20
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      2,
+                      1,
+                      5,
+                      7,
+                      4,
+                      20,
+                      13,
+                      3,
+                      17
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      2,
+                      1,
+                      5,
+                      7,
+                      4,
+                      20,
+                      13,
+                      3,
+                      17,
+                      14,
+                      16,
+                      26,
+                      12,
+                      11
+                    ]
+                  },
+                  {
+                    "action": 27,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      2,
+                      1,
+                      5,
+                      7,
+                      4,
+                      20,
+                      13,
+                      3,
+                      17,
+                      14,
+                      16,
+                      26,
+                      12,
+                      11,
+                      25,
+                      10
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      2,
+                      4
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      2,
+                      4,
+                      5,
+                      1,
+                      15,
+                      20
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      15
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      15,
+                      5,
+                      16,
+                      26,
+                      1
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      15,
+                      5,
+                      16,
+                      26,
+                      1,
+                      13,
+                      19,
+                      18,
+                      10
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      15,
+                      5,
+                      16,
+                      26,
+                      1,
+                      13,
+                      19,
+                      18,
+                      10,
+                      14,
+                      2,
+                      17,
+                      12
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      17
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      17,
+                      25,
+                      16,
+                      26,
+                      19
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      18
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      18,
+                      5,
+                      26,
+                      7,
+                      1
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      18,
+                      5,
+                      26,
+                      7,
+                      1,
+                      13,
+                      19,
+                      4,
+                      17,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      18,
+                      5,
+                      26,
+                      7,
+                      1,
+                      13,
+                      19,
+                      4,
+                      17,
+                      3,
+                      14,
+                      11,
+                      10
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      26
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      26,
+                      25,
+                      17,
+                      2,
+                      4
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      26,
+                      25,
+                      17,
+                      2,
+                      4,
+                      5,
+                      1,
+                      10,
+                      11
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      26,
+                      25,
+                      17,
+                      19,
+                      15
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      26,
+                      25,
+                      18,
+                      19,
+                      16
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      26,
+                      25,
+                      18,
+                      19,
+                      16,
+                      5,
+                      3,
+                      17,
+                      2
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      26,
+                      25,
+                      19,
+                      1,
+                      11
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      26,
+                      25,
+                      19,
+                      1,
+                      11,
+                      5,
+                      2,
+                      4,
+                      3,
+                      15
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      26,
+                      25,
+                      19,
+                      1,
+                      11,
+                      5,
+                      2,
+                      4,
+                      3,
+                      15,
+                      13,
+                      18
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      0,
+                      20,
+                      26,
+                      25,
+                      19,
+                      18,
+                      16
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      0,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      0,
+                      3,
+                      5,
+                      2,
+                      10,
+                      12
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      0,
+                      3,
+                      5,
+                      2,
+                      10,
+                      12,
+                      13,
+                      4
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      0,
+                      20
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      0,
+                      20,
+                      5,
+                      3,
+                      12
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      0,
+                      20,
+                      5,
+                      3,
+                      12,
+                      13,
+                      11,
+                      10
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      0,
+                      20,
+                      5,
+                      3,
+                      16
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      0,
+                      20,
+                      5,
+                      3,
+                      16,
+                      13,
+                      18,
+                      26,
+                      4,
+                      19
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      0,
+                      20,
+                      5,
+                      3,
+                      16,
+                      13,
+                      18,
+                      26,
+                      4,
+                      19,
+                      14,
+                      12,
+                      17
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      0,
+                      20,
+                      5,
+                      10,
+                      26
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      20,
+                      16
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      20,
+                      16,
+                      5,
+                      18,
+                      26,
+                      17
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      20,
+                      16,
+                      5,
+                      18,
+                      26,
+                      17,
+                      13,
+                      15,
+                      19,
+                      7
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      20,
+                      16,
+                      5,
+                      18,
+                      26,
+                      17,
+                      13,
+                      15,
+                      19,
+                      7,
+                      14,
+                      3,
+                      0,
+                      4
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      20,
+                      16,
+                      5,
+                      26,
+                      19,
+                      2
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      20,
+                      16,
+                      5,
+                      26,
+                      19,
+                      2,
+                      13,
+                      15,
+                      18,
+                      7
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      1,
+                      20,
+                      16,
+                      5,
+                      26,
+                      19,
+                      2,
+                      13,
+                      15,
+                      18,
+                      7,
+                      14,
+                      3,
+                      17,
+                      10
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      2,
+                      20,
+                      16
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      2,
+                      20,
+                      16,
+                      5,
+                      26,
+                      0,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      2,
+                      20,
+                      16,
+                      5,
+                      26,
+                      0,
+                      3,
+                      13,
+                      10,
+                      1,
+                      7
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      2,
+                      20,
+                      16,
+                      5,
+                      26,
+                      0,
+                      3,
+                      13,
+                      10,
+                      1,
+                      7,
+                      14,
+                      19,
+                      18,
+                      4,
+                      15
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      2,
+                      20,
+                      18
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      2,
+                      20,
+                      18,
+                      5,
+                      16,
+                      26,
+                      0
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      2,
+                      20,
+                      18,
+                      5,
+                      16,
+                      26,
+                      0,
+                      13,
+                      15,
+                      19,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      2,
+                      20,
+                      18,
+                      5,
+                      16,
+                      26,
+                      0,
+                      13,
+                      15,
+                      19,
+                      3,
+                      14,
+                      4,
+                      17,
+                      7
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      2,
+                      20,
+                      26
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      2,
+                      20,
+                      26,
+                      25,
+                      19,
+                      18,
+                      15
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      1,
+                      2,
+                      5,
+                      11,
+                      20
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      1,
+                      20
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      1,
+                      20,
+                      5,
+                      4,
+                      0
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      1,
+                      20,
+                      5,
+                      4,
+                      0,
+                      13,
+                      10,
+                      2,
+                      17
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      20,
+                      16
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      20,
+                      16,
+                      25,
+                      18,
+                      26,
+                      17
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      20,
+                      16,
+                      25,
+                      18,
+                      26,
+                      17,
+                      5,
+                      19,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      20,
+                      16,
+                      25,
+                      26,
+                      19,
+                      18
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      20,
+                      16,
+                      25,
+                      26,
+                      19,
+                      18,
+                      5,
+                      17,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      20,
+                      16,
+                      25,
+                      26,
+                      19,
+                      18,
+                      5,
+                      17,
+                      1,
+                      2,
+                      13,
+                      11,
+                      0
+                    ]
+                  },
+                  {
+                    "action": 27,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      3,
+                      20,
+                      16,
+                      25,
+                      26,
+                      19,
+                      18,
+                      5,
+                      17,
+                      1,
+                      2,
+                      13,
+                      11,
+                      0,
+                      14,
+                      15,
+                      10,
+                      12,
+                      4,
+                      7
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      4,
+                      20,
+                      15
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      4,
+                      20,
+                      15,
+                      5,
+                      16,
+                      26,
+                      0
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      4,
+                      20,
+                      15,
+                      5,
+                      16,
+                      26,
+                      0,
+                      13,
+                      17,
+                      19,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      4,
+                      20,
+                      15,
+                      5,
+                      16,
+                      26,
+                      0,
+                      13,
+                      17,
+                      19,
+                      3,
+                      14,
+                      18,
+                      2,
+                      7
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      7,
+                      20,
+                      17
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      7,
+                      20,
+                      17,
+                      5,
+                      26,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      7,
+                      20,
+                      17,
+                      5,
+                      26,
+                      2,
+                      1,
+                      13,
+                      19,
+                      18,
+                      16,
+                      11
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      7,
+                      20,
+                      17,
+                      5,
+                      26,
+                      2,
+                      1,
+                      13,
+                      19,
+                      18,
+                      16,
+                      11,
+                      14,
+                      15,
+                      3,
+                      0
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      1,
+                      10
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      1,
+                      10,
+                      5,
+                      3,
+                      4,
+                      2
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      1,
+                      10,
+                      5,
+                      3,
+                      4,
+                      2,
+                      13,
+                      26,
+                      16
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      1,
+                      10,
+                      5,
+                      3,
+                      4,
+                      2,
+                      13,
+                      26,
+                      16,
+                      14,
+                      18,
+                      19,
+                      7
+                    ]
+                  },
+                  {
+                    "action": 27,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      1,
+                      10,
+                      5,
+                      3,
+                      4,
+                      2,
+                      13,
+                      26,
+                      16,
+                      14,
+                      18,
+                      19,
+                      7,
+                      25,
+                      15,
+                      17,
+                      11
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      3,
+                      1,
+                      5,
+                      7,
+                      26,
+                      4
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      3,
+                      1,
+                      5,
+                      7,
+                      26,
+                      4,
+                      13,
+                      2,
+                      10
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      3,
+                      1,
+                      5,
+                      7,
+                      26,
+                      4,
+                      13,
+                      2,
+                      10,
+                      14,
+                      11,
+                      17,
+                      16
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      3,
+                      1,
+                      5,
+                      10,
+                      11,
+                      26
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      10,
+                      1
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      0,
+                      10,
+                      1,
+                      5,
+                      2,
+                      11,
+                      4
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      1,
+                      26,
+                      4
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      1,
+                      26,
+                      4,
+                      5,
+                      3,
+                      0
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      1,
+                      26,
+                      4,
+                      5,
+                      3,
+                      0,
+                      13,
+                      12,
+                      19,
+                      18,
+                      17
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      2,
+                      1,
+                      7
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      2,
+                      1,
+                      7,
+                      5,
+                      3,
+                      0,
+                      12
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      2,
+                      1,
+                      7,
+                      5,
+                      3,
+                      4,
+                      26
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      2,
+                      1,
+                      11
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      3,
+                      0,
+                      4
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      3,
+                      0,
+                      4,
+                      5
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      3,
+                      0,
+                      4,
+                      5,
+                      13,
+                      10,
+                      1,
+                      12
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      26,
+                      15,
+                      19
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      26,
+                      16,
+                      19
+                    ]
+                  },
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      26,
+                      16,
+                      19,
+                      5,
+                      10,
+                      18,
+                      12
+                    ]
+                  },
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      26,
+                      16,
+                      19,
+                      5,
+                      10,
+                      18,
+                      12,
+                      13,
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      26,
+                      16,
+                      19,
+                      5,
+                      10,
+                      18,
+                      12,
+                      13,
+                      2,
+                      1,
+                      14,
+                      11,
+                      3,
+                      0
+                    ]
+                  },
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      21,
+                      20,
+                      26,
+                      19,
+                      15
+                    ]
+                  }
+                ],
+                "priority": [
+                  5,
+                  13,
+                  14,
+                  25,
+                  27
+                ],
+                "viewer": 3
+              },
+              "priced": true,
+              "upper": 15
+            },
+            {
+              "action": 25,
+              "lower": 16,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 25,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22
+                    ]
+                  }
+                ],
+                "priority": [
+                  5,
+                  13,
+                  14,
+                  21,
+                  27
+                ],
+                "viewer": 3
+              },
+              "priced": true,
+              "upper": 22
+            },
+            {
+              "action": 27,
+              "lower": 13,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 27,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22
+                    ]
+                  }
+                ],
+                "priority": [
+                  5,
+                  13,
+                  14,
+                  21,
+                  25
+                ],
+                "viewer": 3
+              },
+              "priced": true,
+              "upper": 23
+            }
+          ],
+          "canonical_certified": false,
+          "chosen": 25,
+          "completed_horizon": 0,
+          "completed_rounds": 1,
+          "exact_vector": false,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[12,1,8]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]}]",
+          "incumbent": {
+            "decisions": [
+              {
+                "action": 25,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22
+                ]
+              }
+            ],
+            "priority": [
+              5,
+              13,
+              14,
+              21,
+              27
+            ],
+            "viewer": 3
+          },
+          "incumbent_value": 16,
+          "interrupted": true,
+          "mass": 40,
+          "optimal_certified": false,
+          "regret_bound": 7,
+          "work_used": 31748
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 25
+      },
+      "tile": 25,
+      "trick": 2
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 25.112000000000023,
+      "legal": [
+        2,
+        3,
+        4,
+        10,
+        16,
+        17
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          2,
+          3,
+          4,
+          10,
+          16,
+          17,
+          24
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          25
+        ],
+        "seat": 0,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 16,
+        "elapsed_us": 25109,
+        "evaluation": {
+          "choice": 16,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            540584,
+            6344
+          ],
+          "leader": 1,
+          "legal": [
+            2,
+            3,
+            4,
+            10,
+            16,
+            17
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 4793044,
+          "options": [
+            [
+              2,
+              "21",
+              "40"
+            ],
+            [
+              3,
+              "21",
+              "40"
+            ],
+            [
+              4,
+              "19",
+              "40"
+            ],
+            [
+              10,
+              "21",
+              "40"
+            ],
+            [
+              16,
+              "1",
+              "5"
+            ],
+            [
+              17,
+              "1",
+              "5"
+            ]
+          ],
+          "outer_draw_attempts": 40,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            67573,
+            3172
+          ],
+          "points": [
+            0,
+            6
+          ],
+          "selection": "fixed",
+          "solver_us": 23548,
+          "trick": 2
+        },
+        "fallback_evaluation": {
+          "choice": 17,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            2712,
+            0
+          ],
+          "leader": 1,
+          "legal": [
+            2,
+            3,
+            4,
+            10,
+            16,
+            17
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 60801,
+          "options": [
+            [
+              2,
+              "3",
+              "8"
+            ],
+            [
+              3,
+              "3",
+              "8"
+            ],
+            [
+              4,
+              "3",
+              "8"
+            ],
+            [
+              10,
+              "3",
+              "8"
+            ],
+            [
+              16,
+              "1",
+              "8"
+            ],
+            [
+              17,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 8,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            1356,
+            0
+          ],
+          "points": [
+            0,
+            6
+          ],
+          "selection": "fixed",
+          "solver_us": 1321,
+          "trick": 2
+        },
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          2,
+          3,
+          4,
+          10,
+          16,
+          17
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 32,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 1361,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 23599,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          0,
+          6
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 2
+      },
+      "tile": 16,
+      "trick": 2
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 4.1788750000009145,
+      "legal": [
+        2,
+        3,
+        4,
+        10,
+        17
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          2,
+          3,
+          4,
+          10,
+          16,
+          17,
+          24
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          25,
+          0,
+          16
+        ],
+        "seat": 0,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 2,
+        "elapsed_us": 4176,
+        "evaluation": {
+          "choice": 2,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            56352,
+            1224
+          ],
+          "leader": 0,
+          "legal": [
+            2,
+            3,
+            4,
+            10,
+            17
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 732605,
+          "options": [
+            [
+              2,
+              "7",
+              "40"
+            ],
+            [
+              3,
+              "9",
+              "40"
+            ],
+            [
+              4,
+              "1",
+              "5"
+            ],
+            [
+              10,
+              "9",
+              "40"
+            ],
+            [
+              17,
+              "3",
+              "10"
+            ]
+          ],
+          "outer_draw_attempts": 40,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            7044,
+            612
+          ],
+          "points": [
+            11,
+            6
+          ],
+          "selection": "fixed",
+          "solver_us": 3516,
+          "trick": 3
+        },
+        "fallback_evaluation": {
+          "choice": 2,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            700,
+            0
+          ],
+          "leader": 0,
+          "legal": [
+            2,
+            3,
+            4,
+            10,
+            17
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 17774,
+          "options": [
+            [
+              2,
+              "1",
+              "8"
+            ],
+            [
+              3,
+              "1",
+              "8"
+            ],
+            [
+              4,
+              "1",
+              "8"
+            ],
+            [
+              10,
+              "1",
+              "4"
+            ],
+            [
+              17,
+              "3",
+              "8"
+            ]
+          ],
+          "outer_draw_attempts": 8,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            350,
+            0
+          ],
+          "points": [
+            11,
+            6
+          ],
+          "selection": "fixed",
+          "solver_us": 386,
+          "trick": 3
+        },
+        "inner_belief": "voidless",
+        "leader": 0,
+        "legal": [
+          2,
+          3,
+          4,
+          10,
+          17
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 41,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 432,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 3567,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          11,
+          6
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 3
+      },
+      "tile": 2,
+      "trick": 3
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.8601669999990236,
+      "legal": [
+        1,
+        7
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          1,
+          7,
+          12,
+          20,
+          26
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "original_hand": [
+          1,
+          7,
+          9,
+          12,
+          20,
+          23,
+          26
+        ],
+        "seat": 1,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 0.7355,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 1,
+              "lower": 3,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 1,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      3,
+                      4,
+                      5
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      3,
+                      4,
+                      13
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      4,
+                      0,
+                      10
+                    ]
+                  },
+                  {
+                    "action": 20,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      4,
+                      0,
+                      10,
+                      12,
+                      13,
+                      14,
+                      5,
+                      17
+                    ]
+                  },
+                  {
+                    "action": 7,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      4,
+                      0,
+                      10,
+                      12,
+                      13,
+                      14,
+                      5,
+                      17,
+                      20,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 26,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      4,
+                      0,
+                      10,
+                      12,
+                      13,
+                      14,
+                      5,
+                      17,
+                      20,
+                      3,
+                      7,
+                      21,
+                      18,
+                      11,
+                      19,
+                      15
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      4,
+                      0,
+                      13
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      4,
+                      5,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 7,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      4,
+                      5,
+                      3,
+                      12,
+                      0,
+                      14
+                    ]
+                  },
+                  {
+                    "action": 20,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      4,
+                      5,
+                      3,
+                      12,
+                      0,
+                      14,
+                      7,
+                      10,
+                      17,
+                      13,
+                      21,
+                      11
+                    ]
+                  },
+                  {
+                    "action": 26,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      4,
+                      5,
+                      3,
+                      12,
+                      0,
+                      14,
+                      7,
+                      10,
+                      17,
+                      13,
+                      21,
+                      11,
+                      20,
+                      18
+                    ]
+                  },
+                  {
+                    "action": 20,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      5,
+                      4,
+                      0
+                    ]
+                  },
+                  {
+                    "action": 7,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      5,
+                      4,
+                      0,
+                      20,
+                      10,
+                      21
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      5,
+                      4,
+                      0,
+                      20,
+                      10,
+                      21,
+                      7,
+                      14,
+                      13,
+                      3,
+                      11,
+                      17
+                    ]
+                  },
+                  {
+                    "action": 7,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      5,
+                      4,
+                      0,
+                      20,
+                      13,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 26,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      5,
+                      4,
+                      0,
+                      20,
+                      21,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 7,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      5,
+                      4,
+                      0,
+                      20,
+                      21,
+                      3,
+                      26,
+                      13,
+                      17,
+                      19
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      5,
+                      4,
+                      0,
+                      20,
+                      21,
+                      3,
+                      26,
+                      13,
+                      17,
+                      19,
+                      7,
+                      14,
+                      11,
+                      10
+                    ]
+                  },
+                  {
+                    "action": 7,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      10,
+                      4,
+                      0
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      14,
+                      4,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      14,
+                      4,
+                      5
+                    ]
+                  }
+                ],
+                "priority": [
+                  7,
+                  12,
+                  20,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 3
+            },
+            {
+              "action": 7,
+              "lower": 2,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 7,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      3,
+                      4,
+                      5
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      3,
+                      4,
+                      13
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      4,
+                      0,
+                      10
+                    ]
+                  },
+                  {
+                    "action": 20,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      4,
+                      0,
+                      10,
+                      12,
+                      13,
+                      14,
+                      5,
+                      17
+                    ]
+                  },
+                  {
+                    "action": 1,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      4,
+                      0,
+                      10,
+                      12,
+                      13,
+                      14,
+                      5,
+                      17,
+                      20,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 26,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      4,
+                      0,
+                      10,
+                      12,
+                      13,
+                      14,
+                      5,
+                      17,
+                      20,
+                      3,
+                      1,
+                      21,
+                      18,
+                      11,
+                      19,
+                      15
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      4,
+                      0,
+                      13
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      4,
+                      5,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 1,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      4,
+                      5,
+                      3,
+                      12,
+                      0,
+                      14
+                    ]
+                  },
+                  {
+                    "action": 20,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      4,
+                      5,
+                      3,
+                      12,
+                      0,
+                      14,
+                      1,
+                      10,
+                      17,
+                      11,
+                      21,
+                      13
+                    ]
+                  },
+                  {
+                    "action": 26,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      4,
+                      5,
+                      3,
+                      12,
+                      0,
+                      14,
+                      1,
+                      10,
+                      17,
+                      11,
+                      21,
+                      13,
+                      20,
+                      18
+                    ]
+                  },
+                  {
+                    "action": 1,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      5,
+                      4,
+                      0
+                    ]
+                  },
+                  {
+                    "action": 1,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      10,
+                      4,
+                      0
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      14,
+                      4,
+                      3
+                    ]
+                  },
+                  {
+                    "action": 12,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      7,
+                      14,
+                      4,
+                      5
+                    ]
+                  }
+                ],
+                "priority": [
+                  1,
+                  12,
+                  20,
+                  26
+                ],
+                "viewer": 1
+              },
+              "priced": true,
+              "upper": 2
+            }
+          ],
+          "canonical_certified": true,
+          "chosen": 1,
+          "completed_horizon": 2,
+          "completed_rounds": 3,
+          "exact_vector": true,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[12,1,8]}]",
+          "incumbent": {
+            "decisions": [
+              {
+                "action": 1,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2
+                ]
+              },
+              {
+                "action": 12,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "action": 12,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  3,
+                  4,
+                  13
+                ]
+              },
+              {
+                "action": 12,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  4,
+                  0,
+                  10
+                ]
+              },
+              {
+                "action": 20,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  4,
+                  0,
+                  10,
+                  12,
+                  13,
+                  14,
+                  5,
+                  17
+                ]
+              },
+              {
+                "action": 7,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  4,
+                  0,
+                  10,
+                  12,
+                  13,
+                  14,
+                  5,
+                  17,
+                  20,
+                  3
+                ]
+              },
+              {
+                "action": 26,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  4,
+                  0,
+                  10,
+                  12,
+                  13,
+                  14,
+                  5,
+                  17,
+                  20,
+                  3,
+                  7,
+                  21,
+                  18,
+                  11,
+                  19,
+                  15
+                ]
+              },
+              {
+                "action": 12,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  4,
+                  0,
+                  13
+                ]
+              },
+              {
+                "action": 12,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  4,
+                  5,
+                  3
+                ]
+              },
+              {
+                "action": 7,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  4,
+                  5,
+                  3,
+                  12,
+                  0,
+                  14
+                ]
+              },
+              {
+                "action": 20,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  4,
+                  5,
+                  3,
+                  12,
+                  0,
+                  14,
+                  7,
+                  10,
+                  17,
+                  13,
+                  21,
+                  11
+                ]
+              },
+              {
+                "action": 26,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  4,
+                  5,
+                  3,
+                  12,
+                  0,
+                  14,
+                  7,
+                  10,
+                  17,
+                  13,
+                  21,
+                  11,
+                  20,
+                  18
+                ]
+              },
+              {
+                "action": 20,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  5,
+                  4,
+                  0
+                ]
+              },
+              {
+                "action": 7,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  5,
+                  4,
+                  0,
+                  20,
+                  10,
+                  21
+                ]
+              },
+              {
+                "action": 12,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  5,
+                  4,
+                  0,
+                  20,
+                  10,
+                  21,
+                  7,
+                  14,
+                  13,
+                  3,
+                  11,
+                  17
+                ]
+              },
+              {
+                "action": 7,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  5,
+                  4,
+                  0,
+                  20,
+                  13,
+                  3
+                ]
+              },
+              {
+                "action": 26,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  5,
+                  4,
+                  0,
+                  20,
+                  21,
+                  3
+                ]
+              },
+              {
+                "action": 7,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  5,
+                  4,
+                  0,
+                  20,
+                  21,
+                  3,
+                  26,
+                  13,
+                  17,
+                  19
+                ]
+              },
+              {
+                "action": 12,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  5,
+                  4,
+                  0,
+                  20,
+                  21,
+                  3,
+                  26,
+                  13,
+                  17,
+                  19,
+                  7,
+                  14,
+                  11,
+                  10
+                ]
+              },
+              {
+                "action": 7,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  10,
+                  4,
+                  0
+                ]
+              },
+              {
+                "action": 12,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  14,
+                  4,
+                  3
+                ]
+              },
+              {
+                "action": 12,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  14,
+                  4,
+                  5
+                ]
+              }
+            ],
+            "priority": [
+              7,
+              12,
+              20,
+              26
+            ],
+            "viewer": 1
+          },
+          "incumbent_value": 3,
+          "interrupted": false,
+          "mass": 40,
+          "optimal_certified": true,
+          "regret_bound": 0,
+          "work_used": 3574
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 1
+      },
+      "tile": 1,
+      "trick": 3
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.14329100000054495,
+      "legal": [
+        11
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          0,
+          6,
+          11,
+          15,
+          18,
+          19,
+          22
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          25,
+          0,
+          16,
+          0,
+          2,
+          1,
+          1
+        ],
+        "seat": 2,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 11,
+        "elapsed_us": 141,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 0,
+        "legal": [
+          11
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 36,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          11,
+          6
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 3
+      },
+      "tile": 11,
+      "trick": 3
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 0.12541699999957245,
+      "legal": [
+        5,
+        13,
+        14,
+        21,
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          5,
+          13,
+          14,
+          21,
+          27
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            11
+          ]
+        ],
+        "original_hand": [
+          5,
+          8,
+          13,
+          14,
+          21,
+          25,
+          27
+        ],
+        "seat": 3,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 0.06129199999999999,
+        "fallback": false,
+        "reason": "bounded-compiled-response",
+        "report": {
+          "actions": [
+            {
+              "action": 5,
+              "lower": 0,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 5,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      11
+                    ]
+                  }
+                ],
+                "priority": [
+                  13,
+                  14,
+                  21,
+                  27
+                ],
+                "viewer": 3
+              },
+              "priced": true,
+              "upper": 0
+            },
+            {
+              "action": 13,
+              "lower": 0,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 13,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      11
+                    ]
+                  }
+                ],
+                "priority": [
+                  5,
+                  14,
+                  21,
+                  27
+                ],
+                "viewer": 3
+              },
+              "priced": true,
+              "upper": 0
+            },
+            {
+              "action": 14,
+              "lower": 0,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 14,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      11
+                    ]
+                  }
+                ],
+                "priority": [
+                  5,
+                  13,
+                  21,
+                  27
+                ],
+                "viewer": 3
+              },
+              "priced": true,
+              "upper": 0
+            },
+            {
+              "action": 21,
+              "lower": 0,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 21,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      11
+                    ]
+                  }
+                ],
+                "priority": [
+                  5,
+                  13,
+                  14,
+                  27
+                ],
+                "viewer": 3
+              },
+              "priced": true,
+              "upper": 0
+            },
+            {
+              "action": 27,
+              "lower": 0,
+              "policy": {
+                "decisions": [
+                  {
+                    "action": 27,
+                    "history": [
+                      9,
+                      6,
+                      8,
+                      24,
+                      23,
+                      22,
+                      25,
+                      16,
+                      2,
+                      1,
+                      11
+                    ]
+                  }
+                ],
+                "priority": [
+                  5,
+                  13,
+                  14,
+                  21
+                ],
+                "viewer": 3
+              },
+              "priced": true,
+              "upper": 0
+            }
+          ],
+          "canonical_certified": true,
+          "chosen": 5,
+          "completed_horizon": 0,
+          "completed_rounds": 1,
+          "exact_vector": true,
+          "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[12,1,8]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]},{\"schema\":\"scheme-relational-actor-v1\",\"clauses\":[5,8,2]}]",
+          "incumbent": {
+            "decisions": [
+              {
+                "action": 5,
+                "history": [
+                  9,
+                  6,
+                  8,
+                  24,
+                  23,
+                  22,
+                  25,
+                  16,
+                  2,
+                  1,
+                  11
+                ]
+              }
+            ],
+            "priority": [
+              13,
+              14,
+              21,
+              27
+            ],
+            "viewer": 3
+          },
+          "incumbent_value": 0,
+          "interrupted": false,
+          "mass": 40,
+          "optimal_certified": true,
+          "regret_bound": 0,
+          "work_used": 405
+        },
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 5
+      },
+      "tile": 5,
+      "trick": 3
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 0.27712500000021123,
+      "legal": [
+        3,
+        4,
+        10,
+        17
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          2,
+          3,
+          4,
+          10,
+          16,
+          17,
+          24
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          25,
+          0,
+          16,
+          0,
+          2,
+          1,
+          1,
+          2,
+          11,
+          3,
+          5
+        ],
+        "seat": 0,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 3,
+        "elapsed_us": 274,
+        "evaluation": {
+          "choice": 3,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 0,
+          "legal": [
+            3,
+            4,
+            10,
+            17
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 4,
+          "options": [
+            [
+              3,
+              "0",
+              "1"
+            ],
+            [
+              4,
+              "0",
+              "1"
+            ],
+            [
+              10,
+              "0",
+              "1"
+            ],
+            [
+              17,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 51,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            17,
+            6
+          ],
+          "selection": "fixed",
+          "solver_us": 17,
+          "trick": 4
+        },
+        "fallback_evaluation": {
+          "choice": 3,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 0,
+          "legal": [
+            3,
+            4,
+            10,
+            17
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 4,
+          "options": [
+            [
+              3,
+              "0",
+              "1"
+            ],
+            [
+              4,
+              "0",
+              "1"
+            ],
+            [
+              10,
+              "0",
+              "1"
+            ],
+            [
+              17,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 10,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            17,
+            6
+          ],
+          "selection": "fixed",
+          "solver_us": 16,
+          "trick": 4
+        },
+        "inner_belief": "voidless",
+        "leader": 0,
+        "legal": [
+          3,
+          4,
+          10,
+          17
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 47,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 60,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 64,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          17,
+          6
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 4
+      },
+      "tile": 3,
+      "trick": 4
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.039125000000694854,
+      "legal": [
+        12
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          7,
+          12,
+          20,
+          26
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "original_hand": [
+          1,
+          7,
+          9,
+          12,
+          20,
+          23,
+          26
+        ],
+        "seat": 1,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 0.0026249999999999997,
+        "fallback": false,
+        "reason": "forced",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 12
+      },
+      "tile": 12,
+      "trick": 4
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.24808299999889982,
+      "legal": [
+        0,
+        15,
+        18,
+        19
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          0,
+          6,
+          11,
+          15,
+          18,
+          19,
+          22
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          25,
+          0,
+          16,
+          0,
+          2,
+          1,
+          1,
+          2,
+          11,
+          3,
+          5,
+          0,
+          3,
+          1,
+          12
+        ],
+        "seat": 2,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 0,
+        "elapsed_us": 246,
+        "evaluation": {
+          "choice": 0,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 0,
+          "legal": [
+            0,
+            15,
+            18,
+            19
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 4,
+          "options": [
+            [
+              0,
+              "0",
+              "1"
+            ],
+            [
+              15,
+              "0",
+              "1"
+            ],
+            [
+              18,
+              "0",
+              "1"
+            ],
+            [
+              19,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 209,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            17,
+            6
+          ],
+          "selection": "fixed",
+          "solver_us": 22,
+          "trick": 4
+        },
+        "fallback_evaluation": {
+          "choice": 0,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 0,
+          "legal": [
+            0,
+            15,
+            18,
+            19
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 4,
+          "options": [
+            [
+              0,
+              "0",
+              "1"
+            ],
+            [
+              15,
+              "0",
+              "1"
+            ],
+            [
+              18,
+              "0",
+              "1"
+            ],
+            [
+              19,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 38,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            17,
+            6
+          ],
+          "selection": "fixed",
+          "solver_us": 15,
+          "trick": 4
+        },
+        "inner_belief": "voidless",
+        "leader": 0,
+        "legal": [
+          0,
+          15,
+          18,
+          19
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 39,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 62,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 66,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          17,
+          6
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 4
+      },
+      "tile": 0,
+      "trick": 4
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 0.03658299999997894,
+      "legal": [
+        13,
+        14,
+        21,
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          13,
+          14,
+          21,
+          27
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "original_hand": [
+          5,
+          8,
+          13,
+          14,
+          21,
+          25,
+          27
+        ],
+        "seat": 3,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 0.0035,
+        "fallback": false,
+        "reason": "contract-settled",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 13
+      },
+      "tile": 13,
+      "trick": 4
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.04120900000259553,
+      "legal": [
+        7,
+        20,
+        26
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          7,
+          20,
+          26
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            13
+          ]
+        ],
+        "original_hand": [
+          1,
+          7,
+          9,
+          12,
+          20,
+          23,
+          26
+        ],
+        "seat": 1,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 0.004792,
+        "fallback": false,
+        "reason": "contract-settled",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 20
+      },
+      "tile": 20,
+      "trick": 5
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.24708300000142458,
+      "legal": [
+        15,
+        18,
+        19
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          0,
+          6,
+          11,
+          15,
+          18,
+          19,
+          22
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          25,
+          0,
+          16,
+          0,
+          2,
+          1,
+          1,
+          2,
+          11,
+          3,
+          5,
+          0,
+          3,
+          1,
+          12,
+          2,
+          0,
+          3,
+          13,
+          1,
+          20
+        ],
+        "seat": 2,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 15,
+        "elapsed_us": 244,
+        "evaluation": {
+          "choice": 15,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 1,
+          "legal": [
+            15,
+            18,
+            19
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 3,
+          "options": [
+            [
+              15,
+              "0",
+              "1"
+            ],
+            [
+              18,
+              "0",
+              "1"
+            ],
+            [
+              19,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 241,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            17,
+            7
+          ],
+          "selection": "fixed",
+          "solver_us": 18,
+          "trick": 5
+        },
+        "fallback_evaluation": {
+          "choice": 15,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 1,
+          "legal": [
+            15,
+            18,
+            19
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 3,
+          "options": [
+            [
+              15,
+              "0",
+              "1"
+            ],
+            [
+              18,
+              "0",
+              "1"
+            ],
+            [
+              19,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 51,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            17,
+            7
+          ],
+          "selection": "fixed",
+          "solver_us": 15,
+          "trick": 5
+        },
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          15,
+          18,
+          19
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 39,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 62,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 67,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          17,
+          7
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 5
+      },
+      "tile": 15,
+      "trick": 5
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 0.03504200000037372,
+      "legal": [
+        14,
+        21,
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          14,
+          21,
+          27
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            15
+          ]
+        ],
+        "original_hand": [
+          5,
+          8,
+          13,
+          14,
+          21,
+          25,
+          27
+        ],
+        "seat": 3,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 0.003167,
+        "fallback": false,
+        "reason": "contract-settled",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 14
+      },
+      "tile": 14,
+      "trick": 5
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 0.11008299999915039,
+      "legal": [
+        17
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          2,
+          3,
+          4,
+          10,
+          16,
+          17,
+          24
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          25,
+          0,
+          16,
+          0,
+          2,
+          1,
+          1,
+          2,
+          11,
+          3,
+          5,
+          0,
+          3,
+          1,
+          12,
+          2,
+          0,
+          3,
+          13,
+          1,
+          20,
+          2,
+          15,
+          3,
+          14
+        ],
+        "seat": 0,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 17,
+        "elapsed_us": 108,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          17
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 40,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          17,
+          7
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 5
+      },
+      "tile": 17,
+      "trick": 5
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.03545800000281929,
+      "legal": [
+        7,
+        26
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          7,
+          26
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            0,
+            17
+          ]
+        ],
+        "original_hand": [
+          1,
+          7,
+          9,
+          12,
+          20,
+          23,
+          26
+        ],
+        "seat": 1,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 0.003625,
+        "fallback": false,
+        "reason": "contract-settled",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 26
+      },
+      "tile": 26,
+      "trick": 6
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.23329200000077321,
+      "legal": [
+        18,
+        19
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          0,
+          6,
+          11,
+          15,
+          18,
+          19,
+          22
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          25,
+          0,
+          16,
+          0,
+          2,
+          1,
+          1,
+          2,
+          11,
+          3,
+          5,
+          0,
+          3,
+          1,
+          12,
+          2,
+          0,
+          3,
+          13,
+          1,
+          20,
+          2,
+          15,
+          3,
+          14,
+          0,
+          17,
+          1,
+          26
+        ],
+        "seat": 2,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 18,
+        "elapsed_us": 231,
+        "evaluation": {
+          "choice": 18,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 1,
+          "legal": [
+            18,
+            19
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 2,
+          "options": [
+            [
+              18,
+              "0",
+              "1"
+            ],
+            [
+              19,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 209,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            17,
+            23
+          ],
+          "selection": "fixed",
+          "solver_us": 17,
+          "trick": 6
+        },
+        "fallback_evaluation": {
+          "choice": 18,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 1,
+          "legal": [
+            18,
+            19
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 2,
+          "options": [
+            [
+              18,
+              "0",
+              "1"
+            ],
+            [
+              19,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 41,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            17,
+            23
+          ],
+          "selection": "fixed",
+          "solver_us": 15,
+          "trick": 6
+        },
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          18,
+          19
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 37,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 59,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 61,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          17,
+          23
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 6
+      },
+      "tile": 18,
+      "trick": 6
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 0.04408400000244228,
+      "legal": [
+        21,
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          21,
+          27
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            1,
+            26
+          ],
+          [
+            2,
+            18
+          ]
+        ],
+        "original_hand": [
+          5,
+          8,
+          13,
+          14,
+          21,
+          25,
+          27
+        ],
+        "seat": 3,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 0.006333,
+        "fallback": false,
+        "reason": "contract-settled",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 21
+      },
+      "tile": 21,
+      "trick": 6
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 0.21491699999742764,
+      "legal": [
+        4,
+        10
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          2,
+          3,
+          4,
+          10,
+          16,
+          17,
+          24
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          25,
+          0,
+          16,
+          0,
+          2,
+          1,
+          1,
+          2,
+          11,
+          3,
+          5,
+          0,
+          3,
+          1,
+          12,
+          2,
+          0,
+          3,
+          13,
+          1,
+          20,
+          2,
+          15,
+          3,
+          14,
+          0,
+          17,
+          1,
+          26,
+          2,
+          18,
+          3,
+          21
+        ],
+        "seat": 0,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 4,
+        "elapsed_us": 213,
+        "evaluation": {
+          "choice": 4,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 1,
+          "legal": [
+            4,
+            10
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 2,
+          "options": [
+            [
+              4,
+              "0",
+              "1"
+            ],
+            [
+              10,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 109,
+          "outer_worlds": 40,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            17,
+            23
+          ],
+          "selection": "fixed",
+          "solver_us": 12,
+          "trick": 6
+        },
+        "fallback_evaluation": {
+          "choice": 4,
+          "inner_belief": "voidless",
+          "inner_worlds_by_level": [
+            0,
+            0
+          ],
+          "leader": 1,
+          "legal": [
+            4,
+            10
+          ],
+          "modeled_selection": "fixed",
+          "nodes": 2,
+          "options": [
+            [
+              4,
+              "0",
+              "1"
+            ],
+            [
+              10,
+              "0",
+              "1"
+            ]
+          ],
+          "outer_draw_attempts": 18,
+          "outer_worlds": 8,
+          "pi_calls_by_level": [
+            0,
+            0
+          ],
+          "points": [
+            17,
+            23
+          ],
+          "selection": "fixed",
+          "solver_us": 13,
+          "trick": 6
+        },
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          4,
+          10
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 34,
+            "name": "status-check",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 55,
+            "name": "fallback-l1",
+            "status": "completed"
+          },
+          {
+            "elapsed_us": 46,
+            "name": "partner",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          17,
+          23
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "partner",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 6
+      },
+      "tile": 4,
+      "trick": 6
+    },
+    {
+      "actor": 1,
+      "elapsed_ms": 0.03683299999934775,
+      "legal": [
+        7
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          7
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            1,
+            26
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            3,
+            21
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "original_hand": [
+          1,
+          7,
+          9,
+          12,
+          20,
+          23,
+          26
+        ],
+        "seat": 1,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 0.005084,
+        "fallback": false,
+        "reason": "forced",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 7
+      },
+      "tile": 7,
+      "trick": 7
+    },
+    {
+      "actor": 2,
+      "elapsed_ms": 0.11883399999845778,
+      "legal": [
+        19
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          0,
+          6,
+          11,
+          15,
+          18,
+          19,
+          22
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          25,
+          0,
+          16,
+          0,
+          2,
+          1,
+          1,
+          2,
+          11,
+          3,
+          5,
+          0,
+          3,
+          1,
+          12,
+          2,
+          0,
+          3,
+          13,
+          1,
+          20,
+          2,
+          15,
+          3,
+          14,
+          0,
+          17,
+          1,
+          26,
+          2,
+          18,
+          3,
+          21,
+          0,
+          4,
+          1,
+          7
+        ],
+        "seat": 2,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 19,
+        "elapsed_us": 117,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          19
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 39,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          17,
+          24
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 7
+      },
+      "tile": 19,
+      "trick": 7
+    },
+    {
+      "actor": 3,
+      "elapsed_ms": 0.03837499999903571,
+      "legal": [
+        27
+      ],
+      "player": "candidate",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "budget_ms": 5,
+        "config": {
+          "horizon": 7,
+          "outer": 40,
+          "plans": 1,
+          "work": 2000000
+        },
+        "decl": 5,
+        "hand": [
+          27
+        ],
+        "history": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            1,
+            26
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            3,
+            21
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            19
+          ]
+        ],
+        "original_hand": [
+          5,
+          8,
+          13,
+          14,
+          21,
+          25,
+          27
+        ],
+        "seat": 3,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "elapsed_ms": 0.0045000000000000005,
+        "fallback": false,
+        "reason": "forced",
+        "report": null,
+        "target": "compatible-root-reset-v1/compiled-partner",
+        "tile": 27
+      },
+      "tile": 27,
+      "trick": 7
+    },
+    {
+      "actor": 0,
+      "elapsed_ms": 0.12116699999964453,
+      "legal": [
+        10
+      ],
+      "player": "cpu",
+      "request": {
+        "bid": 30,
+        "bidder": 1,
+        "decl": 5,
+        "hand": [
+          2,
+          3,
+          4,
+          10,
+          16,
+          17,
+          24
+        ],
+        "plays": [
+          1,
+          9,
+          2,
+          6,
+          3,
+          8,
+          0,
+          24,
+          1,
+          23,
+          2,
+          22,
+          3,
+          25,
+          0,
+          16,
+          0,
+          2,
+          1,
+          1,
+          2,
+          11,
+          3,
+          5,
+          0,
+          3,
+          1,
+          12,
+          2,
+          0,
+          3,
+          13,
+          1,
+          20,
+          2,
+          15,
+          3,
+          14,
+          0,
+          17,
+          1,
+          26,
+          2,
+          18,
+          3,
+          21,
+          0,
+          4,
+          1,
+          7,
+          2,
+          19,
+          3,
+          27
+        ],
+        "seat": 0,
+        "seed": 2864697802196510263
+      },
+      "response": {
+        "budget_ms": 14000,
+        "choice": 10,
+        "elapsed_us": 119,
+        "evaluation": null,
+        "fallback_evaluation": null,
+        "inner_belief": "voidless",
+        "leader": 1,
+        "legal": [
+          10
+        ],
+        "mode": "partner",
+        "modeled_selection": "fixed",
+        "n": 40,
+        "n0": 8,
+        "n1": 2,
+        "over_budget": false,
+        "phases": [
+          {
+            "elapsed_us": 38,
+            "name": "status-check",
+            "status": "completed"
+          }
+        ],
+        "points": [
+          17,
+          24
+        ],
+        "review": "off",
+        "review_result": null,
+        "route": "forced",
+        "schema": "partnership-decision-v1",
+        "selection": "fixed",
+        "trick": 7
+      },
+      "tile": 10,
+      "trick": 7
+    }
+  ],
+  "pairgroup": "compiled-v1-dev001:decl-5:bidder-1",
+  "points": [
+    18,
+    24
+  ],
+  "record": [
+    1,
+    9,
+    2,
+    6,
+    3,
+    8,
+    0,
+    24,
+    1,
+    23,
+    2,
+    22,
+    3,
+    25,
+    0,
+    16,
+    0,
+    2,
+    1,
+    1,
+    2,
+    11,
+    3,
+    5,
+    0,
+    3,
+    1,
+    12,
+    2,
+    0,
+    3,
+    13,
+    1,
+    20,
+    2,
+    15,
+    3,
+    14,
+    0,
+    17,
+    1,
+    26,
+    2,
+    18,
+    3,
+    21,
+    0,
+    4,
+    1,
+    7,
+    2,
+    19,
+    3,
+    27,
+    0,
+    10
+  ],
+  "schema": "compiled-h2h-game-v1"
+}

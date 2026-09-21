@@ -1,0 +1,151 @@
+"""Mathematical contract tests for the finite compiled-actor fitter."""
+
+from contextlib import redirect_stdout
+from fractions import Fraction
+import importlib.util
+import io
+import json
+from itertools import permutations
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+
+HERE = Path(__file__).resolve().parent
+SPEC = importlib.util.spec_from_file_location("fit_compiled", HERE / "fit_compiled.py")
+assert SPEC is not None and SPEC.loader is not None
+FIT = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(FIT)
+
+
+def row(row_id, group, mass, actions, costs, fallback=0):
+    return {
+        "id": row_id,
+        "group": group,
+        "mass": mass,
+        "actions": tuple(actions),
+        "costs": dict(costs),
+        "fallback": fallback,
+        "request": {},
+    }
+
+
+class FitterMathTests(unittest.TestCase):
+    def test_group_weights_are_equal_after_per_row_mass_normalization(self):
+        rows = [
+            row("a0", "A", 2, [None] * 14, {0: 2}),
+            row("a1", "A", 4, [None] * 14, {0: 4}),
+            row("b0", "B", 3, [None] * 14, {0: 3}),
+        ]
+
+        weighted, denominator = FIT.weights(rows)
+
+        # Raw denominator is lcm(2*2, 4*2, 3*1)=24.  The returned value
+        # includes the two-group average denominator, 24*2=48.
+        self.assertEqual(denominator, 48)
+        self.assertEqual([weight for _, weight in weighted], [6, 3, 8])
+        # Each group's normalized total is one unit: A contributes 24 and B
+        # contributes 24 to the raw numerator.  The global mean is one.
+        self.assertEqual(FIT.score(weighted, ()), 48)
+        self.assertEqual(
+            Fraction(FIT.score(weighted, ()), denominator),
+            Fraction(1),
+        )
+
+    def test_signature_lower_bound_is_below_every_ordered_program(self):
+        none = [None] * 14
+        rows = [
+            row("a0", "A", 2, [0] + none[1:], {0: 0, 1: 2}, fallback=1),
+            row("a1", "A", 2, [0] + none[1:], {0: 2, 1: 0}, fallback=1),
+            row("b0", "B", 1, [1] + none[1:], {0: 1, 1: 0}, fallback=0),
+        ]
+
+        audit = FIT.signature_audit(rows)
+        lower = Fraction(
+            audit["optimistic_empirical_loss_lower"]["numerator"],
+            audit["optimistic_empirical_loss_lower"]["denominator"],
+        )
+        # Group A has two conflicting rows with the same signature.  Its
+        # relaxed optimum is raw cost 2; group B can achieve zero.  The
+        # returned two-group average is therefore 2/8 = 1/4.
+        self.assertEqual(lower, Fraction(1, 4))
+
+        weighted, denominator = FIT.weights(rows)
+        for length in range(4):
+            for clauses in permutations(range(14), length):
+                objective = Fraction(FIT.score(weighted, clauses), denominator)
+                self.assertGreaterEqual(objective, lower, clauses)
+
+    def test_program_selection_uses_training_only(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            campaign = Path(temporary) / "campaign"
+            lessons = campaign / "lessons"
+            lessons.mkdir(parents=True)
+
+            (campaign / "manifest.json").write_text("{}", encoding="utf-8")
+            (campaign / "requests.jsonl").write_text("{}\n", encoding="utf-8")
+            (campaign / "teacher-config.json").write_text("{}", encoding="utf-8")
+
+            def write_lesson(lesson_id, group, split, counts):
+                best = max(count for _, count in counts)
+                response = {
+                    "schema": "compiled-teacher-v1",
+                    "status": "complete",
+                    "request": {"id": lesson_id},
+                    "target": "compatible-root-reset-v1",
+                    "revision": "t0-dice-exact-v1",
+                    "field_revision": "historical-dice-v1",
+                    "mass": 2,
+                    "bundle": {"mass": 2},
+                    "action_counts": counts,
+                    "costs": [
+                        {
+                            "action": action,
+                            "numerator": best - count,
+                            "denominator": 2,
+                        }
+                        for action, count in counts
+                    ],
+                    "maxcount": best,
+                    "denominator": 2,
+                    "canonical_action": min(
+                        action for action, count in counts if count == best
+                    ),
+                    "clause_actions": [2] + [None] * 13,
+                }
+                value = {
+                    "id": lesson_id,
+                    "group": group,
+                    "split": split,
+                    "request": {"id": lesson_id},
+                    "response": response,
+                }
+                (lessons / f"{lesson_id}.json").write_text(
+                    json.dumps(value), encoding="utf-8"
+                )
+
+            # Clause 0 is optimal on train, while fallback is optimal on dev.
+            # Selection must still choose clause 0 and report dev only as a
+            # diagnostic.
+            write_lesson("train", "train-group", "train", [[1, 1], [2, 2]])
+            write_lesson("development", "dev-group", "development", [[1, 2], [2, 1]])
+            output = Path(temporary) / "audit"
+
+            argv = ["fit_compiled.py", str(campaign), "--output", str(output)]
+            with mock.patch.object(sys, "argv", argv):
+                with redirect_stdout(io.StringIO()):
+                    FIT.main()
+
+            actor = json.loads((output / "actor.json").read_text(encoding="utf-8"))
+            audit = json.loads((output / "audit.json").read_text(encoding="utf-8"))
+            self.assertEqual(actor["clauses"], [0])
+            self.assertEqual(audit["selected"]["train_local_cost"]["decimal"], 0.0)
+            self.assertEqual(
+                audit["selected"]["development_local_cost"]["decimal"], 0.5
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

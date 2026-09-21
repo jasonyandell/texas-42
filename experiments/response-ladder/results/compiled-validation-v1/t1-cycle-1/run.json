@@ -1,0 +1,32 @@
+{
+  "schema": "texas42-partnership-run-v1",
+  "started_utc": "2026-09-21T05:04:57.134081+00:00",
+  "cwd": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42",
+  "command": [
+    "python3",
+    "experiments/response-ladder/tools/compiled_cycles.py",
+    "teach",
+    "--output",
+    "experiments/response-ladder/results/compiled-t1-calibration-v1",
+    "--binary",
+    "experiments/response-ladder/target/release/compiled-teacher worker --c0 experiments/response-ladder/results/compiled-c0-v1/actor.json",
+    "--seconds",
+    "55",
+    "--n",
+    "2",
+    "--budget-ms",
+    "50"
+  ],
+  "allowance_seconds": 60.0,
+  "experiment_ceiling_seconds": 300,
+  "elapsed_seconds": 2.294401,
+  "status": "completed",
+  "child_pid": 17454,
+  "child_returncode": 0,
+  "runner_returncode": 0,
+  "interruption_signal": null,
+  "error": null,
+  "cleanup_errors": [],
+  "stdout": "stdout.log",
+  "stderr": "stderr.log"
+}

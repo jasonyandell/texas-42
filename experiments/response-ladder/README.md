@@ -2,12 +2,34 @@
 
 This is the native M5 implementation of the accepted [GPU Walt design](docs/GPU-WALT-MATH-REDESIGN-DRAFT.md). The playable hybrid uses GPU policy/scenario continuations and exact CPU modeled-player queries. The production CPU acceleration landed independently in `texas-42-partnership-launch` at `f1a0fb04`. This worktree starts from that commit. [Implementation and verification](docs/GPU-PLAYER-IMPLEMENTATION.md) describe the current boundary; [results](RESULTS.md) distinguish current measurements from the earlier CPU-only pilot.
 
-The next [compiled lower-rung draft](docs/COMPILED-LOWER-RUNGS-DRAFT.md) maps the
+The [compiled lower-rung draft](docs/COMPILED-LOWER-RUNGS-DRAFT.md) maps the
 existing Scheme policy runtime, shared learner, gym, finite teachers and
-whole-game contrast machinery to a proposed C0/C1 compilation experiment. It
-preserves the earlier learner's negative results and separates compiled-policy
-CPU/GPU equivalence from approximation of old Walt. No new learned actor or
-performance result is claimed by that draft.
+whole-game contrast machinery to the C0/C1 compilation experiment. The
+[live campaign](COMPILED-PLAYER-STATUS.md) now records two fitted Scheme actors,
+exhaustive fourteen-clause grammar audits, complete CPU/GPU trace checks, and
+the exploratory compiled player. The first 72-pair development panel was faster
+but weaker than current Walt: CPU 0 wins/8 losses/64 ties, GPU 2/8/62. Mean
+partnership time was 19.9ms CPU or 21.6ms GPU versus about 85.6ms for the current
+CPU opponent. Both candidates had a 5ms per-move cap. These are changed model
+targets, not byte-compatible replacements for the historical lower minds, and
+the result does not justify deployment.
+
+`compiled-teacher worker` emits exact T0 action costs against Dice;
+`compiled-teacher worker --c0 PATH` emits exact T1 costs against that frozen
+compiled C0. Both require a compatible own/public root and retain every sampled
+scenario column. `tools/compiled_cycles.py` prepares and teaches the calibration
+corpus in resumable bounded cycles; `tools/fit_compiled.py` selects from all 2,381
+programs using training costs only. The selected programs are in
+`results/compiled-c0-v1/actor.json` and `results/compiled-c1-v1/actor.json`.
+
+`compiled-player worker --c0 PATH --c1 PATH` uses C0 opponents and C1 partner
+inside the existing bounded SUM/MAX response. Add `--gpu` to a GPU-feature build
+to execute the compiled lower rungs directly in WGSL. Its persistent JSON
+request format matches the own-hand/public-history interface below; its config
+contains `outer`, `plans`, `horizon`, and `work`. Bid 30 is the declared pilot
+scope. `tools/h2h_compiled.py` pins both actors, binaries, sources, configuration
+and fixtures, checkpoints completed moves, and compares complete mirrored games
+with the actual current CPU wrapper. Its panels remain development data.
 
 The controller starts at trick 1 and responds to a frozen field using a finite ordered bundle of hidden deals and Dice tapes. Every future choice is shared by all scenarios with the same complete public history. It returns a total executable policy, an exact sampled value when that policy has been completely priced, and a valid remaining regret bound. An interrupted calculation preserves completed results. An unpriced reserve is explicitly marked and has only the trivial zero floor.
 

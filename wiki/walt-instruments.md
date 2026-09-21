@@ -80,12 +80,17 @@ has a 100ms per-move allowance; the CPU keeps its normal allowance. This does
 not support production replacement, stronger play, or a full-game 100ms claim.
 
 The [compiled lower-rung design](../experiments/response-ladder/docs/COMPILED-LOWER-RUNGS-DRAFT.md)
-proposes reusing Scheme's `PolicyProgram`, shared cost-sensitive learner, finite
+reuses Scheme's `PolicyProgram`, shared cost-sensitive learner, finite
 teachers and continuation-selectable gym to replace online nested minds with
 frozen programs. It identifies the prior learner's limited grammar/endgame
 scope, proposes an opening-through-endgame C0 slice, and keeps C1 teaching
-conditional on the frozen C0. This is a design and infrastructure map, with no
-new trained policy, compiler backend, timing result or deployment.
+conditional on the frozen C0. The [active campaign](../experiments/response-ladder/COMPILED-PLAYER-STATUS.md)
+has now fitted C0/C1, audited all 2,381 v1 programs, and validated direct WGSL
+compiled fields against CPU full traces. Its first 72-pair development comparison
+was faster but weaker: CPU 0/8/64 wins/losses/ties, GPU 2/8/62, around 20–22ms
+mean partnership time against current Walt's 85–86ms. The candidates received
+5ms per move; current Walt kept its ordinary allowance. This is a changed
+lower-model target, and no compiled actor has been deployed.
 
 **Whole-game contrast mining, 2026-09-18:** the
 [sampled extension](../experiments/kiln/whole-game-contrasts-v1/RESULTS.md)

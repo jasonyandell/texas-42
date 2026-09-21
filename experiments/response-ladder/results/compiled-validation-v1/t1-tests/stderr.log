@@ -1,0 +1,37 @@
+warning: variable does not need to be mutable
+   --> reference/native/walt/src/solver/mod.rs:586:21
+    |
+586 |     pub fn parallel(mut self) -> Self {
+    |                     ----^^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `walt` (lib) generated 1 warning (run `cargo fix --lib -p walt` to apply 1 suggestion)
+   Compiling walt-response-ladder v0.1.0 (/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder)
+error[E0282]: type annotations needed
+   --> src/bin/compiled-teacher.rs:840:13
+    |
+840 |         let req = serde_json::from_value(raw.clone()).unwrap();
+    |             ^^^
+841 |         let result = answer(raw.clone(), req.clone());
+    |                                          --- type must be known at this point
+    |
+help: consider giving `req` an explicit type
+    |
+840 |         let req: /* Type */ = serde_json::from_value(raw.clone()).unwrap();
+    |                ++++++++++++
+
+warning: function `answer` is never used
+   --> src/bin/compiled-teacher.rs:287:4
+    |
+287 | fn answer(request: Value, req: Request) -> Output {
+    |    ^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0282`.
+error: could not compile `walt-response-ladder` (bin "compiled-teacher" test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+warning: `walt-response-ladder` (bin "compiled-teacher") generated 1 warning

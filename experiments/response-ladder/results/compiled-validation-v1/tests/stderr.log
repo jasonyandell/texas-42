@@ -1,0 +1,30 @@
+warning: variable does not need to be mutable
+   --> reference/native/walt/src/solver/mod.rs:586:21
+    |
+586 |     pub fn parallel(mut self) -> Self {
+    |                     ----^^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `walt` (lib) generated 1 warning (run `cargo fix --lib -p walt` to apply 1 suggestion)
+   Compiling walt-response-ladder v0.1.0 (/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder)
+warning: unused import: `Deadline`
+  --> src/bin/compiled-teacher.rs:16:35
+   |
+16 | use walt::solver::{self, decl_of, Deadline, Shared, Solver, FULL_MASK};
+   |                                   ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0614]: type `u8` cannot be dereferenced
+   --> src/bin/compiled-teacher.rs:620:13
+    |
+620 |             *converted.iter().max_by_key(|(_, count)| *count).unwrap().0,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ can't be dereferenced
+
+For more information about this error, try `rustc --explain E0614`.
+error: could not compile `walt-response-ladder` (bin "compiled-teacher" test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+warning: `walt-response-ladder` (bin "compiled-teacher") generated 1 warning (run `cargo fix --bin "compiled-teacher" -p walt-response-ladder` to apply 1 suggestion)

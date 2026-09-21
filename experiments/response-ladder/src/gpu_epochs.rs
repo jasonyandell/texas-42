@@ -3,6 +3,7 @@
 use crate::{core::PolicyEvaluator, gpu::DiceRollout, mechanics::*, policy::Policy};
 use serde::{Deserialize, Serialize};
 use std::{collections::HashMap, sync::mpsc, time::{Duration, Instant}};
+use walt::rules::{Context, Domino};
 use wgpu::util::DeviceExt;
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -91,6 +92,40 @@ impl EpochEvaluator {
                     let mut record=[0u32;32];record[0]=h.len()as u32;record[1]=d.action.into();
                     for (j,&t) in h.iter().enumerate(){record[2+j]=t.into();}packet.extend(record);
                 }
+            }
+        }
+        // A nonzero header word 14 names an appended immutable compiled-field
+        // block. Zero preserves the legacy CPU-query epoch protocol exactly.
+        let compiled_specs = field
+            .compiled_actors()
+            .map(|actors| {
+                let mut packed = [[0u32; 4]; 4];
+                for (seat, actor) in actors.iter().enumerate() {
+                    actor.validate()?;
+                    packed[seat][0] = actor.clauses.len() as u32;
+                    for (i, &clause) in actor.clauses.iter().enumerate() {
+                        packed[seat][i + 1] = clause as u32;
+                    }
+                }
+                Ok::<_, String>(packed)
+            })
+            .transpose()?;
+        if let Some(actors) = compiled_specs {
+            let offset =
+                u32::try_from(packet.len()).map_err(|_| "compiled actor packet offset overflow")?;
+            packet[14] = offset;
+            for actor in actors {
+                packet.extend(actor);
+            }
+            // Keep these masks in packet space so the frozen walt rule table
+            // offsets remain byte-for-byte unchanged for legacy epochs.
+            packet.extend(Domino::ALL.into_iter().map(|tile| p.decl.threat(tile).bits()));
+            for context in Context::ALL {
+                packet.extend(
+                    Domino::ALL
+                        .into_iter()
+                        .map(|tile| p.decl.beats(context, tile).bits()),
+                );
             }
         }
         let bytes=count.checked_mul(40*4).ok_or("lane storage overflow")?as u64;
