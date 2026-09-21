@@ -2,6 +2,13 @@
 
 This is the native M5 implementation of the accepted [GPU Walt design](docs/GPU-WALT-MATH-REDESIGN-DRAFT.md). The playable hybrid uses GPU policy/scenario continuations and exact CPU modeled-player queries. The production CPU acceleration landed independently in `texas-42-partnership-launch` at `f1a0fb04`. This worktree starts from that commit. [Implementation and verification](docs/GPU-PLAYER-IMPLEMENTATION.md) describe the current boundary; [results](RESULTS.md) distinguish current measurements from the earlier CPU-only pilot.
 
+The next [compiled lower-rung draft](docs/COMPILED-LOWER-RUNGS-DRAFT.md) maps the
+existing Scheme policy runtime, shared learner, gym, finite teachers and
+whole-game contrast machinery to a proposed C0/C1 compilation experiment. It
+preserves the earlier learner's negative results and separates compiled-policy
+CPU/GPU equivalence from approximation of old Walt. No new learned actor or
+performance result is claimed by that draft.
+
 The controller starts at trick 1 and responds to a frozen field using a finite ordered bundle of hidden deals and Dice tapes. Every future choice is shared by all scenarios with the same complete public history. It returns a total executable policy, an exact sampled value when that policy has been completely priced, and a valid remaining regret bound. An interrupted calculation preserves completed results. An unpriced reserve is explicitly marked and has only the trivial zero floor.
 
 The two directions of refinement remain separate:

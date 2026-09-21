@@ -79,6 +79,14 @@ mean partnership thinking time was 358.83ms versus 69.16ms CPU. The candidate
 has a 100ms per-move allowance; the CPU keeps its normal allowance. This does
 not support production replacement, stronger play, or a full-game 100ms claim.
 
+The [compiled lower-rung design](../experiments/response-ladder/docs/COMPILED-LOWER-RUNGS-DRAFT.md)
+proposes reusing Scheme's `PolicyProgram`, shared cost-sensitive learner, finite
+teachers and continuation-selectable gym to replace online nested minds with
+frozen programs. It identifies the prior learner's limited grammar/endgame
+scope, proposes an opening-through-endgame C0 slice, and keeps C1 teaching
+conditional on the frozen C0. This is a design and infrastructure map, with no
+new trained policy, compiler backend, timing result or deployment.
+
 **Whole-game contrast mining, 2026-09-18:** the
 [sampled extension](../experiments/kiln/whole-game-contrasts-v1/RESULTS.md)
 covers own-hand sizes seven through two using the existing exact capacity-DP
