@@ -17,8 +17,11 @@ use crate::mechanics::PublicState;
 /// The exact grammar and predicate semantics used by the frozen reference
 /// learner.  This is part of the serialized actor identity.
 pub const SCHEMA: &str = "scheme-relational-actor-v1";
+pub const SCHEMA_V2: &str = "scheme-relational-actor-v2";
 pub const GRAMMAR_VERSION: &str = "scheme-relational-actor-v1/grammar-v1/straight-v0.4";
+pub const GRAMMAR_VERSION_V2: &str = "scheme-relational-actor-v2/grammar-v2/straight-v0.4";
 pub const CLAUSE_COUNT: usize = 14;
+pub const CLAUSE_COUNT_V2: usize = 16;
 
 /// Clause order is part of the v1 wire contract.  The odd entries qualify the
 /// corresponding selector by `partner(viewer, current-winner)`.
@@ -37,6 +40,25 @@ pub const CLAUSE_NAMES: [&str; CLAUSE_COUNT] = [
     "partner-winning-follow-led",
     "boss-led",
     "partner-winning-boss-led",
+];
+
+pub const CLAUSE_NAMES_V2: [&str; CLAUSE_COUNT_V2] = [
+    "legal",
+    "partner-winning-legal",
+    "count-0",
+    "partner-winning-count-0",
+    "count-5",
+    "partner-winning-count-5",
+    "count-10",
+    "partner-winning-count-10",
+    "master",
+    "partner-winning-master",
+    "follow-led",
+    "partner-winning-follow-led",
+    "boss-led",
+    "partner-winning-boss-led",
+    "beat-current-winner",
+    "partner-winning-beat-current-winner",
 ];
 
 /// A compact shared actor.  It is stateless: clauses are inspected in this
@@ -74,17 +96,22 @@ impl Actor {
     }
 
     pub fn validate(&self) -> Result<(), String> {
-        if self.schema != SCHEMA {
+        let clause_count = match self.schema.as_str() {
+            SCHEMA => CLAUSE_COUNT,
+            SCHEMA_V2 => CLAUSE_COUNT_V2,
+            _ => 0,
+        };
+        if clause_count == 0 {
             return Err(format!(
-                "unsupported compiled actor schema {:?}; expected {:?}",
-                self.schema, SCHEMA
+                "unsupported compiled actor schema {:?}; expected {:?} or {:?}",
+                self.schema, SCHEMA, SCHEMA_V2
             ));
         }
         if self.clauses.len() > 3 {
             return Err("compiled actor may contain at most three clauses".to_owned());
         }
         for (position, &clause) in self.clauses.iter().enumerate() {
-            if clause >= CLAUSE_COUNT {
+            if clause >= clause_count {
                 return Err(format!(
                     "compiled actor clause {clause} at position {position} is out of range"
                 ));
@@ -105,13 +132,13 @@ impl Actor {
         public: &PublicState,
     ) -> Result<Choice, String> {
         self.validate()?;
-        let actions = clause_actions(decl, viewer, hand, public)?;
+        let actions = clause_actions_for_schema(&self.schema, decl, viewer, hand, public)?;
         for (position, &clause) in self.clauses.iter().enumerate() {
             if let Some(action) = actions[clause] {
                 return Ok(Choice {
                     action,
                     provenance: DecisionProvenance::RelationalRule {
-                        name: rule_name(position, clause),
+                        name: rule_name_for_schema(&self.schema, position, clause),
                     },
                 });
             }
@@ -171,10 +198,25 @@ impl Actor {
             .first()
             .copied()
             .map(|tile| decl.led_context(domino(tile)));
+        let current_winner = current_winning_tile(decl, public);
+        let clause_count = match self.schema.as_str() {
+            SCHEMA => CLAUSE_COUNT,
+            SCHEMA_V2 => CLAUSE_COUNT_V2,
+            _ => return None,
+        };
         for &clause in &self.clauses {
-            if let Some(action) =
-                clause_action_unchecked(decl, legal, live, partner_winning, led, clause)
-            {
+            if clause >= clause_count {
+                return None;
+            }
+            if let Some(action) = clause_action_unchecked(
+                decl,
+                legal,
+                live,
+                partner_winning,
+                led,
+                current_winner,
+                clause,
+            ) {
                 return Some(action);
             }
         }
@@ -183,7 +225,11 @@ impl Actor {
 
     /// Export the actor through the existing Scheme policy language.
     pub fn policy_program(&self) -> Result<PolicyProgram, String> {
-        self.policy_program_named("compiled-actor-v1")
+        self.policy_program_named(if self.schema == SCHEMA {
+            "compiled-actor-v1"
+        } else {
+            "compiled-actor-v2"
+        })
     }
 
     /// Alias kept explicit for callers that treat this as a compiler step.
@@ -206,11 +252,15 @@ impl Actor {
                 .iter()
                 .enumerate()
                 .map(|(position, &clause)| PolicyRule {
-                    name: rule_name(position, clause),
+                    name: rule_name_for_schema(&self.schema, position, clause),
                     in_mode: "shared".to_owned(),
                     next_mode: "shared".to_owned(),
                     selector: Selector::FirstOutput,
-                    guard: clause_guard(clause),
+                    guard: if self.schema == SCHEMA {
+                        clause_guard(clause)
+                    } else {
+                        clause_guard_v2(clause)
+                    },
                 })
                 .collect(),
             fallback: Fallback::LowestLegal,
@@ -231,6 +281,7 @@ pub fn clause_actions(
     let live = DominoSet::from_bits(walt::solver::FULL_MASK ^ public.played)
         .ok_or_else(|| "public played mask contains a tile outside the deck".to_owned())?;
     let partner_winning = partner_currently_winning(decl, viewer, public);
+    let current_winner = current_winning_tile(decl, public);
     let led = public
         .plays
         .first()
@@ -239,9 +290,68 @@ pub fn clause_actions(
 
     let mut out = [None; CLAUSE_COUNT];
     for clause in 0..CLAUSE_COUNT {
-        out[clause] = clause_action_unchecked(decl, legal, live, partner_winning, led, clause);
+        out[clause] = clause_action_unchecked(
+            decl,
+            legal,
+            live,
+            partner_winning,
+            led,
+            current_winner,
+            clause,
+        );
     }
     Ok(out)
+}
+
+/// Evaluate the v2 sixteen-slot grammar. The first fourteen slots retain the
+/// v1 meanings and IDs; slots 14/15 are beat-current-winner, with slot 15
+/// qualified by partner-currently-winning.
+pub fn clause_actions_v2(
+    decl: Decl,
+    viewer: u8,
+    hand: u32,
+    public: &PublicState,
+) -> Result<[Option<u8>; CLAUSE_COUNT_V2], String> {
+    validate_input(decl, viewer, hand, public)?;
+    let legal = public.legal(decl, hand);
+    let live = DominoSet::from_bits(walt::solver::FULL_MASK ^ public.played)
+        .ok_or_else(|| "public played mask contains a tile outside the deck".to_owned())?;
+    let partner_winning = partner_currently_winning(decl, viewer, public);
+    let led = public
+        .plays
+        .first()
+        .copied()
+        .map(|tile| decl.led_context(domino(tile)));
+    let current_winner = current_winning_tile(decl, public);
+    let mut out = [None; CLAUSE_COUNT_V2];
+    for clause in 0..CLAUSE_COUNT_V2 {
+        out[clause] = clause_action_unchecked(
+            decl,
+            legal,
+            live,
+            partner_winning,
+            led,
+            current_winner,
+            clause,
+        );
+    }
+    Ok(out)
+}
+
+/// Schema-dispatched clause output for callers that load serialized actors.
+/// The v1 array remains available through [`clause_actions`] unchanged.
+pub fn clause_actions_for_schema(
+    schema: &str,
+    decl: Decl,
+    viewer: u8,
+    hand: u32,
+    public: &PublicState,
+) -> Result<Vec<Option<u8>>, String> {
+    match schema {
+        SCHEMA => Ok(clause_actions(decl, viewer, hand, public)?.to_vec()),
+        SCHEMA_V2 => Ok(clause_actions_v2(decl, viewer, hand, public)?.to_vec()),
+        _ => Err(format!("unsupported compiled actor schema {schema:?}")),
+    }
 }
 
 fn clause_action_unchecked(
@@ -250,9 +360,10 @@ fn clause_action_unchecked(
     live: DominoSet,
     partner_winning: Option<bool>,
     led: Option<Context>,
+    current_winner: Option<(Domino, Context)>,
     clause: usize,
 ) -> Option<u8> {
-    if clause >= CLAUSE_COUNT || (clause % 2 == 1 && partner_winning != Some(true)) {
+    if clause >= CLAUSE_COUNT_V2 || (clause % 2 == 1 && partner_winning != Some(true)) {
         return None;
     }
     let selector = clause / 2;
@@ -270,7 +381,9 @@ fn clause_action_unchecked(
                     && decl.follows(d, q)
                     && decl.beats(q, d).intersection(live).is_empty()
             }),
-            _ => unreachable!("fourteen clauses are seven selector pairs"),
+            7 => current_winner
+                .is_some_and(|(winner, q)| decl.trick_key(d, q) > decl.trick_key(winner, q)),
+            _ => unreachable!("sixteen clauses are eight selector pairs"),
         }
     })
 }
@@ -353,12 +466,28 @@ fn partner_currently_winning(decl: Decl, viewer: u8, public: &PublicState) -> Op
     Some(winner == (viewer + 2) % 4)
 }
 
+fn current_winning_tile(decl: Decl, public: &PublicState) -> Option<(Domino, Context)> {
+    let first = public.plays.first().copied()?;
+    let led = decl.led_context(domino(first));
+    let tile = public
+        .plays
+        .iter()
+        .copied()
+        .max_by_key(|&tile| decl.trick_key(domino(tile), led))?;
+    Some((domino(tile), led))
+}
+
 fn domino(tile: u8) -> Domino {
     Domino::from_index(tile as usize).expect("validated tile index")
 }
 
-fn rule_name(position: usize, clause: usize) -> String {
-    format!("r{position}-{}", CLAUSE_NAMES[clause])
+fn rule_name_for_schema(schema: &str, position: usize, clause: usize) -> String {
+    let names = if schema == SCHEMA {
+        &CLAUSE_NAMES[..]
+    } else {
+        &CLAUSE_NAMES_V2[..]
+    };
+    format!("r{position}-{}", names[clause])
 }
 
 fn valid_policy_name(name: &str) -> bool {
@@ -420,6 +549,44 @@ fn clause_guard(clause: usize) -> Fix {
         atoms.push(atom("viewer", vec![var("viewer")]));
         atoms.push(atom("current-winner", vec![var("winner")]));
         atoms.push(atom("partner", vec![var("viewer"), var("winner")]));
+    }
+    Fix {
+        roles,
+        outputs: vec!["action".to_owned()],
+        cases: vec![Scheme {
+            equal: vec![],
+            atoms,
+        }],
+    }
+}
+
+fn clause_guard_v2(clause: usize) -> Fix {
+    if clause < CLAUSE_COUNT {
+        return clause_guard(clause);
+    }
+    let qualified = clause % 2 == 1;
+    let mut roles = vec![
+        role("action", Sort::Domino),
+        role("led", Sort::Context),
+        role("winner", Sort::Chair),
+        role("winning_tile", Sort::Domino),
+    ];
+    let mut atoms = vec![
+        atom("own-legal", vec![var("action")]),
+        atom("led-context", vec![var("led")]),
+        atom("current-winner", vec![var("winner")]),
+        atom("trick-play", vec![var("winner"), var("winning_tile")]),
+        atom(
+            "beats",
+            vec![var("action"), var("winning_tile"), var("led")],
+        ),
+    ];
+    if clause == 15 && qualified {
+        roles.push(role("viewer", Sort::Chair));
+        atoms.push(atom("viewer", vec![var("viewer")]));
+        atoms.push(atom("partner", vec![var("viewer"), var("winner")]));
+    } else if clause != 14 {
+        unreachable!("v2 clause must be beat-current-winner pair");
     }
     Fix {
         roles,

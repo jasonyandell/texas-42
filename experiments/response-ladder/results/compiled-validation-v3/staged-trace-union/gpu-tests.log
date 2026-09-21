@@ -1,0 +1,21 @@
+   Compiling walt v0.1.0 (/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/reference/native/walt)
+   Compiling walt-response-ladder v0.1.0 (/private/tmp/walt-trace-union-stage)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.02s
+     Running tests/trace_union_contract.rs (/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target/debug/deps/trace_union_contract-f3657d3b4430aec3)
+
+running 12 tests
+test trace_union_accepts_original_bit63_and_refuses_more_columns ... ok
+test trace_union_cancellation_never_publishes_a_partial_vector_or_policy ... ok
+test trace_union_compiled_field_matches_cpu_and_reprices_total_policy ... ok
+test trace_union_existing_gpu_epochs_match_cpu_union_with_compiled_field ... ok
+test trace_union_matches_complete_cpu_vectors_for_all_declarations_and_partials ... ok
+test trace_union_original_weighted_duplicates_are_not_lane_multiplicity ... ok
+test trace_union_recovers_adaptation_beyond_every_fixed_priority ... ok
+test trace_union_refuses_changed_problem_identity ... ok
+test trace_union_refuses_corrupt_illegal_and_premature_terminal_traces ... ok
+test trace_union_refuses_missing_root_and_descendant_coverage ... ok
+test trace_union_refuses_two_field_actions_for_the_same_original_column ... ok
+test trace_union_rejects_strategy_fusion_and_preserves_canonical_ties ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+

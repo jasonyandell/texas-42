@@ -14,7 +14,10 @@ use std::io::{self, BufRead, Write};
 use std::time::{Duration, Instant};
 use walt::rules::Decl;
 use walt::solver::{self, decl_of, Shared, Solver, FULL_MASK};
+use walt_response_ladder::compiled;
+#[cfg(test)]
 use walt_response_ladder::compiled::Actor;
+use walt_response_ladder::compiled_family::Family;
 use walt_response_ladder::compiled_field::CompiledField;
 use walt_response_ladder::core::{self, Config};
 use walt_response_ladder::mechanics::{tiles, Budget, Field, Problem, PublicState, Scenario};
@@ -29,7 +32,7 @@ const WORK_LIMIT: u64 = u64::MAX / 2;
 enum TeacherMode {
     T0,
     T1 {
-        actor: Actor,
+        actor: Family,
         field_revision: String,
     },
 }
@@ -131,7 +134,9 @@ struct Output {
     #[serde(skip_serializing_if = "Option::is_none")]
     canonical_action: Option<u8>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    clause_actions: Option<[Option<u8>; 14]>,
+    clause_actions: Option<Vec<Option<u8>>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    feature_schema: Option<&'static str>,
     #[serde(skip_serializing_if = "Option::is_none")]
     objective: Option<Value>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -159,6 +164,7 @@ fn base(request: Value, start: Instant, status: &'static str, mode: &TeacherMode
         mass: None,
         canonical_action: None,
         clause_actions: None,
+        feature_schema: None,
         objective: None,
         reason: None,
         elapsed_ms: start.elapsed().as_secs_f64() * 1000.0,
@@ -289,9 +295,18 @@ fn answer(request: Value, req: Request) -> Output {
     answer_with_mode(request, req, &TeacherMode::T0)
 }
 
+#[cfg(test)]
 fn answer_with_mode(request: Value, req: Request, mode: &TeacherMode) -> Output {
+    answer_with_schema(request, req, mode, compiled::SCHEMA)
+}
+
+fn answer_with_schema(request: Value, req: Request, mode: &TeacherMode, feature_schema: &'static str) -> Output {
     let start = Instant::now();
     let mut output = base(request, start, "error", mode);
+    if feature_schema == compiled::SCHEMA_V2 {
+        output.schema = "compiled-teacher-v2";
+        output.feature_schema = Some(compiled::SCHEMA_V2);
+    }
 
     if req.bid != 30 {
         output.reason = Some("compiled teacher accepts bid 30 only".into());
@@ -479,7 +494,7 @@ fn answer_with_mode(request: Value, req: Request, mode: &TeacherMode) -> Output 
                     .collect()
             }
             TeacherMode::T1 { actor, .. } => {
-                let mut field = match CompiledField::all(actor) {
+                let mut field = match CompiledField::all_family(actor) {
                     Ok(field) => field,
                     Err(reason) => {
                         output.reason = Some(reason);
@@ -547,7 +562,7 @@ fn answer_with_mode(request: Value, req: Request, mode: &TeacherMode) -> Output 
         .map(|(action, _)| *action)
         .expect("legal action");
     let clause_actions =
-        match walt_response_ladder::compiled::clause_actions(decl, viewer, hand, &public) {
+        match compiled::clause_actions_for_schema(feature_schema, decl, viewer, hand, &public) {
             Ok(actions) => actions,
             Err(reason) => return refusal(output, reason, start, &budget),
         };
@@ -570,40 +585,42 @@ fn answer_with_mode(request: Value, req: Request, mode: &TeacherMode) -> Output 
     output
 }
 
-fn process_line(line: &str, mode: &TeacherMode) -> Value {
+fn process_line_with_schema(line: &str, mode: &TeacherMode, feature_schema: &'static str) -> Value {
+    let schema = if feature_schema == compiled::SCHEMA_V2 { "compiled-teacher-v2" } else { SCHEMA };
     let raw: Value = match serde_json::from_str(line) {
         Ok(value) => value,
         Err(reason) => {
-            return json!({"schema": SCHEMA, "status": "error", "error": reason.to_string()})
+            return json!({"schema": schema, "feature_schema": feature_schema, "status": "error", "error": reason.to_string()})
         }
     };
     let req: Request = match serde_json::from_value(raw.clone()) {
         Ok(req) => req,
         Err(reason) => {
-            return json!({"schema": SCHEMA, "status": "error", "request": raw, "error": reason.to_string()})
+            return json!({"schema": schema, "feature_schema": feature_schema, "status": "error", "request": raw, "error": reason.to_string()})
         }
     };
-    serde_json::to_value(answer_with_mode(raw, req, mode)).expect("teacher response serializes")
+    serde_json::to_value(answer_with_schema(raw, req, mode, feature_schema)).expect("teacher response serializes")
 }
 
 fn load_c0(path: &str) -> Result<TeacherMode, String> {
     let contents = std::fs::read_to_string(path).map_err(|error| format!("read C0: {error}"))?;
-    let actor: Actor =
+    let actor: Family =
         serde_json::from_str(&contents).map_err(|error| format!("parse C0: {error}"))?;
     actor.validate()?;
-    let field = CompiledField::all(&actor)?;
+    let field = CompiledField::all_family(&actor)?;
     Ok(TeacherMode::T1 {
         actor,
         field_revision: field.revision().to_owned(),
     })
 }
 
-fn worker(mode: TeacherMode) -> Result<(), String> {
+fn worker(mode: TeacherMode, feature_schema: &'static str) -> Result<(), String> {
     let stdout = io::stdout();
     let mut out = stdout.lock();
     let mut ready = json!({
         "ready": true,
-        "schema": SCHEMA,
+        "schema": if feature_schema == compiled::SCHEMA_V2 { "compiled-teacher-v2" } else { SCHEMA },
+        "feature_schema": feature_schema,
         "target": mode.target(),
         "revision": mode.revision(),
         "field_revision": mode.field_revision(),
@@ -617,7 +634,7 @@ fn worker(mode: TeacherMode) -> Result<(), String> {
     out.flush().map_err(|error| error.to_string())?;
     for line in io::stdin().lock().lines() {
         let line = line.map_err(|error| error.to_string())?;
-        let value = process_line(&line, &mode);
+        let value = process_line_with_schema(&line, &mode, feature_schema);
         writeln!(out, "{value}").map_err(|error| error.to_string())?;
         out.flush().map_err(|error| error.to_string())?;
     }
@@ -625,7 +642,7 @@ fn worker(mode: TeacherMode) -> Result<(), String> {
 }
 
 fn usage() {
-    println!("usage: compiled-teacher worker [--c0 PATH]");
+    println!("usage: compiled-teacher worker [--c0 PATH] [--grammar v1|v2]");
     println!("       compiled-teacher --help");
     println!("default worker teaches exact T0 against historical Dice");
     println!("--c0 PATH teaches exact T1 best response against an immutable compiled C0");
@@ -637,9 +654,16 @@ fn main() {
     match args.next().as_deref() {
         Some("worker") => {
             let mut c0_path = None;
+            let mut feature_schema = compiled::SCHEMA;
             while let Some(arg) = args.next() {
                 if arg == "--c0" {
                     c0_path = Some(args.next().ok_or_else(|| "missing --c0 path".to_owned()));
+                } else if arg == "--grammar" {
+                    feature_schema = match args.next().as_deref() {
+                        Some("v1") => compiled::SCHEMA,
+                        Some("v2") => compiled::SCHEMA_V2,
+                        _ => { eprintln!("--grammar requires v1 or v2"); std::process::exit(2); }
+                    };
                 } else {
                     eprintln!("unknown worker option: {arg}");
                     usage();
@@ -651,7 +675,7 @@ fn main() {
                 Some(Ok(path)) => load_c0(&path),
                 Some(Err(error)) => Err(error),
             };
-            if let Err(error) = mode.and_then(worker) {
+            if let Err(error) = mode.and_then(|mode| worker(mode, feature_schema)) {
                 eprintln!("{error}");
                 std::process::exit(1);
             }
@@ -671,6 +695,16 @@ mod tests {
     use std::sync::Arc;
     use walt::rules::Seat;
     use walt::solver::{self, Deadline, Shared, SplitMix64};
+
+    #[test]
+    fn malformed_requests_preserve_selected_feature_schema() {
+        for line in ["not json", "{}"] {
+            let value = process_line_with_schema(line, &TeacherMode::T0, compiled::SCHEMA_V2);
+            assert_eq!(value["schema"], "compiled-teacher-v2");
+            assert_eq!(value["feature_schema"], compiled::SCHEMA_V2);
+            assert_eq!(value["status"], "error");
+        }
+    }
 
     fn request_value(
         hand: Vec<u8>,
@@ -698,7 +732,7 @@ mod tests {
         let actor = Actor::new("scheme-relational-actor-v1", vec![5, 8, 2]).unwrap();
         let field = CompiledField::all(&actor).unwrap();
         TeacherMode::T1 {
-            actor,
+            actor: Family::Single(actor),
             field_revision: field.revision().to_owned(),
         }
     }
@@ -906,6 +940,14 @@ mod tests {
             .unwrap()
             .iter()
             .all(|cost| cost.denominator == 1));
+
+        let v2 = answer_with_schema(raw.clone(), req.clone(), &TeacherMode::T0, compiled::SCHEMA_V2);
+        assert_eq!(v2.status, "complete");
+        assert_eq!(v2.schema, "compiled-teacher-v2");
+        assert_eq!(v2.feature_schema, Some(compiled::SCHEMA_V2));
+        assert_eq!(v2.action_counts, result.action_counts);
+        assert_eq!(v2.clause_actions.as_ref().unwrap().len(), 16);
+        assert_eq!(&v2.clause_actions.as_ref().unwrap()[..14], result.clause_actions.as_ref().unwrap());
 
         let t1 = answer_with_mode(raw.clone(), req.clone(), &c0_mode());
         assert_eq!(t1.status, "complete", "{:?}", t1.reason);

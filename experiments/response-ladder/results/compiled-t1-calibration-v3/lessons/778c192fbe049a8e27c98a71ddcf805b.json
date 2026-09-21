@@ -1,0 +1,206 @@
+{
+  "attempt": 1,
+  "group": "81d92e17c15f98a3:fixture-9:repeat-0",
+  "id": "778c192fbe049a8e27c98a71ddcf805b",
+  "recorded_at": 1789970208.9861279,
+  "request": {
+    "bid": 30,
+    "bidder": 1,
+    "decl": 2,
+    "hand": [
+      5,
+      15,
+      18,
+      21,
+      23,
+      26,
+      27
+    ],
+    "history": [
+      [
+        1,
+        17
+      ],
+      [
+        2,
+        8
+      ]
+    ],
+    "original_hand": [
+      5,
+      15,
+      18,
+      21,
+      23,
+      26,
+      27
+    ],
+    "seat": 3,
+    "seed": 6690987035581703834
+  },
+  "response": {
+    "action": 5,
+    "action_counts": [
+      [
+        5,
+        2
+      ],
+      [
+        23,
+        2
+      ]
+    ],
+    "budget_used": 15045,
+    "bundle": {
+      "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]}]",
+      "identity": "t1-br-compiled-c0-v1-ordered-scenarios-v1-8d9ba6b007309aa7",
+      "mass": 2,
+      "n": 2,
+      "revision": "t1-br-compiled-c0-v1",
+      "scenarios": [
+        {
+          "hands": [
+            20989506,
+            534673,
+            34672652,
+            212107296
+          ],
+          "tape": 1074246642291120797,
+          "weight": 1
+        },
+        {
+          "hands": [
+            5253202,
+            33625093,
+            17318536,
+            212107296
+          ],
+          "tape": 6258092032622387150,
+          "weight": 1
+        }
+      ],
+      "seed": 6690987035581703834,
+      "target": "compatible-root-reset-v1"
+    },
+    "canonical_action": 5,
+    "clause_actions": [
+      5,
+      5,
+      5,
+      5,
+      null,
+      null,
+      null,
+      null,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "costs": [
+      {
+        "action": 5,
+        "denominator": 2,
+        "numerator": 0
+      },
+      {
+        "action": 23,
+        "denominator": 2,
+        "numerator": 0
+      }
+    ],
+    "denominator": 2,
+    "elapsed_ms": 1.442417,
+    "feature_schema": "scheme-relational-actor-v2",
+    "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]}]",
+    "mass": 2,
+    "maxcount": 2,
+    "normalized_state": {
+      "bid": 30,
+      "decl": 2,
+      "hand": 212107296,
+      "public": {
+        "banked_t0": 0,
+        "banked_t1": 0,
+        "history": [
+          17,
+          8
+        ],
+        "leader": 1,
+        "played": 131328,
+        "plays": [
+          17,
+          8
+        ],
+        "voids": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "viewer": 3
+    },
+    "objective": {
+      "denominator": 2,
+      "own_utility": [
+        [
+          5,
+          2
+        ],
+        [
+          23,
+          2
+        ]
+      ],
+      "team": "declaring"
+    },
+    "request": {
+      "bid": 30,
+      "bidder": 1,
+      "budget_ms": 50,
+      "decl": 2,
+      "hand": [
+        5,
+        15,
+        18,
+        21,
+        23,
+        26,
+        27
+      ],
+      "history": [
+        [
+          1,
+          17
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "n": 2,
+      "original_hand": [
+        5,
+        15,
+        18,
+        21,
+        23,
+        26,
+        27
+      ],
+      "seat": 3,
+      "seed": 6690987035581703834
+    },
+    "revision": "t1-br-compiled-c0-v1",
+    "schema": "compiled-teacher-v2",
+    "status": "complete",
+    "target": "compatible-root-reset-v1"
+  },
+  "split": "train",
+  "status": "complete"
+}

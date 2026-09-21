@@ -33,6 +33,37 @@ def row(row_id, group, mass, actions, costs, fallback=0):
 
 
 class FitterMathTests(unittest.TestCase):
+    def test_extended_vocabulary_and_role_fit_ignore_development_preferences(self):
+        rows = []
+        for seat in (0, 1):
+            for split in ('train', 'development'):
+                # The two roles need opposite actions in training. Development
+                # deliberately prefers the reverse, and cannot choose programs.
+                costs = {1: seat, 2: 1 - seat}
+                if split == 'development':
+                    costs = {action: 1 - value for action, value in costs.items()}
+                item = row(f'{seat}-{split}', split, 1, [None] * 14 + [2, None], costs, fallback=1)
+                item.update(split=split, feature_schema='scheme-relational-actor-v2',
+                            request={'seat': seat, 'bidder': 1})
+                rows.append(item)
+        with tempfile.TemporaryDirectory() as temporary:
+            campaign = Path(temporary) / 'campaign'
+            campaign.mkdir()
+            for name in ('manifest.json', 'requests.jsonl', 'teacher-config.json'):
+                (campaign / name).write_text('{}')
+            output = Path(temporary) / 'result'
+            argv = ['fit_compiled.py', str(campaign), '--output', str(output), '--roles']
+            with mock.patch.object(FIT, 'read_rows', return_value=(rows, {}, {})), mock.patch.object(sys, 'argv', argv), redirect_stdout(io.StringIO()):
+                FIT.main()
+            actor = json.loads((output / 'actor.json').read_text())
+            audit = json.loads((output / 'audit.json').read_text())
+            self.assertEqual(actor['schema'], 'scheme-role-actors-v1')
+            self.assertEqual(actor['declaring']['clauses'], [14])
+            self.assertEqual(actor['defending']['clauses'], [])
+            self.assertEqual(audit['roles']['declaring']['programs'], 3617)
+            self.assertEqual(audit['role_mean_cost']['train']['decimal'], 0)
+            self.assertEqual(audit['role_mean_cost']['development']['decimal'], 1)
+
     def test_group_weights_are_equal_after_per_row_mass_normalization(self):
         rows = [
             row("a0", "A", 2, [None] * 14, {0: 2}),

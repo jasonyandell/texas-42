@@ -1,0 +1,51 @@
+{
+  "patch": "/tmp/walt-trace-union.patch",
+  "patch_sha256": "15ec3349f2154f6cf90e8502ad8de61ef5fc792831fd3e7f6c1ea6b256e6b4f2",
+  "crate_relative_paths": [
+    "src/lib.rs",
+    "src/trace_union.rs",
+    "tests/trace_union_contract.rs"
+  ],
+  "staged_source_sha256": {
+    "src/lib.rs": "e0174e7bed04aa850881b9341ee293dc57bca7eb4cf6dbfcd473cec099b854b1",
+    "src/trace_union.rs": "cba9e43e7d3e0ea1e2b21b5727abeaea3bec2e2d642f0b7690ad184170e50221",
+    "tests/trace_union_contract.rs": "f8d460424e38610bec28c39f58c53c18ff925db550c530ba221a589d3ce71a8b"
+  },
+  "live_lib_base_sha256": "86993e27bd65aef3f58e2d7d081e17cc2d7e2c83f8b16a83dcf30bccb8658ccf",
+  "cpu_tests": {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--no-default-features",
+      "--test",
+      "trace_union_contract",
+      "--",
+      "--test-threads=1"
+    ],
+    "cwd": "/tmp/walt-trace-union-stage",
+    "target_dir": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target",
+    "watchdog_seconds": 60,
+    "status": 0,
+    "elapsed_seconds": 4.97044895903673
+  },
+  "gpu_tests": {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--features",
+      "gpu",
+      "--test",
+      "trace_union_contract",
+      "--",
+      "--test-threads=1"
+    ],
+    "cwd": "/tmp/walt-trace-union-stage",
+    "target_dir": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder/target",
+    "watchdog_seconds": 60,
+    "status": 0,
+    "elapsed_seconds": 5.527529500017408
+  },
+  "scope": "Staged only. No live source edits, no benchmarks. Shared existing target cache used for tests; immutable reference and unchanged modules read via existing paths/symlinks."
+}

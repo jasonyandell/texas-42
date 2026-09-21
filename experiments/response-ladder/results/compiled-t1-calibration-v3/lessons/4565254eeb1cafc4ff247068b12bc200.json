@@ -1,0 +1,206 @@
+{
+  "attempt": 1,
+  "group": "81d92e17c15f98a3:fixture-41:repeat-1",
+  "id": "4565254eeb1cafc4ff247068b12bc200",
+  "recorded_at": 1789970207.423536,
+  "request": {
+    "bid": 30,
+    "bidder": 1,
+    "decl": 1,
+    "hand": [
+      3,
+      6,
+      12,
+      13,
+      15,
+      18,
+      24
+    ],
+    "history": [
+      [
+        1,
+        10
+      ],
+      [
+        2,
+        19
+      ]
+    ],
+    "original_hand": [
+      3,
+      6,
+      12,
+      13,
+      15,
+      18,
+      24
+    ],
+    "seat": 3,
+    "seed": 3179028626010101237
+  },
+  "response": {
+    "action": 12,
+    "action_counts": [
+      [
+        12,
+        1
+      ],
+      [
+        13,
+        1
+      ]
+    ],
+    "budget_used": 470,
+    "bundle": {
+      "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]}]",
+      "identity": "t1-br-compiled-c0-v1-ordered-scenarios-v1-7ed796683c44ebc1",
+      "mass": 2,
+      "n": 2,
+      "revision": "t1-br-compiled-c0-v1",
+      "scenarios": [
+        {
+          "hands": [
+            37882146,
+            201343508,
+            11600001,
+            17084488
+          ],
+          "tape": 6634949183645328028,
+          "weight": 1
+        },
+        {
+          "hands": [
+            167791137,
+            2293894,
+            80740624,
+            17084488
+          ],
+          "tape": 14405422490021733997,
+          "weight": 1
+        }
+      ],
+      "seed": 3179028626010101237,
+      "target": "compatible-root-reset-v1"
+    },
+    "canonical_action": 12,
+    "clause_actions": [
+      12,
+      null,
+      12,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      12,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "costs": [
+      {
+        "action": 12,
+        "denominator": 2,
+        "numerator": 0
+      },
+      {
+        "action": 13,
+        "denominator": 2,
+        "numerator": 0
+      }
+    ],
+    "denominator": 2,
+    "elapsed_ms": 0.050124999999999996,
+    "feature_schema": "scheme-relational-actor-v2",
+    "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]}]",
+    "mass": 2,
+    "maxcount": 1,
+    "normalized_state": {
+      "bid": 30,
+      "decl": 1,
+      "hand": 17084488,
+      "public": {
+        "banked_t0": 0,
+        "banked_t1": 0,
+        "history": [
+          10,
+          19
+        ],
+        "leader": 1,
+        "played": 525312,
+        "plays": [
+          10,
+          19
+        ],
+        "voids": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "viewer": 3
+    },
+    "objective": {
+      "denominator": 2,
+      "own_utility": [
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "team": "declaring"
+    },
+    "request": {
+      "bid": 30,
+      "bidder": 1,
+      "budget_ms": 50,
+      "decl": 1,
+      "hand": [
+        3,
+        6,
+        12,
+        13,
+        15,
+        18,
+        24
+      ],
+      "history": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          19
+        ]
+      ],
+      "n": 2,
+      "original_hand": [
+        3,
+        6,
+        12,
+        13,
+        15,
+        18,
+        24
+      ],
+      "seat": 3,
+      "seed": 3179028626010101237
+    },
+    "revision": "t1-br-compiled-c0-v1",
+    "schema": "compiled-teacher-v2",
+    "status": "complete",
+    "target": "compatible-root-reset-v1"
+  },
+  "split": "development",
+  "status": "complete"
+}

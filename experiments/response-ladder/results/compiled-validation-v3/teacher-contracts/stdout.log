@@ -1,0 +1,37 @@
+
+running 7 tests
+test tests::malformed_history_actor_and_original_hand_are_rejected ... ok
+test tests::viewer_renege_in_history_is_rejected ... ok
+test tests::zero_budget_is_an_explicit_refusal ... ok
+test tests::t1_zero_budget_refuses_without_cost_labels ... ok
+test tests::t1_extracted_policy_replay_matches_full_cost ... ok
+test tests::small_lawful_endgame_can_return_a_complete_teacher_vector ... ok
+test tests::defender_counts_are_the_complement_of_minimizing_solver_values ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test v2_schema_dispatch_and_legacy_rejection_are_explicit ... ok
+test v2_scalar_matches_v1_prefix_and_scheme_for_all_declarations ... ok
+test gpu_mixed_v1_v2_compiled_tails_keep_the_same_trace_contract ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 12 tests
+test trace_union_cancellation_never_publishes_a_partial_vector_or_policy ... ok
+test trace_union_refuses_changed_problem_identity ... ok
+test trace_union_compiled_field_matches_cpu_and_reprices_total_policy ... ok
+test trace_union_refuses_two_field_actions_for_the_same_original_column ... ok
+test trace_union_original_weighted_duplicates_are_not_lane_multiplicity ... ok
+test trace_union_refuses_missing_root_and_descendant_coverage ... ok
+test trace_union_rejects_strategy_fusion_and_preserves_canonical_ties ... ok
+test trace_union_accepts_original_bit63_and_refuses_more_columns ... ok
+test trace_union_refuses_corrupt_illegal_and_premature_terminal_traces ... ok
+test trace_union_recovers_adaptation_beyond_every_fixed_priority ... ok
+test trace_union_matches_complete_cpu_vectors_for_all_declarations_and_partials ... ok
+test trace_union_existing_gpu_epochs_match_cpu_union_with_compiled_field ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

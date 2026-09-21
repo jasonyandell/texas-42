@@ -1,0 +1,229 @@
+{
+  "attempt": 1,
+  "group": "81d92e17c15f98a3:fixture-64:repeat-1",
+  "id": "0009c0cf11d577f1c12df89efe130bc1",
+  "recorded_at": 1789970207.9492211,
+  "request": {
+    "bid": 30,
+    "bidder": 0,
+    "decl": 7,
+    "hand": [
+      6,
+      9,
+      10,
+      15,
+      20,
+      25,
+      27
+    ],
+    "history": [
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        16
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "original_hand": [
+      6,
+      9,
+      10,
+      15,
+      20,
+      25,
+      27
+    ],
+    "seat": 3,
+    "seed": 5338888491224410570
+  },
+  "response": {
+    "action": 9,
+    "action_counts": [
+      [
+        9,
+        2
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        27,
+        2
+      ]
+    ],
+    "budget_used": 193,
+    "bundle": {
+      "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]}]",
+      "identity": "t1-br-compiled-c0-v1-ordered-scenarios-v1-5267cf992aedee90",
+      "mass": 2,
+      "n": 2,
+      "revision": "t1-br-compiled-c0-v1",
+      "scenarios": [
+        {
+          "hands": [
+            168855104,
+            29638657,
+            67635480,
+            2240642
+          ],
+          "tape": 6338245410904801524,
+          "weight": 1
+        },
+        {
+          "hands": [
+            168855104,
+            264586,
+            73535504,
+            25714689
+          ],
+          "tape": 11409963333971168118,
+          "weight": 1
+        }
+      ],
+      "seed": 5338888491224410570,
+      "target": "compatible-root-reset-v1"
+    },
+    "canonical_action": 9,
+    "clause_actions": [
+      9,
+      null,
+      9,
+      null,
+      null,
+      null,
+      20,
+      null,
+      27,
+      null,
+      9,
+      null,
+      27,
+      null,
+      9,
+      null
+    ],
+    "costs": [
+      {
+        "action": 9,
+        "denominator": 2,
+        "numerator": 0
+      },
+      {
+        "action": 20,
+        "denominator": 2,
+        "numerator": 0
+      },
+      {
+        "action": 27,
+        "denominator": 2,
+        "numerator": 0
+      }
+    ],
+    "denominator": 2,
+    "elapsed_ms": 0.028083,
+    "feature_schema": "scheme-relational-actor-v2",
+    "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]}]",
+    "mass": 2,
+    "maxcount": 2,
+    "normalized_state": {
+      "bid": 30,
+      "decl": 7,
+      "hand": 168855104,
+      "public": {
+        "banked_t0": 0,
+        "banked_t1": 0,
+        "history": [
+          5,
+          16,
+          2
+        ],
+        "leader": 1,
+        "played": 65572,
+        "plays": [
+          5,
+          16,
+          2
+        ],
+        "voids": [
+          0,
+          0,
+          135283237,
+          0
+        ]
+      },
+      "viewer": 0
+    },
+    "objective": {
+      "denominator": 2,
+      "own_utility": [
+        [
+          9,
+          2
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          27,
+          2
+        ]
+      ],
+      "team": "defending"
+    },
+    "request": {
+      "bid": 30,
+      "bidder": 0,
+      "budget_ms": 50,
+      "decl": 7,
+      "hand": [
+        6,
+        9,
+        10,
+        15,
+        20,
+        25,
+        27
+      ],
+      "history": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "n": 2,
+      "original_hand": [
+        6,
+        9,
+        10,
+        15,
+        20,
+        25,
+        27
+      ],
+      "seat": 3,
+      "seed": 5338888491224410570
+    },
+    "revision": "t1-br-compiled-c0-v1",
+    "schema": "compiled-teacher-v2",
+    "status": "complete",
+    "target": "compatible-root-reset-v1"
+  },
+  "split": "development",
+  "status": "complete"
+}

@@ -1,5 +1,5 @@
 //! Frozen compiled lower rungs. Each query sees only its own hand and public play.
-use crate::compiled::Actor;
+use crate::{compiled::Actor, compiled_family::Family};
 use crate::mechanics::{Budget, Field, FieldQuery};
 
 /// The three other seats share C0, or the focal partner uses C1. The focal
@@ -11,15 +11,33 @@ pub struct CompiledField {
 
 impl CompiledField {
     pub fn all(actor: &Actor) -> Result<Self, String> {
-        Self::new(std::array::from_fn(|_| actor.clone()))
+        Self::all_family(&Family::Single(actor.clone()))
+    }
+
+    pub fn all_family(family: &Family) -> Result<Self, String> {
+        family.validate()?;
+        Self::new(std::array::from_fn(|seat| family.actor(seat as u8).unwrap().clone()))
     }
 
     pub fn partner(viewer: u8, c0: &Actor, c1: &Actor) -> Result<Self, String> {
+        Self::partner_family(viewer, &Family::Single(c0.clone()), &Family::Single(c1.clone()))
+    }
+
+    pub fn partner_family(viewer: u8, c0: &Family, c1: &Family) -> Result<Self, String> {
         if viewer >= 4 {
             return Err("compiled field viewer must be a seat 0..3".into());
         }
-        let mut actors = std::array::from_fn(|_| c0.clone());
-        actors[(viewer as usize + 2) % 4] = c1.clone();
+        c0.validate()?;
+        c1.validate()?;
+        let partner = (viewer + 2) % 4;
+        let actors = std::array::from_fn(|seat| {
+            let seat = seat as u8;
+            if seat == partner {
+                c1.actor(seat).unwrap().clone()
+            } else {
+                c0.actor(seat).unwrap().clone()
+            }
+        });
         Self::new(actors)
     }
 
@@ -120,5 +138,21 @@ mod tests {
             );
         }
         assert!(actions.iter().all(|action| *action == actions[0]));
+    }
+
+    #[test]
+    fn family_field_assigns_role_specific_actors_and_revision() {
+        let declaring = Actor::new(SCHEMA, vec![8, 3]).unwrap();
+        let defending = Actor::new(SCHEMA, vec![5]).unwrap();
+        let family = Family::Roles { declaring: declaring.clone(), defending: defending.clone() };
+        let all = CompiledField::all_family(&family).unwrap();
+        assert_eq!(all.actors()[1], declaring);
+        assert_eq!(all.actors()[3], declaring);
+        assert_eq!(all.actors()[0], defending);
+        assert_eq!(all.actors()[2], defending);
+        assert_ne!(all.revision(), CompiledField::all(&declaring).unwrap().revision());
+        let partnered = CompiledField::partner_family(1, &family, &Family::Single(declaring.clone())).unwrap();
+        assert_eq!(partnered.actors()[3], declaring);
+        assert_eq!(partnered.actors()[0], defending);
     }
 }

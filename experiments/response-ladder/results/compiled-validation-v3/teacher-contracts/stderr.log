@@ -1,0 +1,37 @@
+   Compiling walt-response-ladder v0.1.0 (/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder)
+warning: unused import: `Actor`
+  --> src/bin/compiled-teacher.rs:17:44
+   |
+17 | use walt_response_ladder::compiled::{self, Actor};
+   |                                            ^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `answer_with_mode` is never used
+   --> src/bin/compiled-teacher.rs:296:4
+    |
+296 | fn answer_with_mode(request: Value, req: Request, mode: &TeacherMode) -> Output {
+    |    ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `process_line` is never used
+   --> src/bin/compiled-teacher.rs:585:4
+    |
+585 | fn process_line(line: &str, mode: &TeacherMode) -> Value {
+    |    ^^^^^^^^^^^^
+
+warning: function `process_line` is never used
+   --> src/bin/compiled-teacher.rs:585:4
+    |
+585 | fn process_line(line: &str, mode: &TeacherMode) -> Value {
+    |    ^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `walt-response-ladder` (bin "compiled-teacher") generated 3 warnings (run `cargo fix --bin "compiled-teacher" -p walt-response-ladder` to apply 1 suggestion)
+warning: `walt-response-ladder` (bin "compiled-teacher" test) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 13.43s
+     Running unittests src/bin/compiled-teacher.rs (target/release/deps/compiled_teacher-201f329f7bf24200)
+     Running tests/compiled_v2_contract.rs (target/release/deps/compiled_v2_contract-636c311d0fcd8506)
+     Running tests/trace_union_contract.rs (target/release/deps/trace_union_contract-9035ded74ef1d112)

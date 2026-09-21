@@ -210,3 +210,38 @@ from the earlier design: complete priority permutations cover physical traces,
 then an original-column-preserving public-history trie performs lawful SUM/MAX.
 This is a compute experiment, not a solution to compiled-model error. No new
 final holdout has started, and the user goal remains active.
+
+## Sixteen-clause role campaign prepared
+
+Protocol: `docs/COMPILED-V3-PROTOCOL.md`. Runtime v2 grammar adds two public
+current-winner selectors while preserving every v1 meaning and wire ID.
+Role families support legacy single actors, strict JSON, normalized team
+selection, full field identities and guarded Scheme export. Teacher features
+and the frozen field are separately identified; a richer feature vocabulary
+may legitimately learn against an older field grammar.
+
+C0 v3 declares `[5,14,8]` and defends `[1,12,14]`; equal-role local costs are
+0.055246 train and 0.063671 development. All 1,829 T0 vectors retain exactly
+the original v1 counts, costs, ordered scenarios/tapes and first fourteen
+features. The old bundle had different metadata spelling (`revision` named
+Dice and omitted `field_revision`); the parity report records that distinction.
+
+Fresh C1 teaching against the frozen role-specific C0 yielded another 1,829
+complete vectors, 437 settled roots and zero refusals/errors. C1 declares
+`[5,14,8]` and defends `[14,2,6]`, with equal-role costs 0.046034 train and
+0.078947 development. This C1 target differs from pooled-C0 teaching; those
+cost scales are not evidence of improvement against each other. T0 and T1
+teaching completed in 1.899s and 1.778s respectively; both exhaustive role fits
+completed in under one second. Inputs, actors and complete audits are retained
+under `results/compiled-{calibration,c0,t1-calibration,c1}-v3/`.
+
+Integrated validation passed 67 release contracts, the added teacher error-
+schema test, two independent family Scheme/rotation contracts and the updated
+WASM library check. The trace-union library passed the adaptive/fusion witnesses
+and full-vector/weighted/CPU-GPU contracts. Its standalone benchmark is ready;
+opening fixtures preserve a declaring opener and use a legal partial trick to
+reach defending focal seats. Its measured run has not yet begun.
+
+The next v3 CPU/GPU panels use the same 20ms configuration and development
+namespace. No outcome for this representation is known yet. No fresh final
+holdout has started; the user goal remains active.

@@ -1,0 +1,206 @@
+{
+  "attempt": 1,
+  "group": "81d92e17c15f98a3:fixture-54:repeat-1",
+  "id": "ab889b5b30354a64ddc50adc7142ed94",
+  "recorded_at": 1789970207.7197921,
+  "request": {
+    "bid": 30,
+    "bidder": 2,
+    "decl": 4,
+    "hand": [
+      2,
+      8,
+      12,
+      16,
+      19,
+      20,
+      21
+    ],
+    "history": [
+      [
+        2,
+        13
+      ],
+      [
+        3,
+        10
+      ]
+    ],
+    "original_hand": [
+      2,
+      8,
+      12,
+      16,
+      19,
+      20,
+      21
+    ],
+    "seat": 0,
+    "seed": 2100834502314311132
+  },
+  "response": {
+    "action": 12,
+    "action_counts": [
+      [
+        12,
+        2
+      ],
+      [
+        19,
+        2
+      ]
+    ],
+    "budget_used": 837,
+    "bundle": {
+      "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]}]",
+      "identity": "t1-br-compiled-c0-v1-ordered-scenarios-v1-da67a7db8cc38e45",
+      "mass": 2,
+      "n": 2,
+      "revision": "t1-br-compiled-c0-v1",
+      "scenarios": [
+        {
+          "hands": [
+            33718448,
+            3739908,
+            213910025,
+            17057858
+          ],
+          "tape": 11437773529974419740,
+          "weight": 1
+        },
+        {
+          "hands": [
+            75923458,
+            3739908,
+            4196593,
+            184566280
+          ],
+          "tape": 13175247405400592160,
+          "weight": 1
+        }
+      ],
+      "seed": 2100834502314311132,
+      "target": "compatible-root-reset-v1"
+    },
+    "canonical_action": 12,
+    "clause_actions": [
+      12,
+      12,
+      12,
+      12,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      12,
+      12,
+      null,
+      null,
+      19,
+      19
+    ],
+    "costs": [
+      {
+        "action": 12,
+        "denominator": 2,
+        "numerator": 0
+      },
+      {
+        "action": 19,
+        "denominator": 2,
+        "numerator": 0
+      }
+    ],
+    "denominator": 2,
+    "elapsed_ms": 0.105459,
+    "feature_schema": "scheme-relational-actor-v2",
+    "field_revision": "compiled-field-v1/[{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[1,12,14]},{\"schema\":\"scheme-relational-actor-v2\",\"clauses\":[5,14,8]}]",
+    "mass": 2,
+    "maxcount": 2,
+    "normalized_state": {
+      "bid": 30,
+      "decl": 4,
+      "hand": 3739908,
+      "public": {
+        "banked_t0": 0,
+        "banked_t1": 0,
+        "history": [
+          13,
+          10
+        ],
+        "leader": 3,
+        "played": 9216,
+        "plays": [
+          13,
+          10
+        ],
+        "voids": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "viewer": 1
+    },
+    "objective": {
+      "denominator": 2,
+      "own_utility": [
+        [
+          12,
+          2
+        ],
+        [
+          19,
+          2
+        ]
+      ],
+      "team": "declaring"
+    },
+    "request": {
+      "bid": 30,
+      "bidder": 2,
+      "budget_ms": 50,
+      "decl": 4,
+      "hand": [
+        2,
+        8,
+        12,
+        16,
+        19,
+        20,
+        21
+      ],
+      "history": [
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "n": 2,
+      "original_hand": [
+        2,
+        8,
+        12,
+        16,
+        19,
+        20,
+        21
+      ],
+      "seat": 0,
+      "seed": 2100834502314311132
+    },
+    "revision": "t1-br-compiled-c0-v1",
+    "schema": "compiled-teacher-v2",
+    "status": "complete",
+    "target": "compatible-root-reset-v1"
+  },
+  "split": "development",
+  "status": "complete"
+}

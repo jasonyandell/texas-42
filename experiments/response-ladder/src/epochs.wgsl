@@ -53,17 +53,30 @@ fn policy_action(base:u32, trace:u32, count:u32, mask:u32, di:u32, viewer:u32, s
 // records followed by 28 THREAT masks and 8*28 BEATS masks.  These masks are
 // derived by the host from the frozen rule algebra; the shader only performs
 // the bounded relational scan.
-fn compiled_partner_winning(di:u32, seat:u32, s:State)->bool {
-    if s.len==0u {return false;}
+fn compiled_current_winner(di:u32,s:State)->u32 {
+    if s.len==0u {return 0xffffffffu;}
     let q=rules[di*260u+(s.plays&31u)];
-    var best=0u;var winner=0u;
+    var best=0u;var winner=0xffffffffu;
     for(var i=0u;i<3u;i++) {
         if i>=s.len {break;}
         let tile=(s.plays>>(5u*i))&31u;
         let strength=rules[di*260u+36u+q*28u+tile];
-        if i==0u || strength>best {best=strength;winner=i;}
+        if winner==0xffffffffu || strength>best {best=strength;winner=tile;}
     }
-    return ((s.leader+winner)&3u)==((seat+2u)&3u);
+    return winner;
+}
+
+fn compiled_partner_winning(di:u32, seat:u32, s:State)->bool {
+    if s.len==0u {return false;}
+    let q=rules[di*260u+(s.plays&31u)];
+    var best=0u;var winner_offset=0u;
+    for(var i=0u;i<3u;i++) {
+        if i>=s.len {break;}
+        let tile=(s.plays>>(5u*i))&31u;
+        let strength=rules[di*260u+36u+q*28u+tile];
+        if i==0u || strength>best {best=strength;winner_offset=i;}
+    }
+    return ((s.leader+winner_offset)&3u)==((seat+2u)&3u);
 }
 
 fn compiled_action(di:u32, actors:u32, seat:u32, s:State, mask:u32)->u32 {
@@ -99,6 +112,11 @@ fn compiled_action(di:u32, actors:u32, seat:u32, s:State, mask:u32)->u32 {
                 matches=led!=0xffffffffu
                     && (rules[di*260u+28u+led]&(1u<<tile))!=0u
                     && (packet[actors+16u+28u+led*28u+tile]&live)==0u;
+            } else if selector==7u {
+                let winner=compiled_current_winner(di,s);
+                matches=winner!=0xffffffffu && led!=0xffffffffu
+                    && rules[di*260u+36u+led*28u+tile]
+                        > rules[di*260u+36u+led*28u+winner];
             }
             if matches {return tile;}
         }

@@ -38,9 +38,12 @@ def read_rows(directory):
         sources[str(path.relative_to(directory))] = digest(path)
         if status != 'complete':
             continue
-        if response.get('schema') != 'compiled-teacher-v1' or response.get('target') != 'compatible-root-reset-v1':
+        feature_schema = response.get('feature_schema', 'scheme-relational-actor-v1')
+        clause_count = {'scheme-relational-actor-v1': 14, 'scheme-relational-actor-v2': 16}.get(feature_schema)
+        expected_schema = 'compiled-teacher-v2' if clause_count == 16 else 'compiled-teacher-v1'
+        if not clause_count or response.get('schema') != expected_schema or response.get('target') != 'compatible-root-reset-v1':
             raise ValueError('unrecognized teacher contract')
-        identities.add((response['revision'], response['field_revision']))
+        identities.add((response['revision'], response['field_revision'], feature_schema, response['request'].get('n')))
         if any(response['request'].get(k) != v for k, v in item['request'].items()):
             raise ValueError('teacher response belongs to a different request')
         values = response['action_counts']
@@ -53,7 +56,7 @@ def read_rows(directory):
             raise ValueError('duplicate root action')
         mass = response['mass']
         actions = response['clause_actions']
-        if type(mass) is not int or mass <= 0 or not counts or len(actions) != 14:
+        if type(mass) is not int or mass <= 0 or not counts or len(actions) != clause_count:
             raise ValueError('invalid complete lesson ' + str(path))
         if any(n < 0 or n > mass for n in counts.values()):
             raise ValueError('invalid sampled count')
@@ -70,7 +73,7 @@ def read_rows(directory):
         rows.append(dict(id=item['id'], group=str(item['group']), split=item['split'],
                          mass=mass, costs={a: best - n for a, n in counts.items()},
                          actions=tuple(actions), fallback=min(counts),
-                         request=item['request']))
+                         request=item['request'], feature_schema=feature_schema))
     if not rows:
         raise ValueError('no complete lessons')
     if len(identities) != 1:
@@ -129,13 +132,7 @@ def signature_audit(rows):
             'scope': 'Finite local costs, independently selectable action per signature; not game regret.'}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('campaign', type=Path)
-    parser.add_argument('--output', type=Path, required=True)
-    args = parser.parse_args()
-    started = time.monotonic()
-    rows, statuses, sources = read_rows(args.campaign)
+def fit_programs(rows):
     train = [r for r in rows if r['split'] == 'train']
     dev = [r for r in rows if r['split'] == 'development']
     if not train or not dev:
@@ -143,37 +140,72 @@ def main():
     tw, td = weights(train)
     dw, dd = weights(dev)
     candidates = []
+    clause_count = len(train[0]['actions'])
+    if clause_count not in (14, 16) or any(len(r['actions']) != clause_count for r in rows):
+        raise ValueError('mixed or unsupported clause vocabulary')
     for length in range(4):
-        for clauses in permutations(range(14), length):
+        for clauses in permutations(range(clause_count), length):
             candidates.append((score(tw, clauses), length, clauses))
-    assert len(candidates) == 2381
+    assert len(candidates) == sum(math.perm(clause_count, length) for length in range(4))
     candidates.sort()
     # Model selection uses training only. Development is a diagnostic here;
     # eventual promotion must use saved-program complete-policy evaluation.
     best = candidates[0]
     by_length = [min(c for c in candidates if c[1] == length) for length in range(4)]
     selected = list(dict.fromkeys([c[2] for c in candidates[:8]] + [c[2] for c in by_length]))
-    args.output.mkdir(parents=True, exist_ok=False)
-    actor = {'schema': 'scheme-relational-actor-v1', 'clauses': list(best[2])}
-    atomic(args.output / 'actor.json', actor)
+    actor = {'schema': train[0]['feature_schema'], 'clauses': list(best[2])}
     def report(clauses):
         return {'clauses': list(clauses), 'train_local_cost': rational(score(tw, clauses), td),
                 'development_local_cost': rational(score(dw, clauses), dd)}
-    result = {'schema': 'compiled-v1-exhaustive-audit-v1', 'programs': len(candidates),
-              'source_statuses': dict(statuses), 'source_lesson_hashes': sources,
-              'campaign_authority_hashes': {name: digest(args.campaign / name) for name in ['manifest.json', 'requests.jsonl', 'teacher-config.json']},
-              'fitter_sha256': digest(__file__), 'rows': {'train': len(train), 'development': len(dev)},
+    result = {'programs': len(candidates), 'feature_schema': actor['schema'],
+              'rows': {'train': len(train), 'development': len(dev)},
               'groups': {name: len({r['group'] for r in rs}) for name, rs in [('train', train), ('development', dev)]},
               'consequential_rows': {name: sum(max(r['costs'].values()) > 0 for r in rs) for name, rs in [('train', train), ('development', dev)]},
               'selected': report(best[2]), 'empty_control': report(()),
               'candidates': [report(c) for c in selected],
               'train_signature_audit': signature_audit(train),
-              'development_signature_audit': signature_audit(dev),
-              'elapsed_seconds': time.monotonic() - started,
-              'selection': 'Exact minimum training local cost, then fewer clauses, then canonical order; development never selects.',
+              'development_signature_audit': signature_audit(dev)}
+    return actor, result
+
+
+def row_role(row):
+    request = row['request']
+    viewer = (request['seat'] + int(request['bidder'] % 2 == 0)) % 4
+    return 'declaring' if viewer % 2 else 'defending'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('campaign', type=Path)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--roles', action='store_true', help='fit declaring and defending actors independently')
+    args = parser.parse_args()
+    started = time.monotonic()
+    rows, statuses, sources = read_rows(args.campaign)
+    if args.roles:
+        actor = {'schema': 'scheme-role-actors-v1'}
+        result = {'roles': {}}
+        for role in ('declaring', 'defending'):
+            actor[role], result['roles'][role] = fit_programs([r for r in rows if row_role(r) == role])
+        result['role_mean_cost'] = {}
+        for split in ('train', 'development'):
+            values = [r['selected'][split + '_local_cost'] for r in result['roles'].values()]
+            mean = sum((Fraction(v['numerator'], v['denominator']) for v in values), Fraction()) / 2
+            result['role_mean_cost'][split] = rational(mean.numerator, mean.denominator)
+    else:
+        actor, result = fit_programs(rows)
+    result.update({'schema': 'compiled-exhaustive-audit-v2',
+              'source_statuses': dict(statuses), 'source_lesson_hashes': sources,
+              'campaign_authority_hashes': {name: digest(args.campaign / name) for name in ['manifest.json', 'requests.jsonl', 'teacher-config.json']},
+              'fitter_sha256': digest(__file__), 'elapsed_seconds': time.monotonic() - started,
+              'selection': 'Exact minimum training local cost within each selected role partition, then fewer clauses, then canonical order; development never selects.',
               'scope': 'Calibration of finite local teacher costs; no full-policy or H2H claim. Incomplete labels are reported as censored.'}
+    )
+    args.output.mkdir(parents=True, exist_ok=False)
+    atomic(args.output / 'actor.json', actor)
     atomic(args.output / 'audit.json', result)
-    print(json.dumps({k: result[k] for k in ['programs', 'rows', 'groups', 'consequential_rows', 'selected', 'empty_control', 'elapsed_seconds']}, indent=2))
+    keys = ['programs', 'rows', 'groups', 'consequential_rows', 'selected', 'empty_control', 'elapsed_seconds', 'role_mean_cost']
+    print(json.dumps({'actor': actor, **{k: result[k] for k in keys if k in result}}, indent=2))
 
 
 if __name__ == '__main__':

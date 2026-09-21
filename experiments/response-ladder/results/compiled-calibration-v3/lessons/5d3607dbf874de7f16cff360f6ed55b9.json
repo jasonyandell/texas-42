@@ -1,0 +1,150 @@
+{
+  "attempt": 1,
+  "group": "81d92e17c15f98a3:fixture-53:repeat-1",
+  "id": "5d3607dbf874de7f16cff360f6ed55b9",
+  "recorded_at": 1789970136.8344462,
+  "request": {
+    "bid": 30,
+    "bidder": 1,
+    "decl": 4,
+    "hand": [
+      0,
+      6,
+      13,
+      15,
+      18,
+      19
+    ],
+    "history": [
+      [
+        1,
+        9
+      ],
+      [
+        2,
+        25
+      ],
+      [
+        3,
+        24
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        22
+      ]
+    ],
+    "original_hand": [
+      0,
+      6,
+      8,
+      13,
+      15,
+      18,
+      19
+    ],
+    "seat": 0,
+    "seed": 486526189148751068
+  },
+  "response": {
+    "elapsed_ms": 0.000542,
+    "feature_schema": "scheme-relational-actor-v2",
+    "field_revision": "historical-dice-v1",
+    "normalized_state": {
+      "bid": 30,
+      "decl": 4,
+      "hand": 827457,
+      "public": {
+        "banked_t0": 16,
+        "banked_t1": 0,
+        "history": [
+          9,
+          25,
+          24,
+          8,
+          1,
+          22
+        ],
+        "leader": 2,
+        "played": 54526722,
+        "plays": [
+          1,
+          22
+        ],
+        "voids": [
+          0,
+          0,
+          17040320,
+          0
+        ]
+      },
+      "viewer": 0
+    },
+    "reason": "contract already settled",
+    "request": {
+      "bid": 30,
+      "bidder": 1,
+      "budget_ms": 50,
+      "decl": 4,
+      "hand": [
+        0,
+        6,
+        13,
+        15,
+        18,
+        19
+      ],
+      "history": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          3,
+          24
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          22
+        ]
+      ],
+      "n": 8,
+      "original_hand": [
+        0,
+        6,
+        8,
+        13,
+        15,
+        18,
+        19
+      ],
+      "seat": 0,
+      "seed": 486526189148751068
+    },
+    "revision": "t0-dice-exact-v1",
+    "schema": "compiled-teacher-v2",
+    "status": "settled",
+    "target": "compatible-root-reset-v1"
+  },
+  "split": "development",
+  "status": "settled"
+}

@@ -1,0 +1,415 @@
+{
+  "attempt": 1,
+  "group": "81d92e17c15f98a3:fixture-57:repeat-1",
+  "id": "7a4a966a4abd92d579c6943aa19bc8cc",
+  "recorded_at": 1789970136.921955,
+  "request": {
+    "bid": 30,
+    "bidder": 1,
+    "decl": 5,
+    "hand": [
+      20,
+      26
+    ],
+    "history": [
+      [
+        1,
+        18
+      ],
+      [
+        2,
+        17
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        1,
+        14
+      ],
+      [
+        2,
+        25
+      ],
+      [
+        3,
+        24
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        21
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        23
+      ],
+      [
+        0,
+        22
+      ],
+      [
+        1,
+        19
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        27
+      ]
+    ],
+    "original_hand": [
+      11,
+      12,
+      14,
+      18,
+      19,
+      20,
+      26
+    ],
+    "seat": 1,
+    "seed": 15699113122581795655
+  },
+  "response": {
+    "action": 20,
+    "action_counts": [
+      [
+        20,
+        8
+      ],
+      [
+        26,
+        8
+      ]
+    ],
+    "budget_used": 8,
+    "bundle": {
+      "field_revision": "historical-dice-v1",
+      "identity": "ordered-scenarios-v1-d48408f9d7b11e46",
+      "mass": 8,
+      "n": 8,
+      "revision": "t0-dice-exact-v1",
+      "scenarios": [
+        {
+          "hands": [
+            144,
+            68157440,
+            10,
+            576
+          ],
+          "tape": 13413138514623076128,
+          "weight": 1
+        },
+        {
+          "hands": [
+            640,
+            68157440,
+            66,
+            24
+          ],
+          "tape": 18176786817606534178,
+          "weight": 1
+        },
+        {
+          "hands": [
+            640,
+            68157440,
+            10,
+            80
+          ],
+          "tape": 10668706394140547644,
+          "weight": 1
+        },
+        {
+          "hands": [
+            520,
+            68157440,
+            80,
+            130
+          ],
+          "tape": 14266648281958077752,
+          "weight": 1
+        },
+        {
+          "hands": [
+            24,
+            68157440,
+            66,
+            640
+          ],
+          "tape": 7397538479418568510,
+          "weight": 1
+        },
+        {
+          "hands": [
+            10,
+            68157440,
+            192,
+            528
+          ],
+          "tape": 2038729600573454663,
+          "weight": 1
+        },
+        {
+          "hands": [
+            24,
+            68157440,
+            192,
+            514
+          ],
+          "tape": 2085508457522239435,
+          "weight": 1
+        },
+        {
+          "hands": [
+            10,
+            68157440,
+            576,
+            144
+          ],
+          "tape": 15578567944047814162,
+          "weight": 1
+        }
+      ],
+      "seed": 15699113122581795655,
+      "target": "compatible-root-reset-v1"
+    },
+    "canonical_action": 20,
+    "clause_actions": [
+      20,
+      null,
+      26,
+      null,
+      null,
+      null,
+      20,
+      null,
+      20,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "costs": [
+      {
+        "action": 20,
+        "denominator": 8,
+        "numerator": 0
+      },
+      {
+        "action": 26,
+        "denominator": 8,
+        "numerator": 0
+      }
+    ],
+    "denominator": 8,
+    "elapsed_ms": 0.005125,
+    "feature_schema": "scheme-relational-actor-v2",
+    "field_revision": "historical-dice-v1",
+    "mass": 8,
+    "maxcount": 8,
+    "normalized_state": {
+      "bid": 30,
+      "decl": 5,
+      "hand": 68157440,
+      "public": {
+        "banked_t0": 12,
+        "banked_t1": 18,
+        "history": [
+          18,
+          17,
+          10,
+          15,
+          14,
+          25,
+          24,
+          13,
+          11,
+          0,
+          21,
+          16,
+          5,
+          12,
+          8,
+          23,
+          22,
+          19,
+          2,
+          27
+        ],
+        "leader": 1,
+        "played": 200277285,
+        "plays": [],
+        "voids": [
+          33586176,
+          199229440,
+          199261184,
+          102759424
+        ]
+      },
+      "viewer": 1
+    },
+    "objective": {
+      "denominator": 8,
+      "own_utility": [
+        [
+          20,
+          8
+        ],
+        [
+          26,
+          8
+        ]
+      ],
+      "team": "declaring"
+    },
+    "request": {
+      "bid": 30,
+      "bidder": 1,
+      "budget_ms": 50,
+      "decl": 5,
+      "hand": [
+        20,
+        26
+      ],
+      "history": [
+        [
+          1,
+          18
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          3,
+          24
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          21
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          23
+        ],
+        [
+          0,
+          22
+        ],
+        [
+          1,
+          19
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          27
+        ]
+      ],
+      "n": 8,
+      "original_hand": [
+        11,
+        12,
+        14,
+        18,
+        19,
+        20,
+        26
+      ],
+      "seat": 1,
+      "seed": 15699113122581795655
+    },
+    "revision": "t0-dice-exact-v1",
+    "schema": "compiled-teacher-v2",
+    "status": "complete",
+    "target": "compatible-root-reset-v1"
+  },
+  "split": "development",
+  "status": "complete"
+}

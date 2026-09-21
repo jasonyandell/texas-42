@@ -1,5 +1,5 @@
 //! Experimental compatible-root response to frozen compiled lower rungs.
-use crate::{compiled::Actor, compiled_field::CompiledField, core, mechanics::*, model};
+use crate::{compiled::Actor, compiled_family::Family, compiled_field::CompiledField, core, mechanics::*, model};
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
 use walt::{clock::Instant, solver};
@@ -82,13 +82,21 @@ pub fn normalize(req: &Request) -> Result<(walt::rules::Decl, u8, u32, u32, Publ
 
 pub fn decide(req: &Request, c0: &Actor, c1: &Actor,
     evaluator: Option<&mut dyn core::PolicyEvaluator>) -> Result<Decision, String> {
+    decide_family(req, &Family::Single(c0.clone()), &Family::Single(c1.clone()), evaluator)
+}
+
+/// Decide with role-aware C0/C1 families after request-seat normalization.
+pub fn decide_family(req: &Request, c0: &Family, c1: &Family,
+    evaluator: Option<&mut dyn core::PolicyEvaluator>) -> Result<Decision, String> {
     let start = Instant::now();
     let (decl, viewer, hand, original, public) = normalize(req)?;
     let allowance = Duration::from_secs_f64(req.budget_ms / 1000.0).saturating_sub(start.elapsed());
     let mut budget = Budget::new(req.config.work, allowance);
     c0.validate()?;
+    c1.validate()?;
     let legal = public.legal(decl, hand);
-    let reserve = c1.choose(decl, viewer, hand, &public)?.action;
+    let reserve_actor = c1.actor(viewer)?;
+    let reserve = reserve_actor.choose(decl, viewer, hand, &public)?.action;
     let base = |tile, fallback, reason: &str, report| Decision {
         tile, fallback, reason: reason.into(), report,
         target: "compatible-root-reset-v1/compiled-partner",
@@ -96,7 +104,7 @@ pub fn decide(req: &Request, c0: &Actor, c1: &Actor,
     };
     if legal.count_ones() == 1 { return Ok(base(reserve, false, "forced", None)); }
     if public.payoff(req.bid, viewer).is_some() { return Ok(base(reserve, false, "contract-settled", None)); }
-    let mut field = CompiledField::partner(viewer, c0, c1)?;
+    let mut field = CompiledField::partner_family(viewer, c0, c1)?;
     let stream = req.seed ^ solver::mix(u64::from(original)) ^ solver::record_hash(&public.key());
     let Some(problem) = model::sample_problem(decl, req.bid, viewer, hand, &public,
         req.config.outer, stream, field.revision().into(), &mut budget)? else {
@@ -104,7 +112,7 @@ pub fn decide(req: &Request, c0: &Actor, c1: &Actor,
         };
     let cfg = core::Config { max_horizon: req.config.horizon, priority_plans: req.config.plans,
         scenario_upper: true, stop_when_certified: true };
-    let compiled_tail = req.config.compiled_tail.then_some(c1);
+    let compiled_tail = req.config.compiled_tail.then_some(reserve_actor);
     let mut report = core::solve_with_tail_evaluator(
         &problem,
         &mut field,

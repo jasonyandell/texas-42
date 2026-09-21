@@ -1,0 +1,28 @@
+{
+  "schema": "texas42-partnership-run-v1",
+  "started_utc": "2026-09-21T06:00:22.738658+00:00",
+  "cwd": "/Users/jason/.codex/worktrees/walt-response-ladder/texas-42/experiments/response-ladder",
+  "command": [
+    "env",
+    "RUSTFLAGS=-C target-cpu=native",
+    "cargo",
+    "test",
+    "--release",
+    "--features",
+    "gpu",
+    "--bin",
+    "trace_union_bench"
+  ],
+  "allowance_seconds": 60.0,
+  "experiment_ceiling_seconds": 300,
+  "elapsed_seconds": 2.283499,
+  "status": "completed",
+  "child_pid": 84505,
+  "child_returncode": 0,
+  "runner_returncode": 0,
+  "interruption_signal": null,
+  "error": null,
+  "cleanup_errors": [],
+  "stdout": "stdout.log",
+  "stderr": "stderr.log"
+}
