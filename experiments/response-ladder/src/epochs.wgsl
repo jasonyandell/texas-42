@@ -49,8 +49,9 @@ fn policy_action(base:u32, trace:u32, count:u32, mask:u32, di:u32, viewer:u32, s
     return firstTrailingBit(mask);
 }
 
-// The packet's optional compiled block stores four [length,c0,c1,c2] actor
-// records followed by 28 THREAT masks and 8*28 BEATS masks.  These masks are
+// The packet's optional compiled block stores four actors, each with leading
+// and following [length,c0,c1,c2] records, then 28 THREAT and 8*28 BEATS masks.
+// These masks are
 // derived by the host from the frozen rule algebra; the shader only performs
 // the bounded relational scan.
 fn compiled_current_winner(di:u32,s:State)->u32 {
@@ -80,7 +81,7 @@ fn compiled_partner_winning(di:u32, seat:u32, s:State)->bool {
 }
 
 fn compiled_action(di:u32, actors:u32, seat:u32, s:State, mask:u32)->u32 {
-    let base=actors+seat*4u;
+    let base=actors+seat*8u+select(4u,0u,s.len==0u);
     let live=0x0fffffffu^s.played;
     let partner=compiled_partner_winning(di,seat,s);
     var led=0xffffffffu;
@@ -105,13 +106,13 @@ fn compiled_action(di:u32, actors:u32, seat:u32, s:State, mask:u32)->u32 {
             } else if selector==3u {
                 matches=rules[2340u+tile]==10u;
             } else if selector==4u {
-                matches=(packet[actors+16u+tile]&live)==0u;
+                matches=(packet[actors+32u+tile]&live)==0u;
             } else if selector==5u {
                 matches=led!=0xffffffffu && (rules[di*260u+28u+led]&(1u<<tile))!=0u;
             } else if selector==6u {
                 matches=led!=0xffffffffu
                     && (rules[di*260u+28u+led]&(1u<<tile))!=0u
-                    && (packet[actors+16u+28u+led*28u+tile]&live)==0u;
+                    && (packet[actors+32u+28u+led*28u+tile]&live)==0u;
             } else if selector==7u {
                 let winner=compiled_current_winner(di,s);
                 matches=winner!=0xffffffffu && led!=0xffffffffu

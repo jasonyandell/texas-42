@@ -253,6 +253,55 @@ class FitterMathTests(unittest.TestCase):
                 audit["selected"]["development_local_cost"]["decimal"], 0.5
             )
 
+    def test_lead_follow_selection_keeps_parent_role_group_weights(self):
+        def phase_row(identifier, group, history, costs):
+            item = row(identifier, group, 2, [0] + [None] * 15, costs, fallback=1)
+            item.update(split='train', feature_schema='scheme-relational-actor-v2',
+                        request={'seat': 1, 'bidder': 1, 'history': history})
+            return item
+
+        # Group A has four rows but only one lead row; group B has two rows and
+        # one lead row.  Parent-role weights therefore make the lead rows tie
+        # (and canonical selection chooses fallback), while re-normalizing the
+        # phase would choose clause 0.  The latter is the bug this contract
+        # prevents.
+        parent = [
+            phase_row('a-lead', 'A', [], {0: 0, 1: 2}),
+            phase_row('a-f1', 'A', [[0, 1]], {0: 0, 1: 0}),
+            phase_row('a-f2', 'A', [[0, 2]], {0: 0, 1: 0}),
+            phase_row('a-f3', 'A', [[0, 3]], {0: 0, 1: 0}),
+            phase_row('b-lead', 'B', [], {0: 1, 1: 0}),
+            phase_row('b-f1', 'B', [[0, 4]], {0: 0, 1: 0}),
+        ]
+        phase = [parent[0], parent[4]]
+        selected, denominator = FIT.select_phase_program(parent, phase)
+        self.assertEqual(selected[2], ())
+        phase_weighted, phase_denominator = FIT.weights(phase)
+        self.assertLess(FIT.score(phase_weighted, (0,)), FIT.score(phase_weighted, ()))
+        self.assertNotEqual(denominator, phase_denominator)
+
+    def test_lead_follow_development_cost_cannot_select_programs(self):
+        rows = []
+        for split, costs in (
+                ('train', {0: 0, 1: 1}),
+                ('development', {0: 1, 1: 0})):
+            rows.extend([
+                row(f'{split}-lead', f'{split}-lead-group', 1,
+                    [0] + [None] * 15, costs, fallback=1),
+                row(f'{split}-follow', f'{split}-follow-group', 1,
+                    [0] + [None] * 15, costs, fallback=1),
+            ])
+        for item in rows:
+            item.update(split=item['id'].split('-')[0], feature_schema='scheme-relational-actor-v2',
+                        request={'seat': 1, 'bidder': 1,
+                                 'history': [] if item['id'].endswith('lead') else [[0, 1]]})
+        actor, audit = FIT.fit_lead_follow_role(rows)
+        self.assertEqual(actor['schema'], 'scheme-relational-lead-follow-v1')
+        self.assertEqual(actor['clauses'], [0])
+        self.assertEqual(actor['lead_clauses'], [0])
+        self.assertEqual(audit['selected']['train_local_cost']['decimal'], 0.0)
+        self.assertEqual(audit['selected']['development_local_cost']['decimal'], 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

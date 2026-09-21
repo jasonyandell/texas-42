@@ -18,6 +18,7 @@ use crate::mechanics::PublicState;
 /// learner.  This is part of the serialized actor identity.
 pub const SCHEMA: &str = "scheme-relational-actor-v1";
 pub const SCHEMA_V2: &str = "scheme-relational-actor-v2";
+pub const SCHEMA_LEAD_FOLLOW: &str = "scheme-relational-lead-follow-v1";
 pub const GRAMMAR_VERSION: &str = "scheme-relational-actor-v1/grammar-v1/straight-v0.4";
 pub const GRAMMAR_VERSION_V2: &str = "scheme-relational-actor-v2/grammar-v2/straight-v0.4";
 pub const CLAUSE_COUNT: usize = 14;
@@ -64,9 +65,13 @@ pub const CLAUSE_NAMES_V2: [&str; CLAUSE_COUNT_V2] = [
 /// A compact shared actor.  It is stateless: clauses are inspected in this
 /// order and the first clause with an output selects the least legal tile.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Actor {
     pub schema: String,
+    /// Following program, or the entire program for a legacy actor.
     pub clauses: Vec<usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lead_clauses: Option<Vec<usize>>,
 }
 
 /// The scalar choice and the same provenance vocabulary used by Scheme.
@@ -82,6 +87,7 @@ impl Actor {
         let actor = Self {
             schema: schema.into(),
             clauses,
+            lead_clauses: None,
         };
         actor.validate()?;
         Ok(actor)
@@ -92,32 +98,50 @@ impl Actor {
         Self {
             schema: SCHEMA.to_owned(),
             clauses: Vec::new(),
+            lead_clauses: None,
         }
+    }
+
+    pub fn lead_follow(lead: Vec<usize>, follow: Vec<usize>) -> Result<Self, String> {
+        let actor = Self { schema: SCHEMA_LEAD_FOLLOW.into(), clauses: follow,
+            lead_clauses: Some(lead) };
+        actor.validate()?;
+        Ok(actor)
+    }
+
+    /// The public actor is on turn, so an empty current trick means leading.
+    /// Callers validate the immutable artifact before taking this fast path.
+    pub fn clauses_for_phase(&self, leading: bool) -> &[usize] {
+        if leading && self.schema == SCHEMA_LEAD_FOLLOW {
+            self.lead_clauses.as_deref().unwrap_or(&[])
+        } else { &self.clauses }
     }
 
     pub fn validate(&self) -> Result<(), String> {
         let clause_count = match self.schema.as_str() {
             SCHEMA => CLAUSE_COUNT,
-            SCHEMA_V2 => CLAUSE_COUNT_V2,
+            SCHEMA_V2 | SCHEMA_LEAD_FOLLOW => CLAUSE_COUNT_V2,
             _ => 0,
         };
         if clause_count == 0 {
             return Err(format!(
-                "unsupported compiled actor schema {:?}; expected {:?} or {:?}",
-                self.schema, SCHEMA, SCHEMA_V2
+                "unsupported compiled actor schema {:?}", self.schema
             ));
         }
-        if self.clauses.len() > 3 {
-            return Err("compiled actor may contain at most three clauses".to_owned());
+        if (self.schema == SCHEMA_LEAD_FOLLOW) != self.lead_clauses.is_some() {
+            return Err("lead_clauses is required only for a lead/follow actor".into());
         }
-        for (position, &clause) in self.clauses.iter().enumerate() {
-            if clause >= clause_count {
-                return Err(format!(
-                    "compiled actor clause {clause} at position {position} is out of range"
-                ));
+        for clauses in std::iter::once(&self.clauses).chain(self.lead_clauses.iter()) {
+            if clauses.len() > 3 {
+                return Err("compiled actor phase may contain at most three clauses".to_owned());
             }
-            if self.clauses[..position].contains(&clause) {
-                return Err(format!("compiled actor repeats clause {clause}"));
+            for (position, &clause) in clauses.iter().enumerate() {
+                if clause >= clause_count {
+                    return Err(format!("compiled actor clause {clause} at position {position} is out of range"));
+                }
+                if clauses[..position].contains(&clause) {
+                    return Err(format!("compiled actor repeats clause {clause}"));
+                }
             }
         }
         Ok(())
@@ -132,13 +156,15 @@ impl Actor {
         public: &PublicState,
     ) -> Result<Choice, String> {
         self.validate()?;
-        let actions = clause_actions_for_schema(&self.schema, decl, viewer, hand, public)?;
-        for (position, &clause) in self.clauses.iter().enumerate() {
+        let feature_schema = if self.schema == SCHEMA_LEAD_FOLLOW { SCHEMA_V2 } else { &self.schema };
+        let actions = clause_actions_for_schema(feature_schema, decl, viewer, hand, public)?;
+        let leading = public.plays.is_empty();
+        for (position, &clause) in self.clauses_for_phase(leading).iter().enumerate() {
             if let Some(action) = actions[clause] {
                 return Ok(Choice {
                     action,
                     provenance: DecisionProvenance::RelationalRule {
-                        name: rule_name_for_schema(&self.schema, position, clause),
+                        name: self.rule_name(leading, position, clause),
                     },
                 });
             }
@@ -201,10 +227,11 @@ impl Actor {
         let current_winner = current_winning_tile(decl, public);
         let clause_count = match self.schema.as_str() {
             SCHEMA => CLAUSE_COUNT,
-            SCHEMA_V2 => CLAUSE_COUNT_V2,
+            SCHEMA_V2 | SCHEMA_LEAD_FOLLOW => CLAUSE_COUNT_V2,
             _ => return None,
         };
-        for &clause in &self.clauses {
+        if self.schema == SCHEMA_LEAD_FOLLOW && self.lead_clauses.is_none() { return None; }
+        for &clause in self.clauses_for_phase(public.plays.is_empty()) {
             if clause >= clause_count {
                 return None;
             }
@@ -227,6 +254,8 @@ impl Actor {
     pub fn policy_program(&self) -> Result<PolicyProgram, String> {
         self.policy_program_named(if self.schema == SCHEMA {
             "compiled-actor-v1"
+        } else if self.schema == SCHEMA_LEAD_FOLLOW {
+            "compiled-actor-lead-follow-v1"
         } else {
             "compiled-actor-v2"
         })
@@ -242,29 +271,46 @@ impl Actor {
         if !valid_policy_name(name) {
             return Err(format!("invalid Scheme policy name {name:?}"));
         }
+        let phases: &[bool] = if self.schema == SCHEMA_LEAD_FOLLOW { &[true, false] } else { &[false] };
+        let mut rules = Vec::new();
+        for &leading in phases {
+            for (position, &clause) in self.clauses_for_phase(leading).iter().enumerate() {
+                let mut guard = if self.schema == SCHEMA { clause_guard(clause) } else { clause_guard_v2(clause) };
+                if self.schema == SCHEMA_LEAD_FOLLOW {
+                    if !guard.roles.iter().any(|r| r.name == "viewer") {
+                        guard.roles.push(role("viewer", Sort::Chair));
+                    }
+                    for case in &mut guard.cases {
+                        if !case.atoms.iter().any(|a| a.predicate == "viewer" && a.args == vec![var("viewer")]) {
+                            case.atoms.push(atom("viewer", vec![var("viewer")]));
+                        }
+                        // On-turn viewer equals the current leader exactly at
+                        // an empty trick. Negation is on an already bound chair.
+                        let mut phase = atom("leader", vec![var("viewer")]);
+                        phase.negated = !leading;
+                        case.atoms.push(phase);
+                    }
+                }
+                rules.push(PolicyRule { name: self.rule_name(leading, position, clause),
+                    in_mode: "shared".into(), next_mode: "shared".into(),
+                    selector: Selector::FirstOutput, guard });
+            }
+        }
         Ok(PolicyProgram {
             name: name.to_owned(),
             initial_mode: "shared".to_owned(),
             bindings: Vec::new(),
             exact_rules: Vec::new(),
-            rules: self
-                .clauses
-                .iter()
-                .enumerate()
-                .map(|(position, &clause)| PolicyRule {
-                    name: rule_name_for_schema(&self.schema, position, clause),
-                    in_mode: "shared".to_owned(),
-                    next_mode: "shared".to_owned(),
-                    selector: Selector::FirstOutput,
-                    guard: if self.schema == SCHEMA {
-                        clause_guard(clause)
-                    } else {
-                        clause_guard_v2(clause)
-                    },
-                })
-                .collect(),
+            rules,
             fallback: Fallback::LowestLegal,
         })
+    }
+
+    fn rule_name(&self, leading: bool, position: usize, clause: usize) -> String {
+        let name = rule_name_for_schema(&self.schema, position, clause);
+        if self.schema == SCHEMA_LEAD_FOLLOW {
+            format!("{}-{name}", if leading { "lead" } else { "follow" })
+        } else { name }
     }
 }
 

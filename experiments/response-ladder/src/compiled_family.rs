@@ -200,7 +200,7 @@ impl<'de> Deserialize<'de> for Family {
             });
         }
         for key in object.keys() {
-            if !matches!(key.as_str(), "schema" | "clauses") {
+            if !matches!(key.as_str(), "schema" | "clauses" | "lead_clauses") {
                 return Err(serde::de::Error::custom(format!(
                     "unknown compiled actor field {key:?}"
                 )));
@@ -216,7 +216,7 @@ fn ensure_actor_shape(value: &JsonValue) -> Result<(), String> {
         .as_object()
         .ok_or_else(|| "compiled family actor must be a JSON object".to_owned())?;
     for key in object.keys() {
-        if !matches!(key.as_str(), "schema" | "clauses") {
+        if !matches!(key.as_str(), "schema" | "clauses" | "lead_clauses") {
             return Err(format!("unknown compiled actor field {key:?}"));
         }
     }

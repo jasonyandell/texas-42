@@ -222,6 +222,113 @@ def fit_programs(rows):
     return actor, result
 
 
+def select_phase_program(parent_train, phase_train):
+    """Select a phase program with the parent role's global group weights.
+
+    Filtering happens after ``weights(parent_train)``.  In particular, this
+    does not re-normalize phase rows as if each phase had its own population.
+    The returned denominator is the parent-role denominator so phase costs can
+    be added into the full role audit exactly.
+    """
+    if not parent_train or not phase_train:
+        raise ValueError('lead/follow phase requires complete training rows')
+    clause_count = len(parent_train[0]['actions'])
+    if clause_count != 16 or any(len(row['actions']) != clause_count for row in parent_train + phase_train):
+        raise ValueError('lead/follow requires the 16-feature vocabulary')
+    weighted, denominator = weights(parent_train)
+    allowed = {row['id'] for row in phase_train}
+    phase_weighted = [(row, weight) for row, weight in weighted if row['id'] in allowed]
+    if len(phase_weighted) != len(phase_train):
+        raise ValueError('phase rows must be a subset of parent training rows')
+    candidates = []
+    for length in range(4):
+        for clauses in permutations(range(clause_count), length):
+            candidates.append((score(phase_weighted, clauses), length, clauses))
+    return min(candidates), denominator
+
+
+def fit_lead_follow_role(rows):
+    """Fit lead and follow programs for one role against global role weights."""
+    train = [row for row in rows if row['split'] == 'train']
+    development = [row for row in rows if row['split'] == 'development']
+    if not train or not development:
+        raise ValueError('both training and development complete labels are required')
+    if any(row['feature_schema'] != 'scheme-relational-actor-v2' for row in rows):
+        raise ValueError('lead/follow requires the 16-feature vocabulary')
+    train_weighted, train_denominator = weights(train)
+    dev_weighted, dev_denominator = weights(development)
+    phases = {}
+    programs = {}
+    for phase, predicate in (
+            ('lead', lambda row: len(row['request'].get('history', [])) % 4 == 0),
+            ('follow', lambda row: len(row['request'].get('history', [])) % 4 != 0)):
+        phase_train = [row for row in train if predicate(row)]
+        phase_dev = [row for row in development if predicate(row)]
+        if not phase_train or not phase_dev:
+            raise ValueError(f'lead/follow phase {phase} lacks complete train or development rows')
+        selected, _ = select_phase_program(train, phase_train)
+        clauses = selected[2]
+        programs[phase] = clauses
+        phase_train_weighted = [(row, weight) for row, weight in train_weighted
+                                if row['id'] in {item['id'] for item in phase_train}]
+        phase_dev_weighted = [(row, weight) for row, weight in dev_weighted
+                              if row['id'] in {item['id'] for item in phase_dev}]
+        phases[phase] = {
+            'programs': sum(math.perm(16, length) for length in range(4)),
+            'rows': {'train': len(phase_train), 'development': len(phase_dev)},
+            'groups': {'train': len({row['group'] for row in phase_train}),
+                       'development': len({row['group'] for row in phase_dev})},
+            'selected': {
+                'clauses': list(clauses),
+                'train_local_cost': rational(score(phase_train_weighted, clauses), train_denominator),
+                'development_local_cost': rational(score(phase_dev_weighted, clauses), dev_denominator),
+            },
+        }
+    train_cost = sum((Fraction(phases[phase]['selected']['train_local_cost']['numerator'],
+                               phases[phase]['selected']['train_local_cost']['denominator'])
+                      for phase in ('lead', 'follow')), Fraction())
+    dev_cost = sum((Fraction(phases[phase]['selected']['development_local_cost']['numerator'],
+                             phases[phase]['selected']['development_local_cost']['denominator'])
+                    for phase in ('lead', 'follow')), Fraction())
+    actor = {
+        'schema': 'scheme-relational-lead-follow-v1',
+        'clauses': list(programs['follow']),
+        'lead_clauses': list(programs['lead']),
+    }
+    result = {
+        'programs': sum(math.perm(16, length) for length in range(4)),
+        'feature_schema': 'scheme-relational-actor-v2',
+        'actor_schema': 'scheme-relational-lead-follow-v1',
+        'rows': {'train': len(train), 'development': len(development)},
+        'groups': {'train': len({row['group'] for row in train}),
+                   'development': len({row['group'] for row in development})},
+        'phases': phases,
+        'selected': {
+            'clauses': list(programs['follow']),
+            'lead_clauses': list(programs['lead']),
+            'train_local_cost': rational(train_cost.numerator, train_cost.denominator),
+            'development_local_cost': rational(dev_cost.numerator, dev_cost.denominator),
+        },
+        'selection': 'Training only; parent-role global physical-group weights; development never selects.',
+    }
+    return actor, result
+
+
+def fit_lead_follow(rows):
+    actor = {'schema': 'scheme-role-actors-v1'}
+    result = {'roles': {}}
+    for role in ('declaring', 'defending'):
+        actor[role], result['roles'][role] = fit_lead_follow_role(
+            [row for row in rows if row_role(row) == role])
+    result['role_mean_cost'] = {}
+    for split in ('train', 'development'):
+        values = [result['roles'][role]['selected'][split + '_local_cost']
+                  for role in ('declaring', 'defending')]
+        mean = sum((Fraction(value['numerator'], value['denominator']) for value in values), Fraction()) / 2
+        result['role_mean_cost'][split] = rational(mean.numerator, mean.denominator)
+    return actor, result
+
+
 def row_role(row):
     request = row['request']
     viewer = (request['seat'] + int(request['bidder'] % 2 == 0)) % 4
@@ -233,10 +340,16 @@ def main():
     parser.add_argument('campaign', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--roles', action='store_true', help='fit declaring and defending actors independently')
+    parser.add_argument('--lead-follow', action='store_true',
+                        help='fit role-specific lead and follow actors with parent-role weights')
     args = parser.parse_args()
+    if args.lead_follow and not args.roles:
+        parser.error('--lead-follow requires --roles')
     started = time.monotonic()
     rows, statuses, sources = read_rows(args.campaign)
-    if args.roles:
+    if args.lead_follow:
+        actor, result = fit_lead_follow(rows)
+    elif args.roles:
         actor = {'schema': 'scheme-role-actors-v1'}
         result = {'roles': {}}
         for role in ('declaring', 'defending'):

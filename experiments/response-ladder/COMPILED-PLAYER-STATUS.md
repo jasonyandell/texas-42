@@ -331,3 +331,28 @@ Key Debug formatting and missing mocked-row metadata) are retained with their
 fixes. No historical-H0 lesson campaign has run. This is diagnostic machinery,
 not evidence that the historical target is better. Source changes are confined
 to the teacher/fitter; the immutable reference remains unchanged.
+
+## Outer80 control and lead/follow runtime
+
+Outer80 CPU20 on frozen v4 actors completed all 72 mirrored pairs: 3 wins,
+9 losses, 60 ties; 144 games / 4,032 replayed plays, no failed arms or fallbacks.
+Candidate partnership mean/p95 was 60.80/96.55ms; current Walt 88.34/214.42ms.
+Of 1,068 bounded reports, 875 certified the optimal root, 862 certified the
+canonical root, 441 completed exact vectors and 235 were interrupted. More
+outer samples did not improve these development outcomes. Retain outer40 for
+the separately specified v5 representation comparison.
+
+The v5 lead/follow actor is implemented for strict scalar, fast fields, Scheme
+export, focal tails and WGSL. Legacy actor JSON omits the new optional field;
+new schema validation requires both bounded programs. Scheme guards use the
+on-turn viewer's equality/inequality with the public leader. GPU packets carry
+two fixed-width clause records per actor and select using current trick length.
+The fitter selects phase programs with parent-role physical-group weights,
+while keeping actor schema distinct from the sixteen-feature label vocabulary.
+
+Validation passed 67 release contracts and seven fitter tests, plus the WASM
+library check. New contracts distinguish the two phases across all declarations
+and partial tricks, compose role guards, preserve explicit focal overrides,
+reject malformed programs and compare weighted full GPU traces with scalar
+replay. This is conformance/build evidence, not a phone benchmark. Protocol is
+`docs/COMPILED-V5-PROTOCOL.md`; no v5 game outcome is known yet.

@@ -62,6 +62,7 @@ fn malformed_tail_is_rejected_before_pricing() {
         compiled_tail: Some(Actor {
             schema: "wrong-schema".into(),
             clauses: vec![],
+            lead_clauses: None,
         }),
     };
     assert!(policy.validate().is_err());

@@ -17,6 +17,21 @@ pub struct EpochStats {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct EpochTrace { pub payoff: u64, pub continuation: Vec<u8> }
 
+// Two fixed-width phase records per actor. Legacy actors repeat the same
+// program, so the public leading/following branch changes no old choices.
+fn pack_compiled_actor(actor: &crate::compiled::Actor) -> Result<[u32; 8], String> {
+    actor.validate()?;
+    let mut record = [0; 8];
+    for (phase, leading) in [true, false].into_iter().enumerate() {
+        let clauses = actor.clauses_for_phase(leading);
+        record[phase * 4] = clauses.len() as u32;
+        for (i, &clause) in clauses.iter().enumerate() {
+            record[phase * 4 + 1 + i] = clause as u32;
+        }
+    }
+    Ok(record)
+}
+
 pub struct EpochEvaluator {
     gpu: DiceRollout,
     layout: wgpu::BindGroupLayout,
@@ -102,13 +117,9 @@ impl EpochEvaluator {
         let compiled_specs = field
             .compiled_actors()
             .map(|actors| {
-                let mut packed = [[0u32; 4]; 4];
+                let mut packed = [[0u32; 8]; 4];
                 for (seat, actor) in actors.iter().enumerate() {
-                    actor.validate()?;
-                    packed[seat][0] = actor.clauses.len() as u32;
-                    for (i, &clause) in actor.clauses.iter().enumerate() {
-                        packed[seat][i + 1] = clause as u32;
-                    }
+                    packed[seat] = pack_compiled_actor(actor)?;
                 }
                 Ok::<_, String>(packed)
             })
@@ -141,13 +152,7 @@ impl EpochEvaluator {
             } else {
                 let offset = u32::try_from(packet.len())
                     .map_err(|_| "compiled tail packet offset overflow")?;
-                let mut packed = [[0u32; 4]; 4];
-                for record in &mut packed {
-                    record[0] = actor.clauses.len() as u32;
-                    for (position, &clause) in actor.clauses.iter().enumerate() {
-                        record[position + 1] = clause as u32;
-                    }
-                }
+                let packed = [pack_compiled_actor(&actor)?; 4];
                 for record in packed {
                     packet.extend(record);
                 }
