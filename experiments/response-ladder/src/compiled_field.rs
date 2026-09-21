@@ -52,11 +52,12 @@ impl Field for CompiledField {
 
     fn choose(&mut self, query: FieldQuery<'_>, budget: &mut Budget) -> Option<u8> {
         budget.tick()?;
-        self.actors
-            .get(query.seat as usize)?
-            .choose(query.decl, query.seat, query.hand, query.public)
-            .ok()
-            .map(|choice| choice.action)
+        self.actors.get(query.seat as usize)?.action_unchecked(
+            query.decl,
+            query.seat,
+            query.hand,
+            query.public,
+        )
     }
 }
 

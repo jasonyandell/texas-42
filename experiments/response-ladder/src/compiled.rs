@@ -6,7 +6,7 @@
 //! [`PolicyProgram`] is the oracle representation of the same actor.
 
 use serde::{Deserialize, Serialize};
-use walt::rules::{Decl, Domino, DominoSet};
+use walt::rules::{Context, Decl, Domino, DominoSet};
 use walt::scheme::{
     Atom, DecisionProvenance, Fallback, Fix, PolicyProgram, PolicyRule, Role, Scheme, Selector,
     Sort, Term, Value,
@@ -127,6 +127,60 @@ impl Actor {
         })
     }
 
+    /// Action-only evaluator for the already validated `CompiledField` path.
+    /// It intentionally does not construct provenance or revalidate the full
+    /// public history.  Invalid internal inputs return `None` rather than
+    /// reaching a domino-index assertion.
+    pub(crate) fn action_unchecked(
+        &self,
+        decl: Decl,
+        viewer: u8,
+        hand: u32,
+        public: &PublicState,
+    ) -> Option<u8> {
+        if viewer >= 4
+            || public.leader >= 4
+            || public.plays.len() > 3
+            || public.played & !walt::solver::FULL_MASK != 0
+            || hand == 0
+            || hand & !walt::solver::FULL_MASK != 0
+            || hand & public.played != 0
+            || public.actor() != viewer
+        {
+            return None;
+        }
+        let mut partial = 0u32;
+        for &tile in &public.plays {
+            if tile >= Domino::COUNT as u8 {
+                return None;
+            }
+            let bit = 1u32.checked_shl(u32::from(tile))?;
+            if partial & bit != 0 || public.played & bit == 0 {
+                return None;
+            }
+            partial |= bit;
+        }
+        let legal = public.legal(decl, hand);
+        if legal == 0 {
+            return None;
+        }
+        let live = DominoSet::from_bits(walt::solver::FULL_MASK ^ public.played)?;
+        let partner_winning = partner_currently_winning(decl, viewer, public);
+        let led = public
+            .plays
+            .first()
+            .copied()
+            .map(|tile| decl.led_context(domino(tile)));
+        for &clause in &self.clauses {
+            if let Some(action) =
+                clause_action_unchecked(decl, legal, live, partner_winning, led, clause)
+            {
+                return Some(action);
+            }
+        }
+        Some(legal.trailing_zeros() as u8)
+    }
+
     /// Export the actor through the existing Scheme policy language.
     pub fn policy_program(&self) -> Result<PolicyProgram, String> {
         self.policy_program_named("compiled-actor-v1")
@@ -185,30 +239,40 @@ pub fn clause_actions(
 
     let mut out = [None; CLAUSE_COUNT];
     for clause in 0..CLAUSE_COUNT {
-        let qualified = clause % 2 == 0 || partner_winning == Some(true);
-        if !qualified {
-            continue;
-        }
-        let selector = clause / 2;
-        out[clause] = least_matching(legal, |tile| {
-            let d = domino(tile);
-            match selector {
-                0 => true,
-                1 => d.count() == 0,
-                2 => d.count() == 5,
-                3 => d.count() == 10,
-                4 => live.contains(d) && decl.threat(d).intersection(live).is_empty(),
-                5 => led.is_some_and(|q| decl.follows(d, q)),
-                6 => led.is_some_and(|q| {
-                    live.contains(d)
-                        && decl.follows(d, q)
-                        && decl.beats(q, d).intersection(live).is_empty()
-                }),
-                _ => unreachable!("fourteen clauses are seven selector pairs"),
-            }
-        });
+        out[clause] = clause_action_unchecked(decl, legal, live, partner_winning, led, clause);
     }
     Ok(out)
+}
+
+fn clause_action_unchecked(
+    decl: Decl,
+    legal: u32,
+    live: DominoSet,
+    partner_winning: Option<bool>,
+    led: Option<Context>,
+    clause: usize,
+) -> Option<u8> {
+    if clause >= CLAUSE_COUNT || (clause % 2 == 1 && partner_winning != Some(true)) {
+        return None;
+    }
+    let selector = clause / 2;
+    least_matching(legal, |tile| {
+        let d = domino(tile);
+        match selector {
+            0 => true,
+            1 => d.count() == 0,
+            2 => d.count() == 5,
+            3 => d.count() == 10,
+            4 => live.contains(d) && decl.threat(d).intersection(live).is_empty(),
+            5 => led.is_some_and(|q| decl.follows(d, q)),
+            6 => led.is_some_and(|q| {
+                live.contains(d)
+                    && decl.follows(d, q)
+                    && decl.beats(q, d).intersection(live).is_empty()
+            }),
+            _ => unreachable!("fourteen clauses are seven selector pairs"),
+        }
+    })
 }
 
 fn least_matching<F>(legal: u32, mut predicate: F) -> Option<u8>

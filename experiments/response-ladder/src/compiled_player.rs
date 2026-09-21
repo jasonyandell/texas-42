@@ -11,9 +11,11 @@ pub struct Config {
     pub plans: usize,
     pub horizon: usize,
     pub work: u64,
+    #[serde(default)]
+    pub compiled_tail: bool,
 }
 impl Default for Config {
-    fn default() -> Self { Self { outer: 40, plans: 1, horizon: 7, work: 2_000_000 } }
+    fn default() -> Self { Self { outer: 40, plans: 1, horizon: 7, work: 2_000_000, compiled_tail: false } }
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -102,7 +104,15 @@ pub fn decide(req: &Request, c0: &Actor, c1: &Actor,
         };
     let cfg = core::Config { max_horizon: req.config.horizon, priority_plans: req.config.plans,
         scenario_upper: true, stop_when_certified: true };
-    let mut report = core::solve_with_evaluator(&problem, &mut field, &mut budget, &cfg, evaluator)?;
+    let compiled_tail = req.config.compiled_tail.then_some(c1);
+    let mut report = core::solve_with_tail_evaluator(
+        &problem,
+        &mut field,
+        &mut budget,
+        &cfg,
+        compiled_tail,
+        evaluator,
+    )?;
     let fallback = report.incumbent_value.is_none();
     if fallback {
         let bound = report.actions.iter().find(|bound| bound.action == reserve).unwrap();

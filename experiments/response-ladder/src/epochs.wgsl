@@ -29,7 +29,7 @@ fn advance(di:u32,s:State,tile:u32)->State {
     return c;
 }
 
-fn policy_action(base:u32, trace:u32, count:u32, mask:u32)->u32 {
+fn policy_action(base:u32, trace:u32, count:u32, mask:u32, di:u32, viewer:u32, s:State)->u32 {
     let decisions=packet[base+8u];
     for(var d=0u;d<packet[base+9u];d++) {
         let at=decisions+d*32u;
@@ -38,6 +38,9 @@ fn policy_action(base:u32, trace:u32, count:u32, mask:u32)->u32 {
         for(var i=0u;i<count;i++){if packet[at+2u+i]!=lanes[trace+i] {equal=false;break;}}
         let action=packet[at+1u];
         if equal && action<28u && (mask&(1u<<action))!=0u {return action;}
+    }
+    if packet[base+10u]!=0u {
+        return compiled_action(di,packet[base+10u],viewer,s,mask);
     }
     for(var i=0u;i<packet[base];i++) {
         let tile=packet[base+1u+i];
@@ -127,7 +130,7 @@ fn epoch(@builtin(global_invocation_id) gid:vec3<u32>) {
         let mask=legal(di,packet[sb+seat]&~s.played,s);
         if mask==0u {lanes[b]=3u;break;}
         var tile=0xffffffffu;
-        if seat==viewer {tile=policy_action(pb,b+12u,step,mask);}
+        if seat==viewer {tile=policy_action(pb,b+12u,step,mask,di,viewer,s);}
         else if packet[14u]!=0u {
             tile=compiled_action(di,packet[14u],seat,s,mask);
         }

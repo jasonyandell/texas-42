@@ -114,7 +114,7 @@ tail per root, forty worlds, full permitted focal horizon, and 5ms per move.
 
 ## Completed development panels
 
-All four panels used the same `compiled-v1-dev001` namespace, 72 paired deals,
+All six baseline panels used the same `compiled-v1-dev001` namespace, 72 paired deals,
 144 complete games / 4,032 independently replayed plays each. All had zero
 candidate/CPU fallbacks and zero failures. Current CPU kept its ordinary 14s
 allowance and six threads. Each cycle had 55 seconds plus a 60-second outer
@@ -126,6 +126,8 @@ watchdog; per-move checkpoints preserved games at normal cycle boundaries.
 | GPU, 5ms/move | 2 / 8 / 62 | 21.640 / 31.938 ms | 85.750 / 213.583 ms |
 | CPU, 20ms/move | 3 / 9 / 60 | 52.546 / 87.908 ms | 88.676 / 211.342 ms |
 | GPU, 20ms/move | 5 / 8 / 59 | 54.808 / 90.551 ms | 88.801 / 216.146 ms |
+| CPU, 40ms/move | 3 / 10 / 59 | 72.992 / 123.628 ms | 86.691 / 212.705 ms |
+| GPU, 40ms/move | 3 / 10 / 59 | 74.839 / 126.517 ms | 86.486 / 211.227 ms |
 
 These are repeat development comparisons, not independent confirmatory tests.
 They show inexpensive play and insufficient playing strength, not goal success.
@@ -134,9 +136,77 @@ canonical root certifications. Its completed pricing covered 158,880 GPU lanes;
 device time totaled 792.534ms. Certification concerns the frozen sampled model,
 not accuracy of that model against current Walt.
 
-Next bounded controls: unchanged 40ms/move pilots to measure remaining comparable
-time headroom; then a learned C1 focal continuation and an allocation-free
-compiled actor path, with backend/legacy compatibility tests. Do not build,
+The 40ms baseline panels each completed after three bounded cycles, with zero
+failures or fallbacks. CPU40 had 1,023 reported decisions out of 2,016 candidate
+moves, 941 optimal-root certifications and 100 interrupted solves. GPU40 had
+1,024 reports, 943 certifications and 98 interruptions. Of its certifications,
+46 chose value zero, 652 an intermediate value and 245 full mass. Increasing
+search time alone did not produce a strength gain.
+
+Next bounded controls: a learned C1 focal continuation and an allocation-free
+compiled actor path, with backend/legacy compatibility tests. A separate
+representation diagnostic will compare role-specific C0 fits and the coverage
+of a public beat-current-winner selector on the existing calibration labels.
+No role-specific C1 may reuse pooled-C0 teacher labels. Do not build,
 edit pinned sources, or run competing benchmarks while a panel is in flight.
 No final holdout has started. The goal is still active; no H2H improvement has
 yet been established.
+
+## Completed continuation control
+
+The next implementation adds an optional total compiled focal tail. Explicit
+full-history decisions take precedence; otherwise C1 chooses from the fixed
+own hand after subtracting public plays. The actor never sees scenario hands.
+Legacy priority policies and JSON remain supported, and malformed actors are
+rejected rather than silently interpreted as a different continuation.
+
+The same change provides a validated allocation-free action path for compiled
+fields. It evaluates only the selected clauses, preserving the strict actor
+and Scheme interfaces as independent references. Forty-six release contract
+tests passed, including new tail and fast-path tests, weighted full CPU/GPU
+traces, legacy epochs, cancellation and teacher checks. The no-default-feature
+WASM library check passed. This is build/conformance evidence, not browser or
+phone performance evidence. Receipts: `results/compiled-validation-v2/`.
+
+All three 20ms/move controls completed in the same development namespace, with
+40 worlds, 72 paired deals / 144 games / 4,032 plays each, zero failed arms,
+zero fallbacks and matching pinned identities:
+
+| Candidate | Paired W/L/T | Candidate mean / p95 | CPU mean / p95 |
+| --- | --- | --- | --- |
+| Fast CPU, legacy tail | 4 / 10 / 58 | 44.908 / 75.431 ms | 87.458 / 215.124 ms |
+| Fast CPU, C1 tail | 4 / 6 / 62 | 46.166 / 79.850 ms | 88.879 / 216.590 ms |
+| GPU, C1 tail | 4 / 6 / 62 | 49.873 / 83.976 ms | 88.881 / 217.664 ms |
+
+The continuation helped on this reused development panel, but neither backend
+beats Walt. GPU priced 161,480 complete lanes in 1,034 batches, with 871.564ms
+device time and 1,025.292ms compute elapsed across the whole panel. These are
+per-panel compute totals, not end-to-end per-game latency.
+
+## Representation diagnostic
+
+On the same 940 train / 889 development complete T0 labels, a role partition
+selected declaring `[5,8,2]` and defending `[1,12,2]`. Both roles occur in all
+36 physical groups of each split. Equal-role average development local cost
+changed from 0.073913 (pooled actor) to 0.072404 (role actors). The train-selected
+program was stable in 29/36 declaring and 34/36 defending leave-one-group-out
+fits. These are correlated calibration observations, not stronger play.
+
+A least-legal-tile-that-beats-current-winner selector supplies a previously
+unavailable optimal action at 25/190 train and 24/177 development misses,
+spread across 16 and 19 physical groups respectively. The empirical available
+action loss floor falls from 0.041136 to 0.033900 train, and from 0.039217 to
+0.033935 development. The independent referee defines this diagnostic; native
+Scheme/scalar/WGSL conformance is required before runtime use.
+
+Six diagnostic tests passed; the complete fit plus all 72 leave-one-group-out
+fits took 10.883 seconds under the watchdog. Files and source hashes are in
+`results/compiled-grammar-diagnostic-v2/`. This justifies a named sixteen-clause
+representation control and role-specific training, followed by new C1 teachers
+against its newly frozen C0. No old C1 labels may be relabeled under that field.
+
+In parallel, a staged exact trace-union compute experiment is being prepared
+from the earlier design: complete priority permutations cover physical traces,
+then an original-column-preserving public-history trie performs lawful SUM/MAX.
+This is a compute experiment, not a solution to compiled-model error. No new
+final holdout has started, and the user goal remains active.

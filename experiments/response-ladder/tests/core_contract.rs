@@ -315,6 +315,7 @@ fn full_public_history_is_the_policy_key_and_default_is_total_off_sample() {
         viewer: problem.viewer,
         priority: vec![],
         decisions,
+        compiled_tail: None,
     };
     assert_eq!(
         policy.choose(problem.decl, &problem.root, problem.hand),

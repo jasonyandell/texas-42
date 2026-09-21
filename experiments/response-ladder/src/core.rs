@@ -1,5 +1,6 @@
 //! Fixed-bundle SUM/MAX response with lawful lower and C+ upper witnesses.
 //! Completed root transactions retain max lower/min upper for the SAME target.
+use crate::compiled::Actor;
 use crate::mechanics::{tiles, Budget, Field, Problem, PublicState};
 use crate::policy::{check_revision, field_action, price, priorities, replay_from, Policy};
 use serde::{Deserialize, Serialize};
@@ -322,10 +323,27 @@ pub fn solve(problem: &Problem, field: &mut dyn Field, budget: &mut Budget,
 /// Batched pricing is used for complete rounds of lawful initial policies.
 /// CPU SUM/MAX refinement then improves the same fixed-bundle target.
 pub fn solve_with_evaluator(problem: &Problem, field: &mut dyn Field,
-    budget: &mut Budget, config: &Config, mut evaluator: Option<&mut dyn PolicyEvaluator>,
+    budget: &mut Budget, config: &Config, evaluator: Option<&mut dyn PolicyEvaluator>,
+) -> Result<Report, String> {
+    solve_with_tail_evaluator(problem, field, budget, config, None, evaluator)
+}
+
+/// Solve with an optional total compiled focal tail. A present tail gets one
+/// forced policy row per root action; the legacy priority pool remains intact
+/// when the tail is absent.
+pub fn solve_with_tail_evaluator(
+    problem: &Problem,
+    field: &mut dyn Field,
+    budget: &mut Budget,
+    config: &Config,
+    compiled_tail: Option<&Actor>,
+    mut evaluator: Option<&mut dyn PolicyEvaluator>,
 ) -> Result<Report, String> {
     problem.validate()?;
     check_revision(problem, field)?;
+    if let Some(actor) = compiled_tail {
+        actor.validate()?;
+    }
     let started = budget.used;
     let legal = tiles(problem.root.legal(problem.decl, problem.hand));
     if legal.is_empty() {
@@ -333,14 +351,26 @@ pub fn solve_with_evaluator(problem: &Problem, field: &mut dyn Field,
     }
     let actions: Vec<_> = legal
         .iter()
-        .map(|&action| ActionBounds {
-            action,
-            lower: 0,
-            upper: problem.mass(),
-            priced: false,
-            policy: Policy::forced(problem, action, tiles(problem.hand)),
+        .map(|&action| {
+            let policy = if let Some(actor) = compiled_tail {
+                Policy::forced_with_tail(
+                    problem,
+                    action,
+                    tiles(problem.hand & !(1 << action)),
+                    actor.clone(),
+                )?
+            } else {
+                Policy::forced(problem, action, tiles(problem.hand))
+            };
+            Ok(ActionBounds {
+                action,
+                lower: 0,
+                upper: problem.mass(),
+                priced: false,
+                policy,
+            })
         })
-        .collect();
+        .collect::<Result<Vec<_>, String>>()?;
     let mut report = Report {
         chosen: legal[0],
         incumbent: actions[0].policy.clone(),
@@ -363,13 +393,33 @@ pub fn solve_with_evaluator(problem: &Problem, field: &mut dyn Field,
         let pools: Vec<_> = report
             .actions
             .iter()
-            .map(|bound| priorities(problem.hand, bound.action, config.priority_plans))
+            .map(|bound| {
+                if compiled_tail.is_some() {
+                    vec![tiles(problem.hand & !(1 << bound.action))]
+                } else {
+                    priorities(problem.hand, bound.action, config.priority_plans)
+                }
+            })
             .collect();
         let rounds = pools.iter().map(Vec::len).max().unwrap_or(0);
         for rank in 0..rounds {
             let rows: Vec<_> = report.actions.iter().zip(&pools).enumerate()
-                .filter_map(|(index, (bound, pool))| pool.get(rank).map(|priority|
-                    (index, Policy::forced(problem, bound.action, priority.clone())))).collect();
+                .filter_map(|(index, (bound, pool))| {
+                    pool.get(rank).map(|priority| {
+                        let policy = if let Some(actor) = compiled_tail {
+                            Policy::forced_with_tail(
+                                problem,
+                                bound.action,
+                                priority.clone(),
+                                actor.clone(),
+                            )
+                        } else {
+                            Ok(Policy::forced(problem, bound.action, priority.clone()))
+                        };
+                        policy.map(|policy| (index, policy))
+                    })
+                })
+                .collect::<Result<Vec<_>, String>>()?;
             if let Some(backend) = evaluator.as_deref_mut() {
                 let policies: Vec<_> = rows.iter().map(|(_, policy)| policy.clone()).collect();
                 let Some(values) = backend.prices(problem, &policies, field, budget)? else {

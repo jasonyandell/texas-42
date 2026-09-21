@@ -1,4 +1,5 @@
 //! Total lawful policies and independent, transactional witness pricing.
+use crate::compiled::Actor;
 use crate::mechanics::{tiles, Budget, Field, FieldQuery, Problem, PublicState, Scenario};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -21,6 +22,10 @@ pub struct Policy {
     pub priority: Vec<u8>,
     /// Sorted lexicographically by the COMPLETE history, not a reduced record.
     pub decisions: Vec<Decision>,
+    /// Optional total focal tail for histories without an explicit decision.
+    /// Missing in legacy JSON means the legacy priority policy is unchanged.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub compiled_tail: Option<Actor>,
 }
 
 impl Policy {
@@ -29,6 +34,7 @@ impl Policy {
             viewer,
             priority,
             decisions: Vec::new(),
+            compiled_tail: None,
         }
     }
     pub fn forced(problem: &Problem, action: u8, priority: Vec<u8>) -> Self {
@@ -39,7 +45,34 @@ impl Policy {
                 history: problem.root.history.clone(),
                 action,
             }],
+            compiled_tail: None,
         }
+    }
+    pub fn forced_with_tail(
+        problem: &Problem,
+        action: u8,
+        priority: Vec<u8>,
+        compiled_tail: Actor,
+    ) -> Result<Self, String> {
+        compiled_tail.validate()?;
+        Ok(Self {
+            viewer: problem.viewer,
+            priority,
+            decisions: vec![Decision {
+                history: problem.root.history.clone(),
+                action,
+            }],
+            compiled_tail: Some(compiled_tail),
+        })
+    }
+    pub fn validate(&self) -> Result<(), String> {
+        if self.viewer >= 4 {
+            return Err("policy viewer must be one of seats 0..=3".into());
+        }
+        if let Some(actor) = &self.compiled_tail {
+            actor.validate()?;
+        }
+        Ok(())
     }
     pub fn choose(&self, decl: Decl, public: &PublicState, hand: u32) -> Option<u8> {
         if public.actor() != self.viewer {
@@ -58,6 +91,12 @@ impl Policy {
                 return Some(action);
             }
         }
+        if let Some(actor) = &self.compiled_tail {
+            if actor.validate().is_err() {
+                return None;
+            }
+            return actor.action_unchecked(decl, self.viewer, hand & !public.played, public);
+        }
         self.priority
             .iter()
             .copied()
@@ -72,6 +111,7 @@ impl Policy {
                 .into_iter()
                 .map(|(history, action)| Decision { history, action })
                 .collect(),
+            compiled_tail: self.compiled_tail.clone(),
         }
     }
 }
@@ -140,6 +180,7 @@ pub(crate) fn replay_from<F: Field + ?Sized>(
     budget: &mut Budget,
 ) -> Result<Option<Replay>, String> {
     check_revision(problem, field)?;
+    policy.validate()?;
     if policy.viewer != problem.viewer {
         return Err("policy viewer differs from response problem".into());
     }
@@ -234,4 +275,27 @@ pub(crate) fn priorities(hand: u32, action: u8, limit: usize) -> Vec<Vec<u8>> {
         order[i + 1..].reverse();
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::compiled::SCHEMA;
+    use crate::mechanics::PublicState;
+
+    #[test]
+    fn materialized_policy_preserves_compiled_tail() {
+        let tail = Actor::new(SCHEMA, vec![5, 8, 2]).unwrap();
+        let policy = Policy {
+            viewer: 0,
+            priority: vec![1, 2],
+            decisions: vec![],
+            compiled_tail: Some(tail.clone()),
+        };
+        let mut decisions = BTreeMap::new();
+        decisions.insert(PublicState::opening(0).history, 1);
+        let materialized = policy.materialized(decisions);
+        assert_eq!(materialized.compiled_tail, Some(tail));
+        assert_eq!(materialized.decisions.len(), 1);
+    }
 }

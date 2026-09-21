@@ -74,10 +74,13 @@ impl EpochEvaluator {
         packet[16..20].copy_from_slice(&p.root.voids);
         for s in &p.scenarios {packet.extend(s.hands);packet.extend([s.tape as u32,(s.tape>>32)as u32]);}
         let bases=packet.len();packet.resize(bases+policies.len()*12,0);
+        let mut tail_actors = Vec::with_capacity(policies.len());
         for (i,policy) in policies.iter().enumerate() {
             if policy.viewer!=p.viewer || policy.decisions.windows(2).any(|w|w[0].history>=w[1].history) {
                 return Err("policy viewer/history ordering mismatch".into());
             }
+            policy.validate()?;
+            tail_actors.push(policy.compiled_tail.clone());
             let b=bases+i*12;let mut seen=0u32;let mut priority=Vec::new();
             for &t in &policy.priority {
                 if t<28 && p.hand&(1<<t)!=0 && seen&(1<<t)==0 {priority.push(t);seen|=1<<t;}
@@ -127,6 +130,39 @@ impl EpochEvaluator {
                         .map(|tile| p.decl.beats(context, tile).bits()),
                 );
             }
+        }
+        let mut tail_offsets: Vec<(crate::compiled::Actor, u32)> = Vec::new();
+        for (index, actor) in tail_actors.into_iter().enumerate() {
+            let Some(actor) = actor else { continue; };
+            let offset = if let Some((_, offset)) =
+                tail_offsets.iter().find(|(known, _)| known == &actor)
+            {
+                *offset
+            } else {
+                let offset = u32::try_from(packet.len())
+                    .map_err(|_| "compiled tail packet offset overflow")?;
+                let mut packed = [[0u32; 4]; 4];
+                for record in &mut packed {
+                    record[0] = actor.clauses.len() as u32;
+                    for (position, &clause) in actor.clauses.iter().enumerate() {
+                        record[position + 1] = clause as u32;
+                    }
+                }
+                for record in packed {
+                    packet.extend(record);
+                }
+                packet.extend(Domino::ALL.into_iter().map(|tile| p.decl.threat(tile).bits()));
+                for context in Context::ALL {
+                    packet.extend(
+                        Domino::ALL
+                            .into_iter()
+                            .map(|tile| p.decl.beats(context, tile).bits()),
+                    );
+                }
+                tail_offsets.push((actor, offset));
+                offset
+            };
+            packet[bases + index * 12 + 10] = offset;
         }
         let bytes=count.checked_mul(40*4).ok_or("lane storage overflow")?as u64;
         if bytes>u64::from(limits.max_storage_buffer_binding_size) || (packet.len()*4)as u64>u64::from(limits.max_storage_buffer_binding_size) {
