@@ -7,6 +7,23 @@ v0.7 supplies the trust boundary, type discipline, priorities, and milestones; r
 the dependency spine covering its new mathematics. Related:
 [verification](verification.md), [open-problems](open-problems.md).
 
+## Zora extension (2026-09-04)
+
+The independent [Zora proof program](zora.md) extends the Lake project without
+changing the closed Texas 42 priority-0 scoreboard below. Its finite response
+theory is a separate `Zora` library with no imports from `Texas42`; the application
+dependency points one way through `Texas42.ZoraInstance`.
+
+ZR-T01–ZR-T76 are represented by kernel-checked definitions and theorems under the
+explicit repairs in
+[`zora/FORMALIZATION-RULINGS.md`](../zora/FORMALIZATION-RULINGS.md). All eleven
+finite fixtures are internalized. The eight conjectures are named predicates only
+and are not assumptions. The row-by-row statement/declaration map is
+[`zora/THEOREM-STATUS.md`](../zora/THEOREM-STATUS.md); central Zora and bridge
+axiom audits are part of the source tree. This is deliberately a theorem layer,
+not a claim that Walt's current implementation already refines every abstract
+response-system input.
+
 **Status (2026-08-02): all 42 priority-0 rows kernel-proved** — the scoreboard and
 what remains are at the end of this section; the paragraphs below walk the spine
 layer by layer in the order it landed. [`lean/`](../lean/README.md) is a Lean 4 +

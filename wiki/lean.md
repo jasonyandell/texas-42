@@ -6,7 +6,7 @@ Sources: [lean/README.md](../lean/README.md), [lean/PROOFS.md](../lean/PROOFS.md
 **v0.7** `60_PROOF_ASSISTANT_HANDOFF.md` + `65_MECHANIZATION_LEDGER.md`; **rec**
 `60_PROOF_ASSISTANT_KERNEL.md`. Related:
 [proof-assistant-plan](proof-assistant-plan.md),
-[lean-row-index](lean-row-index.md), [rob](rob.md).
+[lean-row-index](lean-row-index.md), [zora](zora.md), [rob](rob.md).
 
 [`lean/`](../lean/README.md) is a Lean 4 library, depending on mathlib4, that
 proves the Texas 42 foundations *inside a proof kernel*. Where every other layer
@@ -26,6 +26,15 @@ the row-by-row map from ledger obligations to Lean declarations.
 kernel-proved** — no `sorry`, no `native_decide`, standard axioms only. The
 first-release target of the ledger is closed. The scoreboard and what comes next
 are owned by [proof-assistant-plan](proof-assistant-plan.md).
+
+**Zora status (2026-09-04): the independent ZR-T01–ZR-T76 proof program is
+kernel-formalized under its published statement rulings.** All ZF-01–ZF-11
+fixtures are internalized; ZR-C01–ZR-C08 remain predicates rather than assumptions.
+The `Zora` core imports no Texas 42 modules. A one-way adapter under
+`Texas42.ZoraInstance` connects the generic finite-response results to existing
+finite-PMF expectations and finite strategy classes. The owning page and exact
+row ledger are [zora](zora.md) and
+[`zora/THEOREM-STATUS.md`](../zora/THEOREM-STATUS.md).
 
 ## Where Lean sits in the evidence hierarchy
 

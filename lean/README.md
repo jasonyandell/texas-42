@@ -1,6 +1,7 @@
-# Texas42 — Lean 4 formalization
+# Texas42 and Zora — Lean 4 formalization
 
-Kernel-checked formalization of the Texas 42 foundations, as a
+Kernel-checked formalization of the Texas 42 foundations and the independent
+Zora finite-response theory, as a
 [Lake](https://github.com/leanprover/lean4/tree/master/src/lake) project
 depending on [mathlib4](https://github.com/leanprover-community/mathlib4).
 
@@ -29,6 +30,30 @@ package), reconciled through `wiki/` (see `wiki/proof-assistant-plan.md`).
 Per the trust boundary (TRUST-01): external `PASS` receipts are never imported
 as axioms — finite claims enter the kernel only via direct proof, a
 proved-sound decision procedure, or proved reflection.
+
+Zora has a separate authority packet under
+[`../zora/spec/ZORA-PROOF-ASSISTANT-PACKET-v0.1`](../zora/spec/ZORA-PROOF-ASSISTANT-PACKET-v0.1/).
+The interpretations needed to make its prose statements precise are recorded in
+[`../zora/FORMALIZATION-RULINGS.md`](../zora/FORMALIZATION-RULINGS.md), and the
+row-by-row result is
+[`../zora/THEOREM-STATUS.md`](../zora/THEOREM-STATUS.md). The packet's finite
+verifier is evidence only and is never a proof premise.
+
+## Zora library
+
+`Zora.lean` is the facade for a game-independent library over finite rational
+response systems. Its modules prove ZR-T01–ZR-T76 across finite maximization,
+quotients, salvation/blocker geometry, response polytopes, signature and physical
+revelation, response-tree Bellman laws, policy cones and pivotal geometry,
+thresholds, model uncertainty, residuals, substitution, certified regret, and
+finite inner/outer completion. `Zora.Conjectures` names ZR-C01–ZR-C08 as
+predicates only; `Zora.Fixtures` internalizes ZF-01–ZF-11.
+
+`Zora/AxiomAudit.lean` audits every explicit exported theorem/lemma in the Zora
+surface. The dependency direction is enforced: nothing in `Zora/` imports
+`Texas42`. `Texas42/ZoraInstance.lean` is the one-way adapter from existing Texas
+42 finite PMFs and belief-process values, with its own receipt in
+`Texas42/ZoraAxiomAudit.lean`.
 
 ## Layout
 
@@ -267,7 +292,7 @@ prose-resolver agreement), which is a deliberate later reflection target.
   than importing Layers A–B, and are not yet reconciled with `Basic.lean` and
   `Trick.lean`.
 
-All theorems depend only on the standard axioms
+All theorems in both libraries depend only on the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`) — no `sorry`, no `native_decide`.
 
 ## Building

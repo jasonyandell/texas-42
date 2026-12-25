@@ -17,3 +17,4 @@ import Texas42.Strategic
 import Texas42.Witness
 import Texas42.ConstellationCore
 import Texas42.ConstellationSuffix
+import Texas42.ZoraInstance
