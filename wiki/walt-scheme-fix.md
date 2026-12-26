@@ -707,7 +707,9 @@ situations differing only by which tile plays a role can never merge — under t
 only world-reconstructing skeletons pass. The v0.5 amendment replaces literal equality with
 equality **up to declared typed transports** `Θ` on roles, actions, and observation labels,
 with outcomes compared count-free; coherence is required, and the transports are explicitly
-*not* claimed to be global symmetries of Straight 42. That is the axis the census work runs
+*not* claimed to be global symmetries of Straight 42. For a player who cannot see the deal they
+must also leave the player's own plays alone between deals that look the same (ECL-A1,
+2026-12-26). That is the axis the census work runs
 on — see [census era](walt-census-era.md).
 
 ### 16.4 How to read an archived lesson implicant

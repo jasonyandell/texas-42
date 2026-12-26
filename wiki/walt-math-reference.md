@@ -457,7 +457,7 @@ transports values and policies but never verdicts by themselves.
 | **Corollary R-fold** | The predictive dimension is declaration-fold invariant — the branch's only exhibited value-order isomorphism (DS-A25). | R-A | same page |
 | **Lemma E7 — when dominance travels** | Dominance does not travel with a policy alone; seeds are heuristics for *finding* witnesses, and witnesses are validated by exact evaluation, always (DS-A15). | DS-A24 | errata §8.3 |
 | **E-A2 — the count boundary** | Structural transports preserve BEATS relations, not pip counts; if count re-enters, every form-keyed record is void **wholesale, never extended**. The one asset that crosses: a lawful policy as a primal-witness source (DS-A16) — policies extend, verdicts do not. | E-A2, DS-A16 | `CENSUS-RULINGS.md` § "Endgame-store rulings"; [open questions](walt-math-open-questions.md) item 8 |
-| **Jason's §12.6A ECL theorem and its pmake instance** | The lossless count-free equivariant quotient (v0.5); the concrete instance on hand 8's t = 4 pool is a provably almost-trivial group with predicted compression < 2× (Chapter 3). | v0.5; 2026-08-17 ruling §Q2 | `equivariant_lumpability_v0.5.md`; `WALT-MATH-RULING-2026-08-17` §Q2 |
+| **Jason's §12.6A ECL theorem and its pmake instance** | The lossless count-free equivariant quotient (v0.5); the concrete instance on hand 8's t = 4 pool is a provably almost-trivial group with predicted compression < 2× (Chapter 3). For a seat that cannot see the deal the theorem also needs non-anticipative transports (2026-12-26); the pmake instance fixes the focal hand, so it has them. | v0.5; 2026-08-17 ruling §Q2; ECL-A1 | `equivariant_lumpability_v0.5.md` and its `_errata.md`; `WALT-MATH-RULING-2026-08-17` §Q2 |
 | **Freeze 36 v2** | The separation probe's transport opened to the declaration fold under an explicit image-key construction, receipts, and Corollary S-fold-val; every further transport still re-enters. | EC-A8 | [the freeze register](walt-math-freezes.md) |
 
 **The measurement that last moved it.** None since 2026-08-17. The counted
@@ -765,7 +765,7 @@ only by accident, and indexing confers nothing.
 
 | Object | One line | Home | Full statement |
 |---|---|---|---|
-| **The §12.6A theorem and condition (ECL)** | Jason's equivariant-controlled-lumpability theorem over declared role interfaces: the lossless count-free equivariant quotient, with role re-entry of tile features (count, trick-key order) as the lawful route back for non-count-free payoffs. | The v0.5 basis; concretely instantiated at the pmake ruling's Q2 lemma | `walt/math/equivariant_lumpability_v0.5.md`; canonical prose form at [the factory era](walt-factory-era.md) § "S5d — the re-tethering". **Dated caveat (2026-08-24):** two pages paraphrase it imprecisely — [walt-program](walt-program.md) §3 drops count-freeness and the legal-set/kernel conditions, and [the census era](walt-census-era.md) § "What the era left" reverses the gauge ordering (the §8 additive gauge acts only *after* the role-indexed valuation interface is declared). The v0.5 source and the factory-era prose govern; neither page is edited by this index. |
+| **The §12.6A theorem and condition (ECL)** | Jason's equivariant-controlled-lumpability theorem over declared role interfaces: the lossless count-free equivariant quotient, with role re-entry of tile features (count, trick-key order) as the lawful route back for non-count-free payoffs. | The v0.5 basis; concretely instantiated at the pmake ruling's Q2 lemma | `walt/math/equivariant_lumpability_v0.5.md`; canonical prose form at [the factory era](walt-factory-era.md) § "S5d — the re-tethering". **Dated caveat (2026-08-24):** two pages paraphrase it imprecisely — [walt-program](walt-program.md) §3 drops count-freeness and the legal-set/kernel conditions, and [the census era](walt-census-era.md) § "What the era left" reverses the gauge ordering (the §8 additive gauge acts only *after* the role-indexed valuation interface is declared). The v0.5 source and the factory-era prose govern; neither page is edited by this index. **Correction (2026-12-26, ECL-A1):** conclusions 1, 2 and 7 stand for a player who sees the deal; for a seat they need non-anticipative transports, `equivariant_lumpability_v0.5_errata.md` §3. |
 | **Walt's Appendix A reader notes** | Two walt-authored caveats on the v0.5 basis: coherence scope over the transports, and the abstract-policy-class optimization boundary. | **Orphan** — no ruling home | [the factory era](walt-factory-era.md) § "S5d — the re-tethering" |
 | **The v0.4 objects as a user guide** | Purpose-soundness D(x) = D(y) ⇒ R*(x) = R*(y) (R* = R̄ ∘ D); strong controlled lumpability's two conditions; the Scheme/Fix grammar (Σ = (N_Q, N_C, N_D), O ⊆ Σ, S = (π, φ), F = S₁ ∨ … ∨ S_r, empty Fix false); §12.7's six conditions and its boxed three-part deliverable. | The v0.4 basis (its own §17 claim ledger governs status) | `walt/math/unified_information_geometry_v0.4.md`; worked restatement at [walt-scheme-fix](walt-scheme-fix.md) §§2–3, 7 |
 | **The slack identity** | a⋆ separates iff g(a⋆, seed) ≤ s(a⋆), with the economy gap g := Q^H(a⋆) − L^seed(a⋆) and the separation slack s := Q^H(a⋆) − max_{a≠a⋆} U_a, proved in the design. | EC-A3 ("EC-Q3: R8 CONFIRMED"). Collision hazard: an unrelated receipt also named (R8) sits in the N4 section — the EC-A3 citation governs here | `walt/ECONOMY-SUCCESSOR.md` §1.2 |
@@ -798,12 +798,13 @@ full-statement pointer, so they are not repeated here:
 
 ## Appendix C — The ruling families
 
-Thirty-five indexed families or ruling series, one adjudicator (walt-math),
-all exploratory: the 28 rows below through `L2-A` (the 2026-08-24 edition
+Thirty-six indexed families or ruling series, all exploratory, all adjudicated
+by walt-math except the last (`ECL-A`, by an agent, 2026-12-26): the 28 rows
+below through `L2-A` (the 2026-08-24 edition
 said "twenty-six"; the Definition/Q2/Q3 shape row counts as one, and the
 four pre-`P-A` series — F, r3 Q, Y, the shape notion — count as rows; the
-31 ruling-ID families of the form `XX-An` are the remaining rows, counted
-2026-09-13) plus the seven families that followed it, none of which carries a
+32 ruling-ID families of the form `XX-An` are the remaining rows, counted
+2026-12-26) plus the eight families that followed it, none of which carries a
 range-close marker. Ranges below are
 **ruling-ID ranges**, which are append-only and do not move; the sections are
 located by heading, never by line number, because line numbers drift with every
@@ -815,7 +816,7 @@ heading, is what inherits.
 |---|---|---|---|---|
 | `F1`–`F7` + "Extra item" | F1..F7 | Census fork rulings | 2026-08-10 | The census fork: carrier, invariant list, transports by canonicalization, probability model, primitive-step granularity, quotable statistics, the **NO-RESCUE failure protocol (F7)**, and the empty output interface. |
 | r3 `Q1`–`Q5` | Q1..Q5 | r3 — retrograde coarsest quotient | 2026-08-10 | The coarsest equivariantly-lumpable quotient: soundness and coarsestness, successor-class equality, the signature tuple, intrinsic vs carrier-relative reading. |
-| `Y1`–`Y3` | Y1..Y3 | The railyard factoring | 2026-08-10 | Level = tricks remaining: one-trick contract and stacking, periodicity split into obligation vs measurement, the pruning operator. |
+| `Y1`–`Y3` | Y1..Y3 | The railyard factoring | 2026-08-10 | Level = tricks remaining: one-trick contract and stacking, periodicity split into obligation vs measurement, the pruning operator. Y3 is **narrowed by ECL-A2**: exact for world-informed values, and for a seat only with non-anticipative transports. |
 | `Definition`/`Q2`/`Q3` | — | Shape notion v2 | 2026-08-10 | The repaired instrument: the depth-*d* suffix library in two variants, the refutation criterion, the hereditary-shape rung. |
 | `P-A` | P-A1..**P-A21** | Fiber-probe rulings | 2026-08-11 | The fiber probe. Carries **Lemma V**. |
 | `X-A` | X-A1..**X-A19** | Fiber-refinement rulings | 2026-08-11 | Declared exclusion remnants. Carries **Lemma X** and the support/belief/exclusion typing. |
@@ -848,6 +849,7 @@ heading, is what inherits.
 | `MB-A` | MB-A1..**MB-A8** | The model-belief base-player adjudication | 2026-09-01 | The substrate `Ξ = Ω × Θ` adopted, Theorem 7.1 (A1); the missing parent resolved same day (A2); **the rung registration corrected at intake** — `D = Dice`, `F₀ = BR(D) = σ0`, `F₁`, `F₂` unbuilt; "Dice = σ0" retracted (A3); two transcription errata, companion governs (A4); **the residual Other type mandatory** (A5); identity discipline compatible (A6); boundaries restated — live default untouched (A7); the build program restructured and authorised, **MB-O1..O20 / MB-I1..I10** (A8). No range-close marker. |
 | `SC-A` | SC-A1..**SC-A8** | The salvation-complex adjudication | 2026-09-01 | The geometry adopted, the record corroborates it — the §9 table's fourteen `d_info = 0` coordinates checked against `doomreport` per-world truth (A1); **no verifier shipped, the gates are the checks** (A2); the §47 immediate ruling (A3); **the fusion horizon is an empirical object first**; `UnknownGodGap` is a distinct type (A4); **the two fences binding** — an optimizer disagreement is not a cut; G is neither sub- nor supermodular (A5); provenance notes (A6); reuse discipline across the tower (A7); the U/T program adopted, U0 pulled forward, the §60 tranche (**SC-O1..O16**) (A8). No range-close marker. |
 | `FH-A` | FH-A1..**FH-A11** + five delivered propositions | The focal-horizon adjudication | 2026-09-04 | Intake accepted at instrument tier; the verifier's "24 CHECK FAMILIES" is a literal (A1); **vocabulary and thread ruled** — hierarchy, interval, action interval, bar, survivor set, focal depth; "certified regret" stays; L2 fixed-field thread (A2); **the upper tail admissible, proved (FH-God); the trivial upper is a refusal** (A3); the lower tail ruled — σ0-as-focal primary (A4); existing instruments identified in the new vocabulary (A5); `h_f` ruled (A6); the tie rule ruled, FH5 the lower-side fusion gate (A7); **the anchors confirmed, answers not pinned** (A8); interruption, preserved facts and suffix identity ruled (FH-int) (A9); **non-goals binding** — no live default change, no arena claim (A10); the split — FH1 first as an affordable-or-refuse engine, then FH2, FH3 (A11). Propositions FH-God, FH-int, FH-tie, FH-cut, FH-last delivered in the section. No range-close marker; the last section of the file at `c00717d1`. |
+| `ECL-A` | ECL-A1..**ECL-A4** | The lumpability correction | 2026-12-26 | Adjudicated by an agent (Claude), not walt-math, and not yet read by the parent's author. For a seat that cannot see the deal, v0.5's conclusions 1, 2 and 7 need **non-anticipative transports** (A1); **Y3 narrowed** (A2); X-A4's boundary sentence guards the other side (A3); what was checked and what was not (A4). The repaired theorem and the counterexample are in the v0.5 errata and checked in Lean. |
 
 Three numbering traps. **`E-A` and `E-Q` are spent** by the endgame-store section
 of 2026-08-11 — SEP-A had to renumber the separation design's own `E-Q1..E-Q8`
@@ -868,7 +870,9 @@ rewrite: the original text stands and the marker names its replacement. Their
 absence would be drift. Two later corrections (2026-09) are not rulings and
 live outside the rulings file, in `walt/DISCREPANCIES.md`; they are listed in
 the third table below because a reader of the doom paragraph or the salvation
-companion will otherwise meet the superseded form without its correction.
+companion will otherwise meet the superseded form without its correction. Four
+clauses corrected on 2026-12-26 carry no marker, because that stretch of the
+file may no longer change; the last table is their pointer.
 
 ### In `CENSUS-RULINGS.md` — twelve markers
 
@@ -913,6 +917,20 @@ new boundary silently.
 | `walt/FACTOR-BELIEF.md`, the doom-census paragraph (2026-09-01): "the plateau's remaining Γ ≈ 267‰ is overwhelmingly the info-consistency price" | RECONCILED (one-line pointer at the site; the ledger is a dated running record and is not rewritten) | SC §8–§9, SC-A4; U0 (2026-09-02); the DISCREPANCIES entry of 2026-09-03 | A zero doom census moves only `d_phys`; the unclaimed mass is `d_info + d_policy` and zero doom does not distinguish them; the opening root is `UnknownGodGap`; **the 267‰ is UNKNOWN in its split**. |
 | `walt/math/salvation_complex_v0.1_intake.md`, "two divergence points" | RECONCILED (companion is a dated intake record; not repaired) | U0's gate `solver_godgap.rs::the_section_nine_table_is_re_derived_from_the_committed_record` (2026-09-02) | Three coordinates where the class census's certified mass falls short of per-world truth (the two named plus h8-t5 0-0, 17 of 21); nothing above it moves — the §9 table cites truth at all fourteen coordinates. |
 | `walt/math/model_belief_base_player_v0.1.md` §8 display and §34 operator | Transcription errata, recorded not repaired (the parent is pinned) | MB-A4 | Cite the companion's forms: `Q_a(δ_{F_k})` = the ordinary best response to rung `F_k`; the §34 operator is ≠. |
+
+### In `CENSUS-RULINGS.md`, without a marker — four clauses (2026-12-26)
+
+The gate compares the first 921,481 bytes of the file with commit `3b4c6d60` on
+every run (GT1-A16), so no marker can be placed in them. This table is the
+pointer. The replacement each time is "Theorem ECL, repaired",
+`walt/math/equivariant_lumpability_v0.5_errata.md` §3.
+
+| Site | Corrected by | What changes |
+|---|---|---|
+| **Y3**, "Searching this live sub-DAG with K̄ is exact by v0.5 conclusions 1–2 … and conclusion 7" | ECL-A2 | NARROWED. Exact for world-informed values. For a seat only with non-anticipative transports, which r3's position matching does not guarantee. |
+| The paragraph after **Lemma V**, "H is governed by Y3 instead" | ECL-A2 | NARROWED in the same way. Lemma V itself stands. |
+| **P-A14**, "a re-solve over the fixed class DAG (Y3), not a re-fold" | ECL-A2, ECL-A4 | NARROWED in the same way. That re-solve was never built. |
+| **X-A4**, the boundary sentence | ECL-A3 | STANDS beside a world-informed value. Beside a seat value it guards the wrong side: the merged value can be too large. |
 
 
 ---

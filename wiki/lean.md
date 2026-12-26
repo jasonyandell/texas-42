@@ -656,7 +656,7 @@ Contrary to the 2026-08-13 version of this page, a Lean gate exists, since
 
 | Script | What it does with Lean | When |
 |---|---|---|
-| `walt/ci/check.sh` (lines 332–341) | step `== Lean trick-1 foundations and exact axiom audit`: `lake build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation`, then `lake env lean Texas42/Trick1MetalFoundation.lean` and `diff -u trick1_metal_foundation_axioms_v1.txt <output>`; `lakefile.toml` and `lake-manifest.json` are also in the no-float TOML/JSON check's file list | every run, in a scrubbed environment with the fixed `~/.elan/bin/lake` path |
+| `walt/ci/check.sh` (lines 332–344) | step `== Lean trick-1 foundations and exact axiom audit`: `lake build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation`, then `lake env lean Texas42/Trick1MetalFoundation.lean` and `diff -u trick1_metal_foundation_axioms_v1.txt <output>`; `lakefile.toml` and `lake-manifest.json` are also in the no-float TOML/JSON check's file list | every run, in a scrubbed environment with the fixed `~/.elan/bin/lake` path. Since 2026-12-26 the same step also compiles the companion of §7.5 |
 | `walt/ci/check_m2_metal.sh` (lines 669–688) | `== final Lean foundation and exact axiom audit`: the same build and diff from an immutable exact-HEAD source snapshot with the live `.lake/packages` bound in read-only | the elevated freeze-56 Metal gate (hardware) |
 | `walt/ci/verify_m2_sources.sh` (lines 275–277, 373, 383–387) | closes the complete `lean/Texas42` tree plus `Texas42.lean`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and the M2 receipt by SHA-256 in the cumulative source manifest | freeze events only (FZ-A5) |
 
@@ -755,6 +755,18 @@ regenerated receipt with all 103 names — a freeze-event action, not a wiki
 edit. Until then the tree counts as exploratory for every purpose, including
 the "sorry-free" and "standard axioms only" sentences elsewhere, which are
 grep-true for it but build-unverified.
+
+### 7.5 The v0.5 errata's companion, kept outside the library (2026-12-26)
+
+[`walt/math/equivariant_lumpability_v0.5_errata.lean`](../walt/math/equivariant_lumpability_v0.5_errata.lean)
+imports `Texas42.Play` and proves two things for the errata (ECL-A1). One is the
+repaired theorem in general form: `expect_eq`, `expect_belief_eq`. The other is
+the counterexample, in the library's own `PlayState`: `mirror`,
+`merged_takes_both`, `every_lead_averages_one`. Eight theorems, on the three
+standard axioms. It has no ledger row, and what it means for walt is
+**[exploratory]**, like its parent. It sits beside the errata because the
+freeze-56 manifest closes `lean/Texas42/`. The gate compiles it on every run,
+and the file refuses to compile if one of its proofs picks up another axiom.
 
 ---
 

@@ -14356,3 +14356,58 @@ for every seat, so at an undecided viewer-lead uniform root at trick
 k = 3); follow-suit may close earlier, which is measured, not assumed.
 This is Lemma SR-forced and Lemma FT-trunc arriving in the focal-
 horizon calculus.
+
+## The lumpability correction (2026-12-26)
+
+*Adjudicator: an agent (Claude), not walt-math; not yet read by the
+parent's author. Object: `walt/math/equivariant_lumpability_v0.5.md`,
+conclusions 1, 2 and 7, and ruling Y3 of this file, which rests on them.
+Durable statement: `walt/math/equivariant_lumpability_v0.5_errata.md`,
+with its Lean companion beside it. The parent stays verbatim (DS-A18);
+where the two differ the errata governs (DS-A17). EXPLORATORY tier;
+nothing promoted.*
+
+*On markers. DS-A28(i) asks for a pointer at each corrected site. The four
+sites named below lie in the first 921,481 bytes of this file, which
+GT1-A16 holds equal to the blob at `3b4c6d60` and
+`walt/ci/verify_m2_history.sh` compares on every run. So no marker can be
+placed there. The pointers are this section and the last table of
+`wiki/walt-math-reference.md`, Appendix D.*
+
+- **ECL-A1 (the theorem, CORRECTED).** For a player who cannot see the
+  hidden hands, conclusions 1, 2 and 7 of v0.5 need a hypothesis the
+  parent does not state: **(NA), non-anticipative transports**. Between two
+  positions the player cannot tell apart, the transport is the identity on
+  the player's own plays and sights. Without it a lifted policy may lead
+  one tile in one deal and another in the next, which nobody can do who
+  sees the same thing in both. Errata §2 is the counterexample: two equally
+  likely deals, two tricks left, merged value 2, and no real policy worth
+  more than 1. For a seat, cite "Theorem ECL, repaired" (errata §3) and
+  verify (NA). For a player who sees the deal the parent stands as written.
+- **ECL-A2 (Y3, NARROWED).** "Searching this live sub-DAG with K̄ is exact
+  by v0.5 conclusions 1–2 … and conclusion 7" holds for world-informed
+  values. For a seat it holds only where the transports satisfy (NA). r3
+  matches plays by their place in a sorted order (r3 Q1(b)), which does not
+  guarantee it: the two deals of errata §2 are one r3 class. The same
+  reading applies wherever Y3 is cited for treatment H: the sentence after
+  Lemma V ("H is governed by Y3 instead"), and P-A14's "re-solve over the
+  fixed class DAG (Y3)". Y3's support facts, its fence between support and
+  belief, and its list of what a seat may not conclude are untouched.
+- **ECL-A3 (X-A4's boundary sentence).** The sentence warns that the real
+  optimum may lie outside the transported class, so that the merged value
+  is too small. The failure found here runs the other way. Beside a
+  world-informed value, together with P-A5's sentence, as X-A4 orders, it
+  is right as it stands. Beside a value claimed for a seat it is not a
+  sufficient fence.
+- **ECL-A4 (what was checked, and what was not).** The repaired theorem and
+  the counterexample are checked in Lean, on the three standard axioms, and
+  the portable gate compiles that file on every run. The counterexample was
+  also recomputed outside Lean from the rules, its r3 class included. The
+  later rulings that cite v0.5 or Y3 were read. No number in the record was
+  found to depend on the slip. Lemma V is the world-informed case. Class
+  counts and ECL receipts are statements about kernels. Lemmas S and
+  S-fold and the pmake lemma move a whole fiber or a whole belief at once.
+  The treatment-H solves that were looked at run on concrete information
+  states. P-A14's re-solve over the class DAG was never built; a build of
+  it for a seat must first show (NA), or run on concrete information
+  states.

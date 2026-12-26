@@ -395,7 +395,11 @@ recovered at identity transports. The construction is count-free by design — t
 outcome alphabet is the trick coordinate alone, with tile anisotropy re-entering through
 transported roles. walt checked the proofs and recorded two reader notes in Appendix A
 (coherence scope over the transports; the abstract-policy-class optimization boundary); v0.4
-stays frozen and the v0.5 track opens.
+stays frozen and the v0.5 track opens. *[2026-12-26]* Corrected by ECL-A1: for a player who
+cannot see the deal, "any abstract policy lifted through the transports is lawful" holds only
+when the transports leave the player's own plays alone between deals that look the same. The
+repaired theorem and a counterexample are in
+[the v0.5 errata](../walt/math/equivariant_lumpability_v0.5_errata.md).
 
 **The direction reset** (Jason's call): the goal is the **lossless count-free equivariant
 quotient** — situations identical up to declared transports, outcomes compared under the

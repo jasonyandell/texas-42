@@ -678,6 +678,10 @@ document but absent from that enumeration: §9.8's full independent terminal sep
     count-free terminal outcome law, every statistic readable from the preserved trace, every
     bounded utility of those quantities, and $V$ and $Q$ all agree. *Licenses:* merging states
     that differ by tile identity — the merge v0.4 §12.6 structurally forbade (§12.6A preamble).
+    *Corrected 2026-12-26 (ECL-A1):* for a player who cannot see the hands, also require the
+    transports to leave the player's own plays and sights alone between states the player cannot
+    tell apart
+    (`equivariant_lumpability_v0.5_errata.md` §3).
 35. **[PROVED v0.5]** *Valuation gauge descends to the quotient* — under capture-completeness
     of the domino-role interface, $\sum_{e\in O_D}\bar x_{T,e}=4t_T$, so
     $(b,\lambda)\sim(b-4c,\lambda+c\mathbf 1)$ and valuation factors through
@@ -838,6 +842,8 @@ bounds.
 - **v0.5 value equality is over the transported abstract-policy class.** Whether the
   unrestricted concrete optimum is attained inside that class is a separate sufficiency
   question, deliberately not claimed (§12.6A boundary; same shape as §12.6 conclusion 4).
+  Without the correction at item 34 that class can also hold policies no player could follow, and
+  then the merged value is too large rather than too small.
 - **v0.5 transports are per-class declarations, not global symmetries** of Straight 42
   (§12.6A boundary, cf. §11.1, §11.7).
 - **Existence of a nontrivial $(d,\Theta)$ satisfying (ECL) on real kernels is OPEN**

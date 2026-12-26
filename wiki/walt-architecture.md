@@ -250,7 +250,7 @@ The gate re-executes itself in a clean environment (`env -i` with `HOME`, `PATH=
 | 6 | no-float gates | the four scans of §3.1 |
 | 7 | `cargo test --workspace --release --no-run --message-format=json \| ci/run_test_binaries.py` | build every test executable, then run them concurrently (§4.2) |
 | 8 | `cargo test --workspace --release --doc` | doc tests (13 at FH4) |
-| 9 | Lean trick-1 foundations and exact axiom audit | `lake build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation`, then `diff -u trick1_metal_foundation_axioms_v1.txt` against a fresh `lake env lean` run |
+| 9 | Lean trick-1 foundations and exact axiom audit | `lake build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation`, then `diff -u trick1_metal_foundation_axioms_v1.txt` against a fresh `lake env lean` run; since 2026-12-26 also `lake env lean` on `walt/math/equivariant_lumpability_v0.5_errata.lean`, which audits its own axioms |
 
 A failure with a `FAILURE_OUTPUT` argument is rendered by `ci/render_m2_failure.py` as a typed freeze-56 failure artifact (the bootstrap path, "no success encoding, never overwrites"); success prints `walt ci/check.sh: PASS`. The script carries **no vocabulary grep** — rob's does — which the FH4 audit noted after catching "sandwich" as an object name by hand (`walt/briefs/FH4-AUDIT.md`).
 

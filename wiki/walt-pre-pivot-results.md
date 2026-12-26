@@ -196,7 +196,8 @@ the full 34,650-world void-free fiber at every eligible n = 4 coordinate in 6.86
 (`fiber_probe_h_2026-08-11.txt`; dag-v1 13×–125× less work than tree-v0), which is what
 made the n = 4 exact columns of §3 available; and the weighted re-solve over a fixed class
 DAG — the number the belief/policy-iteration platform claim actually rests on — remains
-**UNMEASURED** (P-A14). The persistence discipline minted here (append-only,
+**UNMEASURED** (P-A14; for a seat it could also come out too high on r3's classes, ECL-A2,
+2026-12-26). The persistence discipline minted here (append-only,
 content-addressed, cache-never-authority, digest mismatch = corrupt not stale) is
 inherited by every later store.
 
@@ -213,7 +214,9 @@ transports Θ to any matching world produces the same outcome under the count-fr
 quotient. The theorem gives exact compression (belief updates push forward with the
 quotient kernel; lifted abstract policies are lawful with the same joint law); the
 corollary descends the §8 valuation gauge; v0.4 §12.6 is recovered at identity
-transports. Its own ledger listed the existence of a nontrivial (d, Θ) satisfying ECL as
+transports. *[2026-12-26]* For a seat that cannot see the deal this needs one more
+hypothesis, non-anticipative transports (ECL-A1;
+[the v0.5 errata](../walt/math/equivariant_lumpability_v0.5_errata.md)). Its own ledger listed the existence of a nontrivial (d, Θ) satisfying ECL as
 OPEN; S5e resolved it **YES** on the trick-six carrier (§1.2(b)) — and then §1.2(c) showed
 that at the first play the only transports are the seven-fold declaration transports.
 Later, on 2026-08-17, the pmake advisory ruling (`walt/math/WALT-MATH-RULING-2026-08-17-…`)

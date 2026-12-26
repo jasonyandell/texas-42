@@ -794,7 +794,9 @@ at `648f93a`):
 - **The weighted H re-solve over a pre-built class DAG — the number the
   belief/policy-iteration platform claim rests on — is still unmeasured.** The
   existing H solvers take a uniform fiber weighting only and the K-bar
-  integration is unbuilt; stated in the results file itself (P-A14).
+  integration is unbuilt; stated in the results file itself (P-A14). Since
+  ECL-A2 (2026-12-26) a build of it for a seat must first show non-anticipative
+  transports, or run on concrete information states.
 
 ### 7.2 The factory probe binaries (archive-only at `648f93a`)
 

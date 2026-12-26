@@ -1088,3 +1088,15 @@ in dependent PR #96, updates both over current main's wiki rewrite, and retains
 the current 350-world / 540-candidate / 4.2-second preview allocation. The
 [readiness record](NELLO-MERGE-READINESS.md) owns fresh checks and remaining scope.
 No claim-tier status changes, production publication or new strength result.
+
+
+## 2026-12-26 — the v0.5 theorem, corrected for a seat that cannot see the deal
+
+EXPLORATORY. A read-through of walt's mathematics found that the §12.6A theorem
+carries a merged play back as whichever tile stands for it in the true deal. A
+player who cannot see the hands cannot do that. Two deals with two tricks left
+show it: merged value 2, best real value 1. The parent stays verbatim;
+`walt/math/equivariant_lumpability_v0.5_errata.md` has the missing hypothesis, the
+repaired theorem and what still stands, and a Lean companion beside it checks
+both the theorem and the example on every `check.sh` run. Rulings ECL-A1..ECL-A4
+narrow Y3. No number in the record is known to depend on the slip.
