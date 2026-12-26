@@ -389,9 +389,10 @@ distinct focused tests at the first gym), clippy, formatting, WASM library
 compilation, Python tests, and independent full-game replays (8,694 at HEAD)
 — and repeats
 "full CI remains waived". **No `walt/ci/check.sh` run is recorded on any of
-these commits**, so whether `main` at `c00717d1` is green under the full gate
-is unknown from the record (open item; see
-[walt-architecture](walt-architecture.md) for the gate and its cost). The
+these commits.** It was run on `main` on 2026-12-26 and was red: one gate test
+had failed since `c59f1115` (2026-09-06), with formatting and lint failures in
+front of it. No answer had changed; repaired that day
+([walt-architecture](walt-architecture.md) §4.6 has the account). The
 work also modified shared solver files (`factor_belief.rs::condition_via`,
 `solver/selection.rs`, `solver/inner_belief.rs`, `Key`/`PiKey`) beside the
 new `scheme`, `gym`, `partnership` and `policy_search` modules, so the waiver

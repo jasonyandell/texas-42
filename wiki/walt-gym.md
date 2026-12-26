@@ -11,9 +11,9 @@
 > Python replay, pinned by checked-in fixtures with sha256 catalogs, eight Rust
 > gates in `walt/walt/tests/gym.rs` and twenty-five Python tests. A green gate
 > is evidence, never a status change. Full walt CI (`walt/ci/check.sh`) was
-> recorded as **waived** in every gym session (`walt/LOG.md`); whether it has
-> since passed on main with `tests/gym.rs` included is not verified in this
-> pass. The fence is on the [walt hub](walt.md).
+> recorded as **waived** in every gym session (`walt/LOG.md`); it first
+> passed again, with `tests/gym.rs` included, on 2026-12-26
+> ([walt-architecture](walt-architecture.md) §4.6). The fence is on the [walt hub](walt.md).
 
 Siblings: [walt hub](walt.md) · [partnership program](walt-partnership-program.md) (the players and batteries the gym grades) · [Scheme/Fix](walt-scheme-fix.md) (the query language) · [seat play](walt-seat-play.md) (L1, L2 Partner) · [instruments](walt-instruments.md) · [architecture](walt-architecture.md) · [timeline](timeline.md).
 

@@ -285,7 +285,14 @@ rewritten to require the raw evaluator to complete and agree; 116 lines of
 describe their original epoch, as the ledger's head note says; a writer
 citing δ_F₁ parity today cites G2 as rewritten, not the scoped caveat. Full
 CI was deliberately not run under that session's waiver; no era record was
-regenerated.
+regenerated. The full gate first ran on this change on 2026-12-26. Every
+answer of `focal_ladder_run1.txt` came back unchanged, bound by bound and
+policy id by policy id, but its READ COUNTS belong to the code before
+`c59f1115`. On the record's own schedule the three horizons at h8-t4 now cost
+141,309, 168,980 and 56,570 reads (332,931, 359,900 and 125,666 in the
+record), and at h3-t4 1,001,851, 861,745 and 260,179 (1,780,895, 1,473,762
+and 421,175). FH7b's ceilings were re-pinned for that reason
+([walt-architecture](walt-architecture.md) §4.6).
 
 ## 3. The God gap and the fusion horizon (U0, U0b)
 
