@@ -614,7 +614,9 @@ impl Search<'_> {
 }
 
 fn start<'a>(solver: &'a Solver, key: &Key) -> Option<(Search<'a>, State)> {
-    if !solver.sh.straight_fast_paths() { return None; }
+    if !solver.sh.straight_fast_paths() {
+        return None;
+    }
     if solver.field != super::Field::Dice
         || solver.parallel
         || !(1..=8).contains(&solver.worlds.len())

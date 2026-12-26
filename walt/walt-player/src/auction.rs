@@ -163,9 +163,13 @@ fn price_with_work(req: &Request, n: usize, ms: u64, seed: u64) -> Result<(Value
     price_with_cache(req, n, ms, seed, None).map(|(price, work, _)| (price, work))
 }
 
-fn price_with_cache(req: &Request, n: usize, ms: u64, seed: u64, previous: Option<&mut Shared>)
-    -> Result<(Value, Value, Shared), String>
-{
+fn price_with_cache(
+    req: &Request,
+    n: usize,
+    ms: u64,
+    seed: u64,
+    previous: Option<&mut Shared>,
+) -> Result<(Value, Value, Shared), String> {
     let started = Instant::now();
     let hand = req.hand.iter().fold(0u32, |mask, t| mask | (1u32 << t));
     let leader = (req.seat + u64::from(req.seat.is_multiple_of(2))) as u8;
@@ -208,12 +212,13 @@ fn price_with_cache(req: &Request, n: usize, ms: u64, seed: u64, previous: Optio
         "policy_cache_entries":sh.pi_cache_len(),"search_cache_entries":solver.memo_len(),
         "carried_policy_entries":carried});
     drop(solver);
-    let shared = Arc::try_unwrap(sh).unwrap_or_else(|_| panic!("completed auction still owns a solver"));
-    Ok((json!([
-        req.decl,
-        v.numer().to_string(),
-        v.denom().to_string()
-    ]), work, shared))
+    let shared =
+        Arc::try_unwrap(sh).unwrap_or_else(|_| panic!("completed auction still owns a solver"));
+    Ok((
+        json!([req.decl, v.numer().to_string(), v.denom().to_string()]),
+        work,
+        shared,
+    ))
 }
 
 /// Native offline price producer. The same evaluator as the live auction,
@@ -236,22 +241,43 @@ impl KilnPricer {
     pub fn price(&mut self, text: &str) -> Value {
         #[derive(Deserialize)]
         #[serde(deny_unknown_fields)]
-        struct Job { auction: Auction, decl: u64, worlds: usize, budget_ms: u64 }
+        struct Job {
+            auction: Auction,
+            decl: u64,
+            worlds: usize,
+            budget_ms: u64,
+        }
         let mut run = || -> Result<Value, String> {
             let job: Job = serde_json::from_str(text).map_err(|e| e.to_string())?;
-            if !DECLS.contains(&job.decl) || ![4,8,12,40,160].contains(&job.worlds)
-                || !(5..=600_000).contains(&job.budget_ms) { return Err("invalid kiln job".into()); }
+            if !DECLS.contains(&job.decl)
+                || ![4, 8, 12, 40, 160].contains(&job.worlds)
+                || !(5..=600_000).contains(&job.budget_ms)
+            {
+                return Err("invalid kiln job".into());
+            }
             let (mut req, seed) = request(job.auction)?;
             req.decl = job.decl;
             // Bound retention by entry count. A single active solve retains its
             // ordinary working set; no collection of previous requests accumulates.
-            if self.previous.as_ref().is_some_and(|s| s.pi_cache_len() > 100_000) {
+            if self
+                .previous
+                .as_ref()
+                .is_some_and(|s| s.pi_cache_len() > 100_000)
+            {
                 self.previous = None;
             }
-            let (price, work, shared) = price_with_cache(&req, job.worlds, job.budget_ms, seed, self.previous.as_mut())?;
+            let (price, work, shared) = price_with_cache(
+                &req,
+                job.worlds,
+                job.budget_ms,
+                seed,
+                self.previous.as_mut(),
+            )?;
             self.previous = Some(shared);
-            Ok(json!({"schema":"kiln-price-v1","auction":identity(&req,seed),
-                "worlds":job.worlds,"inner_worlds":8,"price":price,"work":work}))
+            Ok(
+                json!({"schema":"kiln-price-v1","auction":identity(&req,seed),
+                "worlds":job.worlds,"inner_worlds":8,"price":price,"work":work}),
+            )
         };
         run().unwrap_or_else(|error| json!({"error":error}))
     }
@@ -272,11 +298,17 @@ mod carry_tests {
         let mut pricer = KilnPricer::default();
         let mut carried = 0;
         let mut jobs = vec![job(8), job(40), job(160), job(8)];
-        let mut changed = job(8); changed["decl"] = json!(6); jobs.push(changed.clone());
-        changed["auction"]["bid"] = json!(36); jobs.push(changed.clone());
-        changed["auction"]["seed"] = json!(0); jobs.push(changed.clone());
-        changed["auction"]["seat"] = json!(2); jobs.push(changed.clone());
-        changed["auction"]["hand"] = json!([0,2,5,7,14,16,26]); jobs.push(changed);
+        let mut changed = job(8);
+        changed["decl"] = json!(6);
+        jobs.push(changed.clone());
+        changed["auction"]["bid"] = json!(36);
+        jobs.push(changed.clone());
+        changed["auction"]["seed"] = json!(0);
+        jobs.push(changed.clone());
+        changed["auction"]["seat"] = json!(2);
+        jobs.push(changed.clone());
+        changed["auction"]["hand"] = json!([0, 2, 5, 7, 14, 16, 26]);
+        jobs.push(changed);
         for (index, job) in jobs.iter().enumerate() {
             let cold = kiln(&job.to_string());
             let warm = pricer.price(&job.to_string());
@@ -291,46 +323,85 @@ mod carry_tests {
             }
         }
         if cfg!(feature = "cpu-speedups") {
-            assert_eq!(carried, 0, "the auction deliberately recomputes cheap L0 policies");
+            assert_eq!(
+                carried, 0,
+                "the auction deliberately recomputes cheap L0 policies"
+            );
         } else {
-            assert!(carried > 0, "the reference path must actually carry completed answers");
+            assert!(
+                carried > 0,
+                "the reference path must actually carry completed answers"
+            );
         }
         assert!(pricer.price("{}").get("error").is_some());
         let valid = job(8);
-        assert_eq!(pricer.price(&valid.to_string())["price"], kiln(&valid.to_string())["price"]);
+        assert_eq!(
+            pricer.price(&valid.to_string())["price"],
+            kiln(&valid.to_string())["price"]
+        );
     }
 
     #[test]
     fn every_policy_context_change_refuses_reuse_and_budget_state_is_fresh() {
-        let (mut req, seed) = request(serde_json::from_value(job(8)["auction"].clone()).unwrap()).unwrap();
+        let (mut req, seed) =
+            request(serde_json::from_value(job(8)["auction"].clone()).unwrap()).unwrap();
         req.decl = 5;
         let (_, _, old) = price_with_cache(&req, 8, 60000, seed, None).unwrap();
         // L0 can bypass its cache. Populate a real L1 answer so this still
         // checks nonempty transfer and every context refusal in both builds.
         let hand = req.hand.iter().fold(0u32, |mask, t| mask | (1u32 << t));
-        let key = Key { voids: None, played: 0, leader: 1, plays: vec![],
-            banked_t1: 0, banked_t0: 0, alive: 0 };
+        let key = Key {
+            voids: None,
+            played: 0,
+            leader: 1,
+            plays: vec![],
+            banked_t1: 0,
+            banked_t0: 0,
+            alive: 0,
+        };
         let old = Arc::new(old);
-        Solver::new(Arc::clone(&old), Seat::S1, hand, true,
-            vec![], vec![], Field::Level(0))
-            .modeled_choice(1, &key, Seat::S1, hand, hand).unwrap();
-        let mut old = Arc::try_unwrap(old).unwrap_or_else(|_| panic!("cache fixture owns a solver"));
+        Solver::new(
+            Arc::clone(&old),
+            Seat::S1,
+            hand,
+            true,
+            vec![],
+            vec![],
+            Field::Level(0),
+        )
+        .modeled_choice(1, &key, Seat::S1, hand, hand)
+        .unwrap();
+        let mut old =
+            Arc::try_unwrap(old).unwrap_or_else(|_| panic!("cache fixture owns a solver"));
         let entries = old.pi_cache_len();
         assert!(entries > 0);
-        let fresh = || Shared::new(solver::decl_of(5),30,vec![8,2],0,7,Deadline::after(Duration::from_secs(60)));
+        let fresh = || {
+            Shared::new(
+                solver::decl_of(5),
+                30,
+                vec![8, 2],
+                0,
+                7,
+                Deadline::after(Duration::from_secs(60)),
+            )
+        };
         for dimension in 0..7 {
             let mut next = fresh();
             match dimension {
                 0 => next.dcl = solver::decl_of(6),
                 1 => next.bid = 31,
-                2 => next.n_inner = vec![4,2],
+                2 => next.n_inner = vec![4, 2],
                 3 => next.boundary_played = 15,
                 4 => next.boundary_hand_size = 6,
                 5 => next = next.with_inner_belief(solver::inner_belief::InnerBelief::VoidsCounted),
                 6 => next = next.with_modeled_selection(solver::selection::Rule::RaceRefine),
                 _ => unreachable!(),
             }
-            assert_eq!(next.take_policy_cache_from(&mut old), 0, "dimension {dimension}");
+            assert_eq!(
+                next.take_policy_cache_from(&mut old),
+                0,
+                "dimension {dimension}"
+            );
             assert_eq!(next.pi_cache_len(), 0);
             assert_eq!(old.pi_cache_len(), entries);
         }
@@ -338,7 +409,11 @@ mod carry_tests {
         old.deadline = Deadline::after(Duration::ZERO);
         let mut next = fresh();
         assert_eq!(next.take_policy_cache_from(&mut old), entries);
-        assert_eq!(old.pi_cache_len(), 0, "ownership moves; storage is not duplicated");
+        assert_eq!(
+            old.pi_cache_len(),
+            0,
+            "ownership moves; storage is not duplicated"
+        );
         assert_eq!(next.nodes.load(Ordering::Relaxed), 0);
         assert_eq!(next.pi_calls.load(Ordering::Relaxed), 0);
         assert!(!next.dead.load(Ordering::Relaxed));

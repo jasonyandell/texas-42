@@ -7,7 +7,9 @@ fn main() {
         let line = line.expect("read kiln job");
         let value = if line.len() > 16_384 {
             serde_json::json!({"error":"request too large"})
-        } else { pricer.price(&line) };
+        } else {
+            pricer.price(&line)
+        };
         println!("{value}");
         io::stdout().flush().expect("flush durable-job result");
     }

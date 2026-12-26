@@ -83,7 +83,10 @@ pub struct TrickKey {
 // its 10 * 8 * 28 answers at compile time so recursive play only performs a
 // lookup. This table contains rules, never hands, beliefs or policy answers.
 const TRICK_KEYS: [[[TrickKey; Domino::COUNT]; Context::COUNT]; Decl::COUNT] = {
-    let empty = TrickKey { tier: Tier::Slough, rank: Rank(0) };
+    let empty = TrickKey {
+        tier: Tier::Slough,
+        rank: Rank(0),
+    };
     let mut table = [[[empty; Domino::COUNT]; Context::COUNT]; Decl::COUNT];
     let mut di = 0;
     while di < Decl::COUNT {
@@ -118,7 +121,11 @@ impl Decl {
 
     /// The original power set: doubles-suit is called but unpowered.
     pub const fn powered_set(self) -> DominoSet {
-        if matches!(self, Decl::DoublesSuit) { DominoSet::EMPTY } else { self.called_set() }
+        if matches!(self, Decl::DoublesSuit) {
+            DominoSet::EMPTY
+        } else {
+            self.called_set()
+        }
     }
 
     pub const fn is_called(self, d: Domino) -> bool {

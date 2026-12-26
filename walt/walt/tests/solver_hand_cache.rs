@@ -72,12 +72,9 @@ fn equivalent_boundaries_reuse_identical_policies_at_every_partial_trick() {
                         frame.trick_start_played,
                         frame.boundary_hand_size,
                     )));
-                    for k in 0..=1 {
-                        assert_eq!(
-                            cached.modeled_choice(k, &key, seat, own, legal),
-                            Some(expected[k])
-                        );
-                        assert_eq!(cold.modeled_choice(k, &key, seat, own, legal), Some(expected[k]),
+                    for (k, &want) in expected.iter().enumerate() {
+                        assert_eq!(cached.modeled_choice(k, &key, seat, own, legal), Some(want));
+                        assert_eq!(cold.modeled_choice(k, &key, seat, own, legal), Some(want),
                             "hand {}, partial {partial}, belief {belief:?}, rule {rule:?}, level {k}", hand.id);
                     }
                     assert_eq!(
