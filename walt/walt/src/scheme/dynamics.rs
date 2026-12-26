@@ -278,7 +278,8 @@ pub fn anchor_back(
         if play_is_legal(frame, &world, observation) {
             let successor = step_world(frame, &world, observation)?;
             if later.iter().any(|(w, a)| *w == successor && *a == answer)
-                && !out.iter().any(|(w, a)| *w == world && *a == answer) {
+                && !out.iter().any(|(w, a)| *w == world && *a == answer)
+            {
                 out.push((world, answer));
             }
         }

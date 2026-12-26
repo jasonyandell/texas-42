@@ -635,7 +635,9 @@ mod closed_bucket_tests {
 
 /// None means ineligible (use the general solver); Some(None) means refusal.
 pub(super) fn fixed_choice(solver: &Solver, key: &Key, tiles: &[u8]) -> Option<Option<u8>> {
-    if !solver.sh.straight_fast_paths() { return None; }
+    if !solver.sh.straight_fast_paths() {
+        return None;
+    }
     let field_k = match solver.field {
         Field::Level(k) => k,
         _ => return None,

@@ -129,7 +129,9 @@ the **four-primitive-step machine** with per-step interface typing, never a tric
 as a *refactoring* of r3 that inherits its receipts on the measured carrier only. Y2 split Jason's periodicity claim
 into **P1** (grade-freeness, a provable obligation) and **P2** (realized self-similarity, a measurement). Y3 confirmed
 the pruning operator with a mandatory vocabulary discipline: the live sub-DAG is a **support** object, never a belief
-— belief can only concentrate it further, never widen it.
+— belief can only concentrate it further, never widen it. *[2026-12-26]* Y3 also called a search of that sub-DAG exact
+for the seat. ECL-A2 narrows this: exact for world-informed values, and for a seat only with non-anticipative
+transports. The counts below are unaffected.
 
 **Result.**
 
@@ -352,5 +354,6 @@ making a class sayable with descriptor semantics, an update law and a preservati
 targeting the small parts catalog rather than raw classes; **role re-entry**, declaring a nonempty output interface on
 the census classes and bringing count and valuation back through the §12.6A gauge corollary; the **weighted-H re-solve
 over a fixed class DAG**, still UNMEASURED — the number the belief/policy-iteration platform claim actually rests on,
-machinery absent as of S5h; and the **t4 second clean step**, which would turn S5g's single non-carrier-limited parts
+machinery absent as of S5h, and since ECL-A2 (2026-12-26) known to be able to come out too high for a seat when it runs
+on r3's classes; and the **t4 second clean step**, which would turn S5g's single non-carrier-limited parts
 measurement into a curve.

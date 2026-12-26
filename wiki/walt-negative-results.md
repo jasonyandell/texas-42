@@ -56,7 +56,9 @@ with it were vocabulary rather than physics: the rescued exp3A control atoms
 broke every ceiling the holder registry had hit. And S5d found the deeper cause
 of the lumpability side — the S4 instantiation compared observation and feature
 alphabets **raw**, so only a descriptor that reconstructed the world could match
-them. That diagnosis is what produced §12.6A. Details:
+them. That diagnosis is what produced §12.6A. *[2026-12-26]* Between two deals that
+look the same to the seat, though, the raw comparison is the lawful one; renaming is
+available only between situations the seat can tell apart (ECL-A1). Details:
 [foundation era](walt-foundation-era.md), [factory era](walt-factory-era.md).
 Producer: `walt-skeleton`, archive-only at commit `648f93a`.
 
@@ -165,7 +167,8 @@ standing conclusion is that **the class store is a storage and transport object*
 accelerator. Interior collapse is real regardless (1,502,362 situations to
 128,860 classes at one coordinate); the inventory compresses, the build cost does
 not. The weighted re-solve over a fixed class DAG — the number the platform
-claim rests on — remains UNMEASURED. Records: `fiber_probe_2026-08-11.txt`,
+claim rests on — remains UNMEASURED (for a seat it could also come out too high
+on r3's classes: ECL-A2, 2026-12-26). Records: `fiber_probe_2026-08-11.txt`,
 `fiber_probe_h_2026-08-11.txt`; rulings P-A1..P-A21.
 
 ### The endgame tablebase loses at evaluation (S5j)

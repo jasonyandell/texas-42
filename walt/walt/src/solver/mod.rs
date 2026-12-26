@@ -25,9 +25,9 @@ pub mod adaptive;
 pub mod bundle;
 mod cache;
 pub mod calibrate;
+pub mod contract;
 #[cfg(feature = "sharded-root-memo")]
 mod root_memo;
-pub mod contract;
 pub use contract::Contract;
 
 #[cfg(feature = "sharded-root-memo")]
@@ -68,8 +68,8 @@ pub use inner_belief::InnerBelief;
 pub mod laydown;
 pub mod model_belief;
 pub mod model_recursion;
-pub mod nello_counterexample;
 pub mod motif;
+pub mod nello_counterexample;
 pub mod opening;
 pub mod partnership;
 pub mod policy;
@@ -414,10 +414,13 @@ impl Shared {
     #[cfg(feature = "hand-cache")]
     fn normalized_boundary(&self) -> Option<usize> {
         let played = self.boundary_played.count_ones() as usize;
-        if self.boundary_played & !FULL_MASK != 0 || !played.is_multiple_of(self.contract.trick_size()) {
+        if self.boundary_played & !FULL_MASK != 0
+            || !played.is_multiple_of(self.contract.trick_size())
+        {
             return None;
         }
-        self.boundary_hand_size.checked_add(played / self.contract.trick_size())
+        self.boundary_hand_size
+            .checked_add(played / self.contract.trick_size())
     }
 
     fn same_policy_boundary(&self, previous: &Shared) -> bool {
@@ -784,7 +787,11 @@ impl Solver {
             return None;
         }
         if let Some(made) = self.sh.contract.terminal(key) {
-            return Some(if made { self.alive_of(key.alive).len() as u64 } else { 0 });
+            return Some(if made {
+                self.alive_of(key.alive).len() as u64
+            } else {
+                0
+            });
         }
         let memo_key = MemoKey::from(key);
         #[cfg(not(feature = "sharded-root-memo"))]
@@ -800,8 +807,7 @@ impl Solver {
             return Some(value);
         }
         assert_ne!(key.played, FULL_MASK, "terminal states are always decided");
-        let seat =
-            self.sh.contract.actor(key.leader as usize, key.plays.len());
+        let seat = self.sh.contract.actor(key.leader as usize, key.plays.len());
         let led: Option<Context> = key.plays.first().map(|&i| {
             self.sh
                 .dcl
@@ -848,7 +854,9 @@ impl Solver {
         let dcl = self.sh.dcl;
         // The standing winner/count are shared by all candidate priorities.
         // With zero or one candidate there is no ordering work to perform.
-        let needs_priority = legal.len() > 1 && self.ordering == MoveOrdering::CaptureFirst && self.sh.straight_fast_paths();
+        let needs_priority = legal.len() > 1
+            && self.ordering == MoveOrdering::CaptureFirst
+            && self.sh.straight_fast_paths();
         let table = if needs_priority {
             led.map(|q| {
                 let mut best = None;
@@ -1213,7 +1221,9 @@ impl Solver {
     }
 
     fn hand_sizes_at(&self, key: &Key) -> [usize; 4] {
-        self.sh.contract.sizes(key, self.sh.boundary_played, self.sh.boundary_hand_size)
+        self.sh
+            .contract
+            .sizes(key, self.sh.boundary_played, self.sh.boundary_hand_size)
     }
 
     /// The level-k policy at a modeled seat's information state (pure in
@@ -1262,7 +1272,11 @@ impl Solver {
         );
         let maximize = seat.team() == Team::T1;
         #[cfg(feature = "stack-dice")]
-        if k == 0 && self.sh.straight_fast_paths() && (1..=8).contains(&n_k) && self.sh.inner_belief == InnerBelief::Voidless {
+        if k == 0
+            && self.sh.straight_fast_paths()
+            && (1..=8).contains(&n_k)
+            && self.sh.inner_belief == InnerBelief::Voidless
+        {
             let choice = compact_dice::prepared_choice(
                 &self.sh,
                 key,
@@ -1821,7 +1835,12 @@ pub fn replay(dcl: Decl, bidder_arena: usize, pairs: &[(usize, usize)]) -> Repla
     replay_contract(dcl, bidder_arena, pairs, false)
 }
 
-pub fn replay_contract(dcl: Decl, bidder_arena: usize, pairs: &[(usize, usize)], nello: bool) -> Replayed {
+pub fn replay_contract(
+    dcl: Decl,
+    bidder_arena: usize,
+    pairs: &[(usize, usize)],
+    nello: bool,
+) -> Replayed {
     let r = if bidder_arena.is_multiple_of(2) { 1 } else { 0 };
     let mut st = Replayed {
         r,
@@ -1834,8 +1853,13 @@ pub fn replay_contract(dcl: Decl, bidder_arena: usize, pairs: &[(usize, usize)],
         trick_start_played: 0,
         completed: 0,
     };
-    let contract = if nello { Contract::Nello { declarer: Seat::from_index((bidder_arena + r) % 4).unwrap() } }
-        else { Contract::Straight { bid: 42 } };
+    let contract = if nello {
+        Contract::Nello {
+            declarer: Seat::from_index((bidder_arena + r) % 4).unwrap(),
+        }
+    } else {
+        Contract::Straight { bid: 42 }
+    };
     for &(actor_arena, tile_id) in pairs {
         let actor = (actor_arena + r) % 4;
         let expect = contract.actor(st.leader as usize, st.plays.len()).index();
@@ -1852,7 +1876,11 @@ pub fn replay_contract(dcl: Decl, bidder_arena: usize, pairs: &[(usize, usize)],
         st.plays.push(tile.index() as u8);
         if st.plays.len() == contract.trick_size() {
             let winner = contract.winner(dcl, st.leader as usize, &st.plays);
-            let pts = 1 + st.plays.iter().map(|&t| Domino::from_index(t as usize).unwrap().count() as u8).sum::<u8>();
+            let pts = 1 + st
+                .plays
+                .iter()
+                .map(|&t| Domino::from_index(t as usize).unwrap().count() as u8)
+                .sum::<u8>();
             if winner.team() == Team::T1 {
                 st.banked_t1 += pts;
             } else {

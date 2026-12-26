@@ -339,6 +339,8 @@ failure_code=1
     trap '/bin/rm -f "$axiom_output"' EXIT
     "$lake_bin" env lean Texas42/Trick1MetalFoundation.lean > "$axiom_output"
     /usr/bin/diff -u trick1_metal_foundation_axioms_v1.txt "$axiom_output"
+    echo "== Lean companion to the lumpability errata (audits its own axioms)"
+    "$lake_bin" env lean ../walt/math/equivariant_lumpability_v0.5_errata.lean
 )
 
 check_succeeded=1

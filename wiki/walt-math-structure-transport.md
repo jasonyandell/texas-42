@@ -48,7 +48,9 @@ hidden-information solve: H's value at an information state is a function of the
 bag and its weighting, not of any single state's class. Under Y3, a change of
 weighting for H is a **re-solve over a fixed DAG, never a re-fold**. The rulings
 call this distinction the spine of the fiber probe and say it must not be
-blurred.
+blurred. *[2026-12-26]* ECL-A2 narrows Y3: for a seat, that re-solve is exact
+only when the transports are non-anticipative, which r3's position matching
+does not guarantee. Lemma V, the world-informed case, stands.
 
 ---
 
@@ -383,6 +385,11 @@ mid-hand there is little to buy it with. The counted-belief factorization that
 later made the opening root tractable (CBS Theorem 20.1, 2026-08-30) is a
 representation change, not a quotient — see
 [information geometry](walt-math-information-geometry.md).
+
+*[2026-12-26]* The v0.5 errata leaves this instance alone (ECL-A4): π fixes the
+focal hand and moves a whole belief at once, so its transports are
+non-anticipative, the hypothesis v0.5 turned out to need for a seat that cannot
+see the deal.
 
 ## What is in force
 

@@ -273,8 +273,21 @@ pub fn evaluate_with_cache(
     cfg: &Config,
     previous: &mut Option<Shared>,
 ) -> Result<Evaluation, Box<Refusal>> {
-    evaluate_contract_with_cache(dcl, bid, seat, hand, legal, key, sizes, voids,
-        trick_start_played, boundary_hand_size, cfg, previous, super::Contract::Straight { bid })
+    evaluate_contract_with_cache(
+        dcl,
+        bid,
+        seat,
+        hand,
+        legal,
+        key,
+        sizes,
+        voids,
+        trick_start_played,
+        boundary_hand_size,
+        cfg,
+        previous,
+        super::Contract::Straight { bid },
+    )
 }
 
 #[allow(clippy::too_many_arguments)]

@@ -58,7 +58,7 @@ walt's exploratory fence, never the CONFIRMED pipeline.
 
 | Lineage | Verbatim parent(s) | Maintained companion(s) | Adjudication | Outcome in one line |
 |---|---|---|---|---|
-| The frozen bases (Jason) | `unified_information_geometry_v0.4.md`, `equivariant_lumpability_v0.5.md`, `predictive_algebra_v0.6.md` | `implementers_guide.md` (derived, non-authoritative) | F-series census fork onward; R-A1..R-A24 for v0.6 | The substrate: everything census-era and after is proved relative to these |
+| The frozen bases (Jason) | `unified_information_geometry_v0.4.md`, `equivariant_lumpability_v0.5.md`, `predictive_algebra_v0.6.md` | `implementers_guide.md` (derived, non-authoritative); `equivariant_lumpability_v0.5_errata.md` with its Lean companion (2026-12-26) | F-series census fork onward; R-A1..R-A24 for v0.6; ECL-A1..A4 for the v0.5 errata | The substrate: everything census-era and after is proved relative to these. One correction: v0.5 needs one more hypothesis for a seat that cannot see the deal |
 | Decision-sparse (Pro) | `decision_sparse_exact_solving_v0.1.md`, `decision_sparse_second_audit_v0.1.md`, `exchange/inbox/016…`, `exchange/inbox/017…` | `decision_sparse_exact_solving_v0.1_errata.md` | DS-A1..A36, SEP-A, FT-A, SR-A | The witness mathematics — primal/upper witnesses, root-action separation, Theorem E6.3 (adjudicated name "value sandwich") — repaired where unsound, extended two rungs; the ancestor of every later root interval |
 | GPU-native (Pro) | `gpu_native_trick1_implementers_guide_v0.2.md`, the M2 and M3 rebriefs | `walt/GPU-NATIVE-TRICK1.md` (v0.3), `-M2.md`, `-M3.md` (frozen contracts) | GT1-A1..A24 | Portable M0/M1 and M2 Metal parity complete; M3 gate frozen, no M3 result |
 | Signed-pivotal (side-channel) | `signed_pivotal_geometry_v0.1.md` | `signed_pivotal_geometry_v0.1_intake.md` (intake audit) | SP-A1..A12 | Sound but for one repaired claim; spawned the tilt audit and obligations O12–O19 |
@@ -101,6 +101,14 @@ as inferred.
   invariance lemma (2026-08-17), together with an honest negative — on the
   hand-8 carrier its transport group is provably almost trivial, so it "earns
   its keep across carriers and in late endgames," not on that walk.
+  **Errata (2026-12-26, EXPLORATORY; ECL-A1..ECL-A4):**
+  [`equivariant_lumpability_v0.5_errata.md`](../walt/math/equivariant_lumpability_v0.5_errata.md),
+  with a Lean companion. For a player who cannot see the hands, conclusions 1, 2
+  and 7 need one more hypothesis: between two deals that look the same to the
+  player, a renaming must leave the player's own plays alone. Without it the merged value can be
+  too large: in the example, two deals with two tricks left, it is 2 where no
+  real plan is worth more than 1. No number in the record is known to depend on
+  the slip.
 - **`walt/math/predictive_algebra_v0.6.md`** — the predictive-coordinates
   track (**filed** by Jason 2026-08-12 per [the S6 era](walt-s6-era.md); the
   file carries no author line): continuation tests, exact predictive dimension

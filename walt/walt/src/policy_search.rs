@@ -16,13 +16,13 @@ use crate::solver::mix;
 
 pub mod request;
 
-pub mod program;
-pub mod relational;
-pub mod prices;
-pub mod learning_io;
 pub mod learning_eval;
+pub mod learning_io;
 pub mod partner_review;
 pub mod partner_rollout;
+pub mod prices;
+pub mod program;
+pub mod relational;
 
 /// Stable content identity for serialized executable experiment policies.
 pub fn program_digest(source: &str) -> String {
@@ -216,18 +216,25 @@ impl<'a> Search<'a> {
             self.root.root.kernel().viewer_hand(),
             self.root.frame.led_context(),
         );
-        if self.worlds.is_empty() || actions.is_empty()
+        if self.worlds.is_empty()
+            || actions.is_empty()
             || actions.intersection(legal) != actions
             || state.success(&self.root.position).is_some()
         {
-            return Err("root comparison needs a nonempty prior and legal actions at an unresolved root".into());
+            return Err(
+                "root comparison needs a nonempty prior and legal actions at an unresolved root"
+                    .into(),
+            );
         }
         let ids = (0..self.worlds.len()).collect::<Vec<_>>();
         let mut values = BTreeMap::new();
         for action in actions.iter() {
             let child = self.walk(
-                &state.step(self.root.position.decl, action), &ids,
-                None, &mut None, work,
+                &state.step(self.root.position.decl, action),
+                &ids,
+                None,
+                &mut None,
+                work,
             )?;
             values.insert(action, child.makes);
         }

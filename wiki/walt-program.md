@@ -126,7 +126,8 @@ Jason authored the missing theorem in session: **§12.6A, equivariant controlled
 lumpability**, opening the v0.5 track and leaving v0.4 frozen. Two situations are
 the same when, given what the seat knows and does not, one policy applied through
 declared transports to any matching world produces the same outcome under the
-quotient. The goal was restated as the **lossless count-free equivariant
+quotient. (*[2026-12-26]* The formal definition lost the words "what the seat
+knows and does not"; the v0.5 errata puts them back, ECL-A1.) The goal was restated as the **lossless count-free equivariant
 quotient**, and the factory and economy infrastructure was frozen until the
 compression question moved.
 

@@ -1088,3 +1088,28 @@ in dependent PR #96, updates both over current main's wiki rewrite, and retains
 the current 350-world / 540-candidate / 4.2-second preview allocation. The
 [readiness record](NELLO-MERGE-READINESS.md) owns fresh checks and remaining scope.
 No claim-tier status changes, production publication or new strength result.
+
+
+## 2026-12-26 — the v0.5 theorem, corrected for a seat that cannot see the deal
+
+EXPLORATORY. A read-through of walt's mathematics found that the §12.6A theorem
+carries a merged play back as whichever tile stands for it in the true deal. A
+player who cannot see the hands cannot do that. Two deals with two tricks left
+show it: merged value 2, best real value 1. The parent stays verbatim;
+`walt/math/equivariant_lumpability_v0.5_errata.md` has the missing hypothesis, the
+repaired theorem and what still stands, and a Lean companion beside it checks
+both the theorem and the example on every `check.sh` run. Rulings ECL-A1..ECL-A4
+narrow Y3. No number in the record is known to depend on the slip.
+
+
+## 2026-12-26 — `check.sh` had been red since 2026-09-06, and is green again
+
+EXPLORATORY. Hanging the errata's Lean check on the end of the gate meant
+running the whole gate, which no record shows since the FH5 commit of
+2026-09-04. It stopped at formatting. Behind that stood four lints, and behind
+those one real test: FH7b, red since the partnership-gym commit `c59f1115`,
+whose pruning of impossible hands had made the ladder's passes cheaper than
+FH7b's pinned ceilings. Every bound, survivor, verdict, policy id and fact count
+in `focal_ladder_run1.txt` is reproduced; its read counts belong to the code
+before that commit. Ceilings re-pinned, and every stop is now checked by name.
+Full gate: PASS, 159 binaries, doc tests, Lean, 145 s.

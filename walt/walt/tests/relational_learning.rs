@@ -51,18 +51,26 @@ fn tied_action_costs_do_not_force_a_relational_split() {
 
 #[test]
 fn changing_only_a_state_common_upper_cannot_rerank_programs() {
-    let base = (1..9).map(|seed| example(seed, |d| {
-        if d.count()==5 {q(0,1)} else {q(1,4)}
-    }).unwrap()).collect::<Vec<_>>();
-    let shifted = (1..9).map(|seed| example(seed, |d| {
-        let loss=if d.count()==5 {q(0,1)} else {q(1,4)};
-        loss+q((seed%2+1) as i64,4)
-    }).unwrap()).collect::<Vec<_>>();
-    let learner=RelationalLearner::new(RelationalLimits::default()).unwrap();
-    let a=learner.fit(&base,"upper-invariance").unwrap();
-    let b=learner.fit(&shifted,"upper-invariance").unwrap();
-    assert_eq!(a.program,b.program);
-    assert_eq!(a.candidates.iter().map(|c|&c.digest).collect::<Vec<_>>(),b.candidates.iter().map(|c|&c.digest).collect::<Vec<_>>());
+    let base = (1..9)
+        .map(|seed| example(seed, |d| if d.count() == 5 { q(0, 1) } else { q(1, 4) }).unwrap())
+        .collect::<Vec<_>>();
+    let shifted = (1..9)
+        .map(|seed| {
+            example(seed, |d| {
+                let loss = if d.count() == 5 { q(0, 1) } else { q(1, 4) };
+                loss + q((seed % 2 + 1) as i64, 4)
+            })
+            .unwrap()
+        })
+        .collect::<Vec<_>>();
+    let learner = RelationalLearner::new(RelationalLimits::default()).unwrap();
+    let a = learner.fit(&base, "upper-invariance").unwrap();
+    let b = learner.fit(&shifted, "upper-invariance").unwrap();
+    assert_eq!(a.program, b.program);
+    assert_eq!(
+        a.candidates.iter().map(|c| &c.digest).collect::<Vec<_>>(),
+        b.candidates.iter().map(|c| &c.digest).collect::<Vec<_>>()
+    );
 }
 
 #[test]

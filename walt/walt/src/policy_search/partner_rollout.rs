@@ -4,8 +4,8 @@
 //! deployed L1 procedure afterward. No perfect-information continuation is
 //! substituted. A completed prefix of a shuffled finite support is a heuristic
 //! sample, NOT a calibrated confidence claim; only a census is exact.
-use std::collections::HashMap;
 use crate::clock::Instant;
+use std::collections::HashMap;
 
 use super::{Fixture, State};
 use crate::gym;
@@ -51,7 +51,13 @@ impl L1 {
         Self::with_bid(decl, bidder, 30, seed, deadline)
     }
 
-    pub fn with_bid(decl: crate::rules::Decl, bidder: usize, bid: u8, seed: u64, deadline: Deadline) -> Self {
+    pub fn with_bid(
+        decl: crate::rules::Decl,
+        bidder: usize,
+        bid: u8,
+        seed: u64,
+        deadline: Deadline,
+    ) -> Self {
         assert!((30..=42).contains(&bid));
         Self {
             decl,
@@ -301,7 +307,13 @@ pub fn review(
         .ok_or("late-game history required")?
         .0
         .index();
-    let mut policy = L1::with_bid(ex.position.decl, bidder, ex.position.bid as u8, seed, deadline);
+    let mut policy = L1::with_bid(
+        ex.position.decl,
+        bidder,
+        ex.position.bid as u8,
+        seed,
+        deadline,
+    );
     let mut worlds = ex.root.worlds().collect::<Vec<_>>();
     KernelRng::new(seed ^ ex.position.identity() ^ STREAM_DOMAIN).shuffle(&mut worlds);
     result.stop = if result.requested == result.support {

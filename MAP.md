@@ -45,7 +45,8 @@ The load-bearing parents and rulings:
 
 - `unified_information_geometry_v0.4` (frozen) with
   `equivariant_lumpability_v0.5` (§12.6A) — together "the law" that
-  `walt/CENSUS-RULINGS.md` binds the census against.
+  `walt/CENSUS-RULINGS.md` binds the census against. The v0.5 errata
+  (2026-12-26, ECL-A1) governs for a seat that cannot see the deal.
 - `WALT-MATH-RULING-2026-08-17` (pmake and the walk to trick 1) — where
   pmake-as-objective was ruled.
 - `focal_horizon_sandwich_v0.1` — FH-A1..A11, Theorems 1–6 proved in full;

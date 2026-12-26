@@ -118,19 +118,24 @@ const INF: u64 = u64::MAX;
 const H8_TINY_CAP: u128 = 40;
 
 /// The FH7 interruption ceiling at h8-t4 k = 1 (the uncapped k = 1 pass
-/// after k = 0 costs ~0.36M reads with the memo off; this stops inside
-/// the last root child).
+/// after k = 0 costs about 267k reads with the memo off; this stops
+/// inside the last root child).
 const H8_K1_CEILING: u64 = 250_000;
 
-/// The FH7b pinned ceiling schedule at h8-t4.
+/// The FH7b pinned ceiling schedule at h8-t4: every finite ceiling must
+/// stop its pass, and the test says so step by step. Uncapped, memo on,
+/// the horizons cost about 141k, 169k and 57k reads. They cost 333k, 360k
+/// and 126k until `c59f1115` stopped `condition_via` from classifying
+/// hands no full deal allows; the first ceilings then stopped only two
+/// passes. Re-pinned 2026-12-26, every view being what it was.
 const H8_SCHEDULE: [(usize, u64); 8] = [
+    (0, 20_000),
     (0, 50_000),
-    (0, 120_000),
     (0, INF),
-    (1, 100_000),
-    (1, 250_000),
+    (1, 45_000),
+    (1, 110_000),
     (1, INF),
-    (2, 60_000),
+    (2, 27_000),
     (2, INF),
 ];
 
@@ -763,11 +768,13 @@ fn fh7b_monotone_under_interruption() {
     let w = &FIXTURE.h8_schedule;
     assert_eq!(w.outcomes.len(), H8_SCHEDULE.len());
     let mut prev: Option<&LadderView> = None;
-    let mut interruptions = 0;
-    for (i, o) in w.outcomes.iter().enumerate() {
-        if !o.is_completed() {
-            interruptions += 1;
-        }
+    for (i, (o, (k, ceiling))) in w.outcomes.iter().zip(H8_SCHEDULE).enumerate() {
+        assert_eq!(
+            o.is_completed(),
+            ceiling == INF,
+            "FH7b: step {i} (k = {k}, ceiling {ceiling}) must stop exactly when it has a \
+             ceiling; if the solver's cost moved, re-pin the schedule"
+        );
         let v = &o.report().view;
         if let Some(p) = prev {
             for (a, b) in p.actions.iter().zip(&v.actions) {
@@ -802,10 +809,6 @@ fn fh7b_monotone_under_interruption() {
         }
         prev = Some(v);
     }
-    assert!(
-        interruptions >= 3,
-        "FH7b: the schedule interrupts at every horizon"
-    );
     let last = w.outcomes.last().expect("a step").report();
     assert_eq!(
         last.view.verdict,

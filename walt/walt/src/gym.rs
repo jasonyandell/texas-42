@@ -129,7 +129,9 @@ pub fn from_request_bid(
     original: DominoSet,
     history: &[(Seat, Domino)],
 ) -> Result<ExerciseRoot, String> {
-    if !(30..=42).contains(&bid) { return Err("bid outside 30..42".into()); }
+    if !(30..=42).contains(&bid) {
+        return Err("bid outside 30..42".into());
+    }
     if original.len() != 7 || history.len() >= 28 {
         return Err("need one seven-tile original hand and an unfinished history".into());
     }

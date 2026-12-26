@@ -94,7 +94,8 @@ EXPLORATORY; each is stated once, on its owner). Four census-era items stand
 exactly as [walt-census-era](walt-census-era.md) § "What the era left" states
 them: the **weighted-H re-solve over a fixed class DAG** — UNMEASURED since S5h
 (P-A14), and the number the belief/policy-iteration platform claim actually
-rests on; the **t4 second clean step** for S5g's parts catalog, never run;
+rests on (since ECL-A2, 2026-12-26, a build of it for a seat must first show
+non-anticipative transports, or run on concrete information states); the **t4 second clean step** for S5g's parts catalog, never run;
 **§12.7 compact descriptions** for classes, never built; and **role re-entry**
 through the §12.6A gauge corollary (item 8 above is its adjudication half). The
 **four obligations owed on the next second-rung emission** and the
