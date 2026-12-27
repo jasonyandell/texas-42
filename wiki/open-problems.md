@@ -129,7 +129,7 @@ never claims, and nothing above the walt fence cites them.
    in `rob/crates/verify/src/s3.rs` (tests in `rob/crates/verify/tests/r_cell.rs`),
    each with exact auction/prefix replay, independent deal-enumeration parity
    (`Φ(derive_rule_cells) = ρ(Ω(I))`), strictly positive exact-rational posteriors
-   `μ_A = (1/5, 4/5)` and `μ_B = (2/3, 1/3)` under the §10.4 bidding field, no
+   `μ_A = (1/5, 4/5)` and `μ_B = (2/3, 1/3)` under the §10.4 bidding rule adapted to each key tile, no
    strategy fusion (STR-10), and strict reversal under all four §10.4 utility lenses:
    - **Policy-independent `(1,1,1)` witness**
      (`two_world_policy_independent_witness_check`): trick 6 play 4 (23-play prefix),
