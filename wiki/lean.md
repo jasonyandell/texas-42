@@ -666,7 +666,7 @@ Contrary to the 2026-08-13 version of this page, a Lean gate exists, since
 
 | Script | What it does with Lean | When |
 |---|---|---|
-| `walt/ci/check.sh` (lines 332–344) | step `== Lean trick-1 foundations and exact axiom audit`: `lake build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation`, then `lake env lean Texas42/Trick1MetalFoundation.lean` and `diff -u trick1_metal_foundation_axioms_v1.txt <output>`; since 2026-12-27 the same build and diff for `Texas42.Trick1PerfectRecallNet` against `trick1_perfect_recall_net_axioms_v2.txt`; `lakefile.toml` and `lake-manifest.json` are also in the no-float TOML/JSON check's file list | every run, in a scrubbed environment with the fixed `~/.elan/bin/lake` path. Since 2026-12-26 the same step also compiles the companion of §7.5 |
+| `walt/ci/check.sh` | step `== Lean trick-1 foundations and exact axiom audit`: `lake build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation`, then `lake env lean Texas42/Trick1MetalFoundation.lean` and `diff -u trick1_metal_foundation_axioms_v1.txt <output>`; since 2026-12-27 the same build and diff for `Texas42.Trick1PerfectRecallNet` against `trick1_perfect_recall_net_axioms_v2.txt`; `lakefile.toml` and `lake-manifest.json` are also in the no-float TOML/JSON check's file list | every run, in a scrubbed environment with the fixed `~/.elan/bin/lake` path. Since 2026-12-26 the same step also compiles the companion of §7.5 |
 | `walt/ci/check_m2_metal.sh` (lines 669–688) | `== final Lean foundation and exact axiom audit`: the M2 build and diff (not M3) from an immutable exact-HEAD source snapshot with the live `.lake/packages` bound in read-only | the elevated freeze-56 Metal gate (hardware) |
 | `walt/ci/verify_m2_sources.sh` (lines 275–277, 373, 383–387) | closes the complete `lean/Texas42` tree plus `Texas42.lean`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and the M2 receipt by SHA-256 in the cumulative source manifest | freeze events only (FZ-A5) |
 
@@ -684,7 +684,8 @@ What the gate transitively builds: `Basic`, `Trick`, `Auction`, `Deal`, `Play`,
 tree — 16 of the 27 modules counted on 2026-09-12. **The other 11 —
 `Transport`, `Cells`, `Reachability`, `Information`, `Reduction`, `NormalForm`,
 `Belief`, `Strategic`, `Witness` and both constellation modules — are built by no
-gate**, though the default build of 2026-12-27 compiled them all. Their axiom hygiene rests on the commit
+gate**, though the default build of 2026-12-27 compiled them all. Their axiom
+hygiene rests on the commit
 receipts of 2026-07-28 → 08-02 (e.g. d190b264's `Receipts` block naming ten
 theorems), the main checkout's `.lake` oleans dated 2026-08-03, and today's grep.
 The `lean/.github/` workflows are inert (GitHub runs workflows only from a
@@ -698,8 +699,9 @@ worktree at `e72ae172` with no prior `Texas42` or `Zora` output, exits 0 (8,724
 jobs), and the facade and all eight submodules compile as committed on
 2026-08-17, unedited. All 103 `#print axioms` lines name only `propext`,
 `Classical.choice` and `Quot.sound`; 12 theorems use no axiom. The commit title
-"does not build" is wrong about the tree it committed; why it was written is
-not recorded.
+"does not build" does not hold for the Lean tree. The same commit carried the M3
+Rust and Metal crates, deleted as unbuildable on 2026-08-24, so it may have meant
+those; the commit does not say.
 
 Background **[engineering, verified 2026-09-12 unless dated otherwise]**:
 

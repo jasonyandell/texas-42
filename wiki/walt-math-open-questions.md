@@ -1091,7 +1091,7 @@ blocking, all real.**
 that would scope it exist in no file.** Lean's coverage of walt is the GT1
 trick-1 modules only — the `Texas42.Trick1PerfectRecallNet` proof boundary and
 `Trick1MetalFoundation` — kernel-facing finite foundations, not implementation
-refinement, and the M3 Lean tree has never been demonstrated to build
+refinement, and the M3 Lean tree first verified to build on 2026-12-27
 ([walt-gpu-native-trick1](walt-gpu-native-trick1.md)). Everything after has no
 kernel coverage: the signed-pivotal identities, pmake's P1–P4, CBS Theorems
 2.1/9.1/20.1/23.1/30.1, the APS score layer and certified regret, MB Theorem
