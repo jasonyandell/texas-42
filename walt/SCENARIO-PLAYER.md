@@ -108,7 +108,9 @@ labeled; post-fix play is a new baseline.
 
 **Def 3.5 (Dice field / the tickertape).** In a level-0 mind's solver, each
 non-viewer seat in world w plays uniformly among its legal tiles, decided by
-a deterministic stream: SplitMix64(seed_w ⊕ hash(κ(R))) mod |legal|. Keying
+a deterministic stream: SplitMix64(seed_w ⊕ hash(played, leader, current-trick
+plays)) mod |legal| (the tape hash `record_hash` omits banked; PiKey, the
+cache key, includes banked). Keying
 the stream on the *record* (not the path) makes the dice a fixed tickertape:
 the same world at the same record plays the same tile in every branch, so
 worlds *partition* by drawn move instead of multiplying branches (this
@@ -190,14 +192,22 @@ objective by count conservation. The bid level b parameterizes the same
 solver (b = 30 throughout the current artifacts); this parameterization is
 the substrate of baseline bidding (planned; not yet built).
 
-**Def 6.3 (tie protocol).** A saturation tie (several candidates equal at
-the top, typically at 1-on-sample) is never broken by tile index: tied
-candidates are re-evaluated on fresh, larger samples (4× per round, bounded)
-until separated or the bound is hit. Rationale: support ≠ belief — 1-on-
-sample is not certainty, and index-breaking injects an arbitrary preference
-exactly where the estimate is least informative. (The level-2 t=1 episode:
-a three-way 100% tie at n=200 whose refinement at n=800 separated 5-5
-uniquely; an index-break would have led 1-1.)
+**Def 6.3 (tie protocol).** A tie at the top (several candidates equal at
+the top value, of ANY value; saturation at 1- or 0-on-sample is the common
+case) is not broken by tile index while the bound allows: only the tied
+candidates are re-evaluated on a fresh sample 4× the previous size, their
+values are replaced (not pooled), untied candidates keep their earlier
+values (and the full set is re-compared after each round), and the loop
+repeats while a top tie stands and the sample size is below 16·n_outer (at
+most two rounds). A tie surviving the bound falls to the lowest tile index.
+Reported values are the final mixed-sample values (the comparison mixes
+sample sizes; this is O8's bias question). Implementation:
+`walt/walt/src/solver/mod.rs::level1_evaluate` via
+`solver/selection.rs::refine` (since `ec3c513`, 2026-08-17). Rationale:
+support ≠ belief — 1-on-sample is not certainty, and index-breaking injects
+an arbitrary preference exactly where the estimate is least informative.
+(The level-2 t=1 episode: a three-way 100% tie at n=200 whose refinement at
+n=800 separated 5-5 uniquely; an index-break would have led 1-1.)
 
 *What happens at the bound (note added 2026-09-13, from the 2026-09-05
 readout and a source reading of `solver/act.rs` lines 288 and 315 and
