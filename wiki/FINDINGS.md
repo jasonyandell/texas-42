@@ -156,8 +156,11 @@ only, no REACH-\* impact). Owning page:
    proof-assistant kernel tier** (PA-E10, 2026-08-02): internalized whole in
    `lean/Texas42/Witness.lean` — fiber equality, 90 legal replays, both posteriors,
    and the value columns from 180 kernel-evaluated rollouts, closing with
-   `ninety_world_witness`. No external receipt imported (TRUST-01); its
-   *minimality* remains open ([open-problems](open-problems.md)).
+   `ninety_world_witness`. No external receipt imported (TRUST-01). Its
+   *minimality* is now **refuted** at the rob-verified tier ([open-problems](open-problems.md)
+   #3): `|Φ| ≥ 2` trivially and **2 is attained** both policy-independently at
+   trick 6 play 4 (`(1,1,1)`, `P(31)` NT) and at trick 6 lead (`(2,2,2)`, `P(36)` NT,
+   via active voids), certified in `rob/crates/verify/src/s3.rs` / `r_cell.rs`.
 4. **Feasible ≠ reachable with an explicit reduced witness** (REACH-10) plus the
    **[36,45]-bit interval** (corpus-proved [26,46], narrowed to [36,45] at the
    exchange-adjudicated tier by REACH-17 + REACH-18 — combined floor 36,913,384,410 >
@@ -322,9 +325,11 @@ packages):
   chain. Report any integer that does not reproduce, since scripts and text share
   provenance and could share an error.
 
-(Secondary, if capacity remains: prove or refute minimality of the 90-world flip
-witness; and formalize the match process to characterize exactly which policy classes
-violate almost-sure termination without the ε-assumption.)
+(Secondary, if capacity remains: ~~prove or refute minimality of the 90-world flip
+witness~~ — now resolved negatively at the rob-verified tier, exact minimum `|Φ| = 2`,
+see [open-problems](open-problems.md) #3; and formalize the match process to
+characterize exactly which policy classes violate almost-sure termination without the
+ε-assumption.)
 
 Of these, Q2/Q3/Q4/Q5 are answered (exchange 002/003/004/005, all CONFIRMED); Q1 is
 narrowed to [36,45] (floor: exchange 001+006; ceiling: exchange 007, the first

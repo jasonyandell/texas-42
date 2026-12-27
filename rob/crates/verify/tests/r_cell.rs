@@ -36,3 +36,13 @@ fn r_cell_transitions() {
 fn r_cell_ninety_world_support() {
     assert_eq!(s3::ninety_world_check(), 90);
 }
+
+#[test]
+fn r_cell_two_world_policy_independent_witness() {
+    assert_eq!(s3::two_world_policy_independent_witness_check(), 2);
+}
+
+#[test]
+fn r_cell_two_world_trick6_lead_witness() {
+    assert_eq!(s3::two_world_trick6_lead_witness_check(), 2);
+}
