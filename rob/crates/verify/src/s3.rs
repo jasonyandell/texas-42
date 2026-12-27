@@ -687,12 +687,11 @@ fn certify_two_world_witness(
                         apply_auction_action(&attempt, act, config).expect("legal auction action");
                     attempt = next;
                 }
-                let pending = match close_auction(attempt, &match_state, config)
-                    .expect("close auction")
-                {
-                    CloseAuctionOutcome::Pending(pend) => pend,
-                    CloseAuctionOutcome::AllPass(_) => panic!("auction must have a winner"),
-                };
+                let pending =
+                    match close_auction(attempt, &match_state, config).expect("close auction") {
+                        CloseAuctionOutcome::Pending(pend) => pend,
+                        CloseAuctionOutcome::AllPass(_) => panic!("auction must have a winner"),
+                    };
                 let (mut play_state, match_state, _) =
                     begin_contracted_play(pending, Declaration::NoTrump, &match_state, config)
                         .expect("begin play");
@@ -714,7 +713,11 @@ fn certify_two_world_witness(
                 while let Some(actor) = play_state.state().current_actor() {
                     let legal = legal_plays(&play_state);
                     if actor == viewer {
-                        assert_eq!(legal.len(), 1, "STR-10: viewer's post-root action is forced");
+                        assert_eq!(
+                            legal.len(),
+                            1,
+                            "STR-10: viewer's post-root action is forced"
+                        );
                     }
                     if require_policy_independent {
                         assert_eq!(
@@ -729,7 +732,8 @@ fn certify_two_world_witness(
                 }
                 let (hand_result, _) =
                     complete_hand(&play_state, &match_state).expect("complete hand");
-                results_across_auctions.push(hand_result.final_points[viewer.team().index()] as i64);
+                results_across_auctions
+                    .push(hand_result.final_points[viewer.team().index()] as i64);
             }
             assert_eq!(
                 results_across_auctions[0], results_across_auctions[1],
