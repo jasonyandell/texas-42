@@ -121,11 +121,32 @@ never claims, and nothing above the walt fence cites them.
    `verify_unreachable` (`x-r_unr_002_*`). (Unlike REACH-10, which *fails*
    lead-witness, this witness passes it; the newly established follower-supply
    obstruction is the fifth necessary condition — see [reachability](reachability.md).)
-3. **Minimality of the 90-world witness**: is 90 the smallest fiber exhibiting a
-   same-support posterior action flip under all four lenses, or does a smaller legal
-   witness exist? (The witness *itself* is now proof-assistant kernel tier — PA-E10,
-   `ninety_world_witness`, 2026-08-02 — which settles that it holds, not that 90 is
-   least; minimality is untouched. See [proof-assistant-plan](proof-assistant-plan.md).)
+3. **Minimality of the 90-world witness — RESOLVED (negative; exact minimum is 2)**
+   [rob-verified finite check — not yet mechanized in Lean]: **no**, 90 is not
+   minimal; the exact global minimum fiber cardinality is **2**. A 1-world fiber
+   admits only a single probability distribution (`μ_A = μ_B`), so `|Φ| ≥ 2` is an
+   unconditional lower bound, and **2 is attained** by two certified legal witnesses
+   in `rob/crates/verify/src/s3.rs` (tests in `rob/crates/verify/tests/r_cell.rs`),
+   each with exact auction/prefix replay, independent deal-enumeration parity
+   (`Φ(derive_rule_cells) = ρ(Ω(I))`), strictly positive exact-rational posteriors
+   `μ_A = (1/5, 4/5)` and `μ_B = (2/3, 1/3)` under the §10.4 bidding field, no
+   strategy fusion (STR-10), and strict reversal under all four §10.4 utility lenses:
+   - **Policy-independent `(1,1,1)` witness**
+     (`two_world_policy_independent_witness_check`): trick 6 play 4 (23-play prefix),
+     `P(31)` NoTrump, `α_A = [Pass, Pass, P(30), P(31)]` vs
+     `α_B = [Pass, P(30), Pass, P(31)]`, key tile `1-0`; public voids force `6-4` to
+     seat 0 leaving `{1-0, 4-1}` split between seats 1 and 2 (`|Φ| = 2`), flipping
+     `4-4` vs `5-1` (declaring points `34/18` vs `18/34`). Because every play on
+     trick 7 has a singleton legal set (`legal.len() == 1`), the flip holds under
+     **every** post-endpoint opponent policy.
+   - **Trick-6-lead `(2,2,2)` witness** (`two_world_trick6_lead_witness_check`):
+     empty current trick after 5 completed tricks (exact same phase as §10.4),
+     `P(36)` NoTrump, key tile `2-0`; active public voids reduce the 6-tile unseen
+     pool from 90 to 2 worlds, flipping leads `4-1` vs `6-5` (declaring points
+     `35/40` vs `40/35` under `lowestLegal`).
+   (The 90-world witness *itself* remains the proof-assistant kernel theorem PA-E10,
+   `ninety_world_witness`, 2026-08-02; its fiber size 90 comes solely from having no
+   active void on the 6-tile unseen pool. See [proof-assistant-plan](proof-assistant-plan.md).)
 4. **Will C1 be stated in Lean?** The constellation suffix factorization (x:009,
    PARTIAL, proof chain step-checked at the external tier) was the reason the Lean
    thread was opened; x:011 refused to fabricate a build, x:013/x:015 delivered a
