@@ -251,8 +251,8 @@ strictly finer than the true quotient via the dead-cut lemma
   90-world witness internalized whole; no `sorry`, no `native_decide`, standard
   axioms only). Since then: the constellation thread's self-contained Stage 1/2 files
   (x:013/x:015, not reconciled with the main layers) and the walt-era trick-1 tree —
-  two modules gated by `walt/ci/check.sh`, one tree (`Trick1PerfectRecallNet`)
-  unverified to build; [[lean-catchup]] tracks the reconciliation. Last commit
+  two modules and one tree (`Trick1PerfectRecallNet`), all built and axiom-audited
+  by `walt/ci/check.sh`; [[lean-catchup]] tracks the reconciliation. Last commit
   touching `lean/`: 2026-08-17. [proof-assistant-plan](wiki/proof-assistant-plan.md)
   has the scoreboard; [lean](wiki/lean.md) is the artifact guide.
 - **rob slices 01+02 green**: twelve byte-diffed receipts reproducing every

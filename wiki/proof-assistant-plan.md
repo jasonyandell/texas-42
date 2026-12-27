@@ -146,9 +146,9 @@ correspondence, and Metal/Rust semantic correspondence remain named proof debt.
 The M2 receipt supplies fixed-carrier executable evidence bearing on the last
 relation, not a theorem or general correspondence proof.
 
-**M3 perfect-recall-net abstract gate: statements committed 2026-08-17; build
-and axiom audit unverified as of 2026-09-07** (tier: **unverified** — treated
-as exploratory until a build and a fresh receipt exist).
+**M3 perfect-recall-net abstract gate: statements committed 2026-08-17; built
+and axiom-audited 2026-12-27** (tier: kernel as abstract statements; exploratory
+as meaning).
 `lean/Texas42/Trick1PerfectRecallNet.lean` is a facade of 103 `#print axioms`
 lines over **eight** submodules (`Types`, `CodecReplay`, `LineageNetting`,
 `Recurrence`, `MassObjectives`, `Reduction`, `Bounds`, `Evidence`; 103
@@ -159,29 +159,23 @@ parent-local netting; revealed-world/block invariance; complete legal faces;
 the sum-before-max recurrence and its exact free-product policy theorem; exact
 carried-posterior mass and both M3 objective bridges; immutable reductions,
 explicit continuation-code injections, command and memory bounds; and the
-two-family/counter/writer/all-or-nothing evidence layer. The evidence on its
-status: it entered in commit 97ce321a, titled "WIP: M3 perfect-recall net
-scaffolding (mid-flight, does not build)", "committed only so the work survives
-the worktree"; no build output for it exists in the main checkout's `.lake`
-(nor, per the 2026-09-07 survey, in any worktree's); no CI script builds or
-audits it; its committed receipt `lean/trick1_perfect_recall_net_axioms_v1.txt`
-names 94 of the facade's 103 theorems; only `Types.lean` has been shown to
-elaborate (read-only, 2026-09-12). GT1-A23 makes "must build and pass the
-axiom audit" an obligation; GT1-A24 (freeze 57) authorizes the gate and
-**records no M3 result**; FZ-A4's phrase "kernel-audited freeze-57 mathematics"
-is not supported by any artifact on this machine. The facade's own boundary
-holds regardless: Rust-to-Lean codecs/replay, Metal-to-Rust kernels, general
-independent-oracle correctness, and grade-4-to-trick-1 transport are explicit
-correspondence debt and would need the separate executable parity conjunction
-even after a green build. Details and the missing-name list: [lean](lean.md)
-§7.4.
+two-family/counter/writer/all-or-nothing evidence layer. It
+entered in commit 97ce321a, titled "does not build", and had no recorded build until the
+default `lake build` of 2026-12-27 passed with the sources unedited. All 103
+theorems use only standard axioms; `walt/ci/check.sh` now builds the tree and
+diffs `lean/trick1_perfect_recall_net_axioms_v2.txt`. That meets GT1-A23's "must
+build and pass the axiom audit"; GT1-A24 (freeze 57) still **records no M3
+result**. The facade's own boundary holds: Rust-to-Lean codecs/replay,
+Metal-to-Rust kernels, general independent-oracle correctness, and
+grade-4-to-trick-1 transport are explicit correspondence debt and need the
+separate executable parity conjunction. Details: [lean](lean.md) §7.4.
 
 **After 2026-08-17.** No commit has touched the Lean sources since 97ce321a
 (this book rewrite adds only a status note to `lean/README.md`). What
 changed around it: the Lean step of `walt/ci/check.sh` (since 813d5e81) builds
 the two trick-1 modules and diffs the M2 receipt on every run — the first
-mechanical enforcement of PROOFS.md rule 2 — while the 20 other modules remain
-built by no gate; the freeze-56 v2 manifest (2026-08-24, FZ-A4) pins every
+mechanical enforcement of PROOFS.md rule 2 — and, since 2026-12-27, the M3 tree
+and its receipt, while the 11 other modules remain built by no gate; the freeze-56 v2 manifest (2026-08-24, FZ-A4) pins every
 `lean/` file by digest; the [[lean-catchup]] card (2026-08-24) asks for a
 triaged P1 list in `lean/` and a mechanization-cost assessment of the
 signed-pivotal identities, neither of which exists.

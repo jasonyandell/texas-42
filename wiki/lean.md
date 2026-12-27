@@ -44,9 +44,10 @@ declarations **[bookkeeping, counted 2026-09-12]**; toolchain
 `leanprover/lean4:v4.33.0-rc1`, mathlib at `79d0395a` **[engineering]**;
 `lake build` from `lean/` after `lake exe cache get`; incremental full build of
 the priority-0 library 47 s once the cache is warm **[engineering, commit
-d190b264]**. Two trick-1 modules are built and axiom-audited by
-`walt/ci/check.sh` on every run; the other 20 modules are built by no gate
-(§7.3). Build instructions and the receipt format are in §12.
+d190b264]**. The trick-1 modules, including the M3 tree, are built and
+axiom-audited by `walt/ci/check.sh` on every run; the other modules are built by
+no gate (§7.3), and the whole default build last passed on 2026-12-27 (§12.2).
+Build instructions and the receipt format are in §12.
 
 **The other library here.** The same Lake project also holds `Zora`
 (`lean/Zora/`), a game-independent finite-response theory, merged 2026-12-27.
@@ -68,7 +69,7 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 | Rows above priority 0 also proved | PA-A15, A16, A17, B03 in full; B05, C08, C15 in part | kernel |
 | Open ledger rows | 20 priority-1 rows and three half-rows (§10); 11 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
-| `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 `#print axioms` lines; **statements committed 2026-08-17 in a commit titled "does not build"; build and audit unverified as of 2026-09-07** (§7.4) | unverified |
+| `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
 | Last commit touching the Lean sources (`lean/Texas42/`, `Texas42.lean`, the pins, the receipts) | 97ce321a, 2026-08-17 (this book rewrite touches only `lean/README.md`'s status note) | engineering |
 | Walt-era Lean programs | CBS-O1..O15, PS-T1..T15, MB-O1..O20, SC-O1..O15, the lean-catchup card: accepted, zero kernel coverage, ledgered in no file under `lean/` (§10) | exploratory |
@@ -665,8 +666,8 @@ Contrary to the 2026-08-13 version of this page, a Lean gate exists, since
 
 | Script | What it does with Lean | When |
 |---|---|---|
-| `walt/ci/check.sh` (lines 332–344) | step `== Lean trick-1 foundations and exact axiom audit`: `lake build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation`, then `lake env lean Texas42/Trick1MetalFoundation.lean` and `diff -u trick1_metal_foundation_axioms_v1.txt <output>`; `lakefile.toml` and `lake-manifest.json` are also in the no-float TOML/JSON check's file list | every run, in a scrubbed environment with the fixed `~/.elan/bin/lake` path. Since 2026-12-26 the same step also compiles the companion of §7.5 |
-| `walt/ci/check_m2_metal.sh` (lines 669–688) | `== final Lean foundation and exact axiom audit`: the same build and diff from an immutable exact-HEAD source snapshot with the live `.lake/packages` bound in read-only | the elevated freeze-56 Metal gate (hardware) |
+| `walt/ci/check.sh` (lines 332–344) | step `== Lean trick-1 foundations and exact axiom audit`: `lake build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation`, then `lake env lean Texas42/Trick1MetalFoundation.lean` and `diff -u trick1_metal_foundation_axioms_v1.txt <output>`; since 2026-12-27 the same build and diff for `Texas42.Trick1PerfectRecallNet` against `trick1_perfect_recall_net_axioms_v2.txt`; `lakefile.toml` and `lake-manifest.json` are also in the no-float TOML/JSON check's file list | every run, in a scrubbed environment with the fixed `~/.elan/bin/lake` path. Since 2026-12-26 the same step also compiles the companion of §7.5 |
+| `walt/ci/check_m2_metal.sh` (lines 669–688) | `== final Lean foundation and exact axiom audit`: the M2 build and diff (not M3) from an immutable exact-HEAD source snapshot with the live `.lake/packages` bound in read-only | the elevated freeze-56 Metal gate (hardware) |
 | `walt/ci/verify_m2_sources.sh` (lines 275–277, 373, 383–387) | closes the complete `lean/Texas42` tree plus `Texas42.lean`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and the M2 receipt by SHA-256 in the cumulative source manifest | freeze events only (FZ-A5) |
 
 The receipt file `lean/trick1_metal_foundation_axioms_v1.txt` (8 entries) is
@@ -679,19 +680,28 @@ no `lake`, nothing written) reproduced the committed receipt byte-identically,
 exit 0, 27 s wall.
 
 What the gate transitively builds: `Basic`, `Trick`, `Auction`, `Deal`, `Play`,
-`Trick1Foundation`, `Trick1MetalFoundation` — 7 of 27 modules. **The other 20 —
+`Trick1Foundation`, `Trick1MetalFoundation` and, since 2026-12-27, the nine-file M3
+tree — 16 of the 27 modules counted on 2026-09-12. **The other 11 —
 `Transport`, `Cells`, `Reachability`, `Information`, `Reduction`, `NormalForm`,
-`Belief`, `Strategic`, `Witness`, both constellation modules and the nine-file
-M3 tree — are built by no gate.** Their axiom hygiene rests on the commit
+`Belief`, `Strategic`, `Witness` and both constellation modules — are built by no
+gate**, though the default build of 2026-12-27 compiled them all. Their axiom hygiene rests on the commit
 receipts of 2026-07-28 → 08-02 (e.g. d190b264's `Receipts` block naming ten
 theorems), the main checkout's `.lake` oleans dated 2026-08-03, and today's grep.
 The `lean/.github/` workflows are inert (GitHub runs workflows only from a
 repository root, and there is no `.github/` at the root) and are kept against a
 possible split. `rob/ci/check.sh` never touches Lean.
 
-### 7.4 `Trick1PerfectRecallNet` — statements committed; build and audit unverified
+### 7.4 `Trick1PerfectRecallNet` — builds, standard axioms only (2026-12-27)
 
-The facts **[engineering, verified 2026-09-12 unless dated otherwise]**:
+**Verified [engineering, 2026-12-27].** The default `lake build`, run from a fresh
+worktree at `e72ae172` with no prior `Texas42` or `Zora` output, exits 0 (8,724
+jobs), and the facade and all eight submodules compile as committed on
+2026-08-17, unedited. All 103 `#print axioms` lines name only `propext`,
+`Classical.choice` and `Quot.sound`; 12 theorems use no axiom. The commit title
+"does not build" is wrong about the tree it committed; why it was written is
+not recorded.
+
+Background **[engineering, verified 2026-09-12 unless dated otherwise]**:
 
 - **Shape.** `Texas42/Trick1PerfectRecallNet.lean` (a 129-line facade of 103
   `#print axioms` lines, no theorems of its own) plus eight submodules under
@@ -721,49 +731,32 @@ The facts **[engineering, verified 2026-09-12 unless dated otherwise]**:
   `lean/Texas42.lean`'s import list and the M3 paragraph to
   [proof-assistant-plan](proof-assistant-plan.md). It is the last commit to
   touch the Lean sources (later commits touch only `lean/README.md`).
-- **No build artifact.** The main checkout's `lean/.lake/build/lib/lean/Texas42/`
-  holds oleans for all 16 priority-0-era modules (2026-08-03) and for the two
-  gated trick-1 modules (2026-09-03 23:09, a CI run) and **none** for
-  `Trick1PerfectRecallNet` or its submodules; the survey of 2026-09-07 found none
-  in any of 16 worktree `.lake` directories either. This worktree has no
-  `.lake`.
-- **No gate.** `grep -rn 'PerfectRecallNet\|perfect_recall' walt/ci rob/ci`
-  returns nothing.
-- **Receipt inconsistent.** `lean/trick1_perfect_recall_net_axioms_v1.txt`
-  (committed in 97ce321a; 108 lines, 94 entries) lists 94 of the facade's 103
-  names. Missing: `accepted_censuses_common`, `accepted_family_aggregate_bound`,
-  `activeNextCounts_le_bound`, `allTwoOrderContinuation_card_le_432`,
+- **Gate.** None from 2026-08-17 to 2026-12-27, which is why the question stayed
+  open. `walt/ci/check.sh` now builds the tree and diffs its axiom output (§7.3).
+- **Receipts.** `lean/trick1_perfect_recall_net_axioms_v2.txt` (2026-12-27) is
+  the live one, with all 103 names. `trick1_perfect_recall_net_axioms_v1.txt`
+  (97ce321a, 94 names) is kept unchanged because the v2 source manifest pins it
+  by digest, so editing it is a freeze event (FZ-A5). Its 94 entries agree with
+  the new receipt exactly; the nine it lacks are `accepted_censuses_common`,
+  `accepted_family_aggregate_bound`, `activeNextCounts_le_bound`,
+  `allTwoOrderContinuation_card_le_432`,
   `encodeAllTwoOrderContinuation_injective`,
   `encodeFixedOrderContinuation_injective`, `failed_check_accepts_nothing`,
-  `fixedOrderContinuation_card_le_216`, `three_mul_activeNextCount_le` — all
-  present as theorems in `Reduction.lean` and `Evidence.lean`. The receipt names
-  no axiom outside `propext`, `Classical.choice`, `Quot.sound`; its formatting
-  looks like genuine Lean output, consistent with an intermediate build during
-  the overnight session before nine theorems were added — unconfirmed. It is
-  consumed by no script and is nonetheless pinned by digest in the v2 manifest,
-  so regenerating it is a freeze event (FZ-A5).
-- **Partial positive evidence.** **[measured 2026-09-12]** `Types.lean`
-  elaborates against the main checkout's `Trick1Foundation.olean` with no
-  diagnostics, exit 0, about 3 s (read-only `lean` invocation). The other seven
-  submodules cannot be checked this way without intermediate oleans.
+  `fixedOrderContinuation_card_le_216` and `three_mul_activeNextCount_le`.
 - **The rulings.** GT1-A23 makes "must build and pass the axiom audit" an
   *obligation* of the M3 gate; GT1-A24 (freeze 57) authorizes the gate and
   records **no M3 result**; the sentence "M3 PERFECT-RECALL NET PARITY COMPLETE
   under freeze 57" has never been issued. The M3 Rust/Metal crates were deleted
   as unbuildable WIP at the 2026-08-24 unification (ad355e9); the Lean tree was
   kept, FZ-A4 calling it "kernel-audited freeze-57 mathematics, protected work,
-  not scaffolding". That phrase is a ruling's wording; no artifact on this
-  machine supports "kernel-audited", and this page records the gap rather than
-  the phrase. [proof-assistant-plan](proof-assistant-plan.md)'s M3 paragraph
-  carried the same overclaim from 2026-08-17 until this rewrite.
+  not scaffolding". No artifact supported "kernel-audited" when that was ruled;
+  the build and receipt of 2026-12-27 do.
 
-**Status, in one sentence: statements committed 2026-08-17; build and axiom
-audit unverified as of 2026-09-07 [unverified].** Settling it needs
-`lake build Texas42.Trick1PerfectRecallNet` in a warm-cache checkout and a
-regenerated receipt with all 103 names — a freeze-event action, not a wiki
-edit. Until then the tree counts as exploratory for every purpose, including
-the "sorry-free" and "standard axioms only" sentences elsewhere, which are
-grep-true for it but build-unverified.
+**Status, in one sentence: the 103 statements are kernel-checked on standard
+axioms [kernel, as abstract statements]; what they mean for walt stays
+exploratory.** The build meets the Lean obligation of GT1-A23 only. It is not an
+M3 result: the executable parity conjunction has not been run, its crates are
+deleted, and the correspondence debts named in the facade remain open.
 
 ### 7.5 The v0.5 errata's companion, kept outside the library (2026-12-26)
 
@@ -829,8 +822,7 @@ open question (§10).
 
 27 files under `lean/Texas42/`, 8,504 lines, 365 theorem/lemma declarations
 **[bookkeeping, counted 2026-09-12]**; 19 top-level modules imported by the
-root `lean/Texas42.lean` (whose import list includes the M3 tree, so the
-*default* target demands the unverified module — §12.2). Only `Basic.lean` and
+root `lean/Texas42.lean`, whose import list includes the M3 tree (§12.2). Only `Basic.lean` and
 `ConstellationCore.lean` `import Mathlib` wholesale. Per-declaration detail is
 in [lean/README.md](../lean/README.md); ledger rows in
 [lean-row-index](lean-row-index.md).
@@ -855,16 +847,16 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `ConstellationSuffix.lean` | 274 | 4 (+2 ex.) | ConstellationCore | suffix positions, exact minimax, `−11` and `16` (x:015) | kernel; no ledger row |
 | `Trick1Foundation.lean` | 480 | 25 | Play | trick-1 arithmetic: loss allowance ≤ 12, 420, 399,072,960, 212/217-bit windows, unbanked-point invariant, cell counts to 11,730, interval algebra (GT1-A8) | kernel as arithmetic; exploratory as meaning; gated |
 | `Trick1MetalFoundation.lean` | 141 | 8 | Trick1Foundation | 79,800 slots, arena bytes, 46 tasks, ≤ 10 vectors, stable filter, fail-closed acceptance (GT1-A17, freeze 56) | kernel as arithmetic; exploratory as meaning; gated + receipt-diffed |
-| `Trick1PerfectRecallNet.lean` + 8 submodules | 1,555 | 103 | Trick1Foundation (via `Types`) | the freeze-57 M3 abstract obligations (§7.4) | **unverified** — statements committed, build and audit pending |
+| `Trick1PerfectRecallNet.lean` + 8 submodules | 1,555 | 103 | Trick1Foundation (via `Types`) | the freeze-57 M3 abstract obligations (§7.4) | kernel as abstract statements; exploratory as meaning; gated + receipt-diffed |
 
 Spine (14 modules): 5,782 lines, 222 theorems. Constellation: 546 lines, 7
 theorems and 4 examples. Trick-1 modules: 621 lines, 33 theorems. M3 tree:
 1,555 lines, 103 theorems.
 
-Two receipt files sit beside the sources: `trick1_metal_foundation_axioms_v1.txt`
-(8 entries; live, CI-diffed) and `trick1_perfect_recall_net_axioms_v1.txt` (94
-entries; stale, unconsumed). Neither is mentioned in PROOFS.md; both are pinned
-in the v2 manifest.
+Three receipt files sit beside the sources: `trick1_metal_foundation_axioms_v1.txt`
+(8 entries) and `trick1_perfect_recall_net_axioms_v2.txt` (103 entries), both
+live and CI-diffed, and `trick1_perfect_recall_net_axioms_v1.txt` (94 entries;
+superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.md.
 
 ---
 
@@ -988,17 +980,15 @@ lake build           # default targets = lean/Texas42.lean (INCLUDING the M3 tre
 
 - **The cache step is not optional in practice** — without it `lake build`
   compiles mathlib from source.
-- **The default `Texas42` target has not demonstrably built since 2026-08-17**, when the
-  M3 tree entered the root import list; the main checkout's root
-  `Texas42.olean` is dated 2026-08-03. To build what is known to build, name
-  the modules: `lake build Texas42.Witness Texas42.NormalForm Texas42.Transport
-  Texas42.Reachability Texas42.Information Texas42.ConstellationSuffix
-  Texas42.Trick1MetalFoundation` covers 18 of the 19 top-level modules through
-  the import graph of §9 (everything but `Trick1PerfectRecallNet`). The gated
-  pair alone is `lake build Texas42.Trick1Foundation
-  Texas42.Trick1MetalFoundation`.
-- **Zora and its bridge build separately** and do not need the M3 tree:
-  `lake build Zora Zora.AxiomAudit Texas42.ZoraAxiomAudit`.
+- **The default build passes [engineering, 2026-12-27].** From a fresh worktree at
+  `e72ae172` with cloned packages, `lake build` completed all 8,724 jobs with exit
+  0 in 215 s on a busy machine (504 CPU s). Every axiom line it printed names only
+  `propext`, `Classical.choice` and `Quot.sound`, as do the 317 lines of
+  `Zora/AxiomAudit.lean` and the 12 of `Texas42/ZoraAxiomAudit.lean`, run
+  separately because the default targets do not include them.
+- **Smaller targets.** The gated modules are `lake build Texas42.Trick1Foundation
+  Texas42.Trick1MetalFoundation Texas42.Trick1PerfectRecallNet`; Zora and its
+  bridge are `lake build Zora Zora.AxiomAudit Texas42.ZoraAxiomAudit`.
 - **In a fresh worktree, clone the artifacts instead of refetching.** On APFS,
   `cp -Rc <main>/lean/.lake <worktree>/lean/.lake` is instant and
   copy-on-write; a never-built worktree has no `.lake` at all (this one has
@@ -1103,3 +1093,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-09-03 | `Trick1Foundation`/`Trick1MetalFoundation` oleans rebuilt in main's `.lake` at 23:09 (a CI run); no M3 outputs | — |
 | 2026-09-07 | survey for this book: 27 files, 8,504 lines, 365 theorems; no sorry/native_decide/axiom; 32/32 manifest digests match | c00717d1 |
 | 2026-09-12 | this page: counts re-taken; M2 receipt reproduced byte-identically read-only (27 s); M3 `Types.lean` elaborates (3 s); no commit to the Lean sources since 2026-08-17 (the book rewrite adds a status note to `lean/README.md`) | — |
+| 2026-12-27 | default `lake build` passes with the M3 tree unedited; 103-name receipt `trick1_perfect_recall_net_axioms_v2.txt` added; `walt/ci/check.sh` builds and diffs the M3 tree | — |

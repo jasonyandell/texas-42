@@ -334,11 +334,14 @@ failure_phase=1
 failure_code=1
 (
     CDPATH= builtin cd -- ../lean
-    "$lake_bin" build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation
+    "$lake_bin" build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation \
+        Texas42.Trick1PerfectRecallNet
     axiom_output="$(/usr/bin/mktemp /tmp/walt-m2-axioms.XXXXXX)"
     trap '/bin/rm -f "$axiom_output"' EXIT
     "$lake_bin" env lean Texas42/Trick1MetalFoundation.lean > "$axiom_output"
     /usr/bin/diff -u trick1_metal_foundation_axioms_v1.txt "$axiom_output"
+    "$lake_bin" env lean Texas42/Trick1PerfectRecallNet.lean > "$axiom_output"
+    /usr/bin/diff -u trick1_perfect_recall_net_axioms_v2.txt "$axiom_output"
     echo "== Lean companion to the lumpability errata (audits its own axioms)"
     "$lake_bin" env lean ../walt/math/equivariant_lumpability_v0.5_errata.lean
 )

@@ -237,7 +237,7 @@ a green test could not have caught.
 | M3 rebrief and contract | rebrief SHA-256 `07b3c993…` (44,738 bytes); [`walt/GPU-NATIVE-TRICK1-M3.md`](../walt/GPU-NATIVE-TRICK1-M3.md) v1, SHA-256 `79de73e9…`, 152,251 bytes, 2,803 lines (unchanged since `e6cd9586`) | The M3 gate authority (GT1-A24, freeze 57). Authorizes only the gate; records no result. |
 | Append-only rulings and freezes | [`walt/CENSUS-RULINGS.md`](../walt/CENSUS-RULINGS.md) GT1-A1..A24 (range closed), FZ-A1..A6; [freezes 55, 56, 56 v2, 57](walt-math-freezes.md) | The adjudication and deterministic-encoding record. Freezes bind exact measured objects and prove no mathematics. |
 | Executable evidence | `walt::spec` (formerly `walt-gpu-spec`), `walt-gpu-ref`, `walt-metal`, `walt-m2-runner`, `walt::carrier` (formerly `walt-m3-carrier`), their tests; receipts under `walt/receipts/` | Evidence about implemented carriers and the parity gates, at exploratory tier. The M2 receipt is **old-layout evidence** under freeze-56 v2 (FZ-A3). |
-| Lean modules | `Trick1Foundation.lean`, `Trick1MetalFoundation.lean` (built and audited per gate run); `Trick1PerfectRecallNet.lean` + 8 submodules (statements committed; build unverified) | Kernel-facing finite foundations only; Rust/Lean and Metal/Rust correspondence are named debt. |
+| Lean modules | `Trick1Foundation.lean`, `Trick1MetalFoundation.lean` and, since 2026-12-27, `Trick1PerfectRecallNet.lean` + 8 submodules (built and audited per gate run) | Kernel-facing finite foundations only; Rust/Lean and Metal/Rust correspondence are named debt. |
 
 ---
 
@@ -399,7 +399,7 @@ selected play (GT1-A7).
 | **M1 — scalar opening projector** | Source-complete; closed under freeze 55. Independent closed-form and direct paths; every feasible `m = 0..6` reduced coordinate at grades 2–4; full-opening counts and mass; the grade-5 zero-output stop; same-context reuse without action collapse; canonical envelope/stop validators. | No 399,072,960-world direct enumeration, no grade-5 parity, no root action, and no claim that grade 4 predicts the opening. |
 | **Lean: `Trick1Foundation`** (480 lines, 25 theorems, `3b4c6d60`) | **Kernel as arithmetic**; built by `walt/ci/check.sh` each run. Loss allowance ≤ 12; 1..7 divide 420; N0 identity; 212/217 windows; current-trick-aware unbanked invariant; the seven cell counts; interval algebra. | Not the `(response,e)` partition, `A/C/W`, conservation, key equivalence, least-index verdict, or Rust/Lean correspondence. |
 | **Lean: `Trick1MetalFoundation`** (141 lines, 8 theorems, `813d5e81`) | **Kernel as arithmetic**; built each run and its axiom transcript byte-diffed against `lean/trick1_metal_foundation_axioms_v1.txt` (8 entries). Slot bound ≤ 79,800; projector arena `32 + 1936 + (79800+2)·64 = 5,109,296` bytes; arithmetic arena `2,359,424`; GradeMatching covers every grade with exactly 46 tasks; ≤ 10 matching vectors; stable filter; failed conjunction accepts nothing. | Not Rust/Lean or Metal/Rust correspondence. |
-| **Lean: `Trick1PerfectRecallNet`** (facade 129 lines + 8 submodules 1,426 lines; 103 `#print axioms` lines; `97ce321a`) | **Statements committed; build and audit unverified** as of 2026-09-07 ([lean](lean.md) §7.4): committed in a commit titled "does not build", built by no gate, no build artifact found, receipt `lean/trick1_perfect_recall_net_axioms_v1.txt` lists 94 of 103 names and is consumed by no script. `Types.lean` alone was shown to elaborate (measured 2026-09-12 on the lean page). | Nothing yet, for any purpose — treated as exploratory until `lake build Texas42.Trick1PerfectRecallNet` and a regenerated receipt exist (a freeze event, FZ-A5). |
+| **Lean: `Trick1PerfectRecallNet`** (facade 129 lines + 8 submodules 1,426 lines; 103 `#print axioms` lines; `97ce321a`) | **Builds; all 103 theorems on standard axioms only** (2026-12-27, [lean](lean.md) §7.4); built and diffed against `lean/trick1_perfect_recall_net_axioms_v2.txt` by `walt/ci/check.sh`. The commit's title says "does not build"; the sources compile unedited. | Kernel as abstract statements; exploratory as meaning. No M3 result and no Rust or Metal correspondence. |
 | **M2 — Metal parity** | **M2 METAL PROJECTOR PARITY COMPLETE under freeze 56** (earned at `a6df853c`, closure recorded at `20a9fecc`, 2026-08-17). Receipt = old-layout evidence since FZ-A3. | No action value, selected lead, optimal set, information net, continuation, performance claim, player or Lean correspondence theorem. |
 | **M3 — perfect-recall net** | Contract frozen (freeze 57, GT1-A24, `e6cd9586`); `walt::carrier` holds the h8 carrier. **Gate authorized, never built, never passed; no M3 result recorded.** Production crates deleted 2026-08-24 (§5). | No strategy-fusion repair demonstrated by this track. |
 | **M4 — representation growth** | Untouched. | No compression, basis-rank, memory-growth or GPU-speed claim. |
@@ -561,11 +561,9 @@ never been issued.
 - **No M3 source manifest** (`M3SourceManifestV1`) was ever issued, so no M3
   build identity exists to embed in a receipt.
 - The Lean tree `Trick1PerfectRecallNet` is kept — FZ-A4 calls it
-  "kernel-audited freeze-57 mathematics, protected work, not scaffolding" —
-  but as [lean](lean.md) §7.4 records, that phrase is a ruling's wording:
-  no artifact on this machine shows the tree building, no gate builds it, its
-  axiom receipt is 94 names against a 103-name facade and is audited by no
-  script. M3 `Types.lean` elaborates; the full tree's build is unverified.
+  "kernel-audited freeze-57 mathematics, protected work, not scaffolding".
+  Since 2026-12-27 a build, a 103-name receipt and a gate support that wording
+  ([lean](lean.md) §7.4).
 - `walt::carrier` (formerly `walt-m3-carrier`) is **live**: 7 tests in
   `walt/walt/tests/carrier.rs` pin the receipt bytes, the freeze-55/56 commit
   hashes, the freeze-57 descriptor (962 bytes, `e5efe6ce…`), the two-way
@@ -714,7 +712,7 @@ fixed `~/.elan/bin/lake`), so run them as written.
 | The native M2 gate | `/bin/bash -p walt/ci/check_m2_metal.sh` | needs Xcode 26.6 with the Metal 32023.883 component, a real Apple GPU and elevated access; runs the 614-task carrier twice; last run 2026-08-17; post-fold status untraced |
 | Rebuild the metallib and compare | `/bin/bash -p walt/walt-metal/shaders/build_metallib.sh [verify\|--replace]` | two fresh builds, `cmp`, then `cmp` with the committed library |
 | The runner directly | `walt-m2-runner <mode> <repository root> …` with modes `descriptor-render`, `descriptor-verify`, `child-smoke`, `child-official`, `run-smoke`, `run-official`, `validate-smoke`, `validate-receipt`, `validate-failure`, `adjudicate-receipts` | built `--locked` into a fresh target dir by `check_m2_metal.sh`; no binary in the shared target dir today |
-| Lean targets | `cd lean && lake build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation` then `lake env lean Texas42/Trick1MetalFoundation.lean \| diff -u trick1_metal_foundation_axioms_v1.txt -` | warm mathlib cache required; the M3 tree has no gate |
+| Lean targets | `cd lean && lake build Texas42.Trick1Foundation Texas42.Trick1MetalFoundation` then `lake env lean Texas42/Trick1MetalFoundation.lean \| diff -u trick1_metal_foundation_axioms_v1.txt -` | warm mathlib cache required; the M3 tree is gated the same way since 2026-12-27, against its `_v2` receipt |
 | The exploratory M3 solve | `cd walt && cargo run --release -p walt --bin m3probe` (prebuilt at `walt/target/release/m3probe`) | seconds; writes nothing; prints the §5.3 fractions |
 | The exploratory ladder | `cd walt && cargo run --release -p walt --bin ladder [t] [budget_secs] [sample]` (prebuilt at `walt/target/release/ladder`) | t = 4 in ~4 s; t = 3 needs a budget you are prepared to lose |
 
@@ -739,8 +737,8 @@ sparse-DP fold and meet-in-the-middle complement join; Rust/Lean
 correspondence; Metal/Rust correspondence; grade-4-to-trick-1 transport (a
 standing rule: no grade-4 quantity is evidence about trick 1). Executable
 parity is evidence for the last three, never a theorem that erases them. Plus
-the M3 tree's own build and audit, and its stale 94-of-103 receipt (regenerating
-it is a freeze event under FZ-A5).
+the M3 executable parity conjunction; the M3 Lean tree itself builds and is
+audited since 2026-12-27.
 
 **Unruled questions the record leaves.** Whether freeze 57 is a live
 authorization or a historical artifact (§5.2); whether freeze 56 is
