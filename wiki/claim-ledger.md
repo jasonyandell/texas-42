@@ -84,6 +84,19 @@ notes is never mistaken.
   QUO-09..11, FAC-02) have **no** mechanization row at all — "no kernel row" below
   means exactly that, not a failed proof.
 
+## Independent Zora theorem ledger
+
+The Zora v0.1 packet is not a third foundations-ingest package and its row names
+do not merge into the corpus inventory above. Its ZR-T01–ZR-T76 theorem program,
+ZR-C01–ZR-C08 conjecture predicates, and ZF-01–ZF-11 fixtures have their own
+authoritative status map in
+[`zora/THEOREM-STATUS.md`](../zora/THEOREM-STATUS.md), with the interpretive
+boundary in
+[`zora/FORMALIZATION-RULINGS.md`](../zora/FORMALIZATION-RULINGS.md). The owning
+wiki synthesis is [zora](zora.md). This separation keeps a kernel theorem proved
+from repaired explicit hypotheses distinct from the packet's original prose row
+and from its Python receipt.
+
 ## The load-bearing rows, by page
 
 The third column is the pointer to the kernel tier: which mechanization-ledger rows

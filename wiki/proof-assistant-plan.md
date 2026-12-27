@@ -1,4 +1,4 @@
-[Home](Home.md) · owns: the trust boundary, the K0–K15 spine, mechanization priorities, the scoreboard, and the queue of accepted Lean programs · Sources: **v0.7** `60_PROOF_ASSISTANT_HANDOFF.md` + `65_MECHANIZATION_LEDGER.md`; **rec** `60_PROOF_ASSISTANT_KERNEL.md` — complementary: v0.7 supplies the trust boundary, type discipline, priorities, and milestones; rec the dependency spine covering its new mathematics; `lean/Texas42/*` as of commit c00717d1 (2026-09-07); `walt/CENSUS-RULINGS.md` GT1-A8, GT1-A17, GT1-A23, GT1-A24, FZ-A4, CBS-A9; the walt math intakes. Related: [lean](lean.md) (the chapter), [lean-row-index](lean-row-index.md) (row → declaration), [verification](verification.md), [open-problems](open-problems.md).
+[Home](Home.md) · owns: the trust boundary, the K0–K15 spine, mechanization priorities, the scoreboard, and the queue of accepted Lean programs · Sources: **v0.7** `60_PROOF_ASSISTANT_HANDOFF.md` + `65_MECHANIZATION_LEDGER.md`; **rec** `60_PROOF_ASSISTANT_KERNEL.md` — complementary: v0.7 supplies the trust boundary, type discipline, priorities, and milestones; rec the dependency spine covering its new mathematics; `lean/Texas42/*` as of commit c00717d1 (2026-09-07); `walt/CENSUS-RULINGS.md` GT1-A8, GT1-A17, GT1-A23, GT1-A24, FZ-A4, CBS-A9; the walt math intakes. Related: [lean](lean.md) (the chapter), [lean-row-index](lean-row-index.md) (row → declaration), [zora](zora.md) (the independent Zora program), [verification](verification.md), [open-problems](open-problems.md).
 
 # Proof-Assistant Plan (Merged)
 
@@ -185,6 +185,21 @@ built by no gate; the freeze-56 v2 manifest (2026-08-24, FZ-A4) pins every
 `lean/` file by digest; the [[lean-catchup]] card (2026-08-24) asks for a
 triaged P1 list in `lean/` and a mechanization-cost assessment of the
 signed-pivotal identities, neither of which exists.
+
+## Zora extension (merged 2026-12-27)
+
+The independent [Zora proof program](zora.md) extends the Lake project without
+changing the closed Texas 42 priority-0 scoreboard above. Its finite response
+theory is a separate `Zora` library with no imports from `Texas42`; the
+dependency points one way, through `Texas42.ZoraInstance`.
+
+ZR-T01–ZR-T76 are kernel-checked definitions and theorems under the explicit
+repairs in [`zora/FORMALIZATION-RULINGS.md`](../zora/FORMALIZATION-RULINGS.md).
+All eleven finite fixtures are internalized. The eight conjectures are named
+predicates, not assumptions. The row-by-row map from statement to declaration is
+[`zora/THEOREM-STATUS.md`](../zora/THEOREM-STATUS.md), and the axiom audits for
+Zora and the bridge are in the source tree. This is a theorem layer: it does not
+claim that walt's implementation refines every abstract response-system input.
 
 ## Queued Lean programs with no kernel coverage (walt exploratory)
 

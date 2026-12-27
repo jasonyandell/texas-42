@@ -1,4 +1,4 @@
-[Home](Home.md) · owns: the kernel mechanization — the `lean/` library as an artifact, the tier it occupies, the discipline that governs it, what it has proved, what those proofs do and do not certify about the rest of the repository, and how to build and extend it · Sources: [lean/README.md](../lean/README.md), [lean/PROOFS.md](../lean/PROOFS.md), the 27 files under `lean/Texas42/` (statements quoted from source, file:line as of 2026-09-07, commit c00717d1); **v0.7** `60_PROOF_ASSISTANT_HANDOFF.md` §§2, 9, 13, 14 and `65_MECHANIZATION_LEDGER.md`; **rec** `60_PROOF_ASSISTANT_KERNEL.md` §§3, 6, 8; `exchange/README.md` rows 011/013/015; `walt/ci/check.sh`, `walt/ci/check_m2_metal.sh`, `walt/ci/verify_m2_sources.sh`; `walt/CENSUS-RULINGS.md` GT1-A8, GT1-A17, GT1-A23, GT1-A24, FZ-A4; `walt/GPU-NATIVE-TRICK1-M3.md` §12; `kanban/backlog/lean-catchup.md`; git history of `lean/`. Related: [proof-assistant-plan](proof-assistant-plan.md) (the plan: trust boundary, K0–K15 spine, priorities, scoreboard), [lean-row-index](lean-row-index.md) (ledger row → declaration), [verification](verification.md), [rob](rob.md), [walt](walt.md), [walt-gpu-native-trick1](walt-gpu-native-trick1.md).
+[Home](Home.md) · owns: the kernel mechanization — the `lean/` library as an artifact, the tier it occupies, the discipline that governs it, what it has proved, what those proofs do and do not certify about the rest of the repository, and how to build and extend it · Sources: [lean/README.md](../lean/README.md), [lean/PROOFS.md](../lean/PROOFS.md), the 27 files under `lean/Texas42/` (statements quoted from source, file:line as of 2026-09-07, commit c00717d1); **v0.7** `60_PROOF_ASSISTANT_HANDOFF.md` §§2, 9, 13, 14 and `65_MECHANIZATION_LEDGER.md`; **rec** `60_PROOF_ASSISTANT_KERNEL.md` §§3, 6, 8; `exchange/README.md` rows 011/013/015; `walt/ci/check.sh`, `walt/ci/check_m2_metal.sh`, `walt/ci/verify_m2_sources.sh`; `walt/CENSUS-RULINGS.md` GT1-A8, GT1-A17, GT1-A23, GT1-A24, FZ-A4; `walt/GPU-NATIVE-TRICK1-M3.md` §12; `kanban/backlog/lean-catchup.md`; git history of `lean/`. Related: [proof-assistant-plan](proof-assistant-plan.md) (the plan: trust boundary, K0–K15 spine, priorities, scoreboard), [lean-row-index](lean-row-index.md) (ledger row → declaration), [zora](zora.md) (the second library in this Lake project), [verification](verification.md), [rob](rob.md), [walt](walt.md), [walt-gpu-native-trick1](walt-gpu-native-trick1.md).
 
 # The Kernel — `lean/`, the proof-assistant mechanization
 
@@ -47,6 +47,15 @@ the priority-0 library 47 s once the cache is warm **[engineering, commit
 d190b264]**. Two trick-1 modules are built and axiom-audited by
 `walt/ci/check.sh` on every run; the other 20 modules are built by no gate
 (§7.3). Build instructions and the receipt format are in §12.
+
+**The other library here.** The same Lake project also holds `Zora`
+(`lean/Zora/`), a game-independent finite-response theory, merged 2026-12-27.
+ZR-T01–ZR-T76 are kernel-proved under the statement rulings in
+[`zora/FORMALIZATION-RULINGS.md`](../zora/FORMALIZATION-RULINGS.md); ZR-C01–ZR-C08
+remain predicates, not assumptions **[kernel]**. `Zora` imports no Texas 42 module;
+the one-way adapter is `Texas42.ZoraInstance`. The counts, status table and
+module descriptions on this page cover the `Texas42` library as of the dates
+they carry, before that adapter; [zora](zora.md) owns the rest.
 
 ---
 
@@ -962,7 +971,7 @@ so that such findings are reported, not hidden.
 |---|---|---|
 | Lean | `leanprover/lean4:v4.33.0-rc1` (Lean 4.33.0-rc1, commit 62eed1db; Lake 5.0.0 — `~/.elan/bin/lean --version` from `lean/`, 2026-09-12) | `lean/lean-toolchain` |
 | mathlib | `rev = "v4.33.0-rc1"`, resolved to `79d0395a1825a6264ad5d269e35e60537518955e` | `lean/lakefile.toml`, `lean/lake-manifest.json` |
-| Lake options | `relaxedAutoImplicit = false`, `weak.linter.mathlibStandardSet = true`, `maxSynthPendingDepth = 3`, default target `Texas42` | `lean/lakefile.toml` |
+| Lake options | `relaxedAutoImplicit = false`, `weak.linter.mathlibStandardSet = true`, `maxSynthPendingDepth = 3`, default targets `Texas42` and `Zora` | `lean/lakefile.toml` |
 | Packages pulled by mathlib | aesop, batteries, Cli, importGraph, LeanSearchClient, plausible, proofwidgets, Qq | `lean/.lake/packages/` |
 
 `elan` lives in `~/.elan/bin` and must be on `PATH` (or invoked by absolute
@@ -974,12 +983,12 @@ configured" because the pin is read from `lean-toolchain`).
 ```sh
 cd lean
 lake exe cache get   # prebuilt mathlib artifacts, multi-GB, once
-lake build           # default target = every module in lean/Texas42.lean, INCLUDING the M3 tree
+lake build           # default targets = lean/Texas42.lean (INCLUDING the M3 tree) and lean/Zora.lean
 ```
 
 - **The cache step is not optional in practice** — without it `lake build`
   compiles mathlib from source.
-- **The default target has not demonstrably built since 2026-08-17**, when the
+- **The default `Texas42` target has not demonstrably built since 2026-08-17**, when the
   M3 tree entered the root import list; the main checkout's root
   `Texas42.olean` is dated 2026-08-03. To build what is known to build, name
   the modules: `lake build Texas42.Witness Texas42.NormalForm Texas42.Transport
@@ -988,6 +997,8 @@ lake build           # default target = every module in lean/Texas42.lean, INCLU
   the import graph of §9 (everything but `Trick1PerfectRecallNet`). The gated
   pair alone is `lake build Texas42.Trick1Foundation
   Texas42.Trick1MetalFoundation`.
+- **Zora and its bridge build separately** and do not need the M3 tree:
+  `lake build Zora Zora.AxiomAudit Texas42.ZoraAxiomAudit`.
 - **In a fresh worktree, clone the artifacts instead of refetching.** On APFS,
   `cp -Rc <main>/lean/.lake <worktree>/lean/.lake` is instant and
   copy-on-write; a never-built worktree has no `.lake` at all (this one has
