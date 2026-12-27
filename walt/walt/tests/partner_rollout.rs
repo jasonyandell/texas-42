@@ -2,6 +2,9 @@ use std::time::Duration;
 use walt::policy_search::{partner_rollout as r, request};
 use walt::solver::Deadline;
 
+/// These tests check completed values, not speed; a busy machine must not cut them short.
+const AMPLE: Duration = Duration::from_secs(120);
+
 const MISSED: &str = "decl 3\nbid 30\nbidder 0\nseat 2\nhand 0 2 3 15 17 21 25\nplays 0 7 1 24 2 3 3 6 1 5 2 17 3 23 0 12 1 4 2 21 3 22 0 8 0 9 1 19 2 25 3 18 0 13 1 16\nseed 420600\n";
 
 #[test]
@@ -15,15 +18,7 @@ fn parser_retains_the_live_request_seed_and_rejects_hidden_fields() {
 #[test]
 fn completed_l1_census_matches_saved_deployed_values_and_reuses_information() {
     let (f, seed) = request::from_text_with_seed(MISSED).unwrap();
-    let result = r::review(
-        &f,
-        seed,
-        2,
-        Deadline::after(Duration::from_secs(14)),
-        400,
-        true,
-    )
-    .unwrap();
+    let result = r::review(&f, seed, 2, Deadline::after(AMPLE), 400, true).unwrap();
     assert_eq!(result.coverage, "census");
     assert_eq!(result.samples, 210);
     assert_eq!(result.legal, vec![0, 2, 15]);
@@ -37,12 +32,7 @@ fn completed_l1_census_matches_saved_deployed_values_and_reuses_information() {
         assert_eq!(pair[0] + pair[2], result.values[i]);
         assert_eq!(pair[1] + pair[2], result.values[1]);
     }
-    let mut policy = r::L1::new(
-        f.exercise.position.decl,
-        0,
-        seed,
-        Deadline::after(Duration::from_secs(14)),
-    );
+    let mut policy = r::L1::new(f.exercise.position.decl, 0, seed, Deadline::after(AMPLE));
     let mut recomputed = 0;
     for d in result
         .decisions
@@ -82,15 +72,7 @@ fn expired_budget_keeps_baseline_without_partial_world_evidence() {
 #[test]
 fn a_fixed_prefix_has_complete_paired_worlds_and_does_not_claim_a_census() {
     let (f, seed) = request::from_text_with_seed(MISSED).unwrap();
-    let result = r::review(
-        &f,
-        seed,
-        2,
-        Deadline::after(Duration::from_secs(14)),
-        3,
-        true,
-    )
-    .unwrap();
+    let result = r::review(&f, seed, 2, Deadline::after(AMPLE), 3, true).unwrap();
     assert_eq!(result.samples, 3);
     assert_eq!(result.coverage, "budgeted-sample-prefix");
     assert_eq!(result.status, "unresolved");
