@@ -294,7 +294,7 @@ not a scoreline; that judgment is deliberately not ruled.
 the 3×384 table above as a current post-fix strength result: (a) the
 receipt predates the PiKey banked-aliasing fix (`1fc23196`, 2026-08-18)
 and no post-fix rematch against the E[Q] champion has been run; (b) the
-O5 study (`walt-o5`, recorded in [`walt/LOG.md`](../walt/LOG.md),
+O5 study (`walt-o5`, [morning readout, item 5](../walt/briefs/MORNING-2026-09-05.md),
 2026-09-05) is a separate internal comparison — void-aware vs void-blind
 level-1 minds on mirrored deals in `o5match`, not the mk5 arena — whose
 initial "dead heat" claim was withdrawn after a missing deal index in
