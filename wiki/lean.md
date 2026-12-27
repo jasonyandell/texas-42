@@ -731,8 +731,8 @@ Background **[engineering, verified 2026-09-12 unless dated otherwise]**:
   perfect-recall net scaffolding (mid-flight, does not build)"; body: "Committed
   only so the work survives the worktree." The same commit added the module to
   `lean/Texas42.lean`'s import list and the M3 paragraph to
-  [proof-assistant-plan](proof-assistant-plan.md). It is the last commit to
-  touch the Lean sources (later commits touch only `lean/README.md`).
+  [proof-assistant-plan](proof-assistant-plan.md). No later
+  commit has touched these nine files.
 - **Gate.** None from 2026-08-17 to 2026-12-27, which is why the question stayed
   open. `walt/ci/check.sh` now builds the tree and diffs its axiom output (§7.3).
 - **Receipts.** `lean/trick1_perfect_recall_net_axioms_v2.txt` (2026-12-27) is
