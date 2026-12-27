@@ -290,6 +290,21 @@ walt or the phone, §8), or the "demonstrated strategic reason" that
 [lineage](lineage.md)'s winning condition demands — a plan held and cashed,
 not a scoreline; that judgment is deliberately not ruled.
 
+**Standing caveat (2026-12-27; EXPLORATORY record check).** Do not read
+the 3×384 table above as a current post-fix strength result: (a) the
+receipt predates the PiKey banked-aliasing fix (`1fc23196`, 2026-08-18)
+and no post-fix rematch against the E[Q] champion has been run; (b) the
+O5 study (`walt-o5`, recorded in [`walt/LOG.md`](../walt/LOG.md),
+2026-09-05) is a separate internal comparison — void-aware vs void-blind
+level-1 minds on mirrored deals in `o5match`, not the mk5 arena — whose
+initial "dead heat" claim was withdrawn after a missing deal index in
+`o5match`'s seed was found (rerun split: live epoch +262 aware, reduced
+epoch −226 blind; flag stays off); and (c) the arena bridge's sampler in
+[`walt_bridge.rs`](../walt/walt/src/bin/walt_bridge.rs) was checked
+against that O5 seeding defect and seeds draws per world
+(`self.seeds[sid as usize] ^ rh`, a single-line source check rather than
+a full audit).
+
 ## 4. The level-2 question
 
 Plainly: level 1 models the other seats as minds that each imagine the
