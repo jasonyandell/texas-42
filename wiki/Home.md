@@ -81,9 +81,9 @@ the three hidden hands is *exactly* captured by three dependent capacity cells
 (pool, per-seat allowed sets, capacities); that cell support has a **globally minimal
 canonical normal form** (certain tiles + a determinate/binary/ternary ambiguity core);
 the set of normal forms **legal play can actually reach** is a strict subset of the
-Hall-feasible ones, its exact cardinality open inside a corpus-proved 26–46-bit
-interval — narrowed to **[36,45] bits** at the exchange-adjudicated tier
-([reachability](reachability.md)); and **support is not belief** — two legal histories
+Hall-feasible ones, with exactly **6,518,424,077,811** members (43 bits; exhaustive
+computation by two programs, inside the corpus-proved 26–46-bit interval —
+[reachability](reachability.md)); and **support is not belief** — two legal histories
 can share the same exact 90-world support yet require opposite optimal leads under
 every named utility ([belief-vs-support](belief-vs-support.md)).
 
@@ -102,6 +102,10 @@ every named utility ([belief-vs-support](belief-vs-support.md)).
    is never presented as 3/3. Not a corpus theorem, not a kernel proof.
 4. **rob conformance receipts** — byte-diffed Rust reproductions; `x-` prefixed
    lines back exchange numbers. Evidence, never a status change.
+
+One result has none of these labels: the exact reachable count REACH-21, an exhaustive
+computation by two separate programs outside this repository. It is quoted with that
+description and supports no claim of tiers 1–4.
 
 Below all four, and cited by nothing above them: **EXPLORATORY** — everything under
 `walt/` and `experiments/`, [ideas](ideas.md), [analysis](analysis.md), and
@@ -141,7 +145,7 @@ only from the results files it names.
 - [support-fiber](support-fiber.md) — the cells, the fiber, the losslessness theorem.
 - [capacity-dp](capacity-dp.md) — Hall feasibility, exact counting, the uniform sampler.
 - [minimal-support-normal-form](minimal-support-normal-form.md) — the normal form, its minimality, the 81-bit census.
-- [reachability](reachability.md) — feasible ≠ reachable, both witnesses, the [36,45]-bit interval, and rec's symbolic-reachability construction under its own name (necessary outer profiles — never "certificates", D3).
+- [reachability](reachability.md) — feasible ≠ reachable, both witnesses, the exact reachable count with the bounds that came first, and rec's symbolic-reachability construction under its own name (necessary outer profiles — never "certificates", D3).
 - [support-dynamics](support-dynamics.md) — (rec) the matching-minor calculus, monotonicity, the 63-edge budget.
 - [reduced-viewer-kernel](reduced-viewer-kernel.md) — (rec) the four reductions, the kernel, future equivalence, the OPEN-01 collapse.
 - [belief-vs-support](belief-vs-support.md) — the support/belief separation, Bayes machinery, the 90-world witness.

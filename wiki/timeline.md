@@ -517,3 +517,9 @@ Owners: [walt-instruments §3.7](walt-instruments.md#37-native-cpu-speedups-v34-
 | #90 | — (**open**) | — | codex/nello-player | "Add doubles-suit Nel-O to the shared Walt player" — unmerged; the book lists Nel-O as a formal exclusion ([rules-profile](rules-profile.md), [game-of-42](game-of-42.md), [open-problems](open-problems.md)); a merge would be the first expected foundation change ([curator](curator.md), "The sorting rule") | [walt](walt.md) "The unmerged branches" |
 | #91 | 09-20 | `afd46420` | worktree-wiki-book | The book on 42 — comprehensive rewrite (GitHub `mergedAt` 2026-09-21T04:17Z) | [curator](curator.md) cycle log, row 0 |
 | #92 | — (**open**) | — | worktree-wiki-book | The curator charter; cycle 1 rides the same branch | [curator](curator.md) |
+
+## Part F — single entries after cycle 1 (not a curator cycle)
+
+| Date | Where | What |
+|---|---|---|
+| 12-25 | private papers repository, `verify/exact/` | **OPEN-11 closed**: exactly 6,518,424,077,811 reachable supports, 43 bits, by two programs with different methods (REACH-21) [exhaustive computation; no corpus, kernel, exchange or rob tier] — [reachability](reachability.md). Written into this wiki 12-27, after a check that both sides define the same object |

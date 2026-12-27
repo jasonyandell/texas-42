@@ -8,7 +8,8 @@ batch, §4; the PA-E10 kernel tier, §4 item 3); scope note 2026-08-24, extended
 2026-09-13 to every walt era page; §3's verifier caveat corrected 2026-09-13 in step
 with [discrepancies](discrepancies.md) D15; §8's Q1 progress text collapsed to a
 pointer at [open-problems](open-problems.md) OPEN-11 the same day. Nothing in the
-assessment itself has changed since 2026-08-02. Citations per [Home](Home.md)
+assessment itself has changed since 2026-08-02, except that OPEN-11 was closed on
+2026-12-25 (§§2, 4, 5, 8 updated 2026-12-27). Citations per [Home](Home.md)
 (v0.7 / rec).
 
 *Scope note (2026-08-24, extended later the same day; pointer list extended
@@ -68,8 +69,9 @@ built. The mathematical skeleton:
    exactly 81 bits over the feasible schema (census 1.83×10²⁴ states); relative to a
    sufficient mechanical state it needs **zero** bits (derived view).
 4. **A reachability theory**: legal play reaches a strict subset of feasible supports
-   (explicit witness), with an exact outer necessary language giving 26 ≤ bits ≤ 46,
-   exact cardinality open. rec adds a *symbolic* replay machine: the support itself
+   (explicit witness), with an exact outer necessary language giving 26 ≤ bits ≤ 46;
+   the exact cardinality, 43 bits, was computed later (REACH-21).
+   rec adds a *symbolic* replay machine: the support itself
    carries the existential deal through the public trace, giving what rec calls
    deal-free "exact reachability certificates" (rec's own term, quoted; the
    wiki's name for the outer object is *necessary outer profile*, D3) and a
@@ -165,8 +167,9 @@ only, no REACH-\* impact). Owning page:
    **[36,45]-bit interval** (corpus-proved [26,46], narrowed to [36,45] at the
    exchange-adjudicated tier by REACH-17 + REACH-18 — combined floor 36,913,384,410 >
    2³⁵ — and REACH-19 — filtered outer census 33,297,009,347,414 < 2⁴⁵) with honest
-   refusal to guess the exact count (REACH-11..13, REACH-17/18/19). The no-void
-   stratum is the exception: exactly counted and saturated at **624,892,870**
+   refusal to guess the exact count (REACH-11..13, REACH-17/18/19). Two programs have
+   since counted it: **6,518,424,077,811**, 43 bits (REACH-21, computation only). The no-void
+   stratum was the first part exactly counted and saturated at **624,892,870**
    (REACH-20; panel 2/3 SOUND + 1 UNVERIFIABLE-no-defect, carried as such and never
    presented as 3/3). A second feasible-but-unreachable witness that *passes*
    lead-witness (exchange 002) shows the outer language is not even tight.
@@ -180,12 +183,10 @@ only, no REACH-\* impact). Owning page:
 
 ## 5. Load-bearing unresolved claims
 
-- **OPEN-11**: exact `|R_Str^m|` inside **[36,45] bits** (exchange-narrowed; corpus-
-  proved [26,46]) — controls the feasibility of a precomputed reachable-support index (a
-  45-bit space is enumerable; a 36-bit one comfortably so). rec's symbolic support DAG
-  is the counting substrate. By the transport theorem (exchange 004) the counting DP
-  need only enumerate one pip-trump class plus DT and NT — restate the feasibility
-  window against `7·r_pip + |R_DT| + |R_NT|` rather than nine independent classes.
+- **OPEN-11 — CLOSED (2026-12-25, exhaustive computation by two programs)**: exact
+  `|R_Str^m|` = 6,518,424,077,811, 43 bits. A precomputed index over it would need
+  815 GB at one bit per support, and nobody has a practical numbering. Not a corpus or
+  kernel theorem, not reproduced by rob ([reachability](reachability.md)).
 - **OPEN-01 (rec) — RESOLVED (COLLAPSE, exchange 003)**: the reduced kernel is strictly
   finer than the future-equivalence quotient for the support-aware contract, so the
   fold-ordinal coordinate is not an optimal memoization key (dead-cut lemma).
@@ -274,13 +275,15 @@ packages):
   exact integer (with an independently checkable enumeration strategy) or a proved
   tighter interval than 26–46 bits. Partial credit: the exact count restricted to
   no-void states or to `j ≤ 2` completed tricks.
-  *Progress (exchange-adjudicated):* narrowed to **[36,45] bits** with the no-void
+  *Answered (2026-12-25, exhaustive computation, two programs):* 6,518,424,077,811,
+  43 bits (REACH-21, [reachability](reachability.md)).
+  *Earlier progress (exchange-adjudicated):* narrowed to **[36,45] bits** with the no-void
   stratum exactly closed. The full statement — floor, ceiling, the stratum count,
   the 2/3-SOUND panel carried verbatim, and the transport-theorem restatement of
-  the feasibility window — is owned by [open-problems](open-problems.md) OPEN-11
-  and [reachability](reachability.md); §5 above gives the one-line form. (This
+  the feasibility window — is owned by [reachability](reachability.md);
+  §5 above gives the one-line form. (This
   paragraph duplicated OPEN-11 nearly verbatim until 2026-09-13; every figure it
-  carried is on those two pages and on [exchange](exchange.md).)
+  carried is on that page and on [exchange](exchange.md).)
 - **Q2 (attack REACH-11's language).** Construct a feasible, support-reduced normal
   form that passes **all** outer necessary checks — reachable capacity shape (range
   ≤1), schedule-admissible void masks, lead-witness tiles outside the pool, Hall —
@@ -331,7 +334,8 @@ see [open-problems](open-problems.md) #3; and formalize the match process to
 characterize exactly which policy classes violate almost-sure termination without the
 ε-assumption.)
 
-Of these, Q2/Q3/Q4/Q5 are answered (exchange 002/003/004/005, all CONFIRMED); Q1 is
-narrowed to [36,45] (floor: exchange 001+006; ceiling: exchange 007, the first
+All five are answered: Q2/Q3/Q4/Q5 by exchange 002/003/004/005, all CONFIRMED; Q1 by
+the exact count (REACH-21, computation), after the exchange had narrowed it to [36,45]
+(floor: exchange 001+006; ceiling: exchange 007, the first
 ceiling movement) with its no-void stratum exactly closed at 624,892,870 (exchange
 008). The wiki page map lives on [Home](Home.md).

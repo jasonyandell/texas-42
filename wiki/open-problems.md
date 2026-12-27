@@ -16,38 +16,18 @@ never claims, and nothing above the walt fence cites them.
 
 ## Genuinely open mathematics (UNRESOLVED)
 
-- **OPEN-11 — the flagship**: the exact cardinality of the strictly Straight-reachable
-  support image `R_Str^m` remains open, but the proved standalone interval is now
-  **[36,45] bits** (corpus-proved [26,46]; narrowed at the exchange-adjudicated
-  evidentiary tier by REACH-17 + REACH-18 — two structurally disjoint certified
-  families totalling 36,913,384,410 > 2³⁵ reachable supports — and by REACH-19, the
-  follower-supply-filtered outer census 33,297,009,347,414 < 2⁴⁵, the first ceiling
-  movement since REACH-11; see [reachability](reachability.md)). The exact census and
-  any *full* declaration class remain open — dispatch 006 explicitly disclaims closing
-  either. **The no-void sub-slice is RESOLVED at the exchange-adjudicated tier**
-  (REACH-20, dispatch 008, panel 2/3 SOUND + 1 UNVERIFIABLE-no-defect, carried as
-  such): saturated, exactly **624,892,870**; the derived combined floor is then
-  **36,978,961,138** (derived-from-REACH-20, not separately adjudicated; the
-  interval is unchanged); the census over void contexts is what remains open. By the
-  transport theorem (dispatch 004) the counting DP need only enumerate one pip-trump
-  class plus DT and NT — the feasibility window is restated against
-  `|R~| = 7·r_pip + |R_DT| + |R_NT|` rather than nine independent classes. Both
-  packages still refuse to collapse the exact count by guesswork. rec's symbolic
-  support DAG (REACH-16) is the obvious counting substrate; exchange 001/006's
-  validated witness-generation + split-zeta upward-closure counter (independently
-  checked against brute force) is a reusable substrate for further tightening. See
-  [reachability](reachability.md) and [FINDINGS](FINDINGS.md) Q1.
-  *Evidentiary note (2026-09-12).* The floor's first component (REACH-17) and the
-  x:002/004/005 results are backed by rob `x-` receipt lines (S7–S10,
-  [verification](verification.md)). **REACH-18, REACH-19 and REACH-20 — the results
-  the [36,45] box actually rests on — are backed solely by the exchange programs**
-  (`programs/006.py`, `007.py`, `008.py`; 006 and 007 re-run green 2026-09-13 with
-  their recorded PASS counts, 008 not re-run — its 71.8 s exceeds the pass's 60 s
-  budget); rob has reproduced none of them. Their reproduction in Rust is the
-  named slice-03 target ([rob-slices](rob-slices.md)), and rob's second brief closes
-  with "Do not begin slice 03" (`rob/BRIEF_SLICE_02.md` §13) — so the next receipt
-  for OPEN-11's interval has an owner and no start date. Until it exists, quote the
-  interval with its tier label, never as corpus-proved.
+- **OPEN-11 — CLOSED 2026-12-25 by exhaustive computation** (once the flagship): the
+  strictly Straight-reachable support image has exactly
+  **`|R_Str^m|` = 6,518,424,077,811** members, so the optimal standalone width is
+  **43 bits** (REACH-21). Two programs that share no code, with different methods, agree
+  in every capacity profile and every class of pools. Tier: computation only — not a
+  corpus theorem, not a kernel proof, no exchange panel, not reproduced by rob. The
+  number lies inside the corpus-proved [26,46] and the exchange-adjudicated [36,45]
+  bits. Table, method, the check that it is the same object, and the bounds that came
+  first: [reachability](reachability.md).
+  *Still open around it:* a reproduction in rob or a kernel proof; the
+  declaration-tagged census `|R~| = 7·r_pip + |R_DT| + |R_NT|`; a practical numbering
+  of the reachable supports; and OPEN-12 below.
 - **OPEN-01 (rec form) — RESOLVED, COLLAPSE** [exchange-adjudicated CONFIRMED
   (ALL_PASS 0.43s; 3/3 SOUND) — external tier, not a kernel proof
   ([claim-ledger](claim-ledger.md))]: the reduced viewer kernel `K = (δ, H_m, N, τ, α_U)` is proved

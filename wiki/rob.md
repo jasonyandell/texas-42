@@ -198,7 +198,7 @@ Three notes on the ladder's edges:
 
 - **839,220,930,919** (the S7 max single-profile block) is printed by rob and reproduced by exchange 005, but appears in neither ingest `VERIFICATION_OUTPUT.txt` (surveyor grep, 2026-09-07); the brief sources it to Math §7.13.6 / REACH-11A. Do not call it a verifier-output line.
 - **559,316,142** in `x-r_flo_families` is x:001's grammar-subfamily count, later superseded by x:008's exact no-void census 624,892,870 (D17). rob's line prints the x:001 figure by design — it reproduces x:001, not x:008 — so a reader diffing it against x:008 has found a scope difference, not an error.
-- rob's interval [35,46] is x:001's. The wiki-level interval tightened to **[36,45]** at the exchange tier the same day (x:006 floor 36,913,384,410, 2026-07-27T14:53Z; x:007 ceiling 33,297,009,347,414 < 2⁴⁵, 2026-07-27T18:15Z); rob reproduces neither ([reachability](reachability.md)).
+- rob's interval [35,46] is x:001's. The wiki-level interval tightened to **[36,45]** at the exchange tier the same day (x:006 floor 36,913,384,410, 2026-07-27T14:53Z; x:007 ceiling 33,297,009,347,414 < 2⁴⁵, 2026-07-27T18:15Z); rob reproduces neither ([reachability](reachability.md)), nor the exact count of 2026-12-25, 6,518,424,077,811 (REACH-21).
 
 ### What rob does *not* reproduce
 
@@ -206,7 +206,7 @@ Stated plainly because [Home](Home.md) and [QUICKSTART](../QUICKSTART.md) have b
 
 1. **The reduced-kernel (slice 03) numbers** — BRIEF §8 lists them as explicitly *not* slice-01 targets: folded-trick receipts (2,211,300; 84; 3,132), dihedral frames (8), future equivalence (5,898 / 17,560), and the x:003 collapse witness that needs the fold to exist before it can be stated ([reduced-viewer-kernel](reduced-viewer-kernel.md)). (rob's constellation k=1 census enumerates its own 2,211,300 forced last tricks = 20,475·12·9 — an exploratory instrument count, §9 — not this receipt line.)
 2. **The 90-world posterior flip** (exact posteriors 1/7, 4/7, 2/7 vs 1/2, 1/4, 1/4 and opposite best leads under all four utilities) — the belief layer was never built; rob has support and no belief, which keeps *support ≠ belief* a typed distinction rather than an assertion ([belief-vs-support](belief-vs-support.md)).
-3. **The post-x:001 interval work** — x:006, x:007, x:008 and the [36,45] interval, above.
+3. **The post-x:001 interval work** — x:006, x:007, x:008 and the [36,45] interval, above; and the exact count that followed (REACH-21).
 
 ## 7. The player track P1–P5
 

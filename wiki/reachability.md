@@ -1,7 +1,7 @@
 # Strict Straight Reachability
 
-[Home](Home.md) · owns: feasible ≠ reachable, both witnesses, the [36,45]-bit
-interval, symbolic (deal-free) reachability witnesses · Sources: both packages Math §7.13, **rec Math
+[Home](Home.md) · owns: feasible ≠ reachable, both witnesses, the exact
+reachable count (43 bits) and the older bounds, symbolic (deal-free) reachability witnesses · Sources: both packages Math §7.13, **rec Math
 §7.13.7** (rec-only). Related: [minimal-support-normal-form](minimal-support-normal-form.md),
 [support-dynamics](support-dynamics.md), [open-problems](open-problems.md).
 
@@ -76,9 +76,60 @@ rob's `verify_unreachable` binary independently reproduces all of this in Rust �
 fifth check rejects (`x-r_unr_002_*` lines; [verification](verification.md)) —
 conformance evidence, not a status upgrade.
 
-## The 36–45-bit interval (the flagship open problem)
+## The exact count: 6,518,424,077,811 (REACH-21, closes OPEN-11)
 
-Tier summary: the corpus-proved interval is **[26,46]** (REACH-11/12). At the
+**`|R_Str^m|` = 6,518,424,077,811**, between 2⁴² and 2⁴³, so the optimal fixed-width
+standalone code has **43 bits**. [Exhaustive computation, 2026-12-25, by two programs
+that share no code and use different methods. Not a corpus theorem, not a kernel
+proof, no exchange panel, and **not reproduced by rob**.]
+
+| completed tricks `7 − max k` | reachable supports |
+|---|---:|
+| 0 | 1,145,980,847 |
+| 1 | 155,254,187,341 |
+| 2 | 2,168,292,095,794 |
+| 3 | 3,626,368,998,985 |
+| 4 | 563,746,386,948 |
+| 5 | 3,616,268,124 |
+| 6 | 159,771 |
+| 7 | 1 |
+| all 50 capacity profiles | **6,518,424,077,811** |
+
+- **Method.** The first program counts the supports that satisfy necessary conditions
+  and subtracts those that no legal play produces, found with complete tables of the
+  sets of tiles that can have been played (a SAT decider settles the leftovers with
+  five and six completed tricks). The second lists all records of all nine
+  declarations for one pool of each pip-renaming class, groups them by support, and
+  searches a legal play for each record, from the last trick back to the first. They
+  agree in each of the 35 profiles counted separately and in each of the 131,315
+  classes of pools.
+- **It is the same object.** Same moments (every point between two plays, all 50
+  profiles), viewer fixed, hidden seats labelled, declaration, leader, own hand and
+  void record forgotten, one terminal support. On 2026-12-27 the v0.7 package's own
+  code was run against the count's definitions: the rules agree on all 9 × 28 leads
+  and every pair of tiles; at 5,800 moments of 200 random legal hands the records fit,
+  and 2,654 supports enumerated deal by deal gave the same normal form; the count's
+  decider finds a play for 200 of them, and rejects both unreachable witnesses above.
+- **It fits every bound on this page**: 44,352,165 < 17,668,066,045 < 36,913,384,410 <
+  36,978,961,138 < **6,518,424,077,811** < 33,297,009,347,414 < 33,737,166,807,767 <
+  64,123,542,674,901. In every single profile it also lies between the no-void count
+  (REACH-20) and the REACH-11 outer count, and it equals the no-void count in the
+  seven profiles where no void can change the support: (7,7,7), (7,6,7), (7,7,6), the three with one
+  hidden tile, and the end.
+- **What it rests on.** Both programs use the same written arguments: when two records
+  give the same support, three necessary conditions, and the renaming of pips and
+  hidden seats (the profiles with only seat 3, or seats 1 and 3, one tile short are
+  taken from their mirror images). Each program had an error that testing exposed and
+  that was corrected before the final comparison.
+- **What it does not give.** A short test for reachability (OPEN-12), a practical
+  43-bit numbering, or the declaration-*tagged* census `|R~|`, which was not counted.
+- **Source.** The programs, their results per class, and the definition check are in
+  the project's private papers repository (`verify/exact/`, `verify/exact/second/`,
+  `verify/same_question.py`).
+
+## The bounds that came first (history, 2026-07)
+
+Tier summary, as it stood before the count: the corpus-proved interval is **[26,46]** (REACH-11/12). At the
 exchange-adjudicated tier — not the kernel-proved tier — the combined REACH-17 +
 REACH-18 families give floor 36,913,384,410 > 2³⁵, and the REACH-19 filtered census
 gives ceiling 45, so the exchange-tier interval is **[36,45]**. Keep the two tiers'
@@ -122,7 +173,7 @@ change ([verification](verification.md)).
 - **Exact no-void slice — SATURATED** [exchange-adjudicated CONFIRMED (ALL_PASS 38/38,
   71.8s; panel **2/3 SOUND + 1 UNVERIFIABLE that found no defect** — the dissent is
   recorded in [claim-ledger](claim-ledger.md), never presented as 3/3), REACH-20]: the
-  first *exactly counted* stratum of OPEN-11. Every capacity-consistent pool is
+  first *exactly counted* stratum of what was then OPEN-11. Every capacity-consistent pool is
   void-free reachable, so the no-void slice is exactly
   `Σ over the 50 range-≤1 profiles of C(28, Σk)` = **624,892,870**. Evidence shape:
   necessary-coverage decomposition machine-exact per phase (covered + missing =
@@ -138,7 +189,7 @@ change ([verification](verification.md)).
   derived corollary (not separately adjudicated): substituting the full slice into
   the combined floor gives 36,913,384,410 → **36,978,961,138** (disjointness
   automatic — the added supports are no-void, the other components all carry voids),
-  interval **[36,45]** unchanged. The full census over void contexts remains open.
+  interval **[36,45]** unchanged. (The census over void contexts was open then; REACH-21 above has it.)
   Source: `exchange/inbox/008-no-void-exact-census.md`, verified program
   `exchange/adjudication/programs/008.py`.
 - **Floor** [Theorem — proved + finite verification, REACH-12]: four disjoint
@@ -207,16 +258,12 @@ change ([verification](verification.md)).
   16,464 symbolically-accepted transitions, 17,052 depth-wise NF equalities
   `f(N_t(prefix)) = N_u(f(prefix))` — plus the 3-class quotient
   ([verification](verification.md)); conformance evidence, not a status upgrade.
-- **[UNRESOLVED, REACH-13 / OPEN-11]**: the exact `|R_Str^m|`, and hence the optimal
-  standalone width in `36..45` (exchange-adjudicated; corpus-proved `26..46`), is open.
-  Both packages refuse to collapse it by guesswork. Dispatches 007 and 008 — both
-  adjudicated CONFIRMED on 2026-07-27 — are the REACH-19 ceiling and the REACH-20
-  no-void slice reported above; what remains open is the census over the void-context
-  strata. Evidentiary note (as of 2026-09-07): rob has reproduced none of REACH-18,
-  REACH-19, REACH-20 (x:006/007/008) — the `[36,45]` endpoints rest on the exchange
-  programs alone, with rob conformance only for x:001 (`verify_floor`), x:002
-  (`verify_unreachable`) and x:004 (`verify_transport`); slice-03 reproduction is the
-  named next receipt ([verification](verification.md), [rob-slices](rob-slices.md)).
+- **[REACH-13 / OPEN-11]**: both packages list the exact `|R_Str^m|` as UNRESOLVED and
+  refuse to collapse the interval by guesswork; that text is immutable and dated.
+  REACH-21 above answers it by exhaustive computation. Evidentiary note (as of
+  2026-12-27): rob has reproduced none of REACH-18..21; its conformance covers only
+  x:001 (`verify_floor`), x:002 (`verify_unreachable`) and x:004 (`verify_transport`)
+  ([verification](verification.md), [rob-slices](rob-slices.md)).
 
 Boundary [REACH-03A + rec TRANS-08]: standalone reachable support is not a complete
 game state (no declaration/actor/trick/score); but rec proves support *is* a closed
@@ -241,8 +288,8 @@ transitions from any final world back to a full deal via the fixed-history bijec
 Corollaries [REACH-15/16]: an exact reachability certificate needs **no hidden deal**
 — viewer hand + contract/declaration + leader + attributed trace + claimed normal form
 suffices; and the symbolic play/support graph is a finite, remaining-tile-graded DAG
-whose support-output image is exactly `R_Str^m`. This DAG is the natural substrate for
-ever *counting* `R_Str^m` — see [open-problems](open-problems.md). Receipt: 108
+whose support-output image is exactly `R_Str^m`. (The exact
+count, REACH-21, did not walk this DAG.) Receipt: 108
 deterministic complete hands, 3,024 transitions replayed symbolically
 (`verify_reduced_kernel.py`).
 
@@ -257,8 +304,8 @@ A kernel theorem never promotes a corpus status; rob receipts named here are
 conformance evidence, never a status change; exchange-adjudicated results are a third
 tier, neither corpus nor kernel. Of this page's content only the *definition* of
 reachability and its proof-irrelevance are kernel-proved (both priority 0); every
-reachability theorem, both witnesses, the ceilings and floors, and the whole
-exchange-tier interval are **not mechanized**.
+reachability theorem, both witnesses, the ceilings and floors, the exact
+count and the whole exchange-tier interval are **not mechanized**.
 
 | Result on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
@@ -275,4 +322,5 @@ exchange-tier interval are **not mechanized**.
 | REACH-14/15/16 (rec) symbolic support reachability, deal-free replay | no row (rec-only; rec Kernel spine K11) | not mechanized; rob `r_sym_corpus` (108 hands; 3,024 transitions), `r_sym_reject` (324) conformance | — |
 | x:002 outer language not tight; follower-supply obstruction | exchange tier; no row | not mechanized; rob `x-r_unr_002_*` conformance | — |
 | x:001 REACH-17, x:006 REACH-18, x:007 REACH-19, x:008 REACH-20 (interval `[36,45]`, no-void slice 624,892,870 with the 2/3 panel) | exchange tier; no rows | not mechanized; rob conformance for x:001 only (`x-r_flo_total`); none for x:006/007/008 | — |
+| REACH-21 exact count 6,518,424,077,811 | two-program exhaustive computation; no row | not mechanized; not reproduced by rob | — |
 | x:004 transport commutation, 9 → 3 classes | exchange tier; no row | not mechanized; rob `verify_transport` conformance | — |

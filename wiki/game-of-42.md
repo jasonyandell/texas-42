@@ -258,26 +258,29 @@ conjunction of necessary tests defines a **necessary outer profile**, deliberate
 have; it is not a guarantee that a state having one is reachable, and the second
 witness is exactly why.
 
-How many reachable states are there? Nobody knows, and the project refuses to
-guess. What exists is an interval, with its two tiers kept distinct.
-**Corpus-proved: between 26 and 46 bits.** **Exchange-adjudicated: between 36 and
-45 bits**. The two endpoints are counts of different objects, which is exactly how
-a bound of this shape works: the floor comes from exhibiting 36,913,384,410
-states that are genuinely reachable, in two structurally disjoint families, so the
-true count is at least that; the ceiling comes from counting 33,297,009,347,414
-*necessary outer profiles* — descriptions that every reachable state must satisfy,
-some of which no reachable state actually inhabits — so the true count is at most
-that. Neither number is the answer; the answer is somewhere between them. One slice is exactly closed: restricted to
-states where nobody has yet revealed a void, the count is exactly **624,892,870**,
-and it is *saturated* — every consistent pool in that regime is genuinely
-reachable. That result carries the heaviest caveat in the ledger, and the panel
-was **not unanimous: 2 of 3 referees rated it SOUND, the third UNVERIFIABLE while
-finding no defect**. The dissent is recorded, and this page carries it rather than
-rounding up.
+How many reachable states are there? Exactly **6,518,424,077,811**, about six and a
+half trillion. On 2026-12-25 two programs, written separately and with different
+methods, counted them all and agreed on every part of the count. That is an
+exhaustive computation, not a corpus theorem and not a kernel proof, and rob has not
+reproduced it ([reachability](reachability.md), REACH-21).
 
-Why it matters: 36 bits versus 45 bits is the difference between a precomputed
-index of every reachable knowledge state being comfortable and being out of reach.
-It is the flagship open problem ([open-problems](open-problems.md), OPEN-11).
+For five months before that there was only an interval, and it is still a good
+lesson in how such a bound works. **Corpus-proved: between 26 and 46 bits.
+Exchange-adjudicated: between 36 and 45 bits.** The two ends count different objects:
+the floor exhibits 36,913,384,410 states that are genuinely reachable, in two
+structurally disjoint families; the ceiling counts 33,297,009,347,414 *necessary
+outer profiles* — descriptions that every reachable state must satisfy, some of which
+no reachable state inhabits. The answer had to lie between them, and it does. One
+slice was known exactly: restricted to states where nobody has yet revealed a void,
+the count is **624,892,870**, and it is *saturated* — every consistent pool in that
+regime is genuinely reachable. That result carries the heaviest caveat in the ledger,
+and the panel was **not unanimous: 2 of 3 referees rated it SOUND, the third
+UNVERIFIABLE while finding no defect**. The dissent is recorded, and this page
+carries it rather than rounding up.
+
+Why it matters: 43 bits are enough to give every reachable knowledge state its own
+number, but nobody has a practical way to compute that number, and a table with a
+single bit per state would take 815 GB.
 
 ### 4.5 The theorem that guards every shortcut: support is not belief
 
@@ -368,7 +371,7 @@ side.
 Beyond corpus and kernel, the project runs an adversarial exchange with a separate
 strong reasoning model, whose results form their own tier
 ([exchange](exchange.md); 24 dispatches through 2026-08-25). Standing results: the
-[36,45]-bit interval; the exact no-void slice with its recorded dissent; the
+[36,45]-bit interval (history since the exact count); the exact no-void slice with its recorded dissent; the
 refutation of tightness for the outer language plus a new fifth necessary
 condition; the transport theorem collapsing the reachable census from nine
 declaration tags to three classes; an independent audit reproducing all 19
@@ -854,9 +857,6 @@ corpus-proved boundary.
 **Open at the corpus and exchange tiers** — inventoried at
 [open-problems](open-problems.md):
 
-- **The exact reachable count.** How many knowledge states can legal play actually
-  produce? Open, boxed to 36–45 bits externally and 26–46 at the corpus tier, with
-  the no-void slice the only stratum exactly closed. The flagship (OPEN-11).
 - **A support-only reachability test.** Deciding reachability still requires
   replaying a history — now a history free of any hidden deal, which is progress,
   but still a history (OPEN-12).

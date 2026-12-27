@@ -301,7 +301,8 @@ Two dated notes on that receipt. (i) The wiki-level interval has since tightened
 ceiling 45 via the REACH-19 filtered census, exchange 007 (dispatched
 2026-07-27T18:15:07Z, harvested 19:01:13Z, `programs/007.py`, 17/17 PASS 44.1 s) —
 both later than S10's recording on the same day. rob has reproduced neither, nor
-REACH-20 (exchange 008); they are the named slice-03 targets
+REACH-20 (exchange 008), nor the exact count of 2026-12-25 (REACH-21,
+6,518,424,077,811; [reachability](reachability.md)); 007 and 008 are the named slice-03 targets
 ([rob-slices](rob-slices.md)), and slice 03 has not begun. (ii) rob's
 `x-r_flo_families` no-void figure **559,316,142** is x:001's grammar-subfamily count,
 which x:008 later showed to be a proper subfamily of the exact no-void slice

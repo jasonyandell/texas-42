@@ -105,8 +105,8 @@ keystone), countable and exactly samplable without enumeration
 ([minimal-support-normal-form](wiki/minimal-support-normal-form.md)). Play updates it
 as a monotonically deleting 63-edge graph
 ([support-dynamics](wiki/support-dynamics.md)). Legal play reaches strictly fewer
-supports than Hall allows; the exact count is the flagship open problem, boxed to
-**[36,45] bits** at the exchange tier ([reachability](wiki/reachability.md), OPEN-11).
+supports than Hall allows; exactly **6,518,424,077,811**, 43 bits
+(exhaustive computation by two programs; [reachability](wiki/reachability.md), REACH-21).
 And **support is not belief**: the 90-world witness gives two legal histories with
 identical support but opposite optimal leads
 ([belief-vs-support](wiki/belief-vs-support.md)) — the theorem that guards every
@@ -244,7 +244,8 @@ strictly finer than the true quotient via the dead-cut lemma
   channel and are indexed only on [walt-math-intakes](wiki/walt-math-intakes.md); the
   FH response to Pro was drafted 2026-09-04 and not dispatched. Results table:
   [claim-ledger](wiki/claim-ledger.md). Standing headlines: interval [36,45] bits
-  (x:001/006/007), no-void stratum exactly 624,892,870 (x:008), outer language not
+  (x:001/006/007; since closed by the exact count, REACH-21),
+  no-void stratum exactly 624,892,870 (x:008), outer language not
   tight + fifth condition (x:002), kernel-vs-quotient COLLAPSE (x:003), transport
   9→3 collapse (x:004), all 19 census integers independently reproduced (x:005).
 - **Lean: all 42 priority-0 rows kernel-proved** (2026-08-02; last row PA-E10, the
@@ -305,9 +306,9 @@ strictly finer than the true quotient via the dead-cut lemma
   decision-sparse economy claim is preserved on
   [walt-decision-sparse](wiki/walt-decision-sparse.md) and was overtaken by the
   counted-belief and focal-horizon programs; its lineage is recorded there.
-- **OPEN-11** — exact reachable-support census; void-context strata still open
-  ([open-problems](wiki/open-problems.md), [FINDINGS Q1](wiki/FINDINGS.md)). No
-  activity since x:008 (2026-07-27).
+- **OPEN-12** — a short test for reachability, without replaying a history
+  ([open-problems](wiki/open-problems.md)). Its neighbour OPEN-11, the exact count, was
+  closed on 2026-12-25; rob has not reproduced the number.
 - **The constellation direction** (idea tier —
   [idea-retrograde-rank](wiki/idea-retrograde-rank.md)): backward induction over
   constellations, with exchange-tier anchors C1 (x:009 proof chain), R1 (x:010), and
