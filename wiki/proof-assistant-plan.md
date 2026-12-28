@@ -27,9 +27,9 @@ discipline: [`lean/PROOFS.md`](../lean/PROOFS.md).
 ceiling (PA-B01–B03), deal worlds (PA-B05 define), contract (PA-B06), the reduced
 play state with legal-set characterization (PA-B07/B08), invariant-preserving
 atomic transition (PA-B09), and conservation — 28 plays, seven tricks, 42 points
-(PA-B10). Open in B: deal cardinalities (B05 prove half), auction census (B04,
-reflect, priority 3), the graded-DAG/Markov/settlement rows B11–B13 (priority 1)
-and B14 (priority 2).
+(PA-B10). The finite graded hand graph, physical congruence and unique settlement
+including sweeps are proved (PA-B11–B13). Open in B: deal cardinalities (B05 prove half), auction census (B04,
+reflect, priority 3) and B14 (priority 2).
 **Layer C keystone landed (K6/K8): the losslessness theorem is kernel-proved.**
 `lean/Texas42/Cells.lean` builds the public-record machine (played-by-seat,
 voids, upper-bound-only updates — PA-C01/C02/C06), the coherence invariant with
@@ -95,8 +95,7 @@ Full scenario and the piece-by-piece table: [lean](lean.md) §6.
 **Priority-0 scoreboard: 42 of 42 rows kernel-proved. The first-release
 target of the mechanization ledger is closed.** Next tiers, corrected against
 the ledger on 2026-09-07 ([lean-row-index](lean-row-index.md) has the full
-table): the **11 open priority-1 rows** (C08, C11, C13–C15, D06, D11, D13–D16 closed 2026-12-27) — B11, B12, B13 (graded play graph,
-Markov congruence, settlement); E04, E05, E06
+table): the **8 open priority-1 rows** (B11–B13, C08, C11, C13–C15, D06, D11, D13–D16 closed 2026-12-27) — E04, E05, E06
 (physics-only posterior, exponential tilt, forced-action nondiscrimination),
 E08, E09 (best-response existence, coordinate factorization criterion), E11
 (context-free domino value counterexample); F01 (hand-order gauge), F07 (shared

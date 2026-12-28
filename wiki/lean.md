@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | `lean/ci/check.sh` checks both libraries for prohibited proof shortcuts and audits theorem dependencies (§7.3) | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
-| Open ledger rows | 11 priority-1 rows and one half-row (§10); 9 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
+| Open ledger rows | 8 priority-1 rows and one half-row (§10); 9 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -266,7 +266,7 @@ library has two:
 half of the losslessness induction — every member of the derived cell fiber is
 realized by a rule-compatible deal — needs a fact the prose leaves implicit: a
 hidden seat's publicly played tile must respect that seat's previously recorded
-voids. The docstring of `exists_deal_of_isWorld` (`Cells.lean:726–735`) says
+voids. The docstring of `exists_deal_of_isWorld` (`Cells.lean:688–697`) says
 so, and the proof derives it at line 884 (`have hd_allowed : d ∈ v.allowed …`)
 from true-trajectory void soundness (`Coheres.voids_sound`) rather than
 assuming it. The theorem is proved in full; the finding is about what the prose
@@ -347,7 +347,7 @@ caveat travels with it: PA-A17 preserves the game-semantic order reduct, not
 numeric rank labels. Not in the kernel: K4's census of the three unscored
 mechanics classes as a theorem, and the seat/slot gauges (PA-F01–F04).
 
-### K5 Objective contracted hand (`Auction.lean`, `Deal.lean`, `Play.lean`, PA-B01–B03, B05–B10)
+### K5 Objective contracted hand (`Auction.lean`, `Deal.lean`, `Play.lean`, PA-B01–B03, B05–B13)
 
 ```lean
 theorem mark_le_ceiling {cfg : AuctionConfig} {a : AuctionState}
@@ -369,7 +369,12 @@ the deal cardinalities `28!/(7!)⁴ = 472,518,347,558,400` and `21!/(7!)³ =
 399,072,960` *as cardinalities of `Deal`* (PA-B05's prove half — the second
 number is proved only as a multinomial identity in `Trick1Foundation`, §7.1);
 the auction census `2380…3214` for caps 1..7 (PA-B04, REFLECT, priority 3);
-the graded play graph, Markov congruence and settlement rows (PA-B11–B14).
+the early-settlement quotient (PA-B14).
+
+**[kernel]** PA-B11–B13 in `Play.lean` use bounded legal lists for finiteness,
+`replay_grade` for acyclicity and `physical_congruence` for equal legal
+continuations from equal endpoints. `settlement_unique` fixes the award.
+`sweep_iff` counts trick winners independently of the points banked.
 
 ### K6 Information and remainder (`Cells.lean`, `Information.lean`, PA-C01–C04, F05)
 
@@ -441,19 +446,19 @@ theorem losslessness (ω : Deal) (K : Contract) (v : ViewerCtx)
     (hv : ω.hands v.viewer = v.hand0) {ds : List Domino}
     (hds : (PlayState.init ω K).LegalFrom ds) (A : Seat → Finset Domino) :
     v.IsWorld (PubState.replay K ds) A ↔
-      ∃ ω' : Deal, v.Compatible K ds ω' ∧ v.remainder K ds ω' = A       -- Cells.lean:1060
+      ∃ ω' : Deal, v.Compatible K ds ω' ∧ v.remainder K ds ω' = A       -- Cells.lean:1022
 theorem remainder_injective (v : ViewerCtx) (K : Contract)
     (ds : List Domino) {ω₁ ω₂ : Deal} (h₁ : v.Compatible K ds ω₁)
     (h₂ : v.Compatible K ds ω₂)
-    (h : v.remainder K ds ω₁ = v.remainder K ds ω₂) : ω₁ = ω₂          -- Cells.lean:1075  (PA-C09)
+    (h : v.remainder K ds ω₁ = v.remainder K ds ω₂) : ω₁ = ω₂          -- Cells.lean:1037  (PA-C09)
 ```
 
 Soundness comes directly from the coherence invariant; completeness is
-`exists_deal_of_isWorld` (`Cells.lean:736`), the specification's four-case
+`exists_deal_of_isWorld` (`Cells.lean:698`), the specification's four-case
 induction — viewer action, hidden lead, hidden successful follow, hidden slough
 — carrying the `hd_allowed` finding of §4.5. With `remainder_injective` the
 remainder map is a bijection between compatible deals and the fiber.
-`voids_mono` (`Cells.lean:282`) is the upper-bound-only observation update
+`voids_mono` (`Cells.lean:244`) is the upper-bound-only observation update
 (PA-C06). This layer is the keystone of [support-fiber](support-fiber.md)
 (CELL-05/07 at corpus tier). `Cells.lean` is 1,098 lines and 37 theorems.
 
@@ -999,16 +1004,13 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 ### 10.1 The ledger queue **[bookkeeping against v0.7 `65_MECHANIZATION_LEDGER.md`]**
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
-all proved; 27 at priority 1, of which 15 are fully proved (A15, A16, A17, B03,
+all proved; 27 at priority 1, of which 18 are fully proved (A15, A16, A17, B03, B11–B13,
 C08, C11, C13, C14, C15, D06, D11, D13, D14, D15, D16) and one partly.
 
-**Open priority-1 rows, 11:**
+**Open priority-1 rows, 8:**
 
 | Row | Route | Target |
 |---|---|---|
-| PA-B11 | PROVE | fixed-hand play graph is finite and graded |
-| PA-B12 | PROVE | objective physical Markov congruence |
-| PA-B13 | PROVE | deterministic contract/mark settlement |
 | PA-E04 | PROVE | physics-only posterior under uniform chance assumptions |
 | PA-E05 | PROVE | finite exponential-tilt form |
 | PA-E06 | PROVE | forced-action world-nondiscrimination |
@@ -1032,7 +1034,7 @@ Remaining priority-2 rows (C12 and D12 proved 2026-12-27): A12, B14, D07, D08, E
 **Also open:** the Straight-42 instantiation of `BeliefProc`; the minimality of
 the 90-world witness; reconciliation of the constellation modules with the
 spine; the two citation gaps (PA-C05 uncited in source, PA-C03 cited only in a
-section-header comment at `Cells.lean:450`).
+section-header comment at `Cells.lean:412`).
 
 ### 10.2 Walt-era programs with zero kernel coverage **[exploratory]**
 

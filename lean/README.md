@@ -118,7 +118,10 @@ prose-resolver agreement), which is a deliberate later reflection target.
     partition/location invariant, `inv_step`, `inv_init` (PA-B09);
   - conservation: `gamma_init`/`gamma_step` (28 plays), and
     `terminal_scores` — seven tricks and 42 total points at any terminal
-    invariant state (PA-B10).
+    invariant state (PA-B10);
+  - finite graded graph of legal replays (PA-B11), equal physical endpoints
+    give identical legal continuations and scores (PA-B12), unique settlement
+    and 42 points iff seven wins (`sweep_iff`, PA-B13).
 - `Texas42/Trick1Foundation.lean` — the bounded foundation for the adjudicated
   GPU-native opening design (GT1-A):
   - the derived loss allowance is at most 12 for every legal nonpass bid,
