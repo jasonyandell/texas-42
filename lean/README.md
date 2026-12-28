@@ -231,6 +231,20 @@ Layer A is complete.
   (PA-D15): a code is a reachable support iff the checker accepts some witness
   for it. Bids of 30, all deals and the legal lines of at most 28 plays are
   enough, so membership is decidable and the set is finite.
+- `Texas42/SupportCeiling.lean` — at most 46 bits for a reachable support (PA-D18):
+  - `OuterProfile`, `OuterProfile.Admissible` — declaration, hidden capacities,
+    pool and void contexts, with the conditions every legal prefix meets;
+  - `Reachable.exists_outerProfile` — every reachable state has one with its cells
+    (this includes the void schedule of REACH-06, in the necessary direction);
+  - `card_outerProfiles` — there are exactly 64,123,542,674,901;
+  - `ncard_reachableSupports_le`, and the ceilings with the declaration, the
+    capacities or both supplied.
+- `Texas42/SupportInterval.lean` — at least 26 bits, and the interval (PA-D18):
+  - `exists_view_of_pool` — while every hidden seat holds six or seven tiles, every
+    pool of the right size occurs;
+  - `le_ncard_reachableSupports` — at least 44,352,165 supports;
+  - `reachableSupports_interval`, `clog_ncard_reachableSupports`,
+    `fixedWidth_code` — between 26 and 46 bits, for every viewer.
 - `Texas42/Information.lean` — `DealLocalInfo` and `mech_not_injective`:
   the Math §6.6 counterexample (PA-F05).
 - `Texas42/Reduction.lean` — the generic capacitated cell kernel

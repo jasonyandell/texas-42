@@ -21,6 +21,8 @@ import Texas42.AlternatingGraph
 import Texas42.StrictHall
 import Texas42.ReachableSupport
 import Texas42.ReachabilityWitness
+import Texas42.SupportCeiling
+import Texas42.SupportInterval
 import Texas42.Belief
 import Texas42.DealCount
 import Texas42.Strategic

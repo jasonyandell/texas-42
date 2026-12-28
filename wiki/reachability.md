@@ -130,7 +130,7 @@ proof, no exchange panel, and **not reproduced by rob**.]
 
 ## The bounds that came first (history, 2026-07)
 
-Tier summary, as it stood before the count: the corpus-proved interval is **[26,46]** (REACH-11/12). At the
+Tier summary, as it stood before the count: the corpus-proved interval is **[26,46]** (REACH-11/12; kernel-proved too since 2026-12-28). At the
 exchange-adjudicated tier — not the kernel-proved tier — the combined REACH-17 +
 REACH-18 families give floor 36,913,384,410 > 2³⁵, and the REACH-19 filtered census
 gives ceiling 45, so the exchange-tier interval is **[36,45]**. Keep the two tiers'
@@ -305,9 +305,9 @@ A kernel theorem never promotes a corpus status; rob receipts named here are
 conformance evidence, never a status change; exchange-adjudicated results are a third
 tier, neither corpus nor kernel. Of this page's content only the *definition* of
 reachability and its proof-irrelevance are kernel-proved (both priority 0), and
-since 2026-12-27 so are REACH-01A, REACH-02, REACH-04, REACH-05, REACH-07, REACH-08, REACH-09 and REACH-10. The other theorems, the
-second witness, the ceilings and floors, the exact count and the whole
-exchange-tier interval are **not mechanized**.
+since 2026-12-27 so are REACH-01A, REACH-02, REACH-04, REACH-05, REACH-07, REACH-08, REACH-09 and REACH-10. Since 2026-12-28 so
+is the corpus interval [26,46]: REACH-11, 11A, 12 and the necessary half of REACH-06. The other theorems, the
+second witness, the exact count and the whole exchange-tier interval are **not mechanized**.
 
 | Result on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
@@ -316,11 +316,11 @@ exchange-tier interval are **not mechanized**.
 | REACH-01A viewer gauge; REACH-02 restricted-domain minimality | PA-D11 (1) | **proved** 2026-12-27: the image is a set of normal forms over the three hidden seats by offset; equal codes iff equal fibers; every exact representation on legal prefixes factors uniquely through the code; the set is the same for all four viewers and a strict subset of the well-formed forms | `ReachableSupport.lean` `reachableSupports`, `LegalView.code_eq_iff`, `LegalView.existsUnique_factor`, `reachableSupports_eq`, `reachableSupports_ssubset` |
 | REACH-04 exactly 50 capacity profiles | PA-D12 (2) | **proved** 2026-12-27, for every viewer; also rob `r_nf_capacity_profiles` (50) conformance | `CapacityProfiles.lean` `mem_capacityProfiles`, `ncard_capacityProfiles` |
 | REACH-05 seven leadable contexts | PA-D13 (1) | **proved** 2026-12-27; also rob `r_alg_contexts` conformance | `LeadWitness.lean` `Declaration.card_leadContexts`, `leadFiber_sizes` |
-| REACH-06/06A schedule language and its census rows | no row | not mechanized; rob `r_out_schedule` reproduces all three rows | — |
+| REACH-06/06A schedule language and its census rows | no row | necessity **proved** 2026-12-28 as part of PA-D18: every reachable state obeys the schedule. That every schedule pattern occurs, and the counts `A_j`, `T_{j,1}`, `T_{j,2}`, are not mechanized; rob `r_out_schedule` reproduces all three rows | `SupportCeiling.lean` `VoidMap.Scheduled`, `Reachable.exists_outerProfile` |
 | REACH-07 lead-witness necessity | PA-D14 (1) | **proved** 2026-12-27 | `LeadWitness.lean` `Reachable.exists_lead_outside_pool` |
 | REACH-08/09 exact witness criterion; decidability | PA-D15 (1) | **proved** 2026-12-27: a `Bool` checker on (contract, deal, plays, claimed form) that tests Hall conditions and never lists worlds; a form is reachable iff the checker accepts some witness for it; bids of 30, all deals and the legal lines of at most 28 plays suffice, so membership is decidable and the image is finite. The search is far too long to run | `ReachabilityWitness.lean` `SupportWitness.accepts_iff`, `mem_reachableSupports_iff_accepts`, `mem_reachableSupports_iff_search`, `decidableMemReachableSupports` |
 | REACH-10 feasible-but-unreachable witness | PA-D16 (1, WITNESS) | **proved** 2026-12-27: feasible, already reduced, and the fiber of no reachable state, for every contract, viewer, hand and legal prefix. The proof needs no list of generators; that exhaustion stays with rob: `r_unr_reach10` "450 generators; 2 matches; lead-fiber sizes (7, 1); all lead tiles hidden" conformance | `LeadWitness.lean` `feasible_not_reachable`, `BlankVoid.not_reachable` |
-| REACH-11/11A ceiling 46 (64,123,542,674,901); REACH-12 floor 26 (44,352,165); REACH-13 interval `[26,46]` | PA-D18 (4, PROVE/REFLECT) | **open**, deliberately late in the queue; ingest verifier (re-run 2026-09-12: "proved standalone reachable-support interval: 26..46 bits", identical), rob `r_out_profiles`, `r_nf_floor`, `r_out_interval` conformance | — |
+| REACH-11/11A ceiling 46 (64,123,542,674,901); REACH-12 floor 26 (44,352,165); REACH-13 interval `[26,46]` | PA-D18 (4, PROVE/REFLECT) | **proved** 2026-12-28, for every viewer. The outer profiles number exactly 64,123,542,674,901 and cover every reachable support; with the declaration supplied the bound is 7,124,838,074,989, with the capacities 9 · 839,220,930,919, with both 839,220,930,919. The floor counts pairs of capacities and pool, which a support code determines; the kernel does not claim that these supports have no voids. Also the ingest verifier (re-run 2026-09-12: "proved standalone reachable-support interval: 26..46 bits"), rob `r_out_profiles`, `r_nf_floor`, `r_out_interval` conformance | `SupportCeiling.lean` `card_outerProfiles`, `ncard_reachableSupports_le`, `ncard_supports_of_declaration_le`, `ncard_supports_of_capacities_le`, `ncard_supports_of_declaration_capacities_le`; `SupportInterval.lean` `le_ncard_reachableSupports`, `reachableSupports_interval`, `clog_ncard_reachableSupports`, `fixedWidth_code` |
 | REACH-14/15/16 (rec) symbolic support reachability, deal-free replay | no row (rec-only; rec Kernel spine K11) | not mechanized; rob `r_sym_corpus` (108 hands; 3,024 transitions), `r_sym_reject` (324) conformance | — |
 | x:002 outer language not tight; follower-supply obstruction | exchange tier; no row | not mechanized; rob `x-r_unr_002_*` conformance | — |
 | x:001 REACH-17, x:006 REACH-18, x:007 REACH-19, x:008 REACH-20 (interval `[36,45]`, no-void slice 624,892,870 with the 2/3 panel) | exchange tier; no rows | not mechanized; rob conformance for x:001 only (`x-r_flo_total`); none for x:006/007/008 | — |

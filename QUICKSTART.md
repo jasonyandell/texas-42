@@ -320,7 +320,7 @@ strictly finer than the true quotient via the dead-cut lemma
   census) and x:008 (no-void slice) in Rust; the belief/filtering layer with the
   90-world regression is the unassigned slice 6
   ([first-implementation-slice](wiki/first-implementation-slice.md)).
-- **Mechanization**: the support census rows PA-D17/D18
+- **Mechanization**: the 81-bit support census PA-D17
   ([proof-assistant-plan](wiki/proof-assistant-plan.md); every other
   ledger row is proved, 2026-12-28).
 

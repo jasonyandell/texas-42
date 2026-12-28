@@ -25,7 +25,8 @@ never claims, and nothing above the walt fence cites them.
   number lies inside the corpus-proved [26,46] and the exchange-adjudicated [36,45]
   bits. Table, method, the check that it is the same object, and the bounds that came
   first: [reachability](reachability.md).
-  *Still open around it:* a reproduction in rob or a kernel proof; the
+  *Still open around it:* a reproduction in rob or a kernel proof of the exact count
+  (the kernel has the interval [26,46], PA-D18, 2026-12-28); the
   declaration-tagged census `|R~| = 7·r_pip + |R_DT| + |R_NT|`; a practical numbering
   of the reachable supports; and OPEN-12 below.
 - **OPEN-01 (rec form) — RESOLVED, COLLAPSE** [exchange-adjudicated CONFIRMED

@@ -572,7 +572,7 @@ frame gauges and the Myhill–Nerode quotient are corpus-tier (rec) and, for
 OPEN-01, exchange-tier (x:003) only — see [support-dynamics](support-dynamics.md),
 [reduced-viewer-kernel](reduced-viewer-kernel.md).
 
-### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12; `ReachableSupport.lean`, PA-D11; `ReachabilityWitness.lean`, PA-D15)
+### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12; `ReachableSupport.lean`, PA-D11; `ReachabilityWitness.lean`, PA-D15; `SupportCeiling.lean` and `SupportInterval.lean`, PA-D18)
 
 ```lean
 def Reachable (K : Contract) (v : ViewerCtx) (P : PubState) : Prop :=
@@ -683,9 +683,37 @@ hand. A claim that forgets the voids is refused, and so is a line that starts wi
 another seat's tile. `decidableMemReachableSupports` makes membership decidable by
 the finite search. It compiles as a program, but no machine will finish it.
 
-Not in the kernel: the 26–46-bit reachable interval (PA-D18, priority 4) —
-the interval and its exchange-tier narrowing are owned by
-[reachability](reachability.md), whose dissent caveats travel with them.
+The 26–46-bit interval (PA-D18) is two modules, both of 2026-12-28.
+
+```lean
+theorem Reachable.exists_outerProfile (hP : Reachable K v P) :           -- REACH-06 (necessity), 07
+    ∃ p : OuterProfile, p.Admissible ∧ p.cells = v.hiddenSys P ∧ p.1 = P.declaration
+theorem card_outerProfiles : outerProfiles.card = 64123542674901         -- REACH-11
+theorem le_ncard_reachableSupports (m : Seat) :                          -- REACH-12
+    44352165 ≤ (reachableSupports m).ncard
+theorem clog_ncard_reachableSupports (m : Seat) :                        -- REACH-13
+    26 ≤ Nat.clog 2 (reachableSupports m).ncard
+      ∧ Nat.clog 2 (reachableSupports m).ncard ≤ 46
+```
+
+`SupportCeiling.lean`: a profile is a declaration, three capacities, a pool, and
+the seats void in each context. Replay shows that a completed trick adds at most
+one void context, and the current trick at most one more, held only by its
+followers. The count is exact and lists nothing: choosing a pool is choosing a
+part of each lead fiber, so the generating function is a product of eight
+factors. The kernel evaluates it at `x = 2^40`, `y = x^32` and reads the
+coefficients off as digits. The ceilings of REACH-11A are separate theorems about
+reachable supports.
+
+`SupportInterval.lean`: capacities and pool can be read off a support code, so it
+is enough to realize pairs. While every hidden seat holds six or seven tiles,
+every pool of the right size occurs. The `n ≤ 3` tiles played by hidden seats are
+chosen among the `7 + n` outside the pool to be trumps together
+(`exists_trumps`), so they are legal from every deal.
+
+Not in the kernel: the exchange-tier narrowing of the interval and the exact
+count REACH-21, both owned by [reachability](reachability.md), whose dissent
+caveats travel with them.
 
 ### K15 Finite belief layer (`Belief.lean`, `Posterior.lean`, `Strategic.lean`, `BestResponse.lean`, `HandGauge.lean`, `SeatGauge.lean`, `StrategicIso.lean`, `Boundaries.lean`, `ThresholdReversal.lean`, `Witness.lean`, PA-E01–E12, F01–F04, F06, F07)
 
@@ -856,7 +884,8 @@ seat 2 always passes.
 | 472,518,347,558,400 ordered deals | `Deal.card_deal` (PA-B05) | — |
 | 50 hidden-capacity profiles | `CapacityProfiles.lean` `ncard_capacityProfiles` | — (also rob `r_nf_capacity_profiles`) |
 | 81-bit census 1,830,967,207,309,611,271,596,161 | — | PA-D17 (priority 4): corpus, x:005, rob `r_nf_census_81` |
-| 26–46-bit reachable interval, its exchange-tier narrowing and stratum count | — | PA-D18 (priority 4): see [reachability](reachability.md) with its dissent |
+| 64,123,542,674,901 outer profiles; 7,124,838,074,989 a declaration; at most 839,220,930,919 a declaration and capacity profile | `SupportCeiling.lean` `card_outerProfiles`, `OuterCount.sum_card_block`, `OuterCount.card_block_le` (PA-D18) | — (also rob `r_out_profiles`) |
+| 44,352,165 reachable supports at least; 26 to 46 bits | `SupportInterval.lean` `le_ncard_reachableSupports`, `clog_ncard_reachableSupports` (PA-D18) | the exchange-tier narrowing, the stratum count and the exact count: see [reachability](reachability.md) with its dissent |
 
 ---
 
@@ -1162,6 +1191,8 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `StrictHall.lean` | 353 | 16 | NormalForm | strict Hall for every proper set of active seats, every stored exclusion essential, the linear ternary validator as an equivalence (K9, PA-D08) | kernel |
 | `ReachableSupport.lean` | 574 | 42 | LeadWitness, NormalForm | the reachable supports; restricting to them merges nothing; the same set for every viewer; not every well-formed form (K11; added 2026-12-27, after the counts above) | kernel |
 | `ReachabilityWitness.lean` | 303 | 14 | Belief, CapacityProfiles, HolderEdge, ReachableSupport | the reachability-witness checker, sound and complete; membership in the reachable supports is decidable and the set is finite (K11; added 2026-12-27, after the counts above) | kernel |
+| `SupportCeiling.lean` | 928 | 34 | CapacityProfiles, ReachabilityWitness | the necessary outer profiles, counted exactly; every reachable support has one, so 46 bits suffice (PA-D18; added 2026-12-28) | kernel |
+| `SupportInterval.lean` | 472 | 17 | SupportCeiling | every pool occurs while the hidden hands hold six or seven; the interval of 26 to 46 bits (PA-D18; added 2026-12-28) | kernel |
 | `Information.lean` | 58 | 1 | Cells | mechanical ≠ information-state (§6.6 witness) | kernel |
 | `Reduction.lean` | 180 | 6 | Cells | generic capacitated cell kernel: `red`, idempotence, coarsest exact quotient; game instantiation (K7) | kernel |
 | `NormalForm.lean` | 1,528 | 60 | Reduction | trichotomy, strict Hall, generic capacitated Hall, `SupportNF`, compile/decode inverses, total form classifies fibers, every exact representation factors onto it (K9; lines and theorems as of 2026-12-27) | kernel |
@@ -1199,12 +1230,12 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
 all proved; 27 at priority 1, all proved (the last three, E11, F01 and F07, on 2026-12-28). PA-B04, the one
-priority-3 row, was proved that day too. What is open is at priority 4.
+priority-3 row, and PA-D18 (the 26–46-bit interval, priority 4) were proved that day too. One row is open.
 
-**Census rows:** PA-D17 (81-bit
-census, priority 4, "REFLECT or keep external"), PA-D18 (26–46-bit interval,
-priority 4). Whether reflection is still the intended route or these stay
-"visibly external", as the ledger's definition of done permits, is undecided.
+**Census row:** PA-D17 (81-bit
+census, priority 4, "REFLECT or keep external"). Whether reflection is still the
+intended route or it stays "visibly external", as the ledger's definition of done
+permits, is undecided.
 No priority-2 row is open (C12, D07 and D12 proved 2026-12-27; A12, B14, D08, E12, F02–F04 and F06 on 2026-12-28).
 
 **Also open:** the Straight-42 instantiation of `BeliefProc`; the minimality of
@@ -1409,3 +1440,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-28 | `StrategicIso.lean`: PA-F06 (field-relative strategic quotient, with the reduced public record as an instance); `EarlySettlement.lean`: PA-B14 (early settlement as a scoped quotient); standard axioms only | — |
 | 2026-12-28 | `ProseRules.lean`: PA-A12 (the resolver agrees with the written trick rules, winner and points, by a general proof). No priority-2 row is open; standard axioms only | — |
 | 2026-12-28 | `AuctionCount.lean`: PA-B04 (the number of complete auctions, a formula for every cap). Only the census rows PA-D17/D18 are open; standard axioms only | — |
+| 2026-12-28 | `SupportCeiling.lean`, `SupportInterval.lean`: PA-D18 (a reachable support takes 26 to 46 bits). Only the census row PA-D17 is open; standard axioms only | — |

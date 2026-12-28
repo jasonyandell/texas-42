@@ -206,7 +206,8 @@ I found **no incorrect theorem**. Specific scrutiny:
 - The **(6,6,6) universal-reachability pigeonhole** in the 26-bit floor (Math
   §7.13.6): a 10-tile complement with ≤2 doubles has ≥18 pip incidences over 7 pips ⇒
   some pip on ≥3 tiles ⇒ legal 3-play prefix. Checks out, including the ≥3-doubles
-  branch (declare doubles).
+  branch (declare doubles). Kernel-proved since 2026-12-28 (`SupportInterval.lean`
+  `exists_trumps`, PA-D18).
 - The **REACH-10 exhaustion** (450 static generators): its completeness relies on the
   proved fact that capacities (6,6,6) admit at most one void context, and that cells
   are determined by (declaration, context, membership pattern) — sound. The

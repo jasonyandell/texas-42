@@ -231,8 +231,8 @@ of them changes a corpus status.
 - **D3 (vocabulary) — respected.** No Lean source under `lean/Texas42/` uses the
   word "certificate" for an outer profile (grep 2026-09-12: no occurrence outside
   the walt-facing trick-1 modules); the TYPE-01 objects are named `CertifiedState`
-  and "witness". The 46-bit outer language itself (REACH-11) is not mechanized
-  (PA-D18, priority 4).
+  and "witness". The 46-bit outer language itself (REACH-11) is mechanized since
+  2026-12-28 as `OuterProfile` (PA-D18, `SupportCeiling.lean`).
 - **D5 (TRANS-08 dynamic sufficiency) — unchanged: not mechanized.** No `PA-` row
   exists for any rec-only TRANS row; the confidence caveat above stands
   ([support-dynamics](support-dynamics.md)).
