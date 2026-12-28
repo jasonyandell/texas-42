@@ -98,16 +98,17 @@ Rows are **v0.7** `65_MECHANIZATION_LEDGER.md` `PA-` rows (priority in parenthes
 `propext`/`Classical.choice`/`Quot.sound`, with no `sorry`, `native_decide` or local
 axiom (grep re-verified 2026-09-12), as of commit d190b26 (2026-08-02; all 42
 priority-0 rows closed). Map: [lean-row-index](lean-row-index.md). A kernel theorem
-never promotes a corpus status. Two of this page's results are kernel-proved
-(strategic sufficiency, generically; the information/mechanical non-injectivity);
+never promotes a corpus status. Kernel-proved here: strategic
+sufficiency, best-response existence, the coordinate-only criterion, and the
+information/mechanical non-injectivity;
 the utility lenses, quotients and gauges are all open or unlisted.
 
 | Result on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
-| STR-01 exact decision state `B = (c, e, β)`: fixed-strategy values and best responses are functions of `B` under the §10.1 assumptions | PA-E07 (0) | **proved generically** (2026-07-31): for a finite-horizon viewer decision process with latent state, `beliefVal σ n s β = β.exp (latentVal σ n s)` at every horizon, zero-probability segments contribute zero; hence any finite-class best response is a function of `(s, β)`. The **Straight-42 instantiation** — wiring `CertifiedState`/`physicalBelief` into a concrete `BeliefProc` — is **not done** (the PA-E08+ tier) | `Strategic.lean` `BeliefProc`, `:153` `beliefVal_eq_exp_latentVal`, `:284` `bestResponse_eq` |
+| STR-01 exact decision state `B = (c, e, β)`: fixed-strategy values and best responses are functions of `B` under the §10.1 assumptions | PA-E07 (0) | **proved generically** (2026-07-31): for a finite-horizon viewer decision process with latent state, `beliefVal σ n s β = β.exp (latentVal σ n s)` at every horizon, zero-probability segments contribute zero; hence any finite-class best response is a function of `(s, β)`. The **Straight-42 instantiation** is `handProc` (2026-12-27, `BestResponse.lean`), for any belief; `physicalBelief` is not yet fed to it | `Strategic.lean` `BeliefProc`, `:153` `beliefVal_eq_exp_latentVal`, `:284` `bestResponse_eq` |
 | STR-02 `(c, β)` shorthand | — | not stated | — |
-| STR-04/04A coordinate-only value criterion; scalar ≠ action-value factorization | PA-E09 (1) | **open** | — |
-| UTIL-04A/B deterministic best response attains the max | PA-E08 (1) | **open** | — |
+| STR-04/04A coordinate-only value criterion; scalar ≠ action-value factorization | PA-E09 (1) | **proved** (2026-12-27): a value is a function of a coordinate iff constant on its fibers, for scalars and, given a transport of legal actions, for action values; the two-state example separates the two | `BestResponse.lean` `scalar_factorization_iff`, `action_factorization_iff`, `scalar_factorization_not_action` |
+| UTIL-04A/B deterministic best response attains the max | PA-E08 (1) | **proved** (2026-12-27), generically and for the contracted hand: a deterministic legal policy on public lines attains the maximum, and a private tape choosing among policies cannot beat it | `BestResponse.lean` `exists_bestResponse`, `randomized_le_bestResponse`, `exists_hand_bestResponse` |
 | UTIL-03 expected points vs contract success rank oppositely | PA-E12 (2, WITNESS) | **open** | — |
 | TEAM-01 shared utility does not merge partner information | PA-F07 (1, PROVE/BOUNDARY) | **open** | — |
 | HAND-06 local slot order is a gauge | PA-F01 (1) | **open** | — |

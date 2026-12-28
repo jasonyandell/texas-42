@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | `lean/ci/check.sh` checks both libraries for prohibited proof shortcuts and audits theorem dependencies (§7.3) | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06, and D07 at priority 2, in full (the C, D and E rows since 2026-12-27) | kernel |
-| Open ledger rows | 5 priority-1 rows (§10); 8 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06, E08, E09, and D07 at priority 2, in full (the C, D and E rows since 2026-12-27) | kernel |
+| Open ledger rows | 3 priority-1 rows (§10); 8 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -641,7 +641,7 @@ Not in the kernel: the 26–46-bit reachable interval (PA-D18, priority 4) —
 the interval and its exchange-tier narrowing are owned by
 [reachability](reachability.md), whose dissent caveats travel with them.
 
-### K15 Finite belief layer (`Belief.lean`, `Posterior.lean`, `Strategic.lean`, `Witness.lean`, PA-E01–E07, E10)
+### K15 Finite belief layer (`Belief.lean`, `Posterior.lean`, `Strategic.lean`, `BestResponse.lean`, `Witness.lean`, PA-E01–E10)
 
 ```lean
 theorem physicalBelief_support_isWorld (prior : FinPMF Deal)
@@ -670,10 +670,9 @@ cell fiber, so the fiber bounds belief exactly without determining the weights.
 finite-horizon viewer process with latent state: the belief-Bellman recursion
 integrates the ground-truth latent value at every horizon, so every fixed
 admissible strategy's value and any finite-class best response is a function
-of `B = (c, e, β)`. The Straight-42 instantiation — wiring `CertifiedState` and
-`physicalBelief` into a concrete `BeliefProc` — is not done (PA-E08 and the
-priority-1 E rows). The witness is §6. Not in the kernel: best-response existence (PA-E08), the
-coordinate-only factorization criterion (PA-E09), the context-free domino
+of `B = (c, e, β)`. The Straight-42 instantiation of the process is `handProc`
+(below); its belief is a parameter, and no theorem yet feeds it `physicalBelief`.
+The witness is §6. Not in the kernel: the context-free domino
 value counterexample (PA-E11), the threshold-utility reversal (PA-E12).
 
 **[kernel, PA-E04–E06]** `Posterior.lean` says what can move this posterior.
@@ -689,6 +688,28 @@ normalized over the legal set its actor can compute. `posterior_forced` shows
 that a play forced in every compatible deal leaves the deal posterior
 unchanged; `posterior_odds_forced` covers any two deals in which it was forced
 when the observer is unsure about the rest.
+
+**[kernel, PA-E08]** `BestResponse.lean`. `exists_bestResponse` (:81): in any
+`BeliefProc` whose records each allow finitely many actions, one deterministic
+policy is at least as good as every other. A policy is a function of the record,
+so it cannot look at the hidden world. Only finitely many records are reachable,
+hence finitely many values, hence a maximum. `randomized_le_bestResponse` (:106):
+a private tape that picks a whole policy, independent of the latent state,
+cannot beat it (the mixed form of Math §11.4; randomizing afresh at each record
+is not stated separately). `handProc` (:277) is the contracted hand of Straight 42:
+the record is the ordered public line, each step is one public play, and the
+latent state is the deal with the field's state. `handProc_latentVal_congr`
+(:307) ties it to the game: from a compatible deal only legal, completed hands
+are ever paid. `exists_hand_bestResponse` (:357) is the theorem for that process,
+from any public line, belief, field and utility of the completed hand.
+
+**[kernel, PA-E09]** `scalar_factorization_iff` (:144): a scalar value is a function
+of a coordinate iff it is constant on the fibers of the projection;
+`bestVal_factorization_iff` says it of best-response values on strategic states.
+`action_factorization_iff` is the action-value form, with the transport of legal
+actions as data. `scalar_factorization_not_action` is the two-state example of
+Math §10.3: the best value factors, the action values do not, and no action is
+optimal in both states.
 
 ### 5.1 Which numbers are kernel-proved and which remain external
 
@@ -1017,6 +1038,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `Belief.lean` | 291 | 11 | Cells | exact rational `FinPMF`, Bayes conditioning, likelihoods, posterior, pushforward with support inside the fiber (K15) | kernel |
 | `Posterior.lean` | 438 | 26 | CapacitySampler | physics-only uniformity, exponential tilt, forced actions (K15, PA-E04–E06) | kernel |
 | `Strategic.lean` | 294 | 7 | Belief | `BeliefProc`, strategic sufficiency, best response as a function of `B` (K15) | kernel |
+| `BestResponse.lean` | 379 | 14 | Strategic, CapacityProfiles, Posterior | a deterministic best response exists, generically and for the contracted hand; when a coordinate determines the value (K15, PA-E08, PA-E09) | kernel |
 | `Witness.lean` | 757 | 39 | Strategic | **the 90-world witness**, internalized whole (K15, PA-E10) | kernel |
 | `ConstellationCore.lean` | 272 | 3 (+2 ex.) | Mathlib | self-contained core; `unique_winner` by 56,448-case `decide` (x:013) | kernel; no ledger row |
 | `ConstellationSuffix.lean` | 274 | 4 (+2 ex.) | ConstellationCore | suffix positions, exact minimax, `−11` and `16` (x:015) | kernel; no ledger row |
@@ -1040,15 +1062,13 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 ### 10.1 The ledger queue **[bookkeeping against v0.7 `65_MECHANIZATION_LEDGER.md`]**
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
-all proved; 27 at priority 1, of which 22 are fully proved (A15, A16, A17, B03, B05, B11–B13,
-C08, C11, C13, C14, C15, D06, D11, D13, D14, D15, D16, E04, E05, E06).
+all proved; 27 at priority 1, of which 24 are fully proved (A15, A16, A17, B03, B05, B11–B13,
+C08, C11, C13, C14, C15, D06, D11, D13, D14, D15, D16, E04, E05, E06, E08, E09).
 
-**Open priority-1 rows, 5:**
+**Open priority-1 rows, 3:**
 
 | Row | Route | Target |
 |---|---|---|
-| PA-E08 | PROVE | deterministic information-set best-response existence |
-| PA-E09 | PROVE | coordinate-only scalar factorization criterion |
 | PA-E11 | WITNESS | context-free domino value counterexample |
 | PA-F01 | PROVE | local hand-order invariant/equivariant gauge |
 | PA-F07 | PROVE/BOUNDARY | shared utility does not centralize partner information |
@@ -1254,3 +1274,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-27 | `Posterior.lean`: PA-E04–E06, uniform fiber law, exponential tilt, forced actions | — |
 | 2026-12-27 | `CapacitySampler.lean`: PA-C12, uniform law in every order and 1/90 at the endpoint | — |
 | 2026-12-27 | `AlternatingGraph.lean`: PA-D07, the one-assignment component pass, sound and complete; standard axioms only | — |
+| 2026-12-27 | `BestResponse.lean`: PA-E08 (deterministic best response, also for the contracted hand) and PA-E09 (coordinate-only values); standard axioms only | — |

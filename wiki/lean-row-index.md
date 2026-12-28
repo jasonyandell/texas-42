@@ -191,13 +191,13 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-E04 | 1 | `physics_belief_uniform` (BEL-07), `physics_belief_uniform_latent`, `physicalBelief_uniform`; BEL-07A is `physics_holder_marginal` and `physics_belief_eq_sampler` (`Posterior.lean`) |
 | PA-E05 | 1 | `FinPMF.exponential_tilt` on any finite domain, `posterior_exponential_tilt`, `posterior_odds` (`Posterior.lean`) |
 | PA-E06 | 1 | `PolicyKernel.Behavioral.forced` (BEL-12), `likelihood_forced`, `posterior_forced`, `posterior_odds_forced` (`Posterior.lean`) |
+| PA-E08 | 1 | `BeliefProc.exists_bestResponse`, `randomized_le_bestResponse`, `isGreatest_bestVal`; for the game `handProc`, `handProc_latentVal_congr`, `exists_hand_bestResponse` (`BestResponse.lean`) |
+| PA-E09 | 1 | `scalar_factorization_iff`, `BeliefProc.bestVal_factorization_iff`, `action_factorization_iff`, `scalar_factorization_not_action` (`BestResponse.lean`) |
 
-### Priority-1 rows open, 5 — the live queue
+### Priority-1 rows open, 3 — the live queue
 
 | Row | Route | Target |
 |---|---|---|
-| PA-E08 | PROVE | deterministic information-set best-response existence |
-| PA-E09 | PROVE | coordinate-only scalar factorization criterion |
 | PA-E11 | WITNESS | context-free domino value counterexample |
 | PA-F01 | PROVE | local hand-order invariant/equivariant gauge |
 | PA-F07 | PROVE/BOUNDARY | shared utility does not centralize partner information |

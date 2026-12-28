@@ -342,7 +342,7 @@ was meant. The second is a real condition — a formalization can be perfectly p
 and about the wrong object — and the project's answer is its trust boundary rule:
 an external `PASS` is never imported as an axiom, and finite claims enter the
 kernel only by direct proof, a proved-sound decision procedure, or proved
-reflection. What it does not guarantee: most priority-1 rows are not covered; the
+reflection. What it does not guarantee: three priority-1 rows are not covered; the
 two big exhaustive receipts (the 737,100-case rule-reader agreement, the auction
 census) are deliberate later reflection targets; and none of the exchange-tier
 reachability numbers are kernel-proved. Nothing under `rob/`, `lean/` or `ingest/`

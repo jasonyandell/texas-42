@@ -288,6 +288,19 @@ prose-resolver agreement), which is a deliberate later reflection target.
   fixed-field best-response value over any finite strategy class is a
   function of `B`.
 
+- `Texas42/BestResponse.lean` — best responses and coordinate-only values
+  (PA-E08, PA-E09, Math §§10.3, 11.4):
+  - `exists_bestResponse` — a deterministic policy on information records
+    attains the maximum; `randomized_le_bestResponse` — private randomization
+    cannot beat it;
+  - `handProc` — the contracted hand as a `BeliefProc`, one public play per
+    step; `handProc_latentVal_congr` — it pays only legal, completed hands;
+    `exists_hand_bestResponse` — the best response for Straight 42;
+  - `scalar_factorization_iff`, `action_factorization_iff` — a value is a
+    function of a coordinate iff it is constant on the fibers;
+    `scalar_factorization_not_action` — the scalar form does not give the
+    action form.
+
 - `Texas42/Witness.lean` — **the exact legal 90-world witness**
   (PA-E10, Math §10.4; K15's named theorem):
   - the §10.4 endpoint internalized — contract `P(31)` no-trump by

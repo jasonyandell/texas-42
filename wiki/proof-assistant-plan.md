@@ -74,9 +74,14 @@ fixed admissible strategy's expected value, and any finite-class best
 response, is a function of the strategic state `B = (c, e, β)` alone, by
 backward induction on the remaining-play grade exactly as §10.1 argues.
 Zero-probability observation segments contribute zero with junk successors,
-as §10.2 stipulates. (The Straight-42 instantiation of this process — wiring
-`CertifiedState`/`physicalBelief` into a concrete `BeliefProc` — belongs to
-the E08+/priority-1 tier.)
+as §10.2 stipulates.
+**Best responses landed 2026-12-27: PA-E08 and PA-E09 kernel-proved.**
+`lean/Texas42/BestResponse.lean` proves that a deterministic information-set
+best response exists and that private randomization cannot beat it, generically
+and for the contracted hand, which `handProc` builds as a concrete
+`BeliefProc`. It also proves when a coordinate determines a value. Feeding
+`handProc` the posterior `physicalBelief` is not done: its belief is a
+parameter.
 **The 90-world witness internalized: PA-E10 kernel-proved — Layer P0
 complete.** `lean/Texas42/Witness.lean` carries §10.4 whole: the endpoint
 (contract `P(31)` no-trump, five-trick prefix, six-tile pool) with its cells
@@ -95,13 +100,12 @@ Full scenario and the piece-by-piece table: [lean](lean.md) §6.
 **Priority-0 scoreboard: 42 of 42 rows kernel-proved. The first-release
 target of the mechanization ledger is closed.** Next tiers, corrected against
 the ledger on 2026-09-07 ([lean-row-index](lean-row-index.md) has the full
-table): the **5 open priority-1 rows** (B11–B13, C08, C11, C13–C15, D06, D11, D13–D16, E04–E06 closed 2026-12-27) —
-E08, E09 (best-response existence, coordinate factorization criterion), E11
+table): the **3 open priority-1 rows** (B11–B13, C08, C11, C13–C15, D06, D11, D13–D16, E04–E06, E08, E09 closed 2026-12-27) —
+E11
 (context-free domino value counterexample); F01 (hand-order gauge), F07 (shared
 utility does not centralize partner information);
 the reflection targets PA-A12 (priority 2)
-and PA-B04 (priority 3); the census rows PA-D17/D18 (priority 4); and the
-game-level `BeliefProc` instantiation. B14 and D12 are priority 2, not 1 (the
+and PA-B04 (priority 3); and the census rows PA-D17/D18 (priority 4). B14 and D12 are priority 2, not 1 (the
 list here said otherwise from 2026-08-02 to 2026-09-12); D12 and D07 (the
 one-assignment component pass, `AlternatingGraph.lean`) were proved on 2026-12-27.
 
