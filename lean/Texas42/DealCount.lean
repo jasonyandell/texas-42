@@ -21,7 +21,6 @@ private def ways : ℕ → ℕ
   | 0 => 1
   | n + 1 => ((n + 1) * 7).choose 7 * ways n
 
-set_option maxRecDepth 4096 in
 private theorem count_completions (n : ℕ) (S : Finset Seat) (f : Seat → Finset Domino)
     (size : S.card + n = 4) (seven : ∀ s ∈ S, (f s).card = 7)
     (apart : ∀ s ∈ S, ∀ t ∈ S, s ≠ t → Disjoint (f s) (f t)) :
@@ -49,12 +48,8 @@ private theorem count_completions (n : ℕ) (S : Finset Seat) (f : Seat → Fins
       omega
     have maps : Set.MapsTo (fun d : Deal => d.hands v) ↑(completions S f)
         ↑(pool.powersetCard 7) := by
-      intro d hd
-      change d ∈ completions S f at hd
-      change d.hands v ∈ pool.powersetCard 7
-      unfold completions at hd
-      rw [mem_filter] at hd
-      have agree := hd.2
+      simp only [Set.MapsTo, mem_coe, completions, mem_filter, mem_univ, true_and]
+      intro d agree
       refine mem_powersetCard.mpr ⟨?_, d.card_hands v⟩
       intro x hx
       refine mem_sdiff.mpr ⟨mem_univ _, fun h => ?_⟩
