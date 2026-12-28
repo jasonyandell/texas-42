@@ -78,6 +78,47 @@ theorem LegalView.decode_shape {m : Seat} (h : LegalView m) :
   rw [CellSys.decode_compile (Fintype.card_fin 3) h.feasible]
   rfl
 
+/-- The deal in which seat 0 holds `H` and hidden seat `i + 1` holds the
+played tiles `g i` and the unseen tiles `B i`. -/
+theorem exists_deal {U H : Finset Domino} {g B : Fin 3 → Finset Domino}
+    (hH : H.card = 7) (hgB : ∀ i, (g i).card + (B i).card = 7)
+    (hdH : ∀ i, Disjoint H (g i)) (hdg : ∀ i j, i ≠ j → Disjoint (g i) (g j))
+    (hU : H ∪ Finset.univ.biUnion g = Uᶜ)
+    (hdB : ∀ i j, i ≠ j → Disjoint (B i) (B j)) (hBU : ∀ i, B i ⊆ U) :
+    ∃ ω : Deal, ω.hands 0 = H ∧ ∀ i : Fin 3, ω.hands i.succ = g i ∪ B i := by
+  have hmem : ∀ d, (d ∈ H ∨ ∃ i, d ∈ g i) ↔ d ∉ U := fun d => by
+    have := Finset.ext_iff.mp hU d
+    simpa using this
+  have hgB' : ∀ i j, Disjoint (g i) (B j) := fun i j =>
+    Finset.disjoint_left.mpr fun d hd hd' =>
+      (hmem d).mp (Or.inr ⟨i, hd⟩) (hBU j hd')
+  have hHB : ∀ j, Disjoint H (B j) := fun j =>
+    Finset.disjoint_left.mpr fun d hd hd' =>
+      (hmem d).mp (Or.inl hd) (hBU j hd')
+  exact ⟨{
+    hands := Fin.cons H fun i => g i ∪ B i
+    card_hands := by
+      intro s
+      refine Fin.cases hH (fun i => ?_) s
+      show (g i ∪ B i).card = 7
+      rw [Finset.card_union_of_disjoint (hgB' i i), hgB]
+    disjoint := by
+      have hc : ∀ i, Disjoint H (g i ∪ B i) := fun i =>
+        Finset.disjoint_union_right.mpr ⟨hdH i, hHB i⟩
+      intro s t
+      refine Fin.cases ?_ (fun i => ?_) s <;>
+        refine Fin.cases ?_ (fun j => ?_) t
+      · exact fun h => absurd rfl h
+      · exact fun _ => hc j
+      · exact fun _ => (hc i).symm
+      · intro h
+        have hij : i ≠ j := fun e => h (e ▸ rfl)
+        show Disjoint (g i ∪ B i) (g j ∪ B j)
+        rw [Finset.disjoint_union_left, Finset.disjoint_union_right,
+          Finset.disjoint_union_right]
+        exact ⟨⟨hdg i j hij, hgB' i j⟩, (hgB' j i).symm, hdB i j hij⟩ },
+    rfl, fun _ => rfl⟩
+
 /-- The seat-0 viewer holds `H` and the hidden seat `i + 1` has played the
 tiles `g i`; if that is a legal opening from every deal that fits, its
 shape occurs. -/
@@ -105,42 +146,14 @@ private theorem exists_view {U H : Finset Domino} {g : Fin 3 → Finset Domino}
     have : U.card ≤ 28 := (Finset.card_le_univ U).trans Domino.card_domino.le
     omega
   obtain ⟨B, hBc, hBd, hBU⟩ := exists_split (k := fun i => 7 - (g i).card) hcardU
-  have hBU' : ∀ i d, d ∈ B i → d ∈ U := fun i d hd =>
-    hBU ▸ Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ _, hd⟩
-  have hgB : ∀ i j, Disjoint (g i) (B j) := fun i j =>
-    Finset.disjoint_left.mpr fun d hd hd' =>
-      (hmem d).mp (Or.inr ⟨i, hd⟩) (hBU' j d hd')
-  have hHB : ∀ j, Disjoint H (B j) := fun j =>
-    Finset.disjoint_left.mpr fun d hd hd' =>
-      (hmem d).mp (Or.inl hd) (hBU' j d hd')
-  let ω : Deal :=
-    { hands := Fin.cons H fun i => g i ∪ B i
-      card_hands := by
-        intro s
-        refine Fin.cases hH (fun i => ?_) s
-        show (g i ∪ B i).card = 7
-        rw [Finset.card_union_of_disjoint (hgB i i), hBc]
-        have := hg i
-        fin_cases i <;> simp <;> simp at this <;> omega
-      disjoint := by
-        have hc : ∀ i, Disjoint H (g i ∪ B i) := fun i =>
-          Finset.disjoint_union_right.mpr ⟨hdH i, hHB i⟩
-        intro s t
-        refine Fin.cases ?_ (fun i => ?_) s <;>
-          refine Fin.cases ?_ (fun j => ?_) t
-        · exact fun h => absurd rfl h
-        · exact fun _ => hc j
-        · exact fun _ => (hc i).symm
-        · intro h
-          have hij : i ≠ j := fun e => h (e ▸ rfl)
-          show Disjoint (g i ∪ B i) (g j ∪ B j)
-          rw [Finset.disjoint_union_left, Finset.disjoint_union_right,
-            Finset.disjoint_union_right]
-          exact ⟨⟨hdg i j hij, hgB i j⟩, (hgB j i).symm, hBd i j hij⟩ }
-  obtain ⟨K, ds, hds, hpl⟩ := hplay ω rfl fun i => Finset.subset_union_left
+  obtain ⟨ω, hω, hωg⟩ := exists_deal hH (g := g) (B := B)
+    (fun i => by rw [hBc]; have := hg i; omega) hdH hdg hU hBd
+    fun i => hBU ▸ Finset.subset_biUnion_of_mem B (Finset.mem_univ i)
+  obtain ⟨K, ds, hds, hpl⟩ := hplay ω hω fun i =>
+    hωg i ▸ Finset.subset_union_left
   have hsub : (PubState.replay K ds).played 0 ⊆ H :=
-    (Coheres.replay ω K hds).played_sub 0
-  let h : LegalView 0 := ⟨K, H, ds, ω, rfl, hds⟩
+    hω ▸ (Coheres.replay ω K hds).played_sub 0
+  let h : LegalView 0 := ⟨K, H, ds, ω, hω, hds⟩
   have hseat : ∀ i : Fin 3, hiddenSeat 0 i = i.succ := by decide
   refine ⟨h, Prod.ext (funext fun i => ?_) ?_⟩
   · show (h.ctx.hiddenSys h.state).cap i = _

@@ -1,6 +1,6 @@
 # Strict Straight Reachability
 
-[Home](Home.md) · owns: feasible ≠ reachable, both witnesses, the exact
+[Home](Home.md) · owns: feasible ≠ reachable, the unreachable witnesses, the first-trick test, the exact
 reachable count (43 bits) and the older bounds, symbolic (deal-free) reachability witnesses · Sources: both packages Math §7.13, **rec Math
 §7.13.7** (rec-only). Related: [minimal-support-normal-form](minimal-support-normal-form.md),
 [support-dynamics](support-dynamics.md), [open-problems](open-problems.md).
@@ -122,11 +122,72 @@ proof, no exchange panel, and **not reproduced by rob**.]
   hidden seats (the profiles with only seat 3, or seats 1 and 3, one tile short are
   taken from their mirror images). Each program had an error that testing exposed and
   that was corrected before the final comparison.
-- **What it does not give.** A short test for reachability (OPEN-12), a practical
+- **What it does not give.** A short test for reachability after the first trick
+  (OPEN-12, next section), a practical
   43-bit numbering, or the declaration-*tagged* census `|R~|`, which was not counted.
 - **Source.** The programs, their results per class, and the definition check are in
   the project's private papers repository (`verify/exact/`, `verify/exact/second/`,
   `verify/same_question.py`).
+
+## A short test, and where it stops (REACH-22, REACH-23; OPEN-12)
+
+**[Theorems — kernel-proved 2026-12-28, for every viewer and all nine declarations;
+no corpus row]** Can a support be checked without replaying any history? During the
+first trick, yes. After it, the conditions that look at one void context at a time are
+not enough.
+
+**The first trick (REACH-22).** Let every hidden seat still hold six or seven tiles:
+eight of the 50 capacity profiles, (7,7,7) to (6,6,6). "Played" means a capacity of
+six. Then a support is reachable **iff** it is the normal form of its pool and
+capacities with either no void at all, or one context `q` of one declaration denied to
+a set `V` of hidden seats, where
+
+1. every seat in `V` has played, and is the left-hand seat or sits after a hidden seat
+   that has played (so it can have followed);
+2. some tile outside the pool leads `q`;
+3. two tiles of `q` are outside the pool, in the one case where `V` is a single seat,
+   left and partner have both played, and either all three have played or `V` is the
+   left-hand seat. Then a second hidden or viewer play had to follow suit.
+
+The test tries 9 declarations, 8 contexts and 8 sets of seats. It names no deal, leader
+or play. With no voids every pool of the right size passes. The exact count
+(REACH-21) has 1,145,980,847 supports in the first seven of these profiles and
+2,247,550,740 at (6,6,6), and found that its conditions exclude nothing further there;
+so the test decides 3,393,531,587 supports [that number is computation, the test is
+proved]. Before the proof, a SAT decider agreed with the test on 3,399 random supports,
+713 of them reachable.
+
+**The next trick (REACH-23).** One well-formed support that passes everything of this
+kind and that no legal play produces. Capacities (5,5,6): one trick is complete, left
+and partner have played to the second. Seen: `6:6, 6:4, 4:4` and every tile with both
+ends at most three except `0:0`. Right holds no six, left holds no four. Under
+no-trump:
+
+- the capacities, the pool size and the schedule (two contexts, the second held by a
+  current follower) are admissible, and a deal fits;
+- each context has a seen lead, `6:6` and `4:4`;
+- each context has the two seen tiles that condition 3 asks for: `6:6, 6:4` and
+  `6:4, 4:4`.
+
+**The missing obstruction: one tile cannot serve two tricks.** Left and partner both
+followed in the trick that sixes led, so `6:6` and `6:4` were played there. In the
+current trick the viewer led a four and the partner followed: two more tiles, and only
+`4:4` is left. The two contexts together need four plays and three of their tiles are
+seen. The supply conditions have to be met by *distinct* tiles, for all void contexts
+at once. The proof covers every declaration, not only no-trump.
+
+At this stage the failures are common, not rare: in the exact count's tables
+2,140,510,937 of the 65,238,722,432 supports at (5,5,6) meet its conditions and cannot
+arise. After one to four complete tricks 91,992,479,100 do so in all; after five or six,
+none.
+
+**Still open.** A test for the other 42 profiles that names no ordered play. It must at
+least give distinct tiles to all the tricks that show voids; who can win each trick
+also matters. No claim is made that these two are enough.
+
+Lean: `OpeningSupports.lean` `mem_reachableSupports_iff_firstTrick`;
+`DoubleBooked.lean` `DoubleBooked.not_reachable`, `exists_admissible_not_reachable`;
+`TrickHistory.lean` `Reachable.exists_history`, the completed tricks behind a record.
 
 ## The bounds that came first (history, 2026-07)
 
@@ -324,5 +385,7 @@ second witness, the exact count and the whole exchange-tier interval are **not m
 | REACH-14/15/16 (rec) symbolic support reachability, deal-free replay | no row (rec-only; rec Kernel spine K11) | not mechanized; rob `r_sym_corpus` (108 hands; 3,024 transitions), `r_sym_reject` (324) conformance | — |
 | x:002 outer language not tight; follower-supply obstruction | exchange tier; no row | not mechanized; rob `x-r_unr_002_*` conformance | — |
 | x:001 REACH-17, x:006 REACH-18, x:007 REACH-19, x:008 REACH-20 (interval `[36,45]`, no-void slice 624,892,870 with the 2/3 panel) | exchange tier; no rows | not mechanized; rob conformance for x:001 only (`x-r_flo_total`); none for x:006/007/008 | — |
+| REACH-22 exact first-trick test (capacities six or seven) | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `OpeningSupports.lean` `SupportNF.FirstTrick`, `mem_reachableSupports_iff_firstTrick` |
+| REACH-23 one-context conditions are not sufficient: a tile counted for two tricks | no row (OPEN-12) | **proved** 2026-12-28, for every contract, viewer, hand and legal prefix | `DoubleBooked.lean` `DoubleBooked.not_reachable`, `exists_admissible_not_reachable` |
 | REACH-21 exact count 6,518,424,077,811 | two-program exhaustive computation; no row | not mechanized; not reproduced by rob | — |
 | x:004 transport commutation, 9 → 3 classes | exchange tier; no row | not mechanized; rob `verify_transport` conformance | — |

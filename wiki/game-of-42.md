@@ -857,9 +857,10 @@ corpus-proved boundary.
 **Open at the corpus and exchange tiers** — inventoried at
 [open-problems](open-problems.md):
 
-- **A support-only reachability test.** Deciding reachability still requires
-  replaying a history — now a history free of any hidden deal, which is progress,
-  but still a history (OPEN-12).
+- **A support-only reachability test after the first trick.** During the first trick a
+  short test is kernel-proved. Later, deciding reachability still requires replaying a
+  history, though one free of any hidden deal: checking each void suit by itself is
+  not enough, because one played tile cannot serve two tricks (OPEN-12).
 - **Beliefs off the beaten path, and the match horizon.** What a player should
   believe after an event their model called impossible must be *chosen*, not
   derived; and a match with repeated all-pass redeals has no bounded length

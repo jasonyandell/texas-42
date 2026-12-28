@@ -14,6 +14,7 @@ import Texas42.Reachability
 import Texas42.Information
 import Texas42.Reduction
 import Texas42.LeadWitness
+import Texas42.TrickHistory
 import Texas42.CapacityProfiles
 import Texas42.NormalForm
 import Texas42.HolderEdge
@@ -24,6 +25,8 @@ import Texas42.ReachabilityWitness
 import Texas42.SupportCeiling
 import Texas42.SupportCensus
 import Texas42.SupportInterval
+import Texas42.OpeningSupports
+import Texas42.DoubleBooked
 import Texas42.Belief
 import Texas42.DealCount
 import Texas42.Strategic

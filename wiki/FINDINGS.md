@@ -190,8 +190,10 @@ only, no REACH-\* impact). Owning page:
 - **OPEN-01 (rec) — RESOLVED (COLLAPSE, exchange 003)**: the reduced kernel is strictly
   finer than the future-equivalence quotient for the support-aware contract, so the
   fold-ordinal coordinate is not an optimal memoization key (dead-cut lemma).
-- **OPEN-12**: no support-only reachability criterion — external states must replay a
-  trace (now deal-free, but still ancestry-bearing).
+- **OPEN-12**: a support-only reachability test is kernel-proved for the first trick
+  (REACH-22). Later, external states must still replay a trace (deal-free, but
+  ancestry-bearing): conditions on one void context at a time do not suffice, since a
+  seen tile may be counted for two tricks (REACH-23, kernel-proved).
 - **Off-path beliefs (OPEN-07)** and the **match-level horizon** (unbounded all-pass;
   termination only under an ε-assumption) — both must be *chosen*, not derived, by
   any full-match solver.
