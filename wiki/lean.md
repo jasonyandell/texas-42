@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | `lean/ci/check.sh` checks both libraries for prohibited proof shortcuts and audits theorem dependencies (§7.3) | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
-| Open ledger rows | 8 priority-1 rows and one half-row (§10); 9 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16 in full (the C and D rows since 2026-12-27) | kernel |
+| Open ledger rows | 8 priority-1 rows (§10); 9 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -670,7 +670,7 @@ value counterexample (PA-E11), the threshold-utility reversal (PA-E12).
 | 90 worlds; posterior weight sums 210 and 120; the four values and four make probabilities of §6 | `Witness.lean` | minimality of 90 ([open-problems](open-problems.md) item 3) |
 | 56,448 = 9·8·28·28 key comparisons | `ConstellationCore.positive_key_injective` (and `swap23_transport_iff`'s sweep) | — |
 | suffix values −11 and 16 | `ConstellationSuffix.lean` examples | the C1 factorization theorem (x:009, exchange tier) |
-| 399,072,960 = 21!/(7!·7!·7!) | `Trick1Foundation.openingDealCount_eq_multinomial` — and `Deal.card_with_hand` (PA-B05) | — |
+| 399,072,960 = 21!/(7!·7!·7!) | `Trick1Foundation.openingDealCount_eq_multinomial` and `Deal.card_with_hand` (PA-B05) | — |
 | 420 = lcm(1..7) divisibility; 2²¹¹ ≤ D < 2²¹²; 2²¹⁶ ≤ 42D < 2²¹⁷; opening-cell counts 7980, 1140, 2166, 3408, 5172, 7800, 11730 | `Trick1Foundation.lean` | the projector formulas that produce them in Rust (§7.1) |
 | 79,800 slots; 5,109,296 and 2,359,424 arena bytes; 46 GradeMatching tasks; ≤ 10 matching vectors | `Trick1MetalFoundation.lean` | Rust/Lean and Metal/Rust correspondence (§7.2) |
 | 737,100 unique-winner / prose-resolver cases | — | PA-A12 (REFLECT, priority 2): corpus finite verification, rob `r_alg_unique_winner`, `r_alg_prose_agreement` |
@@ -1007,7 +1007,7 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 ### 10.1 The ledger queue **[bookkeeping against v0.7 `65_MECHANIZATION_LEDGER.md`]**
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
-all proved; 27 at priority 1, of which 18 are fully proved (A15, A16, A17, B03, B11–B13,
+all proved; 27 at priority 1, of which 18 are fully proved (A15, A16, A17, B03, B05, B11–B13,
 C08, C11, C13, C14, C15, D06, D11, D13, D14, D15, D16) and one partly.
 
 **Open priority-1 rows, 8:**

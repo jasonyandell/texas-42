@@ -24,11 +24,11 @@ transport — order-isomorphic exactly between layers 2 and 3 (PA-A17). All depe
 on at most the standard axioms — no `sorry`, no `native_decide`. Working
 discipline: [`lean/PROOFS.md`](../lean/PROOFS.md).
 **Layer B core landed (K5)**: the auction machine with the `min(cap,5)` mark
-ceiling (PA-B01–B03), deal worlds (PA-B05 define), contract (PA-B06), the reduced
+ceiling (PA-B01–B03), deal worlds and counts (PA-B05), contract (PA-B06), the reduced
 play state with legal-set characterization (PA-B07/B08), invariant-preserving
 atomic transition (PA-B09), and conservation — 28 plays, seven tricks, 42 points
 (PA-B10). The finite graded hand graph, physical congruence and unique settlement
-including sweeps are proved (PA-B11–B13). Open in B: deal cardinalities (B05 prove half), auction census (B04,
+including sweeps are proved (PA-B11–B13). Open in B: auction census (B04,
 reflect, priority 3) and B14 (priority 2).
 **Layer C keystone landed (K6/K8): the losslessness theorem is kernel-proved.**
 `lean/Texas42/Cells.lean` builds the public-record machine (played-by-seat,
@@ -99,8 +99,8 @@ table): the **8 open priority-1 rows** (B11–B13, C08, C11, C13–C15, D06, D11
 (physics-only posterior, exponential tilt, forced-action nondiscrimination),
 E08, E09 (best-response existence, coordinate factorization criterion), E11
 (context-free domino value counterexample); F01 (hand-order gauge), F07 (shared
-utility does not centralize partner information) — plus the remaining half
-of B05 (deal cardinalities); the reflection targets PA-A12 (priority 2)
+utility does not centralize partner information);
+the reflection targets PA-A12 (priority 2)
 and PA-B04 (priority 3); the census rows PA-D17/D18 (priority 4); and the
 game-level `BeliefProc` instantiation. B14 and D12 are priority 2, not 1 (the
 list here said otherwise from 2026-08-02 to 2026-09-12); D12 was proved on
