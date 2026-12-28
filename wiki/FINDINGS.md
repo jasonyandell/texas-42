@@ -191,8 +191,8 @@ only, no REACH-\* impact). Owning page:
   finer than the future-equivalence quotient for the support-aware contract, so the
   fold-ordinal coordinate is not an optimal memoization key (dead-cut lemma).
 - **OPEN-12**: a support-only reachability test is kernel-proved for the first trick
-  (REACH-22) and for the second (REACH-24, REACH-27): 15 of 50
-  capacity profiles. Elsewhere, external states must still replay a trace (deal-free, but
+  (REACH-22) and for the second (REACH-24, REACH-27; by counting alone,
+  REACH-28): 15 of 50 capacity profiles. Elsewhere, external states must still replay a trace (deal-free, but
   ancestry-bearing): conditions on one void context at a time do not suffice, since a
   seen tile may be counted for two tricks (REACH-23), and distinct tiles for all tricks
   do not either, since each trick needs a winner that leads the next (REACH-25). All

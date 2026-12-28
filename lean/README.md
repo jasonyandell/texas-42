@@ -266,6 +266,9 @@ Layer A is complete.
   seat has just led the second trick: `mem_reachableSupports_iff_secondLead`.
 - `Texas42/SecondTrick.lean` — one test for the whole second trick, whichever hidden seats
   have played to it: `mem_reachableSupports_iff_secondTrick`.
+- `Texas42/SecondCounts.lean` — the same by counting seen tiles, with none named:
+  `mem_reachableSupports_iff_secondCounts`. `exists_covering_iff` is Hall's theorem for
+  filling every place and using up a given set of tiles at once.
 - `Texas42/UnwonTrick.lean` — `LegalView.exists_distinctTricks`, distinct tiles for all
   void contexts at once, necessary at every capacity profile; and
   `Unwon.not_reachable`, a support that has them and that no legal play produces.

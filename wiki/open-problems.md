@@ -57,9 +57,10 @@ never claims, and nothing above the walt fence cites them.
   cannot arise, because the seat that leads next could not have won (REACH-25).
   With a winner that leads the next trick, and voids kept once shown, there is an iff for
   the whole second trick, (5,6,6) to (5,5,5); that test names the second trick's tiles,
-  at most four (REACH-26, REACH-27).
+  at most four (REACH-26, REACH-27). Counts can replace the names: Hall's condition over
+  the plays, and its mirror image for a suit the viewer has run out of (REACH-28).
   *Still open:* the other 35 profiles, where naming tiles the same way would mean every
-  trick but the first; and a test in the second trick by counting alone. Symbolic public-trace replay is
+  trick but the first, and where it is not known whether counts suffice. Symbolic public-trace replay is
   exact for every profile and needs no hidden deal (REACH-14/15), but still carries
   legal ancestry. Statement and proof idea: [reachability](reachability.md).
 - **OPEN-02/03**: minimal retained continuation record, minimal latent field-state

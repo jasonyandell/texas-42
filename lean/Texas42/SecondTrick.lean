@@ -102,11 +102,11 @@ private theorem mem_trickVoids {δ : Declaration} {q r : Suit}
   · simp only [Finset.notMem_empty, false_iff]
     exact fun hr => h ⟨hr.1, hr.2.2 ▸ hr.2.1⟩
 
-private theorem succ_mem_namedSeats {S : Finset (Fin 3)} {w : Seat}
+theorem succ_mem_namedSeats {S : Finset (Fin 3)} {w : Seat}
     {i : Fin 3} (hi : i ∈ S) : i.succ ∈ namedSeats S w :=
   Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hi)
 
-private theorem notMem_besides {U : Finset Domino} {S : Finset (Fin 3)}
+theorem notMem_besides {U : Finset Domino} {S : Finset (Fin 3)}
     {w : Seat} {b : Seat → Domino} {d : Domino} : d ∉ besides U S w b
       ↔ d ∉ U ∧ ∀ s ∈ namedSeats S w, b s ≠ d := by
   simp [besides]
