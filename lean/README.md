@@ -194,6 +194,11 @@ prose-resolver agreement), which is a deliberate later reflection target.
 - `Texas42/CapacityProfiles.lean` — the three hidden capacities of a reachable
   state differ by at most one, every such triple occurs for every viewer, and
   there are exactly 50 (PA-D12).
+- `Texas42/ReachableSupport.lean` — the set of support codes that legal play
+  can produce (PA-D11): two legal views have the same code iff they have the
+  same hidden fiber, every exact representation on legal views factors through
+  the code, all four viewers have the same set, and it is a strict subset of
+  the well-formed normal forms.
 - `Texas42/Information.lean` — `DealLocalInfo` and `mech_not_injective`:
   the Math §6.6 counterexample (PA-F05).
 - `Texas42/Reduction.lean` — the generic capacitated cell kernel
@@ -207,7 +212,7 @@ prose-resolver agreement), which is a deliberate later reflection target.
   feasible (PA-C14), and being allowed there is not enough (PA-C13); the
   reduction is monotone and the unique least system with its fiber (PA-C15).
 - `Texas42/NormalForm.lean` — the exact support normal form
-  (Math §§7.10–7.11, PA-D01–D05):
+  (Math §§7.10–7.11, PA-D01–D06):
   - the marginal anatomy of a feasible system — exact holder sets
     `A(d)`, certain marks `K_s`, ambiguous pool `W`, residuals,
     active seats — with the pinning lemma `K_s ⊆ A s` in every world;
@@ -231,7 +236,10 @@ prose-resolver agreement), which is a deliberate later reflection target.
   - `totalNF` and **`fiber_eq_iff_totalNF_eq`** — the `Empty`-tagged
     total form classifies exact fibers over *all* systems, feasible or
     not: `Φ(C) = Φ(Q) ↔ 𝒩̄(C) = 𝒩̄(Q)` (PA-D05, the §7.10 global
-    representation-minimal support quotient).
+    representation-minimal support quotient);
+  - `existsUnique_totalNF_factor`, `ncard_totalNF_le` — every exact
+    representation of the fiber factors onto the total form, which takes the
+    fewest values possible on a finite domain (PA-D06).
 - `Texas42/Belief.lean` — the finite belief layer (PA-E01–E03,
   Math §§8.1–8.3): exact rational `FinPMF` with Bayes `condition`
   (normalization + the `condition_mul` chain rule), policy kernels and

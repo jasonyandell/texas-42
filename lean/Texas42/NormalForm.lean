@@ -8,7 +8,7 @@ import Texas42.Reduction
 /-!
 # Texas 42 — the exact support normal form
 
-Math §7.10 (with the §7.11 linear validator), PA-D01–D05: over the
+Math §7.10 (with the §7.11 linear validator), PA-D01–D06: over the
 generic capacitated cell kernel of `Reduction.lean`, the marginal holder
 relation of a feasible system splits into certain hidden-location marks
 `K_s` and a delimited ambiguity component; with three holders the active
@@ -16,7 +16,7 @@ seats obey the `{0,2,3}` trichotomy (PA-D01). The validated normal form
 `SupportNF` (PA-D02, handoff §6 "indexed or validated type") admits a
 decoder reconstructing the reduced holder relation (PA-D03), compile and
 decode are mutually inverse (PA-D04), and the `Empty`-tagged total form
-classifies exact fibers over *all* systems, feasible or not (PA-D05).
+classifies exact fibers of all systems (PA-D05), and as coarsely as can be (PA-D06).
 
 No solver is imported: feasibility of well-formed normal forms is proved
 from the §7.11 strict singleton Hall inequalities through one generic
@@ -1449,6 +1449,79 @@ theorem fiber_eq_iff_totalNF_eq (hH : Fintype.card H = 3)
     · rw [if_neg hC, if_pos hQ] at htot
       exact absurd htot.symm (Option.some_ne_none _)
     · exact ⟨fun hA => absurd ⟨A, hA⟩ hC, fun hA => absurd ⟨A, hA⟩ hQ⟩
+
+end CellSys
+
+/-! ## Factoring one map through another
+
+Used for PA-D06 below and for PA-D11 in `ReachableSupport.lean`. -/
+
+/-- A map constant wherever `E` is constant factors through `E`, in
+exactly one way on the range of `E`. -/
+theorem existsUnique_range_factor {ι R N : Type*} (E : ι → R) (k : ι → N)
+    (h : ∀ i j, E i = E j → k i = k j) :
+    ∃! γ : Set.range E → N, ∀ i, γ ⟨E i, i, rfl⟩ = k i := by
+  refine ⟨fun r => k r.2.choose, fun i => ?_, fun γ hγ => ?_⟩
+  · exact h _ _ (Exists.choose_spec (⟨i, rfl⟩ : ∃ j, E j = E i))
+  · funext ⟨r, hr⟩
+    exact (congrArg γ (Subtype.ext hr.choose_spec.symm)).trans (hγ _)
+
+/-- Such a map takes no more values than `E` does. -/
+theorem ncard_range_le_of_factor {ι R N : Type*} [Finite ι] (E : ι → R)
+    (k : ι → N) (h : ∀ i j, E i = E j → k i = k j) :
+    (Set.range k).ncard ≤ (Set.range E).ncard := by
+  obtain ⟨γ, hγ, -⟩ := existsUnique_range_factor E k h
+  have hrange : Set.range k = Set.range γ := by
+    ext n
+    constructor
+    · rintro ⟨i, rfl⟩
+      exact ⟨_, hγ i⟩
+    · rintro ⟨⟨_, i, rfl⟩, rfl⟩
+      exact ⟨i, (hγ i).symm⟩
+  rw [hrange, ← Set.image_univ, ← Nat.card_coe_set_eq (Set.range E),
+    ← Set.ncard_univ]
+  exact Set.ncard_image_le Set.finite_univ
+
+/-! ## PA-D06: every exact representation factors onto the normal form -/
+
+namespace CellSys
+
+variable {H α : Type} [Fintype H] [DecidableEq H] [Fintype α]
+  [DecidableEq α]
+
+/-- PA-D06 (Math §7.10, global quotient): on any domain `ι` of systems, a
+representation `E` from which a decoder `D` recovers the fiber determines
+the total normal form, in exactly one way on the values `E` takes. With
+`ι` the type of all systems this is the global theorem. -/
+theorem existsUnique_totalNF_factor (hH : Fintype.card H = 3)
+    {ι R : Type*} (cells : ι → CellSys H α) (E : ι → R)
+    (D : R → Set (H → Finset α))
+    (hD : ∀ i, D (E i) = {A | (cells i).IsWorld A}) :
+    ∃! γ : Set.range E → Option (SupportNF H α),
+      ∀ i, γ ⟨E i, i, rfl⟩ = (cells i).totalNF :=
+  existsUnique_range_factor E _ fun i j hE =>
+    (fiber_eq_iff_totalNF_eq hH).mp
+      (Set.ext_iff.mp ((hD i).symm.trans ((congrArg D hE).trans (hD j))))
+
+/-- PA-D06 (Math §7.10, state count): on a finite domain the total normal
+form takes exactly as many values as there are distinct fibers, and no
+exact representation takes fewer. -/
+theorem ncard_totalNF_le (hH : Fintype.card H = 3)
+    {ι R : Type*} [Finite ι] (cells : ι → CellSys H α) (E : ι → R)
+    (D : R → Set (H → Finset α))
+    (hD : ∀ i, D (E i) = {A | (cells i).IsWorld A}) :
+    (Set.range fun i => (cells i).totalNF).ncard
+        = (Set.range fun i => {A | (cells i).IsWorld A}).ncard
+      ∧ (Set.range fun i => (cells i).totalNF).ncard
+        ≤ (Set.range E).ncard := by
+  have hiff : ∀ i j, {A | (cells i).IsWorld A} = {A | (cells j).IsWorld A}
+      ↔ (cells i).totalNF = (cells j).totalNF := fun i j =>
+    Set.ext_iff.trans (fiber_eq_iff_totalNF_eq hH)
+  refine ⟨le_antisymm ?_ ?_, ?_⟩
+  · exact ncard_range_le_of_factor _ _ fun i j => (hiff i j).mp
+  · exact ncard_range_le_of_factor _ _ fun i j => (hiff i j).mpr
+  · exact ncard_range_le_of_factor _ _ fun i j hE =>
+      (hiff i j).mp ((hD i).symm.trans ((congrArg D hE).trans (hD j)))
 
 end CellSys
 

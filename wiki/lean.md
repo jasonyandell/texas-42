@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | no `sorry`, no `native_decide`, no `axiom` declaration in any of the 27 files (grep, 2026-09-12); receipts for the priority-0 modules live in commit messages, for the M2 module in a committed file diffed by CI | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, C08, C13, C14, C15, D12, D13, D14, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
-| Open ledger rows | 15 priority-1 rows and one half-row (§10); 10 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, C08, C13, C14, C15, D06, D11, D12, D13, D14, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
+| Open ledger rows | 13 priority-1 rows and one half-row (§10); 10 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -445,7 +445,7 @@ remainder map is a bijection between compatible deals and the fiber.
 (PA-C06). This layer is the keystone of [support-fiber](support-fiber.md)
 (CELL-05/07 at corpus tier). `Cells.lean` is 1,098 lines and 37 theorems.
 
-### K9 Marginal support and the normal form (`NormalForm.lean`, PA-D01–D05)
+### K9 Marginal support and the normal form (`NormalForm.lean`, PA-D01–D06)
 
 ```lean
 theorem active_trichotomy {C : CellSys H α} (hH : Fintype.card H = 3)
@@ -458,13 +458,22 @@ theorem compile_decode {N : SupportNF H α} (hwf : N.WellFormed) :
 theorem fiber_eq_iff_totalNF_eq (hH : Fintype.card H = 3)
     {C Q : CellSys H α} :
     (∀ A, C.IsWorld A ↔ Q.IsWorld A) ↔ C.totalNF = Q.totalNF           -- NormalForm.lean:1423  (PA-D05)
+theorem existsUnique_totalNF_factor (hH : Fintype.card H = 3)
+    {ι R : Type*} (cells : ι → CellSys H α) (E : ι → R)
+    (D : R → Set (H → Finset α))
+    (hD : ∀ i, D (E i) = {A | (cells i).IsWorld A}) :
+    ∃! γ : Set.range E → Option (SupportNF H α),
+      ∀ i, γ ⟨E i, i, rfl⟩ = (cells i).totalNF                          -- NormalForm.lean:1496  (PA-D06)
 ```
 
 With `strict_singleton_hall` (:241, the §7.11 strict inequality),
 `feasible_decode` (:849) and `decode_marginal` (:912). No solver is imported
 anywhere: feasibility flows from the linear ternary validator through Hall.
-The longest module: 1,455 lines, 56 theorems. Not in the kernel: global
-factorization/minimality (PA-D06), the SCC marginal compiler (PA-D07), strict
+PA-D06 (2026-12-27) says that any representation `E` from which the fiber can be
+decoded determines the normal form, on any domain of systems; `ncard_totalNF_le`
+adds that on a finite domain the normal form takes one value per fiber and no
+exact representation takes fewer.
+The longest module: 1,528 lines, 60 theorems. Not in the kernel: the SCC marginal compiler (PA-D07), strict
 Hall irreducibility and essential exclusions (PA-D08), and the 81-bit census
 `1,830,967,207,309,611,271,596,161` (PA-D17, "REFLECT or keep external",
 priority 4) — that number is **[corpus]** finite verification, **[exchange]**
@@ -478,7 +487,7 @@ frame gauges and the Myhill–Nerode quotient are corpus-tier (rec) and, for
 OPEN-01, exchange-tier (x:003) only — see [support-dynamics](support-dynamics.md),
 [reduced-viewer-kernel](reduced-viewer-kernel.md).
 
-### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12)
+### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12; `ReachableSupport.lean`, PA-D11)
 
 ```lean
 def Reachable (K : Contract) (v : ViewerCtx) (P : PubState) : Prop :=
@@ -535,8 +544,35 @@ holds the doubles under no-trump, and the seat `i` places after the leader holds
 time and the leader wins every trick; the kernel checks the line legal for each
 leader. Its prefixes over the four leaders cover all 50 triples for each viewer.
 
-Not in the kernel: the reachable support image (PA-D11), witness-validator
-soundness (PA-D15), and the 26–46-bit reachable interval (PA-D18, priority 4) —
+`ReachableSupport.lean` (2026-12-27) defines the set itself and shows what
+restricting to it does and does not do:
+
+```lean
+def reachableSupports (m : Seat) : Set (SupportNF (Fin 3) Domino) :=
+  Set.range (LegalView.code (m := m))
+theorem LegalView.code_eq_iff (h : LegalView m) (h' : LegalView m') :   -- PA-D11, nothing merges
+    h.code = h'.code ↔ h.fiber = h'.fiber
+theorem LegalView.existsUnique_factor (E : LegalView m → R)             -- PA-D11, restricted minimality
+    (D : R → Set (Fin 3 → Finset Domino)) (hD : ∀ h, D (E h) = h.fiber) :
+    ∃! γ : Set.range E → SupportNF (Fin 3) Domino, ∀ h, γ ⟨E h, h, rfl⟩ = h.code
+theorem reachableSupports_ssubset (m : Seat) :                          -- something is deleted (with PA-D16)
+    reachableSupports m ⊂ {N | N.WellFormed}
+theorem reachableSupports_eq (m m' : Seat) :                            -- PA-D11, viewer gauge
+    reachableSupports m = reachableSupports m'
+```
+
+A `LegalView m` is a contract, the hand dealt to viewer `m`, and a prefix that is
+legal from some deal with that hand. Its code is the normal form of the three
+hidden seats' cells, the seats named by their offset clockwise from the viewer.
+Every such code is well formed, so the `Empty` tag never occurs. The gauge theorem
+replays the same tiles at a table turned by `r` seats and finds the same cells
+(`LegalView.exists_turn`); scores are not turned, because no support depends on
+them. `Reachable` lets the contract carry any bid, so `exists_legal_auction` shows
+that this adds nothing: each reachable support already occurs under a bid of 30
+that wins a legal auction.
+
+Not in the kernel: witness-validator
+soundness (PA-D15) and the 26–46-bit reachable interval (PA-D18, priority 4) —
 the interval and its exchange-tier narrowing are owned by
 [reachability](reachability.md), whose dissent caveats travel with them.
 
@@ -896,9 +932,10 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `LeadWitness.lean` | 362 | 22 | Reachability, Reduction | seven leadable contexts, lead-witness necessity, a feasible reduced support that is unreachable (K11; added 2026-12-27, after the counts above) | kernel |
 | `CapacityProfiles.lean` | 236 | 12 | Belief, Reachability | exactly 50 hidden-capacity profiles, and which ones (K11; added 2026-12-27, after the counts above) | kernel |
 | `HolderEdge.lean` | 244 | 10 | NormalForm | feasible iff Hall; a holder edge is marginal iff its forced successor is feasible; allowed ≠ marginal; the reduction is monotone and uniquely least (K7; added 2026-12-27, after the counts above) | kernel |
+| `ReachableSupport.lean` | 574 | 42 | LeadWitness, NormalForm | the reachable supports; restricting to them merges nothing; the same set for every viewer; not every well-formed form (K11; added 2026-12-27, after the counts above) | kernel |
 | `Information.lean` | 58 | 1 | Cells | mechanical ≠ information-state (§6.6 witness) | kernel |
 | `Reduction.lean` | 180 | 6 | Cells | generic capacitated cell kernel: `red`, idempotence, coarsest exact quotient; game instantiation (K7) | kernel |
-| `NormalForm.lean` | 1,455 | 56 | Reduction | trichotomy, strict Hall, generic capacitated Hall, `SupportNF`, compile/decode inverses, total form classifies fibers (K9) | kernel |
+| `NormalForm.lean` | 1,528 | 60 | Reduction | trichotomy, strict Hall, generic capacitated Hall, `SupportNF`, compile/decode inverses, total form classifies fibers, every exact representation factors onto it (K9; lines and theorems as of 2026-12-27) | kernel |
 | `Belief.lean` | 291 | 11 | Cells | exact rational `FinPMF`, Bayes conditioning, likelihoods, posterior, pushforward with support inside the fiber (K15) | kernel |
 | `Strategic.lean` | 294 | 7 | Belief | `BeliefProc`, strategic sufficiency, best response as a function of `B` (K15) | kernel |
 | `Witness.lean` | 757 | 39 | Strategic | **the 90-world witness**, internalized whole (K15, PA-E10) | kernel |
@@ -924,10 +961,10 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 ### 10.1 The ledger queue **[bookkeeping against v0.7 `65_MECHANIZATION_LEDGER.md`]**
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
-all proved; 27 at priority 1, of which 11 are fully proved (A15, A16, A17, B03,
-C08, C13, C14, C15, D13, D14, D16) and one partly.
+all proved; 27 at priority 1, of which 13 are fully proved (A15, A16, A17, B03,
+C08, C13, C14, C15, D06, D11, D13, D14, D16) and one partly.
 
-**Open priority-1 rows, 15:**
+**Open priority-1 rows, 13:**
 
 | Row | Route | Target |
 |---|---|---|
@@ -935,8 +972,6 @@ C08, C13, C14, C15, D13, D14, D16) and one partly.
 | PA-B12 | PROVE | objective physical Markov congruence |
 | PA-B13 | PROVE | deterministic contract/mark settlement |
 | PA-C11 | PROVE | exact capacity-DP count recurrence and soundness |
-| PA-D06 | PROVE | global deterministic support minimality/factorization |
-| PA-D11 | PROVE | reachable support image and restricted minimality |
 | PA-D15 | PROVE | witness validator soundness/completeness |
 | PA-E04 | PROVE | physics-only posterior under uniform chance assumptions |
 | PA-E05 | PROVE | finite exponential-tilt form |
@@ -1146,3 +1181,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-27 | `LeadWitness.lean`: PA-D13, D14 and D16 (seven leadable contexts, lead-witness necessity, the feasible-but-unreachable support); standard axioms only | — |
 | 2026-12-27 | `CapacityProfiles.lean`: PA-D12 (exactly 50 hidden-capacity profiles); standard axioms only | — |
 | 2026-12-27 | `HolderEdge.lean`: PA-C08, C13, C14, and the rest of C15 (Hall feasibility, allowed ≠ marginal, the forced-successor test, monotone and uniquely least reduction); standard axioms only | — |
+| 2026-12-27 | `ReachableSupport.lean`: PA-D11 (the reachable supports, restricted minimality, viewer gauge); PA-D06 in `NormalForm.lean` (every exact representation factors onto the normal form); standard axioms only | — |

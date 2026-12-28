@@ -305,7 +305,7 @@ A kernel theorem never promotes a corpus status; rob receipts named here are
 conformance evidence, never a status change; exchange-adjudicated results are a third
 tier, neither corpus nor kernel. Of this page's content only the *definition* of
 reachability and its proof-irrelevance are kernel-proved (both priority 0), and
-since 2026-12-27 so are REACH-04, REACH-05, REACH-07 and REACH-10. The other theorems, the
+since 2026-12-27 so are REACH-01A, REACH-02, REACH-04, REACH-05, REACH-07 and REACH-10. The other theorems, the
 second witness, the ceilings and floors, the exact count and the whole
 exchange-tier interval are **not mechanized**.
 
@@ -313,7 +313,7 @@ exchange-tier interval are **not mechanized**.
 |---|---|---|---|
 | REACH-01 reachable support image (the predicate: some deal + legal public prefix replays to the state); the initial record is reachable | PA-D09 (0) | **defined / proved** | `Reachability.lean:23` `Reachable`, `:54` `reachable_init` |
 | REACH-03 no runtime flag → v0.7 proof-irrelevance (TYPE-01; [discrepancies D1](discrepancies.md)) | PA-D10 (0) | **proved**: `CertifiedState := {P // Reachable K v P}`; equality, hashing and serialization factor through `.val` — the kernel counterpart of rob's INV-3 | `Reachability.lean:33` `CertifiedState`, `.ext`, `.ext_iff` |
-| REACH-01A viewer gauge; REACH-02 restricted-domain minimality | PA-D11 (1) | **open** | — |
+| REACH-01A viewer gauge; REACH-02 restricted-domain minimality | PA-D11 (1) | **proved** 2026-12-27: the image is a set of normal forms over the three hidden seats by offset; equal codes iff equal fibers; every exact representation on legal prefixes factors uniquely through the code; the set is the same for all four viewers and a strict subset of the well-formed forms | `ReachableSupport.lean` `reachableSupports`, `LegalView.code_eq_iff`, `LegalView.existsUnique_factor`, `reachableSupports_eq`, `reachableSupports_ssubset` |
 | REACH-04 exactly 50 capacity profiles | PA-D12 (2) | **proved** 2026-12-27, for every viewer; also rob `r_nf_capacity_profiles` (50) conformance | `CapacityProfiles.lean` `mem_capacityProfiles`, `ncard_capacityProfiles` |
 | REACH-05 seven leadable contexts | PA-D13 (1) | **proved** 2026-12-27; also rob `r_alg_contexts` conformance | `LeadWitness.lean` `Declaration.card_leadContexts`, `leadFiber_sizes` |
 | REACH-06/06A schedule language and its census rows | no row | not mechanized; rob `r_out_schedule` reproduces all three rows | — |

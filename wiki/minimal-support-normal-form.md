@@ -44,13 +44,11 @@ support equality; **every exact deterministic support representation factors ont
 No further semantic merge is possible; on any finite subdomain it attains the minimum
 representation-state count.
 
-The two halves of CELL-14 sit at different kernel tiers. The **classification half**
-(total normal form = the quotient of cell systems by support equality) is
-kernel-proved — PA-D05 `fiber_eq_iff_totalNF_eq` (`lean/Texas42/NormalForm.lean:1423`,
-2026-07-31). The **global factorization half** (every exact deterministic support
-representation factors onto it, with the minimum-state-count consequence) is **not
-kernel-proved**: PA-D06 (priority 1) remains open. Both halves are corpus THEOREM —
-proved; only the kernel tier differs.
+Both halves of CELL-14 are kernel-proved. The **classification half** (total normal
+form = the quotient of cell systems by support equality) is PA-D05
+`fiber_eq_iff_totalNF_eq` (`lean/Texas42/NormalForm.lean:1423`, 2026-07-31). The
+**global factorization half** is PA-D06 `existsUnique_totalNF_factor`, with the
+minimum state count in `ncard_totalNF_le` (same file, 2026-12-27).
 
 ## Sharpness of the ambiguity core
 
@@ -127,7 +125,7 @@ priority-0 rows closed). Row-to-declaration map: [lean-row-index](lean-row-index
 A kernel theorem never promotes a corpus status; rob receipts named here
 (`rob/receipts/verify_normal_form.txt`, `verify_outer.txt`) are conformance evidence,
 never a status change. Layer D closed at priority 0 on 2026-07-31 (commit 54fb2acc;
-`NormalForm.lean` is the longest module, 1,455 lines, 56 theorems). No solver is
+`NormalForm.lean` is the longest module, 1,528 lines, 60 theorems). No solver is
 imported: feasibility of well-formed normal forms is proved from the §7.11 strict
 singleton Hall inequalities through the generic capacitated Hall lemma.
 
@@ -136,7 +134,7 @@ singleton Hall inequalities through the generic capacitated Hall lemma.
 | CELL-12 active-seat trichotomy `{0,2,3}` | PA-D01 (0) | **proved** | `NormalForm.lean:349` `active_trichotomy` |
 | CELL-11 a nonempty fiber recovers pool, capacities and marginal holder relation; CELL-13 normal form ↔ nonempty exact fibers: well-formed payload, decode feasible and marginal-exact, compile/decode inverse laws | PA-D02, PA-D03, PA-D04 (0) | **proved**: `SupportNF`, `SupportNF.WellFormed` (the TYPE-03 total well-formedness contract); `decode ∘ compile = red`, `compile ∘ decode = id` (CELL-11 is not a separately named theorem; `decode_marginal` reconstructs exactly the declared marginal relation from the compiled form, and `fiber_eq_iff_red_eq` on [capacity-dp](capacity-dp.md) gives the recovery of the reduced system from the fiber) | `NormalForm.lean:849` `feasible_decode`, `:912` `decode_marginal`, `:1126` `decode_compile`, `:1251` `compile_decode` |
 | CELL-14 classification half (total form = quotient by support equality) | PA-D05 (0) | **proved** | `NormalForm.lean:1423` `fiber_eq_iff_totalNF_eq` |
-| CELL-14 global factorization half (every exact deterministic representation factors onto it) | PA-D06 (1) | **open — not kernel-proved** | — |
+| CELL-14 global factorization half (every exact deterministic representation factors onto it) | PA-D06 (1) | **proved** 2026-12-27, on any domain of systems, with the state count on finite ones | `NormalForm.lean:1496` `existsUnique_totalNF_factor`, `:1509` `ncard_totalNF_le` |
 | CELL-15/16 one-assignment SCC compiler; erasable witness | PA-D07 (2) | **open**; rob `r_nf_quotient` "22,620 SCC compilations" conformance | — |
 | CELL-17 zero supplemental bits | no row (corollary; the TYPE/derived-view discipline) | not mechanized; rob `r_nf_zero_supplemental` conformance | — |
 | CELL-18/19/20 strict Hall, essential exclusions, linear validator | PA-D08 (2) | **open** as a row; the §7.11 strict singleton inequality (an active seat's ambiguous marginal neighbourhood has at least `r_s + 1` tiles) *is* proved and is the well-formedness condition the decoder's feasibility rests on; rob `r_nf_quotient` "2,151 essential exclusions" conformance | `NormalForm.lean:241` `strict_singleton_hall` |
