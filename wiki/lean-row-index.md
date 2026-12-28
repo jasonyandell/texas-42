@@ -212,9 +212,13 @@ error from 2026-08-02 until 2026-09-12.)
 
 ### Priority 2 and above
 
+PA-D12 (exactly 50 hidden-capacity profiles) was proved on 2026-12-27:
+`mem_capacityProfiles`, `ncard_capacityProfiles`, `Reachable.capacity_le_succ`,
+`Reachable.exists_capacity_level` (`CapacityProfiles.lean`). The other rows are open:
+
 | Priority | Rows |
 |---|---|
-| 2 | PA-A12 (737,100-case resolver agreement, REFLECT), PA-B14, PA-C12, PA-D07, PA-D08, PA-D12 (the 50 hidden-capacity profiles), PA-E12, PA-F02, PA-F03, PA-F04, PA-F06 |
+| 2 | PA-A12 (737,100-case resolver agreement, REFLECT), PA-B14, PA-C12, PA-D07, PA-D08, PA-E12, PA-F02, PA-F03, PA-F04, PA-F06 |
 | 3 | PA-B04 (exact auction history counts for caps 1..7, REFLECT) |
 | 4 | PA-D17 (81-bit support census, "REFLECT or keep external"), PA-D18 (26–46-bit reachable interval) |
 

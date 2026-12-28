@@ -191,6 +191,9 @@ prose-resolver agreement), which is a deliberate later reflection target.
   lead fibers of sizes 1 to 7 (PA-D13); a public void needs an already-played
   tile that leads its context (PA-D14); an 18-tile support that is feasible and
   already reduced but is the fiber of no reachable state (PA-D16).
+- `Texas42/CapacityProfiles.lean` — the three hidden capacities of a reachable
+  state differ by at most one, every such triple occurs for every viewer, and
+  there are exactly 50 (PA-D12).
 - `Texas42/Information.lean` — `DealLocalInfo` and `mech_not_injective`:
   the Math §6.6 counterexample (PA-F05).
 - `Texas42/Reduction.lean` — the generic capacitated cell kernel

@@ -12,6 +12,7 @@ import Texas42.Reachability
 import Texas42.Information
 import Texas42.Reduction
 import Texas42.LeadWitness
+import Texas42.CapacityProfiles
 import Texas42.NormalForm
 import Texas42.Belief
 import Texas42.Strategic
