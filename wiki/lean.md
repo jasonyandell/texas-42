@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | `lean/ci/check.sh` checks both libraries for prohibited proof shortcuts and audits theorem dependencies (§7.3) | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06, E08, E09, E11, F01, F07, and D07, D08 and E12 at priority 2, in full (the C, D, E and F rows since 2026-12-27) | kernel |
-| Open ledger rows | none at priority 1; 6 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06, E08, E09, E11, F01, F07, and D07, D08, E12 and F02–F04 at priority 2, in full (the C, D, E and F rows since 2026-12-27) | kernel |
+| Open ledger rows | none at priority 1; 3 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -345,7 +345,7 @@ The first is proved by the specification's forcing argument (`5:5` forces
 permutations; the second is a 9 × 8 × 28 × 28 kernel `decide`. The docstring
 caveat travels with it: PA-A17 preserves the game-semantic order reduct, not
 numeric rank labels. Not in the kernel: K4's census of the three unscored
-mechanics classes as a theorem, and the seat gauges (PA-F02–F04). The slot gauge PA-F01 is under K15.
+mechanics classes as a theorem. The slot gauge PA-F01 and the seat gauges PA-F02–F04 are under K15.
 
 ### K5 Objective contracted hand (`Auction.lean`, `Deal.lean`, `Play.lean`, PA-B01–B03, B05–B13)
 
@@ -654,7 +654,7 @@ Not in the kernel: the 26–46-bit reachable interval (PA-D18, priority 4) —
 the interval and its exchange-tier narrowing are owned by
 [reachability](reachability.md), whose dissent caveats travel with them.
 
-### K15 Finite belief layer (`Belief.lean`, `Posterior.lean`, `Strategic.lean`, `BestResponse.lean`, `HandGauge.lean`, `Boundaries.lean`, `ThresholdReversal.lean`, `Witness.lean`, PA-E01–E12, F01, F07)
+### K15 Finite belief layer (`Belief.lean`, `Posterior.lean`, `Strategic.lean`, `BestResponse.lean`, `HandGauge.lean`, `SeatGauge.lean`, `Boundaries.lean`, `ThresholdReversal.lean`, `Witness.lean`, PA-E01–E12, F01–F04, F07)
 
 ```lean
 theorem physicalBelief_support_isWorld (prior : FinPMF Deal)
@@ -731,6 +731,27 @@ where an action value is the best over policies that start with that action.
 when the belief lives on deals compatible with the record.
 `fixed_slot_not_invariant` is the caveat of Math §9.6: the rule "play slot `i`"
 does not obey the gauge by itself.
+
+**[kernel, PA-F02–F04]** `SeatGauge.lean`. `turn r` moves every seat `r` places, in
+the auction, deal, contract, play state, public record, viewer, policies, belief and
+utility. The four turns compose as `ℤ/4`, and each rule commutes with them: the legal
+auctions and the winning bid, the legal lines of tiles, the atomic play with its scores,
+the settlement, the cells and hidden worlds, and the posterior. `handVal_turn` and
+`handQ_turn` conclude that the contracted hand keeps its value and every tile keeps its
+action value. An odd turn exchanges the two team labels, so a utility with fixed labels
+has to be turned too: team 0's points less team 1's changes sign (`margin_turn_odd`).
+
+Bidder anchoring is the turn by `-b`. The anchored record has its bidder at zero and
+keeps the distances of shaker and viewer (`anchor_spec`). Two records with a bidder have
+one anchored record exactly when one is a turn of the other (`anchor_eq_iff`), so it
+forgets the seat labels and nothing else. It is undefined exactly when the auction is
+unfinished or passed out (`anchor_eq_none_iff`).
+
+The reflection `s ↦ -s` mirrors the opening lead correctly and fails at the first reply,
+in every deal and for every lead: the mirrored table waits for the wrong seat, and no
+reply that is legal at the real table is legal there (`reflection_fails`).
+`Seat.commutes_next_iff` adds that the four turns are the only seat maps that keep the
+clockwise order. The counterclockwise variant of Math §12.7 is not formalized.
 
 **[kernel, PA-E11]** `Boundaries.lean`. In two compatible deals of the 90-world
 endpoint the legal lead `4-1` is worth `-22` and `22`
@@ -1097,6 +1118,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `Strategic.lean` | 294 | 7 | Belief | `BeliefProc`, strategic sufficiency, best response as a function of `B` (K15) | kernel |
 | `BestResponse.lean` | 379 | 14 | Strategic, CapacityProfiles, Posterior | a deterministic best response exists, generically and for the contracted hand; when a coordinate determines the value (K15, PA-E08, PA-E09) | kernel |
 | `HandGauge.lean` | 389 | 19 | BestResponse | the slot order of a hand is a gauge: values ignore it, action values move with it (PA-F01) | kernel |
+| `SeatGauge.lean` | 1029 | 81 | HandGauge, Information, ReachableSupport | the four turns of the table are a symmetry, the bidder can be seated at zero, a reflection fails (PA-F02–F04) | kernel |
 | `Boundaries.lean` | 247 | 17 | Witness, Information, Posterior | no context-free domino value; partners share utility, not hands (PA-E11, PA-F07) | kernel |
 | `ThresholdReversal.lean` | 503 | 39 | Boundaries | one belief, two legal leads: points and making the bid disagree, and the threshold decides (PA-E12) | kernel |
 | `Witness.lean` | 757 | 39 | Strategic | **the 90-world witness**, internalized whole (K15, PA-E10) | kernel |
@@ -1130,7 +1152,7 @@ priority 2), PA-B04 (auction history counts, priority 3), PA-D17 (81-bit
 census, priority 4, "REFLECT or keep external"), PA-D18 (26–46-bit interval,
 priority 4). Whether reflection is still the intended route or these stay
 "visibly external", as the ledger's definition of done permits, is undecided.
-Remaining priority-2 rows (C12, D07 and D12 proved 2026-12-27, D08 and E12 on 2026-12-28): A12, B14, F02, F03, F04, F06.
+Remaining priority-2 rows (C12, D07 and D12 proved 2026-12-27, D08, E12 and F02–F04 on 2026-12-28): A12, B14, F06.
 
 **Also open:** the Straight-42 instantiation of `BeliefProc`; the minimality of
 the 90-world witness; reconciliation of the constellation modules with the
@@ -1330,3 +1352,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-28 | `HandGauge.lean`: PA-F01 (slot order is a gauge); `Boundaries.lean`: PA-E11 (no context-free domino value) and PA-F07 (shared utility does not merge partner information). No priority-1 row is open; standard axioms only | — |
 | 2026-12-28 | `StrictHall.lean`: PA-D08 (strict Hall, essential exclusions, linear ternary validator); standard axioms only | — |
 | 2026-12-28 | `ThresholdReversal.lean`: PA-E12 (expected points against making the bid, as lotteries and as legal leads); standard axioms only | — |
+| 2026-12-28 | `SeatGauge.lean`: PA-F02 (seat turns), PA-F03 (bidder anchoring), PA-F04 (reflection fails); standard axioms only | — |

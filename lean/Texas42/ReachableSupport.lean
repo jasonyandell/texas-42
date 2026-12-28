@@ -323,10 +323,10 @@ private theorem after_add : ∀ (L r : Seat) (n : ℕ),
     (L + r).after n = L.after n + r := fun L r _ => add_right_comm L r _
 
 /-- Turn an actor-attributed list of plays by `r` seats. -/
-private def turnPlays (r : Seat) (l : List (Seat × Domino)) :
+def turnPlays (r : Seat) (l : List (Seat × Domino)) :
     List (Seat × Domino) := l.map fun p => (p.1 + r, p.2)
 
-private theorem trickWinner_turn (δ : Declaration) (r : Seat)
+theorem trickWinner_turn (δ : Declaration) (r : Seat)
     {l : List (Seat × Domino)} (hl : l ≠ []) :
     PlayState.trickWinner δ (turnPlays r l) = PlayState.trickWinner δ l + r := by
   obtain ⟨⟨s0, d0⟩, rest, rfl⟩ := List.exists_cons_of_ne_nil hl
@@ -359,14 +359,14 @@ private theorem update_turn {β : Type} {f g : Seat → β} {r : Seat}
       Function.update_of_ne (fun h => hs (add_right_cancel h)), h]
 
 /-- `Y` is `X` with every seat moved `r` places. -/
-private structure PlayTurn (r : Seat) (X Y : PlayState) : Prop where
+structure PlayTurn (r : Seat) (X Y : PlayState) : Prop where
   declaration : Y.declaration = X.declaration
   leader : Y.leader = X.leader + r
   trick : Y.trick = turnPlays r X.trick
   hands : ∀ s, Y.hands (s + r) = X.hands s
 
 /-- `Q` is `P` with every seat moved `r` places. -/
-private structure PubTurn (r : Seat) (P Q : PubState) : Prop where
+structure PubTurn (r : Seat) (P Q : PubState) : Prop where
   declaration : Q.declaration = P.declaration
   leader : Q.leader = P.leader + r
   trick : Q.trick = turnPlays r P.trick

@@ -315,6 +315,16 @@ prose-resolver agreement), which is a deliberate later reflection target.
     values, when the belief lives on compatible deals;
   - `fixed_slot_not_invariant` — the rule "play slot `i`" is not invariant.
 
+- `Texas42/SeatGauge.lean` — turning the table (PA-F02–F04, Math §§12.5–12.7):
+  - `turn` on every seat-indexed object, `ℤ/4` composition, and the auction,
+    play, settlement, records, posterior and values commuting with it
+    (`step_turn`, `settlement_turn`, `posterior_turn`, `handVal_turn`);
+  - `margin_turn_odd` — an odd turn exchanges the teams, so utility turns too;
+  - `DealLocalInfo.anchor_eq_iff`, `anchor_values` — the bidder at seat zero is
+    an exact gauge once there is a bidder;
+  - `reflection_fails` — the mirrored table waits for the wrong seat after any
+    lead; `Seat.commutes_next_iff` — only the four turns keep the order.
+
 - `Texas42/Boundaries.lean` — two boundaries read off the 90-world witness
   (PA-E11, PA-F07, Math §§9.7, 11.5):
   - `Witness.no_contextfree_value`, `no_record_value`,

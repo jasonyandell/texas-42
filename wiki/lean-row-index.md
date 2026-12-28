@@ -197,6 +197,9 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-E11 | 1 | `Witness.lead_values_opposite`, `no_contextfree_value`, `no_record_value`, `no_record_expected_value` (`Boundaries.lean`) |
 | PA-E12 | 2 | `lottery_reversal` (the lotteries of Math §11.3); at a legal endpoint `Witness.threshold_reversal`, `points_best`, `make_best_low`, `make_best_high` (`ThresholdReversal.lean`) |
 | PA-F01 | 1 | `slotVal_reencode`, `slotQ_reencode`, `slotChoices_reencode`; against the physical values `slotVal_eq_handVal`, `slotQ_eq_handQ`; the boundary `fixed_slot_not_invariant` (`HandGauge.lean`) |
+| PA-F02 | 2 | the four turns compose: `PlayState.turn_turn`, `turn_zero`; auction `legalAuction_turn_iff`, `result_turn`; play `step_turn`, `legalFrom_turn`, `settlement_turn`; records `PubState.step_turn`, `ViewerCtx.isWorld_turn`, `DealLocalInfo.mech_turn`; belief `posterior_turn`; values `handVal_turn`, `handQ_turn`; team labels `Seat.team_turn_eq`, `margin_turn_odd` (`SeatGauge.lean`) |
+| PA-F03 | 2 | `DealLocalInfo.anchor_spec`, `anchor_turn`, `anchor_eq_iff`, `anchor_eq_none_iff`; `PlayState.anchor_step`, `anchor_play`, `anchor_score`; `anchor_values` (`SeatGauge.lean`) |
+| PA-F04 | 2 | `reflection_fails`, `reflection_witness`, `Seat.commutes_next_iff` (`SeatGauge.lean`) |
 | PA-F07 | 1 | `mergedInfo_eq_iff`, `mergedInfo_strict`, `Seat.team_partner`, `redundant_observation`, `Witness.merged_controller_gains` (`Boundaries.lean`) |
 
 ### Priority-1 rows open: none
@@ -213,11 +216,11 @@ PA-D12 (exactly 50 hidden-capacity profiles) was proved on 2026-12-27:
 `mem_capacityProfiles`, `ncard_capacityProfiles`, `Reachable.capacity_le_succ`,
 `Reachable.exists_capacity_level` (`CapacityProfiles.lean`). PA-C12 closes all 15 cell rows (2026-12-27). `CapacitySampler.lean` proves
 `CellSys.weight_nonneg`, `weight_total`, `telescope`, `pathMass_eq`,
-`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`), and PA-D08 (strict Hall, essential exclusions, linear validator) on 2026-12-28 (`StrictHall.lean`). PA-E12 (threshold reversal) followed that day (`ThresholdReversal.lean`). Six priority-2 rows remain open:
+`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`), and PA-D08 (strict Hall, essential exclusions, linear validator) on 2026-12-28 (`StrictHall.lean`). PA-E12 (threshold reversal) followed that day (`ThresholdReversal.lean`), and then PA-F02, F03 and F04 (seat turns, bidder anchoring, reflection failure; `SeatGauge.lean`). Three priority-2 rows remain open:
 
 | Priority | Rows |
 |---|---|
-| 2 | PA-A12 (737,100-case resolver agreement, REFLECT), PA-B14, PA-F02, PA-F03, PA-F04, PA-F06 |
+| 2 | PA-A12 (737,100-case resolver agreement, REFLECT), PA-B14, PA-F06 |
 | 3 | PA-B04 (exact auction history counts for caps 1..7, REFLECT) |
 | 4 | PA-D17 (81-bit support census, "REFLECT or keep external"), PA-D18 (26–46-bit reachable interval) |
 

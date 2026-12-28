@@ -101,9 +101,9 @@ axiom (grep re-verified 2026-09-12), as of commit d190b26 (2026-08-02; all 42
 priority-0 rows closed). Map: [lean-row-index](lean-row-index.md). A kernel theorem
 never promotes a corpus status. Kernel-proved here: strategic
 sufficiency, best-response existence, the coordinate-only criterion, the
-hand-order gauge, the partner-information boundary, the threshold reversal, and the
+hand-order gauge, the seat gauges, the partner-information boundary, the threshold reversal, and the
 information/mechanical non-injectivity;
-the match-win lens, the strategic quotients and the seat gauges are open or unlisted.
+the match-win lens and the strategic quotients are open or unlisted.
 
 | Result on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
@@ -121,6 +121,8 @@ the match-win lens, the strategic quotients and the seat gauges are open or unli
 | QUO-01 / PLAY-07 physical congruence (reduced play state Markov for the hand) | PA-B12 (1) | **proved** for the hand; match residue is not mechanized | `Play.lean` `physical_congruence` |
 | INFO-10 mechanical projection ≠ information state (the boundary the quotients respect) | PA-F05 (0) | **proved**: two `DealLocalInfo` records differing only in which losing seat bid `P(30)` are distinct with identical mechanical projections | `Information.lean:47` `mech_not_injective` |
 | QUO-02 field-relative strategic isomorphism; QUO-03/04 evidence cannot be forgotten | PA-F06 (2); no rows | **open** / not mechanized | — |
-| SYM-01 rotations `C₄`; SYM-02 bidder anchoring; SYM-03 reflection fails | PA-F02, PA-F03, PA-F04 (2) | **open** | — |
+| SYM-01 rotations `C₄` | PA-F02 (2) | **proved** (2026-12-28): auction, play, settlement, records, hidden worlds, posterior, and the hand's value and action values commute with a turn of all seats; an odd turn exchanges the team labels, and the sign of a fixed-label margin | `SeatGauge.lean` `step_turn`, `legalAuction_turn_iff`, `settlement_turn`, `posterior_turn`, `handVal_turn`, `handQ_turn`, `margin_turn_odd` |
+| SYM-02 bidder anchoring | PA-F03 (2) | **proved** (2026-12-28): two records with a bidder have one anchored record exactly when one is a turn of the other; undefined exactly without a bidder | `SeatGauge.lean` `anchor_spec`, `anchor_eq_iff`, `anchor_eq_none_iff`, `anchor_values` |
+| SYM-03 reflection fails | PA-F04 (2) | **proved** (2026-12-28), in every deal: after any lead the mirrored table waits for the wrong seat, and no legal reply is legal there | `SeatGauge.lean` `reflection_fails`, `reflection_witness`, `Seat.commutes_next_iff` |
 | SYM-04 (rec) oriented `D₄` gauge | no row (rec Kernel spine K13) | not mechanized | — |
 | QUO-07/08 early settlement is a scoped quotient | PA-B14 (2) | **open** | — |
