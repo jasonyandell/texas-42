@@ -535,6 +535,7 @@ change ([verification](verification.md)).
   endgame slice (`159,771`) plus terminal singleton (`1`) (`verify_reach21_six`)
   and all eight REACH-22 profiles (`3,393,531,587` together, `verify_reach21_zero` and `verify_reach21_first`)
   and both REACH-24 profiles (`3,474,948,235` each, `verify_reach21_second`)
+  and REACH-26 (`21,553,664,016`, `verify_reach21_left`)
   ([verification](verification.md), [rob-slices](rob-slices.md)).
 
 Boundary [REACH-03A + rec TRANS-08]: standalone reachable support is not a complete
@@ -604,5 +605,5 @@ are **not mechanized**.
 | REACH-27 exact test for the whole second trick (seven profiles, (6,5,6) to (5,5,5)) | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `SecondTrick.lean` `SupportNF.SecondTrick`, `mem_reachableSupports_iff_secondTrick` |
 | REACH-28 the same by counting seen tiles, none named (seven profiles) | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `SecondCounts.lean` `SupportNF.SecondCounts`, `mem_reachableSupports_iff_secondCounts` |
 | REACH-29 exact test by counting for the whole hand (all 50 profiles), with a strength level for each complete trick | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `HandCounts.lean` `SupportNF.HandCounts`, `mem_reachableSupports_iff_handCounts` |
-| REACH-21 exact count 6,518,424,077,811 | two-program exhaustive computation; no row | not mechanized; rob `verify_reach21_six` reproduces the 6-trick slice (`159,771`) and terminal singleton (`1`) (conformance evidence); `verify_reach21_zero` reproduces the opening (1,145,980,847); `verify_reach21_first` reproduces (6,6,6) (2,247,550,740). `verify_reach21_second` reproduces (6,5,6) and (6,6,5) (3,474,948,235 each). Five other one-trick profiles and tricks 2–5 remain unchecked by rob | — |
+| REACH-21 exact count 6,518,424,077,811 | two-program exhaustive computation; no row | not mechanized; rob `verify_reach21_six` reproduces the 6-trick slice (`159,771`) and terminal singleton (`1`) (conformance evidence); `verify_reach21_zero` reproduces the opening (1,145,980,847); `verify_reach21_first` reproduces (6,6,6) (2,247,550,740). `verify_reach21_second` reproduces (6,5,6) and (6,6,5) (3,474,948,235 each). `verify_reach21_left` reproduces (5,6,6) (21,553,664,016). Four other one-trick profiles and tricks 2–5 remain unchecked by rob | — |
 | x:004 transport commutation, 9 → 3 classes | exchange tier; no row | **proved** 2026-12-28, for all 49 pairs of pip trumps and every viewer: `f_{t,u}(R_t) = R_u`, equal counts, the cocycle identity, and tagged census `7·r_pip + \|R_DT\| + \|R_NT\|`. The union bound is proved without its `− 8·C(28,7)` term; the depth-0 overlap is not mechanized. Also rob `verify_transport` conformance | `PipTransport.lean` `supportsUnder_pip`, `bijOn_supportsUnder_pip`, `ncard_supportsUnder_pip`, `pipTransport_trans`, `sum_ncard_supportsUnder`, `ncard_reachableSupports_le_classes` |

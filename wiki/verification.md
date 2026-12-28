@@ -380,6 +380,38 @@ the strongest afresh. The fifth play tests who won via `validate_symbolic_trace`
 From `rob`, run `cargo test --release --test r_reach21_second` for the
 byte comparison against `receipts/verify_reach21_second.txt`.
 
+### REACH-26 left leads or answers (Rob conformance, 2026-12-28)
+
+`verify_reach21_left` counts **21,553,664,016** distinct supports at
+(5,6,6) over 21,474,180 labelled pools. This agrees with the independent
+`texas-42-papers/verify/exact/second/numbers.txt` row j=1, low=1.
+Four one-trick profiles and tricks two through five remain unchecked by Rob.
+
+For each declaration and first suit, enumerate hidden void masks. All three
+cannot be void since the pool contains followers whenever only the viewer
+followed. A following winner needs harmless discards for the void seats,
+a cutting winner needs a trump. The strongest eligible tile wins and can
+lead if it is the only leadable choice. When the viewer wins, reserve the
+second lead and left’s distinct answer before allocating trick one. If
+the viewer cuts, all outside followers must go to the hidden seats on
+trick one and a trump must remain for the viewer after both reservations. Left
+must keep any first void. A second discard also excludes the second suit
+from left's remaining hand. Replay a `SymbolicTraceCertificate` through
+`validate_symbolic_trace` per declaration, first context, winner, void mask,
+outside lead/follow/cut counts and second void context (including none).
+
+Union by the tiles denied to each seat. Partner and right each lose at
+most five choices, left at most eleven. A tile denied to both partner
+and right must go to left, so reject any conflict. If five such tiles
+fill left, erase further left restrictions. Otherwise each allowed edge
+extends to a deal by Hall's condition: fixing it costs at most one unit
+of slack for any other seat or pair. Single seats have at least one
+spare choice and each pair excludes fewer tiles than the third capacity.
+Thus the key recovers the support and vice versa.
+
+Run `cargo test --release --test r_reach21_left` in `rob` for the byte
+comparison with `receipts/verify_reach21_left.txt`.
+
 ### REACH-21 six-trick endgame slice (recorded 2026-12-28)
 
 `verify_reach21_six` (`rob/crates/verify/src/reach21_six.rs`, byte-diffed receipt
@@ -388,8 +420,7 @@ byte comparison against `receipts/verify_reach21_second.txt`.
 six-completed-trick row (**159,771** across the seven `max k = 1` profiles:
 `156,285` at `(1,1,1)`, `1,134` at each of `(0,1,1)`, `(1,0,1)`, `(1,1,0)`, and
 `28` at each of `(1,0,0)`, `(0,1,0)`, `(0,0,1)`) and the terminal singleton (**1**
-at `(0,0,0)`) of REACH-21, with `0` unresolved supports. Completed tricks 1–5 are
-**not** checked. Every counted support is certified by a concrete
+at `(0,0,0)`) of REACH-21, with `0` unresolved supports. This endgame verifier checks only those two slices. Every counted support is certified by a concrete
 `SymbolicTraceCertificate` validated through `rob_core::validate_symbolic_trace`,
 and the upper bound exhausts all distinct lead-witness + schedule-admissible static
 decodings over all `C(28, n)` pools and all 9 declarations without importing either
