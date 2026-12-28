@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | no `sorry`, no `native_decide`, no `axiom` declaration in any of the 27 files (grep, 2026-09-12); receipts for the priority-0 modules live in commit messages, for the M2 module in a committed file diffed by CI | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, C08, C13, C14, C15, D06, D11, D12, D13, D14, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
-| Open ledger rows | 13 priority-1 rows and one half-row (§10); 10 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, C08, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
+| Open ledger rows | 12 priority-1 rows and one half-row (§10); 10 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -487,7 +487,7 @@ frame gauges and the Myhill–Nerode quotient are corpus-tier (rec) and, for
 OPEN-01, exchange-tier (x:003) only — see [support-dynamics](support-dynamics.md),
 [reduced-viewer-kernel](reduced-viewer-kernel.md).
 
-### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12; `ReachableSupport.lean`, PA-D11)
+### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12; `ReachableSupport.lean`, PA-D11; `ReachabilityWitness.lean`, PA-D15)
 
 ```lean
 def Reachable (K : Contract) (v : ViewerCtx) (P : PubState) : Prop :=
@@ -571,8 +571,34 @@ them. `Reachable` lets the contract carry any bid, so `exists_legal_auction` sho
 that this adds nothing: each reachable support already occurs under a bid of 30
 that wins a legal auction.
 
-Not in the kernel: witness-validator
-soundness (PA-D15) and the 26–46-bit reachable interval (PA-D18, priority 4) —
+`ReachabilityWitness.lean` (2026-12-27) checks a single claim of reachability:
+
+```lean
+def SupportWitness.accepts (w : SupportWitness m) : Bool :=
+  decide ((PlayState.init w.deal w.contract).LegalFrom w.plays)
+    && decide (CellSys.Presents w.claimed w.cells)
+theorem SupportWitness.accepts_iff (w : SupportWitness m) :             -- PA-D15, what it checks
+    w.accepts = true ↔ (PlayState.init w.deal w.contract).LegalFrom w.plays
+      ∧ w.cells.compile = w.claimed
+theorem mem_reachableSupports_iff_accepts :                             -- PA-D15, sound and complete
+    N ∈ reachableSupports m ↔ ∃ w : SupportWitness m, w.claimed = N ∧ w.accepts = true
+theorem mem_reachableSupports_iff_search :                              -- PA-D15, finite search
+    N ∈ reachableSupports m ↔ ∃ (b : Seat) (δ : Declaration) (ω : Deal),
+      ∃ ds ∈ (PlayState.init ω (contract30 b δ)).legalLines 28,
+        SupportWitness.accepts (m := m) ⟨contract30 b δ, ω, ds, N⟩ = true
+```
+
+The checker runs in well under a second. It does not compile the normal form,
+which by definition lists worlds; it asks whether the claimed form is well formed
+and decodes to the reduced cells, with the marginals from the Hall test of PA-C14.
+The plays carry tiles only, since the play machine names each actor. In
+`DoublesLead.called_accepts` the kernel runs it on one example: seat 0 leads a
+double with doubles as trumps, nobody follows, and seat 1 knows the leader's whole
+hand. A claim that forgets the voids is refused, and so is a line that starts with
+another seat's tile. `decidableMemReachableSupports` makes membership decidable by
+the finite search. It compiles as a program, but no machine will finish it.
+
+Not in the kernel: the 26–46-bit reachable interval (PA-D18, priority 4) —
 the interval and its exchange-tier narrowing are owned by
 [reachability](reachability.md), whose dissent caveats travel with them.
 
@@ -933,6 +959,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `CapacityProfiles.lean` | 236 | 12 | Belief, Reachability | exactly 50 hidden-capacity profiles, and which ones (K11; added 2026-12-27, after the counts above) | kernel |
 | `HolderEdge.lean` | 244 | 10 | NormalForm | feasible iff Hall; a holder edge is marginal iff its forced successor is feasible; allowed ≠ marginal; the reduction is monotone and uniquely least (K7; added 2026-12-27, after the counts above) | kernel |
 | `ReachableSupport.lean` | 574 | 42 | LeadWitness, NormalForm | the reachable supports; restricting to them merges nothing; the same set for every viewer; not every well-formed form (K11; added 2026-12-27, after the counts above) | kernel |
+| `ReachabilityWitness.lean` | 303 | 14 | Belief, CapacityProfiles, HolderEdge, ReachableSupport | the reachability-witness checker, sound and complete; membership in the reachable supports is decidable and the set is finite (K11; added 2026-12-27, after the counts above) | kernel |
 | `Information.lean` | 58 | 1 | Cells | mechanical ≠ information-state (§6.6 witness) | kernel |
 | `Reduction.lean` | 180 | 6 | Cells | generic capacitated cell kernel: `red`, idempotence, coarsest exact quotient; game instantiation (K7) | kernel |
 | `NormalForm.lean` | 1,528 | 60 | Reduction | trichotomy, strict Hall, generic capacitated Hall, `SupportNF`, compile/decode inverses, total form classifies fibers, every exact representation factors onto it (K9; lines and theorems as of 2026-12-27) | kernel |
@@ -961,10 +988,10 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 ### 10.1 The ledger queue **[bookkeeping against v0.7 `65_MECHANIZATION_LEDGER.md`]**
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
-all proved; 27 at priority 1, of which 13 are fully proved (A15, A16, A17, B03,
-C08, C13, C14, C15, D06, D11, D13, D14, D16) and one partly.
+all proved; 27 at priority 1, of which 14 are fully proved (A15, A16, A17, B03,
+C08, C13, C14, C15, D06, D11, D13, D14, D15, D16) and one partly.
 
-**Open priority-1 rows, 13:**
+**Open priority-1 rows, 12:**
 
 | Row | Route | Target |
 |---|---|---|
@@ -972,7 +999,6 @@ C08, C13, C14, C15, D06, D11, D13, D14, D16) and one partly.
 | PA-B12 | PROVE | objective physical Markov congruence |
 | PA-B13 | PROVE | deterministic contract/mark settlement |
 | PA-C11 | PROVE | exact capacity-DP count recurrence and soundness |
-| PA-D15 | PROVE | witness validator soundness/completeness |
 | PA-E04 | PROVE | physics-only posterior under uniform chance assumptions |
 | PA-E05 | PROVE | finite exponential-tilt form |
 | PA-E06 | PROVE | forced-action world-nondiscrimination |
@@ -1182,3 +1208,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-27 | `CapacityProfiles.lean`: PA-D12 (exactly 50 hidden-capacity profiles); standard axioms only | — |
 | 2026-12-27 | `HolderEdge.lean`: PA-C08, C13, C14, and the rest of C15 (Hall feasibility, allowed ≠ marginal, the forced-successor test, monotone and uniquely least reduction); standard axioms only | — |
 | 2026-12-27 | `ReachableSupport.lean`: PA-D11 (the reachable supports, restricted minimality, viewer gauge); PA-D06 in `NormalForm.lean` (every exact representation factors onto the normal form); standard axioms only | — |
+| 2026-12-27 | `ReachabilityWitness.lean`: PA-D15 (the witness checker is sound and complete; membership is decidable); `Fintype Deal` in `Belief.lean` is now computable; standard axioms only | — |

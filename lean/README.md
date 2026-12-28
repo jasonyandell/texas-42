@@ -199,6 +199,11 @@ prose-resolver agreement), which is a deliberate later reflection target.
   same hidden fiber, every exact representation on legal views factors through
   the code, all four viewers have the same set, and it is a strict subset of
   the well-formed normal forms.
+- `Texas42/ReachabilityWitness.lean` — a runnable checker for reachability
+  witnesses (contract, deal, plays, claimed code), sound and complete
+  (PA-D15): a code is a reachable support iff the checker accepts some witness
+  for it. Bids of 30, all deals and the legal lines of at most 28 plays are
+  enough, so membership is decidable and the set is finite.
 - `Texas42/Information.lean` — `DealLocalInfo` and `mech_not_injective`:
   the Math §6.6 counterexample (PA-F05).
 - `Texas42/Reduction.lean` — the generic capacitated cell kernel

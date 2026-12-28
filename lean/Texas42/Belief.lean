@@ -206,7 +206,7 @@ instance : DecidableEq Deal := fun ω₁ ω₂ =>
   decidable_of_iff (ω₁.hands = ω₂.hands) ⟨Deal.ext, fun h => by rw [h]⟩
 
 set_option maxRecDepth 8192 in
-noncomputable instance : Fintype Deal :=
+instance : Fintype Deal :=
   Fintype.ofEquiv _ Deal.equivSubtype.symm
 
 instance PlayState.decidableLegalFrom :

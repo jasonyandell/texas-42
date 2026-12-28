@@ -102,7 +102,7 @@ merged 0d1bf7ea 2026-08-03), re-checked against the sources 2026-09-12.
   reflection. Grep re-verified 2026-09-12: no `sorry`, no `native_decide`, no local
   `axiom` under `lean/Texas42/`.
 - **The work queue is v0.7's.** Only v0.7 carries `65_MECHANIZATION_LEDGER.md`
-  (83 `PA-` rows; 42 at priority 0, **all 42 kernel-proved**; 13 priority-1 rows plus
+  (83 `PA-` rows; 42 at priority 0, **all 42 kernel-proved**; 12 priority-1 rows plus
   the remaining half of PA-B05, and every priority-2/3/4 row, open —
   [lean-row-index](lean-row-index.md), [proof-assistant-plan](proof-assistant-plan.md)).
   v0.7's type-discipline rows are realized in Lean by construction: TYPE-01

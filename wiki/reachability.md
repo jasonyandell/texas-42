@@ -305,7 +305,7 @@ A kernel theorem never promotes a corpus status; rob receipts named here are
 conformance evidence, never a status change; exchange-adjudicated results are a third
 tier, neither corpus nor kernel. Of this page's content only the *definition* of
 reachability and its proof-irrelevance are kernel-proved (both priority 0), and
-since 2026-12-27 so are REACH-01A, REACH-02, REACH-04, REACH-05, REACH-07 and REACH-10. The other theorems, the
+since 2026-12-27 so are REACH-01A, REACH-02, REACH-04, REACH-05, REACH-07, REACH-08, REACH-09 and REACH-10. The other theorems, the
 second witness, the ceilings and floors, the exact count and the whole
 exchange-tier interval are **not mechanized**.
 
@@ -318,7 +318,7 @@ exchange-tier interval are **not mechanized**.
 | REACH-05 seven leadable contexts | PA-D13 (1) | **proved** 2026-12-27; also rob `r_alg_contexts` conformance | `LeadWitness.lean` `Declaration.card_leadContexts`, `leadFiber_sizes` |
 | REACH-06/06A schedule language and its census rows | no row | not mechanized; rob `r_out_schedule` reproduces all three rows | — |
 | REACH-07 lead-witness necessity | PA-D14 (1) | **proved** 2026-12-27 | `LeadWitness.lean` `Reachable.exists_lead_outside_pool` |
-| REACH-08/09 exact witness criterion; decidability | PA-D15 (1) | **open** | — |
+| REACH-08/09 exact witness criterion; decidability | PA-D15 (1) | **proved** 2026-12-27: a `Bool` checker on (contract, deal, plays, claimed form) that tests Hall conditions and never lists worlds; a form is reachable iff the checker accepts some witness for it; bids of 30, all deals and the legal lines of at most 28 plays suffice, so membership is decidable and the image is finite. The search is far too long to run | `ReachabilityWitness.lean` `SupportWitness.accepts_iff`, `mem_reachableSupports_iff_accepts`, `mem_reachableSupports_iff_search`, `decidableMemReachableSupports` |
 | REACH-10 feasible-but-unreachable witness | PA-D16 (1, WITNESS) | **proved** 2026-12-27: feasible, already reduced, and the fiber of no reachable state, for every contract, viewer, hand and legal prefix. The proof needs no list of generators; that exhaustion stays with rob: `r_unr_reach10` "450 generators; 2 matches; lead-fiber sizes (7, 1); all lead tiles hidden" conformance | `LeadWitness.lean` `feasible_not_reachable`, `BlankVoid.not_reachable` |
 | REACH-11/11A ceiling 46 (64,123,542,674,901); REACH-12 floor 26 (44,352,165); REACH-13 interval `[26,46]` | PA-D18 (4, PROVE/REFLECT) | **open**, deliberately late in the queue; ingest verifier (re-run 2026-09-12: "proved standalone reachable-support interval: 26..46 bits", identical), rob `r_out_profiles`, `r_nf_floor`, `r_out_interval` conformance | — |
 | REACH-14/15/16 (rec) symbolic support reachability, deal-free replay | no row (rec-only; rec Kernel spine K11) | not mechanized; rob `r_sym_corpus` (108 hands; 3,024 transitions), `r_sym_reject` (324) conformance | — |

@@ -180,6 +180,7 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-D11 | 1 | `reachableSupports`, `LegalView.code_eq_iff`, `LegalView.existsUnique_factor`, `Reachable.compile_eq_iff`, `reachableSupports_eq` (viewer gauge), `reachableSupports_ssubset` (`ReachableSupport.lean`) |
 | PA-D13 | 1 | `Declaration.card_leadContexts`, `leadContexts_eq`, `leadFiber_sizes`, `doubles_blanks_followed_not_led` (`LeadWitness.lean`) |
 | PA-D14 | 1 | `Reachable.exists_lead_outside_pool`, `PubState.exists_played_lead_of_void`, `Reachable.voids_subset_leadContexts` (`LeadWitness.lean`) |
+| PA-D15 | 1 | `SupportWitness.accepts`, `accepts_iff`, `sound`, `LegalView.exists_accepts`, `mem_reachableSupports_iff_accepts`, `mem_reachableSupports_iff_search`, `decidableMemReachableSupports` (`ReachabilityWitness.lean`) |
 | PA-D16 | 1 | `feasible_not_reachable`; for every viewer and hidden seat, `BlankVoid.feasible`, `.red_support`, `.not_reachable` (`LeadWitness.lean`) |
 
 ### Priority-1 rows proved in part (one half-row)
@@ -188,7 +189,7 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 |---|---|---|
 | PA-B05 | `Deal` and its lemmas `biUnion_eq_univ`, `existsUnique_mem`, `owner_eq` (`Deal.lean`) — the define half | the cardinalities `28!/(7!)⁴ = 472,518,347,558,400` and `21!/(7!)³ = 399,072,960` as cardinalities of the deal type (`Trick1Foundation.openingDealCount_eq_multinomial` proves the second only as a `Nat` identity) |
 
-### Priority-1 rows open, 13 — the live queue
+### Priority-1 rows open, 12 — the live queue
 
 | Row | Route | Target |
 |---|---|---|
@@ -196,7 +197,6 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-B12 | PROVE | objective physical Markov congruence |
 | PA-B13 | PROVE | deterministic contract/mark settlement |
 | PA-C11 | PROVE | exact capacity-DP count recurrence and soundness |
-| PA-D15 | PROVE | witness validator soundness/completeness |
 | PA-E04 | PROVE | physics-only posterior under uniform chance assumptions |
 | PA-E05 | PROVE | finite exponential-tilt form |
 | PA-E06 | PROVE | forced-action world-nondiscrimination |
