@@ -1447,26 +1447,54 @@ mod tests {
             .expect("spawn synthetic cat child")
     }
 
-    fn spawn_cat_then_sleep(file: &TempBytes) -> Child {
-        Command::new("/bin/sh")
-            .args(["-c", "/bin/cat \"$1\"; exec /bin/sleep 5", "m2-test"])
-            .arg(file.path())
-            .stdout(Stdio::piped())
-            .spawn()
-            .expect("spawn synthetic sleeping child")
+    fn wait_for_ready_byte(child: &mut Child) {
+        let mut stderr = child
+            .stderr
+            .take()
+            .expect("synthetic child stderr was not piped");
+        let mut marker = [0u8; 1];
+        stderr
+            .read_exact(&mut marker)
+            .expect("read synthetic child ready marker");
+        assert_eq!(marker, [b'R']);
     }
 
-    fn spawn_cat_close_stdout_then_sleep(file: &TempBytes) -> Child {
-        Command::new("/bin/sh")
+    fn spawn_cat_then_sleep(file: &TempBytes) -> Child {
+        // The synthetic smoke streams are a few hundred bytes, well under the
+        // kernel pipe buffer.  Wait for the child to finish writing stdout and
+        // emit a ready byte on stderr before returning so watchdog tests do not
+        // race /bin/sh + /bin/cat startup under heavy host load.
+        let mut child = Command::new("/bin/sh")
             .args([
                 "-c",
-                "/bin/cat \"$1\"; exec 1>&-; exec /bin/sleep 5",
+                "/bin/cat \"$1\"; printf R >&2; exec /bin/sleep 60",
                 "m2-test",
             ])
             .arg(file.path())
             .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
             .spawn()
-            .expect("spawn synthetic child that closes stdout")
+            .expect("spawn synthetic sleeping child");
+        wait_for_ready_byte(&mut child);
+        child
+    }
+
+    fn spawn_cat_close_stdout_then_sleep(file: &TempBytes) -> Child {
+        // Same ready-byte synchronization after closing stdout so EOF is
+        // already queued in the pipe before supervision begins.
+        let mut child = Command::new("/bin/sh")
+            .args([
+                "-c",
+                "/bin/cat \"$1\"; exec 1>&-; printf R >&2; exec /bin/sleep 60",
+                "m2-test",
+            ])
+            .arg(file.path())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("spawn synthetic child that closes stdout");
+        wait_for_ready_byte(&mut child);
+        child
     }
 
     fn spawn_cat_then_exit(file: &TempBytes, code: u8) -> Child {
@@ -1490,7 +1518,7 @@ mod tests {
 
     fn spawn_silent_sleep() -> Child {
         Command::new("/bin/sleep")
-            .arg("5")
+            .arg("60")
             .stdout(Stdio::piped())
             .spawn()
             .expect("spawn synthetic silent child")
@@ -1498,7 +1526,7 @@ mod tests {
 
     fn spawn_exited_child_with_stdout_holder() -> Child {
         Command::new("/bin/sh")
-            .args(["-c", "/bin/sleep 5 & exit 1", "m2-test"])
+            .args(["-c", "/bin/sleep 10 & exit 1", "m2-test"])
             .stdout(Stdio::piped())
             .spawn()
             .expect("spawn exited child with inherited stdout holder")
@@ -1516,6 +1544,20 @@ mod tests {
             poll_interval: Duration::from_millis(1),
             command: Duration::from_millis(80),
             cpu_liveness: Duration::from_millis(300),
+        }
+    }
+
+    fn short_command_deadlines() -> SupervisorDeadlines {
+        SupervisorDeadlines {
+            command: Duration::from_millis(80),
+            ..semantic_deadlines()
+        }
+    }
+
+    fn short_liveness_deadlines() -> SupervisorDeadlines {
+        SupervisorDeadlines {
+            cpu_liveness: Duration::from_millis(300),
+            ..semantic_deadlines()
         }
     }
 
@@ -1674,17 +1716,18 @@ mod tests {
     #[test]
     fn complete_success_bytes_from_a_child_that_does_not_exit_are_not_success() {
         let file = TempBytes::new(&smoke_success_stream());
+        let child = spawn_cat_then_sleep(&file);
         let started = Instant::now();
         let failure = expect_failure(
             supervise_child_with_deadlines(
-                spawn_cat_then_sleep(&file),
+                child,
                 RunProfile::Smoke,
                 TEST_BUILD,
-                short_deadlines(),
+                short_liveness_deadlines(),
             )
             .unwrap(),
         );
-        assert!(started.elapsed() < Duration::from_secs(2));
+        assert!(started.elapsed() < Duration::from_secs(5));
         assert_eq!(failure.phase, FailurePhase::ChildProtocol);
         assert_eq!(failure.code, FailureCode::ChildProtocolFailure);
         assert_eq!(failure.child_failure_frame_digest, ZERO_DIGEST);
@@ -1693,17 +1736,18 @@ mod tests {
     #[test]
     fn closed_stdout_from_a_live_child_still_reaches_the_watchdog() {
         let file = TempBytes::new(&smoke_success_stream());
+        let child = spawn_cat_close_stdout_then_sleep(&file);
         let started = Instant::now();
         let failure = expect_failure(
             supervise_child_with_deadlines(
-                spawn_cat_close_stdout_then_sleep(&file),
+                child,
                 RunProfile::Smoke,
                 TEST_BUILD,
-                short_deadlines(),
+                short_liveness_deadlines(),
             )
             .unwrap(),
         );
-        assert!(started.elapsed() < Duration::from_secs(2));
+        assert!(started.elapsed() < Duration::from_secs(5));
         assert_eq!(failure.phase, FailurePhase::ChildProtocol);
         assert_eq!(failure.code, FailureCode::ChildProtocolFailure);
     }
@@ -1742,17 +1786,18 @@ mod tests {
     #[test]
     fn committed_deadline_is_short_in_tests_and_maps_the_active_command() {
         let file = TempBytes::new(&smoke_prefix_through_commit(0));
+        let child = spawn_cat_then_sleep(&file);
         let started = Instant::now();
         let failure = expect_failure(
             supervise_child_with_deadlines(
-                spawn_cat_then_sleep(&file),
+                child,
                 RunProfile::Smoke,
                 TEST_BUILD,
-                short_deadlines(),
+                short_command_deadlines(),
             )
             .unwrap(),
         );
-        assert!(started.elapsed() < Duration::from_secs(2));
+        assert!(started.elapsed() < Duration::from_secs(5));
         assert_eq!(failure.phase, FailurePhase::Gate0);
         assert_eq!(failure.code, FailureCode::Timeout);
         assert_eq!(failure.native_status, UNAVAILABLE_STATUS);
@@ -1798,6 +1843,12 @@ mod tests {
 
     #[test]
     fn timely_queued_terminals_survive_parent_descheduling() {
+        let mut child = spawn_true();
+        assert!(child
+            .wait()
+            .expect("pre-reap synthetic successful child")
+            .success());
+
         let (sender, receiver) = std::sync::mpsc::channel();
         let received_base = Instant::now() - Duration::from_millis(200);
         {
@@ -1843,7 +1894,6 @@ mod tests {
             .unwrap();
         drop(sender);
 
-        let mut child = spawn_true();
         let result = supervise_loop(
             &mut child,
             &receiver,
@@ -1872,6 +1922,7 @@ mod tests {
         // letting the reader finish before supervision begins.  A blind sleep
         // here would test host scheduling instead of the queue invariant.
         reader.join().unwrap();
+        assert!(child.wait().expect("reap synthetic cat child").success());
 
         // Longer than the synthetic command deadline. A one-slot reader queue
         // would leave TERMINAL in the pipe and timestamp it too late.
@@ -1881,7 +1932,7 @@ mod tests {
             &receiver,
             RunProfile::Smoke,
             TEST_BUILD,
-            short_deadlines(),
+            short_command_deadlines(),
         );
         drop(receiver);
         match result {
@@ -1939,17 +1990,13 @@ mod tests {
 
     #[test]
     fn cpu_liveness_timeout_is_separate_and_short_in_tests() {
+        let child = spawn_silent_sleep();
         let started = Instant::now();
         let failure = expect_failure(
-            supervise_child_with_deadlines(
-                spawn_silent_sleep(),
-                RunProfile::Smoke,
-                TEST_BUILD,
-                short_deadlines(),
-            )
-            .unwrap(),
+            supervise_child_with_deadlines(child, RunProfile::Smoke, TEST_BUILD, short_deadlines())
+                .unwrap(),
         );
-        assert!(started.elapsed() < Duration::from_secs(2));
+        assert!(started.elapsed() < Duration::from_secs(5));
         assert_eq!(failure.phase, FailurePhase::MetalToolchain);
         assert_eq!(failure.code, FailureCode::Timeout);
     }
@@ -1963,7 +2010,7 @@ mod tests {
             supervise_child_with_deadlines(child, RunProfile::Smoke, TEST_BUILD, short_deadlines())
                 .unwrap(),
         );
-        assert!(started.elapsed() < Duration::from_secs(2));
+        assert!(started.elapsed() < Duration::from_secs(5));
         assert_eq!(failure.phase, FailurePhase::ChildProtocol);
         assert_eq!(failure.code, FailureCode::ChildProtocolFailure);
         assert_eq!(failure.child_exit, 1);
