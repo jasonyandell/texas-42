@@ -580,6 +580,166 @@ theorem terminal_scores {X : PlayState} (hX : X.Inv) (hT : X.Terminal) :
     simp
   · rw [hscore, hall, hk, Domino.total_countPoints]
 
-end PlayState
+/-! ## Legal histories and the objective play graph (PA-B11–B13) -/
 
+/-- Replay a list of plays from a state (total; legality separate). -/
+def replayFrom (X : PlayState) (ds : List Domino) : PlayState :=
+  ds.foldl PlayState.step X
+
+/-- The play list is legal from `X`: each play lies in the legal set of
+the state it is played from. -/
+def LegalFrom : PlayState → List Domino → Prop
+  | _, [] => True
+  | X, d :: ds => d ∈ X.legalSet ∧ LegalFrom (X.step d) ds
+
+@[simp] theorem replayFrom_nil (X : PlayState) : X.replayFrom [] = X := rfl
+
+@[simp] theorem replayFrom_cons (X : PlayState) (d : Domino)
+    (ds : List Domino) : X.replayFrom (d :: ds) = (X.step d).replayFrom ds :=
+  rfl
+
+theorem replayFrom_append (X : PlayState) (l₁ l₂ : List Domino) :
+    X.replayFrom (l₁ ++ l₂) = (X.replayFrom l₁).replayFrom l₂ :=
+  List.foldl_append ..
+
+@[simp] theorem legalFrom_nil (X : PlayState) : X.LegalFrom [] := trivial
+
+theorem legalFrom_append (X : PlayState) (l₁ l₂ : List Domino) :
+    X.LegalFrom (l₁ ++ l₂) ↔
+      X.LegalFrom l₁ ∧ (X.replayFrom l₁).LegalFrom l₂ := by
+  induction l₁ generalizing X with
+  | nil => simp [LegalFrom]
+  | cons d ds ih =>
+      simp only [List.cons_append, LegalFrom, replayFrom_cons, ih,
+        and_assoc]
+
+/-- Invariants persist along legal replays. -/
+theorem inv_replayFrom {X : PlayState} (hX : X.Inv) {ds : List Domino}
+    (hds : X.LegalFrom ds) : (X.replayFrom ds).Inv := by
+  induction ds generalizing X with
+  | nil => exact hX
+  | cons d ds ih => exact ih (inv_step hX hds.1) hds.2
+
+/-- Exact grading, including the last edge where subtraction saturates. -/
+theorem replay_grade {X : PlayState} {ds : List Domino} (h : X.LegalFrom ds) :
+    (X.replayFrom ds).gamma + ds.length = X.gamma := by
+  induction ds generalizing X with
+  | nil => simp
+  | cons d ds ih =>
+    have hpos := X.gamma_pos (X.legalSet_subset h.1)
+    have ht := ih h.2
+    rw [gamma_step h.1] at ht
+    rw [replayFrom_cons, List.length_cons]
+    omega
+
+theorem no_cycle {X : PlayState} {ds : List Domino} (h : X.LegalFrom ds)
+    (loop : X.replayFrom ds = X) : ds = [] := by
+  have g := replay_grade h
+  rw [loop] at g
+  exact List.length_eq_zero_iff.mp (by omega)
+
+theorem finite_play_graph (ω : Deal) (K : Contract) :
+    {Y | ∃ ds, (init ω K).LegalFrom ds ∧ (init ω K).replayFrom ds = Y}.Finite := by
+  apply ((List.finite_length_le Domino 28).image (init ω K).replayFrom).subset
+  rintro Y ⟨ds, hd, rfl⟩
+  have g := replay_grade hd
+  rw [gamma_init] at g
+  exact ⟨ds, show ds.length ≤ 28 by omega, rfl⟩
+
+/-- Terminal observation, including the make bit even for a zero stake. -/
+def settlement (X : PlayState) : Option (Bool × Team × ℕ) :=
+  if X.gamma = 0 ∧ X.trick = [] then
+    let p := X.score X.contract.bidder.team
+    some (decide (X.contract.Makes p), X.contract.award p)
+  else none
+
+/-- Equal physical endpoints permit the same continuations. Each prefix
+therefore has the same scores and settlement, even with different pasts. -/
+theorem physical_congruence {X Y : PlayState} {a b : List Domino}
+    (ha : X.LegalFrom a) (hb : Y.LegalFrom b)
+    (h : X.replayFrom a = Y.replayFrom b) (ds : List Domino) :
+    (X.LegalFrom (a ++ ds) ↔ Y.LegalFrom (b ++ ds)) ∧
+    (X.replayFrom (a ++ ds)).legalSet = (Y.replayFrom (b ++ ds)).legalSet ∧
+    (X.replayFrom (a ++ ds)).step = (Y.replayFrom (b ++ ds)).step ∧
+    (X.replayFrom (a ++ ds)).score = (Y.replayFrom (b ++ ds)).score ∧
+    (X.replayFrom (a ++ ds)).settlement = (Y.replayFrom (b ++ ds)).settlement := by
+  rw [legalFrom_append, legalFrom_append, replayFrom_append, replayFrom_append, h]
+  exact ⟨by simp [ha, hb], rfl, rfl, rfl, rfl⟩
+
+/-- Count completed tricks won by t, independently of their point values. -/
+def wins (t : Team) : PlayState → List Domino → ℕ
+  | _, [] => 0
+  | X, d :: ds =>
+    (if X.trick.length = 3 ∧ (X.step d).leader.team = t then 1 else 0) +
+      wins t (X.step d) ds
+
+private theorem wins_spec (t : Team) (X : PlayState) (ds : List Domino) :
+    X.wins t ds + X.score t ≤ (X.replayFrom ds).score t ∧
+    (X.wins t ds = 0 → (X.replayFrom ds).score t = X.score t) ∧
+    4 * (X.wins 0 ds + X.wins 1 ds) + (X.replayFrom ds).trick.length = X.trick.length + ds.length := by
+  induction ds generalizing X with
+  | nil => simp [wins]
+  | cons d ds ih =>
+    obtain ⟨le, zero, count⟩ := ih (X.step d)
+    simp only [wins, replayFrom_cons, List.length_cons]
+    by_cases hc : X.trick.length = 3
+    · rw [step_trick_complete X d hc, List.length_nil] at count
+      rw [step_score_complete X d hc] at le zero
+      have hw : (X.step d).leader = trickWinner X.declaration (X.trick ++ [(X.actor, d)]) := by
+        simp [step, hc]
+      rw [← hw] at le zero
+      have hp : 1 ≤ trickPoints (X.trick ++ [(X.actor, d)]) := by unfold trickPoints; omega
+      have ht : (X.step d).leader.team = 0 ∨ (X.step d).leader.team = 1 := by
+        generalize (X.step d).leader.team = w
+        fin_cases w <;> decide
+      simp only [hc, true_and]
+      by_cases he : t = (X.step d).leader.team
+      · simp only [if_pos he] at le zero
+        rw [if_pos he.symm]
+        rcases ht with ht | ht <;> simp [ht] at count ⊢ <;> omega
+      · simp only [if_neg he] at le zero
+        rw [if_neg (Ne.symm he)]
+        rcases ht with ht | ht <;> simp [ht] at count ⊢ <;> omega
+    · rw [step_trick_incomplete X d hc, List.length_append, List.length_singleton] at count
+      rw [step_score_incomplete X d hc] at le zero
+      simp only [hc, false_and, if_false, zero_add]
+      exact ⟨le, zero, by omega⟩
+
+/-- At full play the other team's points vanish exactly when it took no trick. -/
+theorem sweep_iff {ω : Deal} {K : Contract} {ds : List Domino}
+    (h : (init ω K).LegalFrom ds) (ht : ((init ω K).replayFrom ds).Terminal)
+    (t : Team) :
+    ((init ω K).replayFrom ds).score t = 42 ↔ (init ω K).wins t ds = 7 := by
+  have total := (terminal_scores (inv_replayFrom (inv_init ω K) h) ht).2
+  have g := replay_grade h
+  rw [ht.1, gamma_init] at g
+  have ⟨le, zero, count⟩ := wins_spec t.other (init ω K) ds
+  rw [ht.2, List.length_nil] at count
+  change _ + 0 = 0 + ds.length at count
+  change _ + 0 ≤ _ at le
+  change _ → _ = 0 at zero
+  fin_cases t <;> norm_num [Team.other] at le zero ⊢ <;> omega
+
+theorem settlement_unique {X : PlayState} (ht : X.Terminal) :
+    ∃! result, X.settlement = some result ∧
+      (if X.contract.Makes (X.score X.contract.bidder.team) then
+        result = (true, X.contract.bidder.team, X.contract.stake)
+       else result = (false, X.contract.bidder.team.other, X.contract.stake)) := by
+  unfold settlement
+  unfold Terminal at ht
+  rw [if_pos ht]
+  refine ⟨_, ⟨rfl, ?_⟩, fun _ h => (Option.some.inj h.1).symm⟩
+  split <;> simp_all [Contract.award]
+
+theorem mark_iff_sweep {ω : Deal} {K : Contract} {ds : List Domino}
+    (h : (init ω K).LegalFrom ds) (ht : ((init ω K).replayFrom ds).Terminal)
+    (hk : K.kind = .mark) :
+    K.Makes (((init ω K).replayFrom ds).score K.bidder.team) ↔
+      (init ω K).wins K.bidder.team ds = 7 := by
+  rw [← sweep_iff h ht, Contract.Makes, Contract.threshold, hk]
+  have total := (terminal_scores (inv_replayFrom (inv_init ω K) h) ht).2
+  generalize K.bidder.team = t
+  fin_cases t <;> simp <;> omega
+
+end PlayState
 end Texas42

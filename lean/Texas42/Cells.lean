@@ -36,44 +36,6 @@ theorem Declaration.mem_effSuit {δ : Declaration} {q : Suit} {d : Domino} :
 
 namespace PlayState
 
-/-- Replay a list of plays from a state (total; legality separate). -/
-def replayFrom (X : PlayState) (ds : List Domino) : PlayState :=
-  ds.foldl PlayState.step X
-
-/-- The play list is legal from `X`: each play lies in the legal set of
-the state it is played from. -/
-def LegalFrom : PlayState → List Domino → Prop
-  | _, [] => True
-  | X, d :: ds => d ∈ X.legalSet ∧ LegalFrom (X.step d) ds
-
-@[simp] theorem replayFrom_nil (X : PlayState) : X.replayFrom [] = X := rfl
-
-@[simp] theorem replayFrom_cons (X : PlayState) (d : Domino)
-    (ds : List Domino) : X.replayFrom (d :: ds) = (X.step d).replayFrom ds :=
-  rfl
-
-theorem replayFrom_append (X : PlayState) (l₁ l₂ : List Domino) :
-    X.replayFrom (l₁ ++ l₂) = (X.replayFrom l₁).replayFrom l₂ :=
-  List.foldl_append ..
-
-@[simp] theorem legalFrom_nil (X : PlayState) : X.LegalFrom [] := trivial
-
-theorem legalFrom_append (X : PlayState) (l₁ l₂ : List Domino) :
-    X.LegalFrom (l₁ ++ l₂) ↔
-      X.LegalFrom l₁ ∧ (X.replayFrom l₁).LegalFrom l₂ := by
-  induction l₁ generalizing X with
-  | nil => simp [LegalFrom]
-  | cons d ds ih =>
-      simp only [List.cons_append, LegalFrom, replayFrom_cons, ih,
-        and_assoc]
-
-/-- Invariants persist along legal replays. -/
-theorem inv_replayFrom {X : PlayState} (hX : X.Inv) {ds : List Domino}
-    (hds : X.LegalFrom ds) : (X.replayFrom ds).Inv := by
-  induction ds generalizing X with
-  | nil => exact hX
-  | cons d ds ih => exact ih (inv_step hX hds.1) hds.2
-
 /-- Step projection: the next leader when the trick completes. -/
 theorem step_leader_complete (X : PlayState) (d : Domino)
     (h : X.trick.length = 3) :

@@ -108,7 +108,7 @@ covered by `Cells.lean`'s module docstring, which names the range PA-C01–PA-C0
 and by [lean/README.md](../lean/README.md), which tags `losslessness` as
 PA-C05/C07 — but the theorem's own docstring names only PA-C07. PA-C03 is cited
 in source only in a section-header comment, `(PA-C02/C03, Math §7.1)` at
-`Cells.lean:450`, not in any declaration docstring. Every other priority-0 row is
+`Cells.lean:412`, not in any declaration docstring. Every other priority-0 row is
 cited in a docstring. Reported, not resolved; the discipline's rule that every
 theorem docstring names its row would close both.
 
@@ -116,7 +116,7 @@ Layer C also produced the library's most interesting **mechanization finding**:
 the completeness half of the losslessness induction needs a fact the prose leaves
 implicit — a hidden seat's publicly played tile must respect that seat's
 previously recorded voids. The Lean proof derives it (`hd_allowed`,
-`Cells.lean:884`) from true-trajectory void soundness rather than assuming it
+`Cells.lean:846`) from true-trajectory void soundness rather than assuming it
 ([lean](lean.md) §4.5).
 
 ## D — normal form and reachability (7 rows)
@@ -173,6 +173,9 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-A17 | 1 | `swap23_transport_iff` (`Transport.lean`) |
 | PA-B03 | 1 | `mark_le_ceiling`, `mark_five_reachable` (`Auction.lean`) |
 | PA-B05 | 1 | `Deal` (`Deal.lean`), `Deal.card_deal` and `Deal.card_with_hand` (`DealCount.lean`) — 472,518,347,558,400 deals, 399,072,960 for any fixed seven-tile hand at any seat |
+| PA-B11 | 1 | `finite_play_graph`, `replay_grade`, `no_cycle` (`Play.lean`) |
+| PA-B12 | 1 | `physical_congruence` (`Play.lean`, fixed hand) |
+| PA-B13 | 1 | `settlement_unique`, `sweep_iff`, `mark_iff_sweep` (`Play.lean`) |
 | PA-C08 | 1 | `CellSys.feasible_iff_hall`; for the game `ViewerCtx.exists_world_iff_hall` (`HolderEdge.lean`), over `exists_partition_of_hall` (`NormalForm.lean`). The Hall form of Math §7.7; no flow network is defined |
 | PA-C11 | 1 | `CellSys.card_step`, `count_eq_card`, `Witness.endpoint_count` (90 worlds, `CapacityCount.lean`) |
 | PA-C13 | 1 | `CellSys.allowed_not_marginal` (`HolderEdge.lean`) |
@@ -185,13 +188,10 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-D15 | 1 | `SupportWitness.accepts`, `accepts_iff`, `sound`, `LegalView.exists_accepts`, `mem_reachableSupports_iff_accepts`, `mem_reachableSupports_iff_search`, `decidableMemReachableSupports` (`ReachabilityWitness.lean`) |
 | PA-D16 | 1 | `feasible_not_reachable`; for every viewer and hidden seat, `BlankVoid.feasible`, `.red_support`, `.not_reachable` (`LeadWitness.lean`) |
 
-### Priority-1 rows open, 11 — the live queue
+### Priority-1 rows open, 8 — the live queue
 
 | Row | Route | Target |
 |---|---|---|
-| PA-B11 | PROVE | fixed-hand play graph is finite and graded |
-| PA-B12 | PROVE | objective physical Markov congruence |
-| PA-B13 | PROVE | deterministic contract/mark settlement |
 | PA-E04 | PROVE | physics-only posterior under uniform chance assumptions |
 | PA-E05 | PROVE | finite exponential-tilt form |
 | PA-E06 | PROVE | forced-action world-nondiscrimination |
