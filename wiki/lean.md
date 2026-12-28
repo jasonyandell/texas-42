@@ -583,7 +583,7 @@ frame gauges and the Myhill–Nerode quotient are corpus-tier (rec) and, for
 OPEN-01, exchange-tier (x:003) only — see [support-dynamics](support-dynamics.md),
 [reduced-viewer-kernel](reduced-viewer-kernel.md).
 
-### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12; `ReachableSupport.lean`, PA-D11; `ReachabilityWitness.lean`, PA-D15; `SupportCeiling.lean` and `SupportInterval.lean`, PA-D18; `TrickHistory.lean`, `OpeningSupports.lean` and `DoubleBooked.lean`, OPEN-12)
+### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12; `ReachableSupport.lean`, PA-D11; `ReachabilityWitness.lean`, PA-D15; `SupportCeiling.lean` and `SupportInterval.lean`, PA-D18; `TrickHistory.lean`, `OpeningSupports.lean`, `DoubleBooked.lean`, `SecondLead.lean` and `UnwonTrick.lean`, OPEN-12)
 
 ```lean
 def Reachable (K : Contract) (v : ViewerCtx) (P : PubState) : Prop :=
@@ -722,12 +722,19 @@ every pool of the right size occurs. The `n ≤ 3` tiles played by hidden seats 
 chosen among the `7 + n` outside the pool to be trumps together
 (`exists_trumps`), so they are legal from every deal.
 
-Beyond the ledger, OPEN-12 has a proved half and a refuted half (2026-12-28).
+Beyond the ledger, OPEN-12 has two exact tests and two refuted candidates (2026-12-28).
 
 ```lean
 theorem mem_reachableSupports_iff_firstTrick (h6 : ∀ i, 6 ≤ N.decode.cap i) :  -- REACH-22
     N ∈ reachableSupports m ↔ N.FirstTrick
 theorem DoubleBooked.not_reachable (m : Seat) :                                -- REACH-23
+    support.compile ∉ reachableSupports m
+theorem mem_reachableSupports_iff_secondLead (hw : w ≠ 0)                      -- REACH-24
+    (hk : N.decode.cap = leadCap w) : N ∈ reachableSupports m ↔ N.SecondLead w
+theorem LegalView.exists_distinctTricks (h : LegalView m) :                    -- REACH-25
+    ∃ δ M T, DistinctTricks m h.cells.cap h.cells.pool δ M T
+      ∧ h.cells = voidCells h.cells.cap h.cells.pool δ M
+theorem Unwon.not_reachable (m : Seat) :                                       -- REACH-25
     support.compile ∉ reachableSupports m
 ```
 
@@ -739,6 +746,13 @@ most one other hidden seat to follow; one lemma (`play_one`) then shows that a t
 in which each seat follows, or holds nothing to follow with, is legal and records
 exactly the voids wanted. `DoubleBooked.lean` uses the same history the other way: the
 two tricks behind its voids would both contain `6:4`.
+
+`SecondLead.lean` also uses that the winner of a trick leads the next (`Linked`, in the
+history). `exists_plays` picks the four tiles of a trick with a given lead and a given
+winner; `compile_mem_of_lead` plays them and the winner's lead. `UnwonTrick.lean` picks,
+for each void context, a trick of the history that shows it: different contexts were led
+in different tricks, so the tiles are distinct. Its counterexample is refuted by the
+`SecondLead` test.
 
 Not in the kernel: the exchange-tier narrowing of the interval and the exact
 count REACH-21, both owned by [reachability](reachability.md), whose dissent
@@ -1210,7 +1224,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `AuctionCount.lean` | 350 | 21 | Auction | the number of complete legal auctions at every mark cap; the tree is constant from cap 5; the ceiling is attained (PA-B04; added 2026-12-28) | kernel |
 | `Deal.lean` | 72 | 5 | Basic | ordered deal worlds, computable owner (the counts are in `DealCount.lean`) | kernel |
 | `Play.lean` | 585 | 20 | Trick, Auction, Deal | contract; reduced play state; legal-set characterization; invariant-preserving step; 28 plays / 7 tricks / 42 points (K5) | kernel |
-| `ProseRules.lean` | 402 | 20 | Play | the trick rules as written, from the ends of a domino; the resolver and the points agree with them on every trick (K3, PA-A12) | kernel |
+| `ProseRules.lean` | 403 | 20 | Play | the trick rules as written, from the ends of a domino; the resolver and the points agree with them on every trick (K3, PA-A12) | kernel |
 | `Cells.lean` | 1,098 | 37 | Play | public record, upper-bound-only voids, derived cells and fiber, **losslessness**, remainder bijection (K6, K8) | kernel |
 | `Reachability.lean` | 59 | 3 | Cells | `Reachable`, `CertifiedState`, extensionality (K11 predicate) | kernel |
 | `LeadWitness.lean` | 362 | 22 | Reachability, Reduction | seven leadable contexts, lead-witness necessity, a feasible reduced support that is unreachable (K11; added 2026-12-27, after the counts above) | kernel |
@@ -1223,9 +1237,11 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `SupportCeiling.lean` | 928 | 34 | CapacityProfiles, ReachabilityWitness | the necessary outer profiles, counted exactly; every reachable support has one, so 46 bits suffice (PA-D18; added 2026-12-28) | kernel |
 | `SupportCensus.lean` | 631 | 27 | NormalForm | the exact number of normal forms over the native domain, by branch, and 81 bits both ways (K9, PA-D17; added 2026-12-28) | kernel |
 | `SupportInterval.lean` | 485 | 18 | SupportCeiling | every pool occurs while the hidden hands hold six or seven; the interval of 26 to 46 bits (PA-D18; added 2026-12-28) | kernel |
-| `TrickHistory.lean` | 276 | 12 | LeadWitness | the completed tricks behind a public record: every play and void has its trick, no tile twice (K11; added 2026-12-28) | kernel |
-| `OpeningSupports.lean` | 702 | 14 | SupportInterval, TrickHistory | reachability decided from the support alone while the hidden hands hold six or seven (K11, OPEN-12; added 2026-12-28) | kernel |
+| `TrickHistory.lean` | 284 | 12 | LeadWitness | the completed tricks behind a public record: every play and void has its trick, no tile twice, the winner leads next (K11; added 2026-12-28) | kernel |
+| `OpeningSupports.lean` | 727 | 15 | SupportInterval, TrickHistory | reachability decided from the support alone while the hidden hands hold six or seven (K11, OPEN-12; added 2026-12-28) | kernel |
 | `DoubleBooked.lean` | 317 | 15 | SupportCeiling, TrickHistory | a support that meets every one-context condition and is unreachable (K11, OPEN-12; added 2026-12-28) | kernel |
+| `SecondLead.lean` | 827 | 18 | OpeningSupports, ProseRules | reachability decided from the support alone when the partner or right has led the second trick (K11, OPEN-12; added 2026-12-28) | kernel |
+| `UnwonTrick.lean` | 340 | 10 | DoubleBooked, SecondLead | distinct tiles for all void contexts at once: necessary at every profile, not sufficient (K11, OPEN-12; added 2026-12-28) | kernel |
 | `Information.lean` | 58 | 1 | Cells | mechanical ≠ information-state (§6.6 witness) | kernel |
 | `Reduction.lean` | 180 | 6 | Cells | generic capacitated cell kernel: `red`, idempotence, coarsest exact quotient; game instantiation (K7) | kernel |
 | `NormalForm.lean` | 1,528 | 60 | Reduction | trichotomy, strict Hall, generic capacitated Hall, `SupportNF`, compile/decode inverses, total form classifies fibers, every exact representation factors onto it (K9; lines and theorems as of 2026-12-27) | kernel |
@@ -1472,3 +1488,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-28 | `SupportCeiling.lean`, `SupportInterval.lean`: PA-D18 (a reachable support takes 26 to 46 bits). Only the census row PA-D17 is open; standard axioms only | — |
 | 2026-12-28 | `SupportCensus.lean`: PA-D17 (the exact 81-bit support census). All 83 ledger rows are proved; standard axioms only | — |
 | 2026-12-28 | `TrickHistory.lean`, `OpeningSupports.lean`, `DoubleBooked.lean`: OPEN-12, a support-only reachability test for the first trick, and a proof that such conditions fail in the second. No ledger row; standard axioms only | — |
+| 2026-12-28 | `SecondLead.lean`, `UnwonTrick.lean`: OPEN-12, the test extended to capacities (6,5,6) and (6,6,5); distinct tiles for all tricks are necessary everywhere and not sufficient. `TrickHistory.lean` now records that winners lead. No ledger row; standard axioms only | — |

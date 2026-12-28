@@ -43,15 +43,20 @@ never claims, and nothing above the walt fence cites them.
   `exchange/adjudication/programs/003.py` + `witnesses/003.json`. See
   [reduced-viewer-kernel](reduced-viewer-kernel.md). The witness is rob slice 03's
   required regression, so it too waits on slice 03.
-- **OPEN-12 (rec form) — SETTLED FOR THE FIRST TRICK, open after it** [kernel-proved
+- **OPEN-12 (rec form) — SETTLED FOR 10 OF 50 CAPACITY PROFILES, open for the rest** [kernel-proved
   2026-12-28; no ledger row]: is there a closed-form *support-only* reachability
   criterion? While every hidden seat holds six or seven tiles (8 of the 50 capacity
   profiles) there is one: one void context, a seen lead for it, and at most one more
   seen tile of its suit (REACH-22, an iff). After that the conditions of this kind,
   each about one void context, are necessary and not sufficient: a support at (5,5,6)
   passes them all and cannot arise, because `6:4` is counted for two tricks
-  (REACH-23). *Still open:* the other 42 profiles. A test there must at least give
-  distinct seen tiles to all void contexts at once. Symbolic public-trace replay is
+  (REACH-23). There is an iff again when the partner or right has just led the second
+  trick, capacities (6,5,6) and (6,6,5): distinct seen tiles for that trick, and a
+  winner that fits (REACH-24). Distinct seen tiles for all void contexts at once are
+  necessary at every profile and not sufficient: a support at (6,5,6) has them and
+  cannot arise, because the seat that leads next could not have won (REACH-25).
+  *Still open:* the other 40 profiles. A test there must also give each trick a winner
+  that leads the next, and respect the order in which voids were shown. Symbolic public-trace replay is
   exact for every profile and needs no hidden deal (REACH-14/15), but still carries
   legal ancestry. Statement and proof idea: [reachability](reachability.md).
 - **OPEN-02/03**: minimal retained continuation record, minimal latent field-state
