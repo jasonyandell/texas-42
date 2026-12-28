@@ -258,6 +258,223 @@ trick 1 onward — S0 opens 4-4 rather than 6-6 — so the 26 is not a
 counterfactual "what if only the partner had been the waking seat". The
 replay run is the one that isolates the partner's seat.
 
+## The level-2 player at Gran's seat on G1 — 2026-09-04
+
+**Full record: [`level2_g1.txt`](level2_g1.txt); raw stdout of all twenty-one
+runs in [`level2_g1_runs.txt`](level2_g1_runs.txt).** A DIFFERENT probe from
+everything above it and a DIFFERENT epoch: `walt/src/bin/level2.rs` at the
+2026-08-17 ladder's epoch (n_outer = 200, n1 = 8, n0 = 4, 18 threads), not
+the waking seat and not `solver::act`. **These numbers do not compose with
+the waking-seat census above**, which runs σ0 = `Level0 { n0 = 2 }` under
+`ActConfig::interactive`. They compose with
+`probes/m3/level2_results_2026-08-17.txt`.
+
+Jason's question: on the real record, at Gran's seat, does the level-2 player
+give up the 6-4?
+
+**It does not.** At both decisions on the real record where the 6-4 was legal
+to play, the level-2 player kept it. At trick 1, where the real Gran also kept
+it, level 2 plays the 6-2 at every sample size from 50 to 800 worlds. At trick
+3, where the real Gran released it and won +11, level 2 keeps it again and
+leads the 5-2 — and that one is EXACT over the whole 17,640-deal support, not
+an estimate. The level-2 player is a bigger hoarder than the live seat, not a
+smaller one; another rung of partner modelling is not the remedy.
+
+| trick | fiber | rows run | record | level 2 | agrees | 6-4 legal? |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 46,558,512 | sampled | 6-2 | 6-2 | yes | YES — HELD |
+| 2 | 432,432 | sampled | 4-1 | 4-1 | yes | no (must follow fours) |
+| 3 | 17,640 | EXACT | 6-4 | 5-2 | NO | YES — HELD |
+| 4 | 8,820 | EXACT | 2-2 | 2-2 | yes | already gone |
+| 5 | 300 | EXACT | 4-2 | 5-2 | NO (by one world in 300) | already gone |
+| 6 | 12 | EXACT | 1-0 | 1-0 / 5-2 tie | tie | already gone |
+| 7 | 2 | forced | 5-2 | 5-2 | forced | already gone |
+
+Every fiber reproduces the replay table above exactly, which is an independent
+check that these are the same seven decisions the waking seat faced. Agreement
+with the record is 4 of 6 decided tricks outright, 5 of 6 counting the trick-6
+tie.
+
+Three caveats travel with the answer.
+
+- **The trick-1 margin decays under refinement.** Level 2 prefers the 6-2 by
+  100 per mille at 50 worlds, then 90, 85 and 22 at 800; the level-1 control
+  does 100, 80, 70, 10. The samples are NESTED (the draw stream is a pure
+  function of the seed), so this is real refinement, not resampling noise.
+  Every refinement makes the 6-4 look better. Trick 1 is UNSETTLED and trending
+  toward indifference, not settled for the 6-2.
+- **The trick-3 sampled run got the opposite answer and is superseded.** At 200
+  worlds it put the 6-4 first (695 against 1-0's 690); over the full support the
+  5-2 leads at 654 against the 6-4's 640. A 200-world sample at that node has a
+  standard error near 35 per mille, so the inversion is ordinary noise — but it
+  would have supported exactly the wrong headline. Carried in `level2_g1.txt`
+  as correction history.
+- **The level upgrade is not what decides trick 1.** The level-1 control is the
+  same solver over the same outer worlds from the same seed with only the field
+  model dropped a rung, and it plays the 6-2 at every world count too. Level 2's
+  values sit about 100 per mille lower throughout (a level-1 field defends
+  better) but the order never changes. This sharpens the caveat already written
+  above: the waking seat's trick-1 6-4 came from a different baseline at a
+  different epoch, not from being smarter.
+
+Secondary, and answering the companion question — what landing the 6-4 at trick
+1 would have been worth to the declarer. It banks 11 instead of 1 (the 6-4 is a
+ten-count tile). At S0's trick-2 lead at 800 worlds the best lead goes 832 -> 996
+per mille, the worst 622 -> 912, and the best-to-worst spread collapses from 210
+to 84. The cheap trumps gain most: 6-3 by 343 per mille, 6-1 by 265. The argmax
+does not cleanly move (4-4 alone, then a 3-3 / 4-4 tie). From S2's own chair the
+same ten counters read only 32 per mille, against 164 from S0's chair.
+
+The probe binary's frozen hand-8 carrier is unchanged: `level2 <t> 600 200 8 4`
+for t in 1..=4 is byte-identical before and after the carrier refactor on every
+line except `stats:`, whose counts drift run to run on the unmodified binary too.
+
+## The level-2 player at Gran's seat on G2 — 2026-09-05
+
+**Full record: [`level2_g2.txt`](level2_g2.txt); raw stdout in
+[`level2_g2_runs.txt`](level2_g2_runs.txt).** Same probe, same epoch and same
+caveats as the G1 section above; composes with it and with
+`probes/m3/level2_results_2026-08-17.txt`, not with the waking-seat census.
+
+The question was Jason's scenario: a seat that sees every option at 100% from
+her own chair, holding the 6-4, therefore indifferent — does the model release
+the tile for the partner's sake, and does level 2 break that tie where level 1
+does not?
+
+**G2 is not that scenario, because Gran had no choice at trick 1.** S0 led the
+6-6, sixes are trump, and S2's hand holds exactly one six. The legal set at that
+node is the singleton `{6-4}` and the fixture validator rejects the "she holds
+it" counterfactual as an illegal history. From trick 2 the tile is on the table,
+so no later G2 node asks a 6-4 question. The trick-1 node is not a lock either:
+about 70 per cent from her chair at both levels.
+
+**But the hand goes exactly locked from trick 3, and that answers the question
+structurally.** At tricks 3, 4 and 5 the seat is exactly indifferent — P(make) =
+1/1 on four of five plays, then all four, then all three — over the COMPLETE
+void-consistent support, not on a sample. This reproduces the screenshot's
+trick-4 review panel ("every option 100% on 160 worlds") and sharpens it: exact
+over all 280 deals. **At every one of those nodes the level-1 control produces
+the identical tie set.**
+
+| trick | legal | fiber | rows | record | level 2 | level 1 | agrees |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 46,558,512 | sampled | 6-4 | 6-4 (FORCED) | 6-4 (FORCED) | forced |
+| 2 | 6 | 36,036 | L1 exact, L2 sampled | 5-0 | 5-0 / 5-5 (800w) | 5-0 alone (exact) | yes |
+| 3 | 5 | 6,930 | EXACT | 3-2 | 3-2/4-3/5-2/5-5 tie | identical | in tie |
+| 4 | 4 | 280 | EXACT | 3-3 | all four tie at 1000 | identical | in tie |
+| 5 | 3 | 60 | EXACT | 4-3 | all three tie at 1000 | identical | in tie |
+| 6 | 2 | 12 | EXACT | 5-5 | 5-5 alone | 5-5 alone | yes |
+| 7 | 1 | — | forced | 5-2 | forced | forced | forced |
+
+Agreement with the record is 7 of 7: two forced, three inside exact ties, two
+unique argmaxes. The lock closes between trick 2, where the exact level-1 table
+still has a unique certain play (the 5-0 Gran led), and trick 3.
+
+The reading: when the seat is exactly indifferent, neither level can release the
+6-4 for the partner's sake and level 2 buys nothing over level 1. Both maximize
+P(make); at an exact tie at 1 every option is optimal and the objective has no
+gradient left. A modeled partner's reading of the play can only reach the
+decision through P(make), and P(make) cannot exceed 1. Refinement is the wrong
+instrument too — the 08-17 rule against index-breaking saturation ties is about
+SAMPLED ties, and there are no worlds left to add here. So at an exact tie the
+play falls out of tile index order. **Another rung of partner modelling is not
+the remedy for the 6-4 problem**; an objective that does not saturate, or an
+explicit tie-break at exact indifference, would be.
+
+Jason's conjunction — indifferent AND holding the 6-4 — occurs in NEITHER anchor.
+G1 has real 6-4 choices at tricks 1 and 3 with no indifference; G2 has exact
+indifference from trick 3 with the 6-4 already gone. Measuring it directly needs
+a constructed position, which was not built here.
+
+Loading note: G2's grid stops at trick 6, so the deal is not derivable and the
+residual is 6-way ambiguous. Rather than synthesize a trick 7, level2.rs gained
+`--viewer-hand`, which supplies the viewer's own dealt hand (S2's is pinned in
+full by the trick-4 panel) and drops only the other seats' holdings checks. **No
+completion of the residual is used anywhere in the run.**
+
+Not done: the level-2 exact row at trick 2, whose run died on its wall-clock
+budget after 7.6 billion nodes; that node's level-2 answer is an 800-world
+estimate.
+
+## The constructed lock — 2026-09-05 (SYNTHETIC, not an anchor, never G4)
+
+**Full record: [`level2_lock.txt`](level2_lock.txt); fixture
+[`synthetic_lock.receipt.txt`](synthetic_lock.receipt.txt); raw stdout in
+[`level2_lock_runs.txt`](level2_lock_runs.txt).** A step BELOW the two Gran
+sections above: the position is CONSTRUCTED by hand from Jason's spoken
+description, no screenshot backs it, and it is **never G4** — that name is
+reserved for the real game when his tooling captures it. `granrun validate`
+replays it through the rules layer, so the arithmetic is mechanical even though
+the construction is not.
+
+Built to test Jason's hypothesis that a seat indifferent from its own chair
+while holding the 6-4 would show "100s at L1, not 100s at L2".
+
+**His mechanism is visible and points his way; his literal prediction was not
+testable here, because the precondition never held.** No node at either level
+reads 1000 across the board, so there were no 100s at L1 to lose. But the
+RELEASE MARGIN — the 6-4's value minus the best alternative at the same node —
+moves his way at four of the five decided nodes.
+
+| trick | rows | L1 margin | L2 margin | shift | argmax L1 -> L2 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 200 | -55 | -25 | +30 | 1-1 -> 4-0 |
+| 2 | 200 | +35 | +20 | -15 | 6-4 -> 6-4 |
+| 3 | EXACT | +0 | +40 | +40 | 6-4 -> 6-4 |
+| 4 | EXACT | +39 | +173 | +134 | 6-4 -> 6-4 |
+| 5 | EXACT | -39 | +4 | +43 | **2-1 -> 6-4** |
+| 6 | EXACT | +777 | +777 | +0 | 6-4 -> 6-4 |
+
+**Trick 5 is the clean instance, exact at both levels over the whole 210-deal
+support: level 1 HOLDS the 6-4 (2-1 at 561, 6-4 second at 523) and level 2
+RELEASES it (6-4 at 509, 2-1 at 504).** The argmax flips as predicted. The
+margin is one world in 210, so it is a direction, not a verdict.
+
+**Trick 4 is the strongest quantitative form**, exact over 1,260 deals: the 6-4
+line is the ONLY one that rises under the upgrade (556 -> 596) while every line
+that leaves the tile in her hand falls by about a hundred per mille (2-0
+490 -> 365, 2-1 479 -> 386, 4-0 516 -> 423). The release margin more than
+quadruples. That asymmetry is the mechanism in one table.
+
+A structural note, stated narrowly: within ONE fixed field model, saturation
+implies indifference. That is a single-model statement and does NOT reach
+across models, so it does not rule out Jason's case where saturation is present
+under one field model and absent under another. An earlier draft of this record
+used it as a refutation of his hypothesis; that was wrong and is withdrawn.
+
+To test the literal prediction, the declarer's trick-7 outcome must depend only
+on the modeled declarer's SKILL, not on the deal — any deal-uncertainty about
+whether the 6-4 gets captured un-saturates the hold line at both levels at once,
+which is what defeated all three constructions built here. That needs a prior
+measurement of how the level-0 and level-1 modeled declarers actually handle
+that decision, and was not run.
+
+**What the run does confirm is the cost to the partner.** At S0's trick-2 lead,
+level 2, 200 worlds, under the two histories: his best lead goes 975 -> 1000 and
+his spread across six legal leads collapses from 290 per mille to 10. The tile
+that moves is the **6-1, his "atrocious off", 685 -> 990, +305 per mille**. With
+the 6-4 loose he cannot spend it; once landed he can lead it freely. That is
+"trying to dodge that 6-4", quantified, and the dodge has a name.
+
+**And the "random chance" is not chance.** From the code, not from a run:
+`ActConfig::interactive` declares `tie_rule: TieRule::LowestTileIndex`; an honest
+exact tie routes `ActRoute::ExactTieLevel1` to the level-1 fallback ranking over
+the tied maxima; and `solver::best_of` keeps the incumbent unless a candidate is
+STRICTLY better, so a residual tie keeps the first candidate in ascending domino
+index. The 6-4's index is 25 of 0..27. **A tied seat discards almost anything
+before it discards the 6-4.** Where that bites is not this synthetic position but
+G2's exact ties above, which no refinement can break.
+
+Design conclusion, converging with the G2 section from the other direction:
+another rung of modelling is not the remedy. Level 2 changes who the seat models,
+not what it optimizes. The fixable things are the objective (P(make) is Boolean
+and pins at 1) and the tie-break at exact indifference (lowest tile index is the
+worst possible rule here, since count tiles are high-index: 6-4 is 25, 5-5 is 20).
+
+Not done: no live `solver::act` run at a tied node (the rule is read from source,
+not executed, and there is no tied node in this position); no exact rows at S2
+tricks 1-2 or at S0's node; no 800-world rows.
+
 ## How to reproduce
 
 ```
@@ -281,6 +498,13 @@ python3 probes/gran/summarize.py probes/gran/g1-driven.jsonl
 | `summary-replay.txt` | `summarize.py` output, verbatim |
 | `summary-driven.txt` | `summarize.py` output, verbatim |
 | `summarize.py` | the summarizer (stdlib only, integers only) |
+| `level2_g1.txt` | the 2026-09-04 level-2 walk of the real record at S2 (its OWN epoch — see above) |
+| `level2_g1_runs.txt` | raw stdout of all twenty-four G1 level-2 / level-1 runs |
+| `level2_g2.txt` | the 2026-09-05 level-2 walk of the G2 record at S2 (same epoch as `level2_g1.txt`) |
+| `level2_g2_runs.txt` | raw stdout of all nineteen G2 runs |
+| `synthetic_lock.receipt.txt` | SYNTHETIC constructed position, 2026-09-05 — not an anchor, never G4 |
+| `level2_lock.txt` | the constructed-lock record (same epoch as the two above) |
+| `level2_lock_runs.txt` | raw stdout of the constructed-lock runs |
 
 ## What this round did not do
 

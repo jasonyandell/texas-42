@@ -1,0 +1,544 @@
+RAW STDOUT OF EVERY G2 RUN. EXPLORATORY tier. Anchor probes/gran/g2g3.receipt.txt is PARTIAL (6 of 7 tricks); the viewer's hand is supplied with --viewer-hand and no completion of the residual is used anywhere.
+
+########## g2_t1_50
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..0 complete, 2 plies of trick 1 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=1 ply 2: LEVEL-2 solve at S2's decision inside trick 1 (already played: 66 62), n_outer=50, n1=8, n0=4
+  support: 46558512 raw assignments (over the 30000000-world cap); drawing 50 deals directly
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD6 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=0, 50 deals, budget 590s, 18 rayon threads
+  play 64  P(make) = 29/50 (~58.00%)   <-- opt
+  level-2 pmake play at trick 1: 64
+  RESULT-TABLE seat=S2 trick=1 ply=2 field-level=1 worlds=50 declaring=T0 bid=31
+  RESULT 64  29/50  580permille  <-- argmax
+  RESULT-ARGMAX 64
+  stats: 28668722 nodes (all levels), 4329 outer memo entries, 68 alive-sets, 304033 pi evaluations (304033 cached), 2.050s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t1_200_fl1
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..0 complete, 2 plies of trick 1 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=1 ply 2: LEVEL-2 solve at S2's decision inside trick 1 (already played: 66 62), n_outer=200, n1=8, n0=4
+  support: 46558512 raw assignments (over the 30000000-world cap); drawing 200 deals directly
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD6 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=0, 200 deals, budget 590s, 18 rayon threads
+  play 64  P(make) = 137/200 (~68.50%)   <-- opt
+  level-2 pmake play at trick 1: 64
+  RESULT-TABLE seat=S2 trick=1 ply=2 field-level=1 worlds=200 declaring=T0 bid=31
+  RESULT 64  137/200  685permille  <-- argmax
+  RESULT-ARGMAX 64
+  stats: 140104110 nodes (all levels), 25445 outer memo entries, 286 alive-sets, 1556226 pi evaluations (1556226 cached), 9.766s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t1_200_fl0
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..0 complete, 2 plies of trick 1 on the table
+  field model: LEVEL-0 minds (so this is the LEVEL-1 player)
+
+== boundary t=1 ply 2: LEVEL-1 solve at S2's decision inside trick 1 (already played: 66 62), n_outer=200, n1=8, n0=4
+  support: 46558512 raw assignments (over the 30000000-world cap); drawing 200 deals directly
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD6 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=0, 200 deals, budget 590s, 18 rayon threads
+  play 64  P(make) = 71/100 (~71.00%)   <-- opt
+  level-1 pmake play at trick 1: 64
+  RESULT-TABLE seat=S2 trick=1 ply=2 field-level=0 worlds=200 declaring=T0 bid=31
+  RESULT 64  71/100  710permille  <-- argmax
+  RESULT-ARGMAX 64
+  stats: 1438950 nodes (all levels), 23995 outer memo entries, 295 alive-sets, 12401 pi evaluations (12401 cached), 0.118s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t1_800_fl1
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..0 complete, 2 plies of trick 1 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=1 ply 2: LEVEL-2 solve at S2's decision inside trick 1 (already played: 66 62), n_outer=800, n1=8, n0=4
+  support: 46558512 raw assignments (over the 30000000-world cap); drawing 800 deals directly
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD6 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=0, 800 deals, budget 590s, 18 rayon threads
+  play 64  P(make) = 279/400 (~69.75%)   <-- opt
+  level-2 pmake play at trick 1: 64
+  RESULT-TABLE seat=S2 trick=1 ply=2 field-level=1 worlds=800 declaring=T0 bid=31
+  RESULT 64  279/400  697permille  <-- argmax
+  RESULT-ARGMAX 64
+  stats: 617098823 nodes (all levels), 109290 outer memo entries, 1293 alive-sets, 6877593 pi evaluations (6877592 cached), 37.008s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t1_800_fl0
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..0 complete, 2 plies of trick 1 on the table
+  field model: LEVEL-0 minds (so this is the LEVEL-1 player)
+
+== boundary t=1 ply 2: LEVEL-1 solve at S2's decision inside trick 1 (already played: 66 62), n_outer=800, n1=8, n0=4
+  support: 46558512 raw assignments (over the 30000000-world cap); drawing 800 deals directly
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD6 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=0, 800 deals, budget 590s, 18 rayon threads
+  play 64  P(make) = 59/80 (~73.75%)   <-- opt
+  level-1 pmake play at trick 1: 64
+  RESULT-TABLE seat=S2 trick=1 ply=2 field-level=0 worlds=800 declaring=T0 bid=31
+  RESULT 64  59/80  737permille  <-- argmax
+  RESULT-ARGMAX 64
+  stats: 6675760 nodes (all levels), 108030 outer memo entries, 1317 alive-sets, 57073 pi evaluations (57073 cached), 0.570s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t2_200_fl1
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..1 complete, 2 plies of trick 2 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=2 ply 2: LEVEL-2 solve at S2's decision inside trick 2 (already played: 61 22), n_outer=200, n1=8, n0=4
+  support: 36036 void-consistent deals; drawing 200 with replacement
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD5 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=11, 200 deals, budget 590s, 18 rayon threads
+  play 32  P(make) = 99/100 (~99.00%)
+  play 33  P(make) = 99/100 (~99.00%)
+  play 43  P(make) = 1/1 (~100.00%)   <-- opt
+  play 50  P(make) = 1/1 (~100.00%)   <-- opt
+  play 52  P(make) = 49/50 (~98.00%)
+  play 55  P(make) = 1/1 (~100.00%)   <-- opt
+  level-2 pmake play at trick 2: 43 / 50 / 55  (tie)
+  RESULT-TABLE seat=S2 trick=2 ply=2 field-level=1 worlds=200 declaring=T0 bid=31
+  RESULT 32  99/100  990permille
+  RESULT 33  99/100  990permille
+  RESULT 43  1/1  1000permille  <-- argmax
+  RESULT 50  1/1  1000permille  <-- argmax
+  RESULT 52  49/50  980permille
+  RESULT 55  1/1  1000permille  <-- argmax
+  RESULT-ARGMAX 43 / 50 / 55
+  stats: 296266002 nodes (all levels), 20581 outer memo entries, 728 alive-sets, 2981268 pi evaluations (2981245 cached), 18.964s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t2_200_fl0
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..1 complete, 2 plies of trick 2 on the table
+  field model: LEVEL-0 minds (so this is the LEVEL-1 player)
+
+== boundary t=2 ply 2: LEVEL-1 solve at S2's decision inside trick 2 (already played: 61 22), n_outer=200, n1=8, n0=4
+  support: 36036 void-consistent deals; drawing 200 with replacement
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD5 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=11, 200 deals, budget 590s, 18 rayon threads
+  play 32  P(make) = 39/40 (~97.50%)
+  play 33  P(make) = 99/100 (~99.00%)
+  play 43  P(make) = 199/200 (~99.50%)
+  play 50  P(make) = 1/1 (~100.00%)   <-- opt
+  play 52  P(make) = 49/50 (~98.00%)
+  play 55  P(make) = 1/1 (~100.00%)   <-- opt
+  level-1 pmake play at trick 2: 50 / 55  (tie)
+  RESULT-TABLE seat=S2 trick=2 ply=2 field-level=0 worlds=200 declaring=T0 bid=31
+  RESULT 32  39/40  975permille
+  RESULT 33  99/100  990permille
+  RESULT 43  199/200  995permille
+  RESULT 50  1/1  1000permille  <-- argmax
+  RESULT 52  49/50  980permille
+  RESULT 55  1/1  1000permille  <-- argmax
+  RESULT-ARGMAX 50 / 55
+  stats: 2827808 nodes (all levels), 20495 outer memo entries, 751 alive-sets, 13138 pi evaluations (13136 cached), 0.202s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t2_800_fl1
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..1 complete, 2 plies of trick 2 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=2 ply 2: LEVEL-2 solve at S2's decision inside trick 2 (already played: 61 22), n_outer=800, n1=8, n0=4
+  support: 36036 void-consistent deals; drawing 800 with replacement
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD5 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=11, 800 deals, budget 590s, 18 rayon threads
+progress: nodes=900024755 pi-calls=9240371 pi-cache=9240215
+  play 32  P(make) = 199/200 (~99.50%)
+  play 33  P(make) = 797/800 (~99.62%)
+  play 43  P(make) = 799/800 (~99.87%)
+  play 50  P(make) = 1/1 (~100.00%)   <-- opt
+  play 52  P(make) = 397/400 (~99.25%)
+  play 55  P(make) = 1/1 (~100.00%)   <-- opt
+  level-2 pmake play at trick 2: 50 / 55  (tie)
+  RESULT-TABLE seat=S2 trick=2 ply=2 field-level=1 worlds=800 declaring=T0 bid=31
+  RESULT 32  199/200  995permille
+  RESULT 33  797/800  996permille
+  RESULT 43  799/800  998permille
+  RESULT 50  1/1  1000permille  <-- argmax
+  RESULT 52  397/400  992permille
+  RESULT 55  1/1  1000permille  <-- argmax
+  RESULT-ARGMAX 50 / 55
+  stats: 1038910994 nodes (all levels), 82248 outer memo entries, 3178 alive-sets, 10957293 pi evaluations (10956986 cached), 58.628s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t2_800_fl0
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..1 complete, 2 plies of trick 2 on the table
+  field model: LEVEL-0 minds (so this is the LEVEL-1 player)
+
+== boundary t=2 ply 2: LEVEL-1 solve at S2's decision inside trick 2 (already played: 61 22), n_outer=800, n1=8, n0=4
+  support: 36036 void-consistent deals; drawing 800 with replacement
+  SAMPLED DEALS: seed=0x8CB92BA72F3D8DD5 — values are ESTIMATES
+  root: leader S0, banked T1=0 T0=11, 800 deals, budget 590s, 18 rayon threads
+  play 32  P(make) = 397/400 (~99.25%)
+  play 33  P(make) = 159/160 (~99.37%)
+  play 43  P(make) = 159/160 (~99.37%)
+  play 50  P(make) = 1/1 (~100.00%)   <-- opt
+  play 52  P(make) = 789/800 (~98.62%)
+  play 55  P(make) = 199/200 (~99.50%)
+  level-1 pmake play at trick 2: 50
+  RESULT-TABLE seat=S2 trick=2 ply=2 field-level=0 worlds=800 declaring=T0 bid=31
+  RESULT 32  397/400  992permille
+  RESULT 33  159/160  993permille
+  RESULT 43  159/160  993permille
+  RESULT 50  1/1  1000permille  <-- argmax
+  RESULT 52  789/800  986permille
+  RESULT 55  199/200  995permille
+  RESULT-ARGMAX 50
+  stats: 10686316 nodes (all levels), 82919 outer memo entries, 3212 alive-sets, 52078 pi evaluations (52064 cached), 0.784s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t2_exact_fl0
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..1 complete, 2 plies of trick 2 on the table
+  field model: LEVEL-0 minds (so this is the LEVEL-1 player)
+
+== boundary t=2 ply 2: LEVEL-1 solve at S2's decision inside trick 2 (already played: 61 22), n_outer=36036, n1=8, n0=4
+  support: 36036 void-consistent deals — running ALL of them (deterministic level-0 field: no dice axis)
+  level-1 values are EXACT over the support GIVEN the level-0 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=11, 36036 deals, budget 560s, 18 rayon threads
+  play 32  P(make) = 2987/3003 (~99.46%)
+  play 33  P(make) = 11899/12012 (~99.05%)
+  play 43  P(make) = 35839/36036 (~99.45%)
+  play 50  P(make) = 1/1 (~100.00%)   <-- opt
+  play 52  P(make) = 8873/9009 (~98.49%)
+  play 55  P(make) = 5965/6006 (~99.31%)
+  level-1 pmake play at trick 2: 50
+  RESULT-TABLE seat=S2 trick=2 ply=2 field-level=0 worlds=36036 declaring=T0 bid=31
+  RESULT 32  2987/3003  994permille
+  RESULT 33  11899/12012  990permille
+  RESULT 43  35839/36036  994permille
+  RESULT 50  1/1  1000permille  <-- argmax
+  RESULT 52  8873/9009  984permille
+  RESULT 55  5965/6006  993permille
+  RESULT-ARGMAX 50
+  stats: 243660539 nodes (all levels), 4006222 outer memo entries, 223557 alive-sets, 1633266 pi evaluations (1632733 cached), 18.042s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t2_exact_fl1
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..1 complete, 2 plies of trick 2 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=2 ply 2: LEVEL-2 solve at S2's decision inside trick 2 (already played: 61 22), n_outer=36036, n1=8, n0=4
+  support: 36036 void-consistent deals — running ALL of them (deterministic level-1 field: no dice axis)
+  level-2 values are EXACT over the support GIVEN the level-1 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=11, 36036 deals, budget 555s, 18 rayon threads
+  DIED at t=2: wall-clock budget exceeded after 7595251011 nodes, 98391159 pi evaluations, 560.558s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t3_exact_fl1
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..2 complete, 2 plies of trick 3 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=3 ply 2: LEVEL-2 solve at S2's decision inside trick 3 (already played: 65 21), n_outer=6930, n1=8, n0=4
+  support: 6930 void-consistent deals — running ALL of them (deterministic level-1 field: no dice axis)
+  level-2 values are EXACT over the support GIVEN the level-1 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=17, 6930 deals, budget 590s, 18 rayon threads
+  play 32  P(make) = 1/1 (~100.00%)   <-- opt
+  play 33  P(make) = 767/770 (~99.61%)
+  play 43  P(make) = 1/1 (~100.00%)   <-- opt
+  play 52  P(make) = 1/1 (~100.00%)   <-- opt
+  play 55  P(make) = 1/1 (~100.00%)   <-- opt
+  level-2 pmake play at trick 3: 32 / 43 / 52 / 55  (tie)
+  RESULT-TABLE seat=S2 trick=3 ply=2 field-level=1 worlds=6930 declaring=T0 bid=31
+  RESULT 32  1/1  1000permille  <-- argmax
+  RESULT 33  767/770  996permille
+  RESULT 43  1/1  1000permille  <-- argmax
+  RESULT 52  1/1  1000permille  <-- argmax
+  RESULT 55  1/1  1000permille  <-- argmax
+  RESULT-ARGMAX 32 / 43 / 52 / 55
+  stats: 586478266 nodes (all levels), 331203 outer memo entries, 28181 alive-sets, 10351229 pi evaluations (10350019 cached), 33.695s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t3_exact_fl0
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..2 complete, 2 plies of trick 3 on the table
+  field model: LEVEL-0 minds (so this is the LEVEL-1 player)
+
+== boundary t=3 ply 2: LEVEL-1 solve at S2's decision inside trick 3 (already played: 65 21), n_outer=6930, n1=8, n0=4
+  support: 6930 void-consistent deals — running ALL of them (deterministic level-0 field: no dice axis)
+  level-1 values are EXACT over the support GIVEN the level-0 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=17, 6930 deals, budget 590s, 18 rayon threads
+  play 32  P(make) = 1/1 (~100.00%)   <-- opt
+  play 33  P(make) = 329/330 (~99.69%)
+  play 43  P(make) = 1/1 (~100.00%)   <-- opt
+  play 52  P(make) = 1/1 (~100.00%)   <-- opt
+  play 55  P(make) = 1/1 (~100.00%)   <-- opt
+  level-1 pmake play at trick 3: 32 / 43 / 52 / 55  (tie)
+  RESULT-TABLE seat=S2 trick=3 ply=2 field-level=0 worlds=6930 declaring=T0 bid=31
+  RESULT 32  1/1  1000permille  <-- argmax
+  RESULT 33  329/330  996permille
+  RESULT 43  1/1  1000permille  <-- argmax
+  RESULT 52  1/1  1000permille  <-- argmax
+  RESULT 55  1/1  1000permille  <-- argmax
+  RESULT-ARGMAX 32 / 43 / 52 / 55
+  stats: 14026020 nodes (all levels), 341348 outer memo entries, 29219 alive-sets, 149935 pi evaluations (149917 cached), 1.137s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t4_exact_fl1
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..3 complete, 2 plies of trick 4 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=4 ply 2: LEVEL-2 solve at S2's decision inside trick 4 (already played: 00 10), n_outer=280, n1=8, n0=4
+  support: 280 void-consistent deals — running ALL of them (deterministic level-1 field: no dice axis)
+  level-2 values are EXACT over the support GIVEN the level-1 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=23, 280 deals, budget 590s, 18 rayon threads
+  play 33  P(make) = 1/1 (~100.00%)   <-- opt
+  play 43  P(make) = 1/1 (~100.00%)   <-- opt
+  play 52  P(make) = 1/1 (~100.00%)   <-- opt
+  play 55  P(make) = 1/1 (~100.00%)   <-- opt
+  level-2 pmake play at trick 4: 33 / 43 / 52 / 55  (tie)
+  RESULT-TABLE seat=S2 trick=4 ply=2 field-level=1 worlds=280 declaring=T0 bid=31
+  RESULT 33  1/1  1000permille  <-- argmax
+  RESULT 43  1/1  1000permille  <-- argmax
+  RESULT 52  1/1  1000permille  <-- argmax
+  RESULT 55  1/1  1000permille  <-- argmax
+  RESULT-ARGMAX 33 / 43 / 52 / 55
+  stats: 3498567 nodes (all levels), 4575 outer memo entries, 765 alive-sets, 94584 pi evaluations (94298 cached), 0.286s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t4_exact_fl0
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..3 complete, 2 plies of trick 4 on the table
+  field model: LEVEL-0 minds (so this is the LEVEL-1 player)
+
+== boundary t=4 ply 2: LEVEL-1 solve at S2's decision inside trick 4 (already played: 00 10), n_outer=280, n1=8, n0=4
+  support: 280 void-consistent deals — running ALL of them (deterministic level-0 field: no dice axis)
+  level-1 values are EXACT over the support GIVEN the level-0 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=23, 280 deals, budget 590s, 18 rayon threads
+  play 33  P(make) = 1/1 (~100.00%)   <-- opt
+  play 43  P(make) = 1/1 (~100.00%)   <-- opt
+  play 52  P(make) = 1/1 (~100.00%)   <-- opt
+  play 55  P(make) = 1/1 (~100.00%)   <-- opt
+  level-1 pmake play at trick 4: 33 / 43 / 52 / 55  (tie)
+  RESULT-TABLE seat=S2 trick=4 ply=2 field-level=0 worlds=280 declaring=T0 bid=31
+  RESULT 33  1/1  1000permille  <-- argmax
+  RESULT 43  1/1  1000permille  <-- argmax
+  RESULT 52  1/1  1000permille  <-- argmax
+  RESULT 55  1/1  1000permille  <-- argmax
+  RESULT-ARGMAX 33 / 43 / 52 / 55
+  stats: 157910 nodes (all levels), 4829 outer memo entries, 746 alive-sets, 2751 pi evaluations (2736 cached), 0.023s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t5_exact_fl1
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..4 complete, 2 plies of trick 5 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=5 ply 2: LEVEL-2 solve at S2's decision inside trick 5 (already played: 63 42), n_outer=60, n1=8, n0=4
+  support: 60 void-consistent deals — running ALL of them (deterministic level-1 field: no dice axis)
+  level-2 values are EXACT over the support GIVEN the level-1 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=24, 60 deals, budget 590s, 18 rayon threads
+  play 43  P(make) = 1/1 (~100.00%)   <-- opt
+  play 52  P(make) = 1/1 (~100.00%)   <-- opt
+  play 55  P(make) = 1/1 (~100.00%)   <-- opt
+  level-2 pmake play at trick 5: 43 / 52 / 55  (tie)
+  RESULT-TABLE seat=S2 trick=5 ply=2 field-level=1 worlds=60 declaring=T0 bid=31
+  RESULT 43  1/1  1000permille  <-- argmax
+  RESULT 52  1/1  1000permille  <-- argmax
+  RESULT 55  1/1  1000permille  <-- argmax
+  RESULT-ARGMAX 43 / 52 / 55
+  stats: 71202 nodes (all levels), 446 outer memo entries, 127 alive-sets, 3427 pi evaluations (3399 cached), 0.008s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t5_exact_fl0
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..4 complete, 2 plies of trick 5 on the table
+  field model: LEVEL-0 minds (so this is the LEVEL-1 player)
+
+== boundary t=5 ply 2: LEVEL-1 solve at S2's decision inside trick 5 (already played: 63 42), n_outer=60, n1=8, n0=4
+  support: 60 void-consistent deals — running ALL of them (deterministic level-0 field: no dice axis)
+  level-1 values are EXACT over the support GIVEN the level-0 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=24, 60 deals, budget 590s, 18 rayon threads
+  play 43  P(make) = 1/1 (~100.00%)   <-- opt
+  play 52  P(make) = 1/1 (~100.00%)   <-- opt
+  play 55  P(make) = 1/1 (~100.00%)   <-- opt
+  level-1 pmake play at trick 5: 43 / 52 / 55  (tie)
+  RESULT-TABLE seat=S2 trick=5 ply=2 field-level=0 worlds=60 declaring=T0 bid=31
+  RESULT 43  1/1  1000permille  <-- argmax
+  RESULT 52  1/1  1000permille  <-- argmax
+  RESULT 55  1/1  1000permille  <-- argmax
+  RESULT-ARGMAX 43 / 52 / 55
+  stats: 7947 nodes (all levels), 484 outer memo entries, 135 alive-sets, 250 pi evaluations (250 cached), 0.004s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t6_exact_fl1
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..5 complete, 2 plies of trick 6 on the table
+  field model: LEVEL-1 minds (so this is the LEVEL-2 player)
+
+== boundary t=6 ply 2: LEVEL-2 solve at S2's decision inside trick 6 (already played: 60 40), n_outer=12, n1=8, n0=4
+  support: 12 void-consistent deals — running ALL of them (deterministic level-1 field: no dice axis)
+  level-2 values are EXACT over the support GIVEN the level-1 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=25, 12 deals, budget 590s, 18 rayon threads
+  play 52  P(make) = 3/4 (~75.00%)
+  play 55  P(make) = 1/1 (~100.00%)   <-- opt
+  level-2 pmake play at trick 6: 55
+  RESULT-TABLE seat=S2 trick=6 ply=2 field-level=1 worlds=12 declaring=T0 bid=31
+  RESULT 52  3/4  750permille
+  RESULT 55  1/1  1000permille  <-- argmax
+  RESULT-ARGMAX 55
+  stats: 209 nodes (all levels), 25 outer memo entries, 15 alive-sets, 12 pi evaluations (12 cached), 0.000s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement
+########## g2_t6_exact_fl0
+walt-m3-probe level-k solver: EXPLORATORY carrier-parameterized scenario player
+field seats are LEVEL-k MINDS; the viewer best-responds over its own sampled worlds.
+No seat at any level conditions on hidden cards — no strategy fusion anywhere.
+ESTIMATES, never receipts; not a P-A21 statement.
+
+  PARTIAL RECORD: the deal is NOT derivable (seat S0 plays 6 tiles, expected 7). The viewer's own hand comes from --viewer-hand; the other three seats' HOLDINGS are therefore not checked here, only tile distinctness and the record's own void-consistency.
+carrier: probes/gran/g2g3.receipt.txt, P6 31 by S0 (T0), viewer S2  [PARTIAL RECORD — viewer hand supplied, deal not derivable]
+  viewer S2 dealt: 32 33 43 50 52 55 64
+  history: tricks 1..5 complete, 2 plies of trick 6 on the table
+  field model: LEVEL-0 minds (so this is the LEVEL-1 player)
+
+== boundary t=6 ply 2: LEVEL-1 solve at S2's decision inside trick 6 (already played: 60 40), n_outer=12, n1=8, n0=4
+  support: 12 void-consistent deals — running ALL of them (deterministic level-0 field: no dice axis)
+  level-1 values are EXACT over the support GIVEN the level-0 field policy; approximations live inside the modeled minds (n1=8, n0=4, no-void inner beliefs)
+  root: leader S0, banked T1=0 T0=25, 12 deals, budget 590s, 18 rayon threads
+  play 52  P(make) = 3/4 (~75.00%)
+  play 55  P(make) = 1/1 (~100.00%)   <-- opt
+  level-1 pmake play at trick 6: 55
+  RESULT-TABLE seat=S2 trick=6 ply=2 field-level=0 worlds=12 declaring=T0 bid=31
+  RESULT 52  3/4  750permille
+  RESULT 55  1/1  1000permille  <-- argmax
+  RESULT-ARGMAX 55
+  stats: 153 nodes (all levels), 25 outer memo entries, 15 alive-sets, 12 pi evaluations (12 cached), 0.000s
+
+nothing above exploratory tier; these values are never receipts; not a P-A21 statement

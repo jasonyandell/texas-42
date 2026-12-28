@@ -1,0 +1,90 @@
+# SYNTHETIC — NOT A PLUNGE ANCHOR, NOT G4.
+#
+# Constructed 2026-09-05 from Jason's spoken description of a hand he nearly
+# lost, to exhibit a position the two real anchors do not contain: a walt seat
+# that is INDIFFERENT from its own chair while holding the 6-4. G1 has real 6-4
+# choices with no indifference; G2 has exact indifference with the 6-4 already
+# gone by force. This file is the constructed conjunction.
+#
+# G4 IS RESERVED for the real game when Jason's tooling captures it. This is
+# never G4 and is never cited as a Plunge record. EXPLORATORY TIER, below every
+# evidentiary tier, cited by nothing above it. It is a fixture, not evidence:
+# no screenshot backs it and no engine produced it.
+#
+# What IS mechanical about it: `granrun validate` replays the whole hand through
+# `rules::replay::replay_hand`, which trusts only the tiles and who played them
+# and re-derives the deal, every follow's legality, every trick winner, every
+# trick's points, the team totals and the made/set verdict. The construction is
+# hand-made; the arithmetic below is not.
+#
+# Jason's description, near-verbatim: "I had maybe 5 trumps, a double and a 6
+# off. I was in the lead. I bid high enough that the 6-4 would sink me. It was a
+# killer hand with an atrocious off. I was playing trumps which quickly nobody
+# had because I pulled them. Gran was dumping dominoes and held the 6-4 for no
+# reason other than everything was 100% pmake from that chair. Not because the
+# score was higher — random chance."
+#
+# TRUMP IS THREES. The 6-4 is therefore OFF-SUIT COUNT (ten points), not a
+# trump. Seat map follows the Gran anchors: S0 = Jason the declarer, S1 and S3
+# the opponents, S2 = Gran, the walt seat, Jason's partner. Teams S0/S2 vs S1/S3.
+#
+# The deal, and why each holding is what it is:
+#
+#   S0 (Jason)  3-3 6-3 5-3 4-3 3-2   the top FIVE trumps, so he wins every
+#                                     trump trick he leads
+#               2-2                   "a double" — his safe non-trump winner
+#               6-1                   "an atrocious off": a six that loses to
+#                                     any higher six, and there are three out
+#   S2 (Gran)   6-4                   the tile in question, ten count, off-suit
+#               0-0 1-0 1-1 2-0 2-1 4-0   junk, zero count, NO THREES
+#                                     Void in trump from the start, so on every
+#                                     one of S0's trump leads her legal set is
+#                                     her WHOLE HAND: the 6-4 is legal at every
+#                                     dump and she is never forced to play it.
+#                                     The 6-4 is also her ONLY six, which is
+#                                     what makes hoarding it dangerous — see
+#                                     trick 7.
+#   S1          3-0 ... 6-6           one low trump (pulled at trick 1) and the
+#                                     6-6, the tile that beats Jason's 6-1
+#   S3          3-1 ... 6-5           the other low trump and the 6-5
+#
+# So the opponents hold exactly two trumps between them and both are gone after
+# trick 1 — "quickly nobody had because I pulled them." S0 then leads 6-3, 5-3,
+# 4-3, 3-2 unopposed. Gran discards on all five.
+#
+# THE BID. Two lines bracket it, and `validate` checks the arithmetic of the one
+# recorded here:
+#   HOARD  (recorded below): Gran keeps the 6-4 through the discards, is FORCED
+#          to play it at trick 7 when S0 leads the 6-1 and it is her only six,
+#          and S1's 6-6 takes it. T0 banks 31, T1 banks 11.
+#   RELEASE (the `--sub` counterfactual): she drops the 6-4 on any one of S0's
+#          five winning trump tricks. Those ten points move to T0 and the trick-7
+#          tile she plays instead carries none. T0 banks 41, T1 banks 1.
+# Bid P(36) sits strictly between: 31 < 36 <= 41. Losing the 6-4's ten plus its
+# trick SETS him; losing only the 6-1's trick does not. That is Jason's "I bid
+# high enough that the 6-4 would sink me."
+#
+# THE RECORDED LINE IS THE HOARD LINE, and Gran's discards are in ascending
+# domino index (0-0, 1-0, 1-1, 2-0, 2-1, 4-0), which is exactly what a seat that
+# is indifferent and breaks ties by index order would play. The 6-4 is index 25
+# and never comes up until nothing else is left. That is the "random chance"
+# under test, written into the record on purpose.
+#
+# OPPONENT RULE, declared: S1 and S3 play the LOWEST LEGAL TILE by domino index
+# at every turn (index = hi*(hi+1)/2 + lo). Deterministic and stated, so the
+# public record at each of Gran's decisions is reproducible. It is not a model
+# of good defence, and the solver does not use it — inside a solve the other
+# seats are modeled minds. It only fixes the prefix.
+#
+# `shaker S3` is the seat before the bidder, by convention. The marks lines are
+# fixture-local for a single hand and are not any real match's standing.
+hand 0: shaker S3, bidder S0, bid P(36), declaration P3
+trick 1: S0:3-3 S1:3-0 S2:0-0 S3:3-1 -> S0 +1
+trick 2: S0:6-3 S1:4-1 S2:1-0 S3:4-2 -> S0 +6
+trick 3: S0:5-3 S1:4-4 S2:1-1 S3:5-1 -> S0 +1
+trick 4: S0:4-3 S1:5-0 S2:2-0 S3:5-4 -> S0 +6
+trick 5: S0:3-2 S1:5-2 S2:2-1 S3:5-5 -> S0 +16
+trick 6: S0:2-2 S1:6-0 S2:4-0 S3:6-2 -> S0 +1
+trick 7: S0:6-1 S1:6-6 S2:6-4 S3:6-5 -> S1 +11
+result: declaring T0 31 points -> set (1 mark to T1); marks T0 0 - 1 T1
+match result: T0 0 - 1 T1 after 1 hands
