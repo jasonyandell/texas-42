@@ -354,8 +354,8 @@ The first is proved by the specification's forcing argument (`5:5` forces
 `σ(5) = 5`; `6:4` forces `{σ(6), σ(4)} = {6, 4}`; …), not by sweeping 5,040
 permutations; the second is a 9 × 8 × 28 × 28 kernel `decide`. The docstring
 caveat travels with it: PA-A17 preserves the game-semantic order reduct, not
-numeric rank labels. Not in the kernel: K4's census of the three unscored
-mechanics classes as a theorem. The slot gauge PA-F01 and the seat gauges PA-F02–F04 are under K15.
+numeric rank labels. K4's three unscored mechanics classes are
+`nonempty_ruleIso_iff` in `PipTransport.lean` (under K11). The slot gauge PA-F01 and the seat gauges PA-F02–F04 are under K15.
 
 ### K5 Objective contracted hand (`Auction.lean`, `Deal.lean`, `Play.lean`, `EarlySettlement.lean`, PA-B01–B03, B05–B14)
 
@@ -583,7 +583,7 @@ frame gauges and the Myhill–Nerode quotient are corpus-tier (rec) and, for
 OPEN-01, exchange-tier (x:003) only — see [support-dynamics](support-dynamics.md),
 [reduced-viewer-kernel](reduced-viewer-kernel.md).
 
-### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12; `ReachableSupport.lean`, PA-D11; `ReachabilityWitness.lean`, PA-D15; `SupportCeiling.lean` and `SupportInterval.lean`, PA-D18; `TrickHistory.lean`, `OpeningSupports.lean`, `DoubleBooked.lean`, `SecondLead.lean`, `SecondTrick.lean`, `SecondCounts.lean`, `HandCounts.lean` and `UnwonTrick.lean`, OPEN-12)
+### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12; `ReachableSupport.lean`, PA-D11; `ReachabilityWitness.lean`, PA-D15; `SupportCeiling.lean` and `SupportInterval.lean`, PA-D18; `TrickHistory.lean`, `OpeningSupports.lean`, `DoubleBooked.lean`, `SecondLead.lean`, `SecondTrick.lean`, `SecondCounts.lean`, `HandCounts.lean` and `UnwonTrick.lean`, OPEN-12; `PipTransport.lean`, x:004)
 
 ```lean
 def Reachable (K : Contract) (v : ViewerCtx) (P : PubState) : Prop :=
@@ -742,6 +742,10 @@ theorem LegalView.exists_distinctTricks (h : LegalView m) :                    -
       ∧ h.cells = voidCells h.cells.cap h.cells.pool δ M
 theorem Unwon.not_reachable (m : Seat) :                                       -- REACH-25
     support.compile ∉ reachableSupports m
+theorem supportsUnder_pip (m : Seat) (t u : Pip) :                             -- x:004
+    supportsUnder m (.pip u)
+      = (fun N => N.map (Domino.permOfPips (pipTransport t u)))
+          '' supportsUnder m (.pip t)
 ```
 
 `TrickHistory.lean` recovers what the public record forgets: a list of completed
@@ -779,6 +783,14 @@ level for each complete trick makes winning a condition on one tile at a time.
 `History.exists_tricks` numbers the tricks of a history from the first, with their leaders;
 for sufficiency an induction plays the complete tricks with `play_trick`. It uses
 `exists_covering_iff` and nothing else from the second-trick tests.
+
+`PipTransport.lean` shows that the seven pip trumps reach the same supports up to a
+relabeling. A `RuleIso` relabels tiles and suits and keeps effective membership, the led
+suit and every trick comparison. Any such map carries a legal view to a legal view with its
+hidden cells relabeled (`RuleIso.exists_view`), by the step-by-step simulation that
+`ReachableSupport.lean` uses for a turn of the table, and compiling to the normal form commutes with relabeling
+(`CellSys.compile_map`). The 49 pip transports come from seven kernel checks, one from each
+trump to trump `0`, by composition. Counts are not kept, so nothing here is about scores.
 
 Not in the kernel: the exchange-tier narrowing of the interval and the exact
 count REACH-21, both owned by [reachability](reachability.md), whose dissent
@@ -1271,6 +1283,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `SecondCounts.lean` | 523 | 7 | SecondTrick | the second-trick test by counts of seen tiles, none named (K11, OPEN-12; added 2026-12-28) | kernel |
 | `HandCounts.lean` | 667 | 11 | SecondCounts | reachability decided by counts of seen tiles for the whole hand, at every capacity profile (K11, closes OPEN-12; added 2026-12-28) | kernel |
 | `UnwonTrick.lean` | 332 | 10 | DoubleBooked, SecondLead | distinct tiles for all void contexts at once: necessary at every profile, not sufficient (K11, OPEN-12; added 2026-12-28) | kernel |
+| `PipTransport.lean` | 656 | 49 | ReachabilityWitness, Transport | rules isomorphic up to relabeling: the seven pip trumps reach the same supports, and the nine declarations have three sets of rules (K4, K11, x:004; added 2026-12-28) | kernel |
 | `Information.lean` | 58 | 1 | Cells | mechanical ≠ information-state (§6.6 witness) | kernel |
 | `Reduction.lean` | 180 | 6 | Cells | generic capacitated cell kernel: `red`, idempotence, coarsest exact quotient; game instantiation (K7) | kernel |
 | `NormalForm.lean` | 1,528 | 60 | Reduction | trichotomy, strict Hall, generic capacitated Hall, `SupportNF`, compile/decode inverses, total form classifies fibers, every exact representation factors onto it (K9; lines and theorems as of 2026-12-27) | kernel |
@@ -1522,3 +1535,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-28 | `SecondTrick.lean`: OPEN-12, one test for the whole second trick, seven capacity profiles; it replaces `SecondAnswer.lean`. `play_trick` in `OpeningSupports.lean` plays a trick after any legal line. No ledger row; standard axioms only | — |
 | 2026-12-28 | `SecondCounts.lean`: OPEN-12, the second-trick test by counting, through Hall’s theorem. No ledger row; standard axioms only | — |
 | 2026-12-28 | `HandCounts.lean`: OPEN-12 closed, the test by counting at all 50 capacity profiles. No ledger row; standard axioms only | — |
+| 2026-12-28 | `PipTransport.lean`: x:004 (the pip transports carry reachable supports onto reachable supports; three classes of declaration). No ledger row; standard axioms only | — |

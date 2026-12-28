@@ -516,6 +516,8 @@ change ([verification](verification.md)).
   16,464 symbolically-accepted transitions, 17,052 depth-wise NF equalities
   `f(N_t(prefix)) = N_u(f(prefix))` — plus the 3-class quotient
   ([verification](verification.md)); conformance evidence, not a status upgrade.
+  Kernel-proved since 2026-12-28 for every legal prefix (`PipTransport.lean`), all but the
+  depth-0 overlap and the term it takes off the union bound.
 - **[REACH-13 / OPEN-11]**: both packages list the exact `|R_Str^m|` as UNRESOLVED and
   refuse to collapse the interval by guesswork; that text is immutable and dated.
   REACH-21 above answers it by exhaustive computation. Evidentiary note (as of
@@ -565,8 +567,9 @@ conformance evidence, never a status change; exchange-adjudicated results are a 
 tier, neither corpus nor kernel. Of this page's content only the *definition* of
 reachability and its proof-irrelevance are kernel-proved (both priority 0), and
 since 2026-12-27 so are REACH-01A, REACH-02, REACH-04, REACH-05, REACH-07, REACH-08, REACH-09 and REACH-10. Since 2026-12-28 so
-is the corpus interval [26,46]: REACH-11, 11A, 12 and the necessary half of REACH-06. The other theorems, the
-second witness, the exact count and the whole exchange-tier interval are **not mechanized**.
+is the corpus interval [26,46]: REACH-11, 11A, 12 and the necessary half of REACH-06, and so is the transport theorem x:004.
+The other theorems, the second witness, the exact count and the whole exchange-tier interval
+are **not mechanized**.
 
 | Result on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
@@ -592,4 +595,4 @@ second witness, the exact count and the whole exchange-tier interval are **not m
 | REACH-28 the same by counting seen tiles, none named (seven profiles) | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `SecondCounts.lean` `SupportNF.SecondCounts`, `mem_reachableSupports_iff_secondCounts` |
 | REACH-29 exact test by counting for the whole hand (all 50 profiles), with a strength level for each complete trick | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `HandCounts.lean` `SupportNF.HandCounts`, `mem_reachableSupports_iff_handCounts` |
 | REACH-21 exact count 6,518,424,077,811 | two-program exhaustive computation; no row | not mechanized; rob `verify_reach21_six` reproduces only the 6-trick slice (`159,771`) and terminal singleton (`1`) (conformance evidence); completed tricks 0–5 not reproduced by rob | — |
-| x:004 transport commutation, 9 → 3 classes | exchange tier; no row | not mechanized; rob `verify_transport` conformance | — |
+| x:004 transport commutation, 9 → 3 classes | exchange tier; no row | **proved** 2026-12-28, for all 49 pairs of pip trumps and every viewer: `f_{t,u}(R_t) = R_u`, equal counts, the cocycle identity, and tagged census `7·r_pip + \|R_DT\| + \|R_NT\|`. The union bound is proved without its `− 8·C(28,7)` term; the depth-0 overlap is not mechanized. Also rob `verify_transport` conformance | `PipTransport.lean` `supportsUnder_pip`, `bijOn_supportsUnder_pip`, `ncard_supportsUnder_pip`, `pipTransport_trans`, `sum_ncard_supportsUnder`, `ncard_reachableSupports_le_classes` |

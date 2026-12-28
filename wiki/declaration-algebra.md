@@ -61,7 +61,7 @@ three cases, while anything touching count (bidding, valuation) collapses only u
 trumps — `f_{t,u}(R_t) = R_u`, exchange-adjudicated CONFIRMED (x:004; the Step-15
 cocycle identity `f_{u,v} ∘ f_{t,u} = f_{t,v}` that its quotient corollary depended on
 was closed afterwards by the finite check `exchange/adjudication/programs/004-cocycle.py`
-over all 343 ordered pip-trump triples), collapsing the reachable census from nine
+over all 343 ordered pip-trump triples; both are kernel-proved since 2026-12-28), collapsing the reachable census from nine
 tags to three classes — see [reachability](reachability.md).
 
 ## Lead contexts (used heavily by reachability)
@@ -95,6 +95,6 @@ predates rec's mathematics — and no kernel coverage.
 | ALG-15: NT `0-0` / `1-1` threat-incompleteness witness | PA-A15 (1, WITNESS) | **proved** (by `decide`) | `Trick.lean:304` `lead_threat_incomplete` |
 | ALG-17: count-preserving pip permutations = {identity, `2↔3`} | PA-A16 (1) | **proved** by the spec's analytic forcing argument, not by sweeping the 5,040 permutations | `Transport.lean:95` `countPreserving_iff` |
 | ALG-18/19: `2↔3` transports contextual game order exactly between declaration layers 2 and 3 and no other | PA-A17 (1) | **proved** (a `9×8×28×28` kernel `decide`); the docstring's caveat matches this page — it transports the game-order reduct, not literal numeric rank labels | `Transport.lean:201` `swap23_transport_iff` |
-| ALG-22/23/24 (rec): unscored complement transports, three mechanics classes, 49 transports / 307,328 comparisons | no row (rec-only) | not mechanized; rob `r_alg_unscored_transport` (49; 307,328) and `r_alg_mechanics_classes` (3) conformance | — |
-| x:004 transport commutation `f_{t,u}(R_t) = R_u` | exchange-adjudicated tier; no row | not mechanized; rob `verify_transport` conformance | — |
+| ALG-22/23/24 (rec): unscored complement transports, three mechanics classes, 49 transports / 307,328 comparisons | no row (rec-only) | ALG-22 and ALG-23 **proved** 2026-12-28: each of the 49 transports carries effective suits, led suit and every contextual comparison, and two declarations have isomorphic rules exactly when they are equal or both pip trumps. ALG-24 not mechanized as a statement. Also rob `r_alg_unscored_transport` (49; 307,328) and `r_alg_mechanics_classes` (3) conformance | `PipTransport.lean` `RuleIso`, `pipIso`, `pipTransport_lt`, `nonempty_ruleIso_iff` |
+| x:004 transport commutation `f_{t,u}(R_t) = R_u` | exchange-adjudicated tier; no row | **proved** 2026-12-28; also rob `verify_transport` conformance | `PipTransport.lean` `supportsUnder_pip`, `pipTransport_trans` |
 | REACH-05: seven leadable contexts, lead-fiber sizes `{1..7}` | PA-D13 (1) | **proved** 2026-12-27; also rob `r_alg_contexts` conformance | `LeadWitness.lean` `Declaration.card_leadContexts`, `leadFiber_sizes` |

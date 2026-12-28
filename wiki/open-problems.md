@@ -104,8 +104,9 @@ never claims, and nothing above the walt fence cites them.
    biject reachable support images across the seven pip-trump declarations? Support
    content depends only on unscored mechanics (follow/lead relations), so the
    expected answer was yes, and it is. See [reachability](reachability.md) and
-   [FINDINGS](FINDINGS.md) Q4. Kernel status: none — PA-A16/A17 prove the `2↔3`
-   transport of the algebra, not commutation with reachability.
+   [FINDINGS](FINDINGS.md) Q4. Kernel status: **proved** 2026-12-28
+   (`PipTransport.lean` `supportsUnder_pip`, `sum_ncard_supportsUnder`), for every viewer
+   and every pair of pip trumps, with the cocycle identity.
 2. **Outer-language tightness — RESOLVED (negative)** [exchange-adjudicated CONFIRMED
    (ALL_PASS 0.9s; 3/3 SOUND)]: the witness `(NT, (6,6,6), V₁={6}, 18-tile pool)` passes
    **all four** outer checks (capacity shape, schedule, lead witness, Hall) yet is

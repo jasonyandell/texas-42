@@ -225,7 +225,7 @@ independent Rust receipt:
   **16,464** = 588·28 transitions each accepted by the S6 symbolic validator, and
   **17,052** = 588·29 depth-wise NF equalities `f(N_t(prefix)) = N_u(f(prefix))`
   (`x-r_tra_corpus_commutation`). Conformance evidence for `f_{t,u}(R_t) = R_u`, not a
-  proof of it; the 3-class quotient (corpus-anchored line above) cites the ledger entry
+  proof of it (the kernel proof is `PipTransport.lean`, 2026-12-28); the 3-class quotient (corpus-anchored line above) cites the ledger entry
   in its doc comment. Step-17 boundary enforced by a `compile_fail` doctest: nothing
   score-conditioned transports.
 - **x:005 — Burnside supplement** (`verify_outer`, header `# exchange: 002, 005`).

@@ -326,7 +326,8 @@ packages):
   *Answered (exchange-adjudicated, affirmative):* `f_{t,u}(R_t)=R_u` is machine-certified
   — the transport commutes with legal-prefix generation, collapsing the census from 9
   tags to 3 classes; the Step-15 cocycle gap is closed by finite check over all 343
-  triples (exchange 004, `programs/004-cocycle.py`).
+  triples (exchange 004, `programs/004-cocycle.py`). Kernel-proved 2026-12-28
+  (`PipTransport.lean`).
 - **Q5 (independent audit of the load-bearing integers).** Re-derive from scratch,
   without consulting the Python, the four census families: (a) the full-schema counts
   N_det = 8,102,258,940,222,814, N_bin = 11,495,078,055,913,018,482,

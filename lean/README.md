@@ -275,6 +275,9 @@ Layer A is complete.
 - `Texas42/UnwonTrick.lean` — `LegalView.exists_distinctTricks`, distinct tiles for all
   void contexts at once, necessary at every capacity profile; and
   `Unwon.not_reachable`, a support that has them and that no legal play produces.
+- `Texas42/PipTransport.lean` — exchange x:004: `supportsUnder_pip`, the order-preserving
+  pip transport carries the supports reachable under one pip trump exactly onto those
+  under another; `nonempty_ruleIso_iff`, the nine declarations have three sets of rules.
 - `Texas42/Information.lean` — `DealLocalInfo` and `mech_not_injective`:
   the Math §6.6 counterexample (PA-F05).
 - `Texas42/Reduction.lean` — the generic capacitated cell kernel
