@@ -80,12 +80,12 @@ A kernel theorem never promotes a corpus status; the rob receipts named here
 change. None of this page's counting rows is priority 0, so its kernel coverage is
 partial by design.
 
-| Result on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
+| Result on this page | Ledger row (priority) | Kernel status (2026-12-27) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
 | CELL-09 capacitated Hall feasibility | PA-C08 (1) | **proved** (2026-12-27), both directions, over any finite holder type and for the game's cells; Hall form only, as Math §7.7 states it (no flow network is defined) | `HolderEdge.lean:45` `feasible_iff_hall`, `:237` `exists_world_iff_hall`; `NormalForm.lean:383` `exists_partition_of_hall` |
 | CELL-10: 66,968 tiny systems vs enumeration | external receipt | not a kernel target; rob `r_nf_hall` "66,968 systems; 14,578 feasible; 22,620 worlds" conformance | — |
 | CELL-09A (rec) b-matching framing | no row (rec-only) | not stated; but the generic `CellSys` kernel over an arbitrary finite holder type *is* the "formalize generically, then specialize to three seats" route this framing licenses | `Reduction.lean` `CellSys` |
-| CELL-10A/B/H three exact counting routes; CELL-10I/I1 native bounds 512 / 1,533 / 1,344 / 48 and `399,072,960` | PA-C11 (1) | **open**; ingest verifier and rob `r_nf_count_routes` (66,968), `r_nf_capacity_dp` ("512 profiles; 512 occupancy states; 1,533 candidate-holder checks; 1,344 capacity-eligible updates; 48 live states/layer; max count 399,072,960") are conformance | — |
+| CELL-10A/B/H three exact counting routes; CELL-10I/I1 native bounds 512 / 1,533 / 1,344 / 48 and `399,072,960` | PA-C11 (1) | **proved** for the deletion and residual-capacity recurrence in any tile order. The coefficient identity and native bounds remain external; ingest verifier and rob `r_nf_count_routes` (66,968), `r_nf_capacity_dp` ("512 profiles; 512 occupancy states; 1,533 candidate-holder checks; 1,344 capacity-eligible updates; 48 live states/layer; max count 399,072,960") are conformance |  `CapacityCount.lean`: `card_step`, `count_eq_card`, `endpoint_count` |
 | CELL-10D support selects no probability law | no row | not mechanized (the one-directional kernel fact — posterior support lies *inside* the fiber — is PA-E03 on [belief-vs-support](belief-vs-support.md)) | — |
 | CELL-10E/F/G exact count-ratio uniform sampler; 22,620 world probabilities | PA-C12 (2) | **open**; rob `r_nf_sampler` (22,620) conformance | — |
 | CELL-10J local allowance ≠ marginal possibility | PA-C13 (1, WITNESS) | **proved** (2026-12-27): the two-tile system above, with its one world | `HolderEdge.lean:198` `allowed_not_marginal` |

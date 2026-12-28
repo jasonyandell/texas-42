@@ -41,8 +41,8 @@ uses a fact implicit in the prose — a hidden seat's played tile must respect i
 own previously recorded voids (derived from true-trajectory void soundness,
 `hd_allowed`). Remaining P0 in C: none — C01–C07/C09/C10 are covered; C08 Hall,
 the local-vs-marginal witness (C13), the marginal-edge characterization (C14) and
-the rest of C15 were proved on 2026-12-27 (`HolderEdge.lean`); the counting DP
-(C11) is the next C-layer target.
+the rest of C15 were proved on 2026-12-27 (`HolderEdge.lean`); PA-C11 (counting by residual capacities)
+was proved the same day in `CapacityCount.lean`. PA-C12 (sampling) remains open.
 **Also landed**: PA-D09/D10 (Reachable + CertifiedState), PA-F05 (mechanical ≠
 information, the §6.6 witness), the generic K7 cell kernel with the §7.9
 canonical reduction and its coarsest-exact-quotient theorem (PA-C15),
@@ -95,8 +95,8 @@ Full scenario and the piece-by-piece table: [lean](lean.md) §6.
 **Priority-0 scoreboard: 42 of 42 rows kernel-proved. The first-release
 target of the mechanization ledger is closed.** Next tiers, corrected against
 the ledger on 2026-09-07 ([lean-row-index](lean-row-index.md) has the full
-table): the **12 open priority-1 rows** (C08, C13–C15, D06, D11, D13–D16 closed 2026-12-27) — B11, B12, B13 (graded play graph,
-Markov congruence, settlement); C11 (counting DP); E04, E05, E06
+table): the **11 open priority-1 rows** (C08, C11, C13–C15, D06, D11, D13–D16 closed 2026-12-27) — B11, B12, B13 (graded play graph,
+Markov congruence, settlement); E04, E05, E06
 (physics-only posterior, exponential tilt, forced-action nondiscrimination),
 E08, E09 (best-response existence, coordinate factorization criterion), E11
 (context-free domino value counterexample); F01 (hand-order gauge), F07 (shared

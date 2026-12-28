@@ -173,6 +173,7 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-A17 | 1 | `swap23_transport_iff` (`Transport.lean`) |
 | PA-B03 | 1 | `mark_le_ceiling`, `mark_five_reachable` (`Auction.lean`) |
 | PA-C08 | 1 | `CellSys.feasible_iff_hall`; for the game `ViewerCtx.exists_world_iff_hall` (`HolderEdge.lean`), over `exists_partition_of_hall` (`NormalForm.lean`). The Hall form of Math §7.7; no flow network is defined |
+| PA-C11 | 1 | `CellSys.card_step`, `count_eq_card`, `Witness.endpoint_count` (90 worlds, `CapacityCount.lean`) |
 | PA-C13 | 1 | `CellSys.allowed_not_marginal` (`HolderEdge.lean`) |
 | PA-C14 | 1 | `CellSys.mem_marginal_iff_force_feasible`, `mem_marginal_iff_force_hall`; for the game `ViewerCtx.exists_world_mem_iff` (`HolderEdge.lean`) |
 | PA-C15 | 1 | `CellSys.red`, `isWorld_red_iff`, `red_red`, `fiber_eq_iff_red_eq`, `isWorld_iff_cellSys` (`Reduction.lean`); `marginal_mono`, `eq_red_iff_least` (`HolderEdge.lean`) |
@@ -189,14 +190,13 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 |---|---|---|
 | PA-B05 | `Deal` and its lemmas `biUnion_eq_univ`, `existsUnique_mem`, `owner_eq` (`Deal.lean`) — the define half | the cardinalities `28!/(7!)⁴ = 472,518,347,558,400` and `21!/(7!)³ = 399,072,960` as cardinalities of the deal type (`Trick1Foundation.openingDealCount_eq_multinomial` proves the second only as a `Nat` identity) |
 
-### Priority-1 rows open, 12 — the live queue
+### Priority-1 rows open, 11 — the live queue
 
 | Row | Route | Target |
 |---|---|---|
 | PA-B11 | PROVE | fixed-hand play graph is finite and graded |
 | PA-B12 | PROVE | objective physical Markov congruence |
 | PA-B13 | PROVE | deterministic contract/mark settlement |
-| PA-C11 | PROVE | exact capacity-DP count recurrence and soundness |
 | PA-E04 | PROVE | physics-only posterior under uniform chance assumptions |
 | PA-E05 | PROVE | finite exponential-tilt form |
 | PA-E06 | PROVE | forced-action world-nondiscrimination |

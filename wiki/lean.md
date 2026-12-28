@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | no `sorry`, no `native_decide`, no `axiom` declaration in any of the 27 files (grep, 2026-09-12); receipts for the priority-0 modules live in commit messages, for the M2 module in a committed file diffed by CI | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, C08, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
-| Open ledger rows | 12 priority-1 rows and one half-row (§10); 10 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, C08, C11, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
+| Open ledger rows | 11 priority-1 rows and one half-row (§10); 10 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -385,7 +385,7 @@ theorem mech_not_injective :
 is Math §6.6's witness: two perfect-recall records differing only in which
 losing seat opened `P(30)` have identical mechanical projections.
 
-### K7 Generic capacitated cell kernel (`Reduction.lean`, `NormalForm.lean`, `HolderEdge.lean`, PA-C08, C13–C15)
+### K7 Generic capacitated cell kernel (`Reduction.lean`, `NormalForm.lean`, `HolderEdge.lean`, `CapacityCount.lean`, PA-C08, C11, C13–C15)
 
 ```lean
 theorem red_red (C : CellSys H α) : C.red.red = C.red                  -- Reduction.lean:90
@@ -416,8 +416,13 @@ and is the only least system with its fiber) all seven clauses of the §7.9
 theorem are proved, which completes PA-C15. For the game's own cells:
 `ViewerCtx.exists_world_iff_hall` and `exists_world_mem_iff`.
 
-Not in the kernel: the exact capacity-DP count recurrence (PA-C11) and the
-count-ratio sampler (PA-C12).
+**[kernel, PA-C11]** In `CapacityCount.lean`, `CellSys.card_step` partitions the
+worlds by the holder of any pool tile. Removing that tile gives a bijection
+with the corresponding forced successor. `count_eq_card` proves that for any
+duplicate-free listing of the pool, the residual-capacity recurrence counts
+exactly the assignments satisfying `IsWorld`. An empty pool contributes one
+iff every quota is zero. `Witness.endpoint_count` computes 90 in the kernel
+from the cells after five tricks in Math §10.4. The sampler (PA-C12) is open.
 
 ### K8 Straight cell losslessness (`Cells.lean`, PA-C05–C07, C09, C10)
 
@@ -988,17 +993,16 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 ### 10.1 The ledger queue **[bookkeeping against v0.7 `65_MECHANIZATION_LEDGER.md`]**
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
-all proved; 27 at priority 1, of which 14 are fully proved (A15, A16, A17, B03,
-C08, C13, C14, C15, D06, D11, D13, D14, D15, D16) and one partly.
+all proved; 27 at priority 1, of which 15 are fully proved (A15, A16, A17, B03,
+C08, C11, C13, C14, C15, D06, D11, D13, D14, D15, D16) and one partly.
 
-**Open priority-1 rows, 12:**
+**Open priority-1 rows, 11:**
 
 | Row | Route | Target |
 |---|---|---|
 | PA-B11 | PROVE | fixed-hand play graph is finite and graded |
 | PA-B12 | PROVE | objective physical Markov congruence |
 | PA-B13 | PROVE | deterministic contract/mark settlement |
-| PA-C11 | PROVE | exact capacity-DP count recurrence and soundness |
 | PA-E04 | PROVE | physics-only posterior under uniform chance assumptions |
 | PA-E05 | PROVE | finite exponential-tilt form |
 | PA-E06 | PROVE | forced-action world-nondiscrimination |
@@ -1209,3 +1213,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-27 | `HolderEdge.lean`: PA-C08, C13, C14, and the rest of C15 (Hall feasibility, allowed ≠ marginal, the forced-successor test, monotone and uniquely least reduction); standard axioms only | — |
 | 2026-12-27 | `ReachableSupport.lean`: PA-D11 (the reachable supports, restricted minimality, viewer gauge); PA-D06 in `NormalForm.lean` (every exact representation factors onto the normal form); standard axioms only | — |
 | 2026-12-27 | `ReachabilityWitness.lean`: PA-D15 (the witness checker is sound and complete; membership is decidable); `Fintype Deal` in `Belief.lean` is now computable; standard axioms only | — |
+| 2026-12-27 | `CapacityCount.lean`: PA-C11, exact capacity recurrence and the 90-world endpoint, standard axioms only | — |
