@@ -150,5 +150,5 @@ conformance evidence, never a status change ([Home](Home.md)).
 | R-SETTLE-02A / K-04 sweep equivalence (`P_D = 42` ⇔ seven tricks) | PA-B13 (1) | proved for legal terminal histories | `Play.lean` `sweep_iff`, `mark_iff_sweep` |
 | R-MATCH-01..03; MATCH-01 (≤ `2T−1` contracted hands); MATCH-02 / AUC-06 (all-pass unbounded) | none — "full match almost-sure termination" is a **deferred module** of the ledger | not mechanized | — |
 | R-INFO-01..03 perfect recall; R-INFO-02A derived facts are not a second source of truth | PA-C01 (0); PA-F05 (0) | proved: deal-local perfect-recall record; the mechanical projection is **not injective** on it | `Information.lean` `DealLocalInfo`, `:47` `mech_not_injective` |
-| R-DEAL-02/03 uniform chance rule and its posterior | PA-E04 (1) | **open** (physics-only posterior under uniform chance) | — |
+| R-DEAL-02/03 uniform chance rule and its posterior | PA-E04 (1) | **proved** (2026-12-27): the physics-only posterior is uniform on the fiber | `Posterior.lean` `physics_belief_uniform` |
 | Exclusions (nello, plunge, splash, sevens, …) | "special contracts" is a **deferred module** | not mechanized, by design | — |

@@ -95,8 +95,7 @@ Full scenario and the piece-by-piece table: [lean](lean.md) §6.
 **Priority-0 scoreboard: 42 of 42 rows kernel-proved. The first-release
 target of the mechanization ledger is closed.** Next tiers, corrected against
 the ledger on 2026-09-07 ([lean-row-index](lean-row-index.md) has the full
-table): the **8 open priority-1 rows** (B11–B13, C08, C11, C13–C15, D06, D11, D13–D16 closed 2026-12-27) — E04, E05, E06
-(physics-only posterior, exponential tilt, forced-action nondiscrimination),
+table): the **5 open priority-1 rows** (B11–B13, C08, C11, C13–C15, D06, D11, D13–D16, E04–E06 closed 2026-12-27) —
 E08, E09 (best-response existence, coordinate factorization criterion), E11
 (context-free domino value counterexample); F01 (hand-order gauge), F07 (shared
 utility does not centralize partner information);

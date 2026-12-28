@@ -187,14 +187,14 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-D14 | 1 | `Reachable.exists_lead_outside_pool`, `PubState.exists_played_lead_of_void`, `Reachable.voids_subset_leadContexts` (`LeadWitness.lean`) |
 | PA-D15 | 1 | `SupportWitness.accepts`, `accepts_iff`, `sound`, `LegalView.exists_accepts`, `mem_reachableSupports_iff_accepts`, `mem_reachableSupports_iff_search`, `decidableMemReachableSupports` (`ReachabilityWitness.lean`) |
 | PA-D16 | 1 | `feasible_not_reachable`; for every viewer and hidden seat, `BlankVoid.feasible`, `.red_support`, `.not_reachable` (`LeadWitness.lean`) |
+| PA-E04 | 1 | `physics_belief_uniform` (BEL-07), `physics_belief_uniform_latent`, `physicalBelief_uniform`; BEL-07A is `physics_holder_marginal` and `physics_belief_eq_sampler` (`Posterior.lean`) |
+| PA-E05 | 1 | `FinPMF.exponential_tilt` on any finite domain, `posterior_exponential_tilt`, `posterior_odds` (`Posterior.lean`) |
+| PA-E06 | 1 | `PolicyKernel.Behavioral.forced` (BEL-12), `likelihood_forced`, `posterior_forced`, `posterior_odds_forced` (`Posterior.lean`) |
 
-### Priority-1 rows open, 8 — the live queue
+### Priority-1 rows open, 5 — the live queue
 
 | Row | Route | Target |
 |---|---|---|
-| PA-E04 | PROVE | physics-only posterior under uniform chance assumptions |
-| PA-E05 | PROVE | finite exponential-tilt form |
-| PA-E06 | PROVE | forced-action world-nondiscrimination |
 | PA-E08 | PROVE | deterministic information-set best-response existence |
 | PA-E09 | PROVE | coordinate-only scalar factorization criterion |
 | PA-E11 | WITNESS | context-free domino value counterexample |

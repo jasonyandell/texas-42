@@ -260,6 +260,17 @@ prose-resolver agreement), which is a deliberate later reflection target.
   `physicalBelief_support_isWorld` — the posterior's support lies inside
   the cell fiber (support is not belief; the fiber bounds it exactly).
 
+- `Texas42/Posterior.lean` — what moves a posterior (PA-E04–E06,
+  Math §§8.4, 8.5, 8.7):
+  - `physics_belief_uniform` — with a uniform deal and no action likelihood,
+    belief is uniform on the remainder fiber (latent state allowed);
+    `physics_holder_marginal` and `physics_belief_eq_sampler` give count
+    ratios and the exact sampler;
+  - `posterior_exponential_tilt` — any policy model tilts that law by `e^g`,
+    `g` the log-likelihood with `log 0 = -∞`;
+  - `PolicyKernel.Behavioral.forced`, `posterior_forced` — a forced action
+    has probability one and leaves the posterior on deals unchanged.
+
 - `Texas42/Strategic.lean` — strategic sufficiency (PA-E07,
   Math §§10.1–10.2): `BeliefProc`, a finite-horizon viewer decision
   process with latent state — Markov observation/latent kernel, exact
