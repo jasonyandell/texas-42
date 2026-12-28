@@ -18,6 +18,7 @@ import Texas42.HolderEdge
 import Texas42.ReachableSupport
 import Texas42.ReachabilityWitness
 import Texas42.Belief
+import Texas42.DealCount
 import Texas42.Strategic
 import Texas42.Witness
 import Texas42.CapacityCount

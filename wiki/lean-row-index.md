@@ -172,6 +172,7 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-A16 | 1 | `countPreserving_iff` (`Transport.lean`) |
 | PA-A17 | 1 | `swap23_transport_iff` (`Transport.lean`) |
 | PA-B03 | 1 | `mark_le_ceiling`, `mark_five_reachable` (`Auction.lean`) |
+| PA-B05 | 1 | `Deal` (`Deal.lean`), `Deal.card_deal` and `Deal.card_with_hand` (`DealCount.lean`) — 472,518,347,558,400 deals, 399,072,960 for any fixed seven-tile hand at any seat |
 | PA-C08 | 1 | `CellSys.feasible_iff_hall`; for the game `ViewerCtx.exists_world_iff_hall` (`HolderEdge.lean`), over `exists_partition_of_hall` (`NormalForm.lean`). The Hall form of Math §7.7; no flow network is defined |
 | PA-C11 | 1 | `CellSys.card_step`, `count_eq_card`, `Witness.endpoint_count` (90 worlds, `CapacityCount.lean`) |
 | PA-C13 | 1 | `CellSys.allowed_not_marginal` (`HolderEdge.lean`) |
@@ -183,12 +184,6 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-D14 | 1 | `Reachable.exists_lead_outside_pool`, `PubState.exists_played_lead_of_void`, `Reachable.voids_subset_leadContexts` (`LeadWitness.lean`) |
 | PA-D15 | 1 | `SupportWitness.accepts`, `accepts_iff`, `sound`, `LegalView.exists_accepts`, `mem_reachableSupports_iff_accepts`, `mem_reachableSupports_iff_search`, `decidableMemReachableSupports` (`ReachabilityWitness.lean`) |
 | PA-D16 | 1 | `feasible_not_reachable`; for every viewer and hidden seat, `BlankVoid.feasible`, `.red_support`, `.not_reachable` (`LeadWitness.lean`) |
-
-### Priority-1 rows proved in part (one half-row)
-
-| Row | Proved | Open |
-|---|---|---|
-| PA-B05 | `Deal` and its lemmas `biUnion_eq_univ`, `existsUnique_mem`, `owner_eq` (`Deal.lean`) — the define half | the cardinalities `28!/(7!)⁴ = 472,518,347,558,400` and `21!/(7!)³ = 399,072,960` as cardinalities of the deal type (`Trick1Foundation.openingDealCount_eq_multinomial` proves the second only as a `Nat` identity) |
 
 ### Priority-1 rows open, 11 — the live queue
 

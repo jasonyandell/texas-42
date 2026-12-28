@@ -103,9 +103,11 @@ prose-resolver agreement), which is a deliberate later reflection target.
   - `mark_le_ceiling` and `mark_five_reachable` — the structural
     reachable mark ceiling `min(maxMarkBid, 5)` (PA-B03).
 - `Texas42/Deal.lean` — Layer B, ordered deal worlds (Math §4.1, PA-B05
-  define): `Deal` (four labeled seven-tile hands, pairwise disjoint),
-  `biUnion_eq_univ`, `existsUnique_mem`, computable `owner`. The deal
-  cardinalities (`28!/(7!)⁴`; `21!/(7!)³`) remain open targets.
+  define and prove): `Deal` (four labeled seven-tile hands, pairwise disjoint),
+  `biUnion_eq_univ`, `existsUnique_mem`, computable `owner`.
+- `Texas42/DealCount.lean` — `Deal.card_deal` counts 472,518,347,558,400 deals
+  (28!/(7!)⁴). `Deal.card_with_hand` counts 399,072,960 completions (21!/(7!)³)
+  for any seat and any seven-tile hand.
 - `Texas42/Play.lean` — Layer B, contract and contracted play
   (Math §§4.5, 5.1–5.6):
   - `Contract` with derived `threshold`/`stake`/`Makes`/`award` (PA-B06);

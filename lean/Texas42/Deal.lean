@@ -8,10 +8,9 @@ import Texas42.Basic
 /-!
 # Texas 42 — complete deal worlds
 
-PA-B05 (define): the ordered deal — four labeled seven-domino hands
+PA-B05: the ordered deal — four labeled seven-domino hands
 partitioning the 28 dominoes (Math §4.1). The deal-count theorems
-(`N_deal = 472,518,347,558,400`; `21!/(7!)³` conditional) are separate
-PROVE targets, not yet formalized.
+(`N_deal = 472,518,347,558,400`; `21!/(7!)³` conditional) are proved in `DealCount.lean`.
 -/
 
 namespace Texas42
