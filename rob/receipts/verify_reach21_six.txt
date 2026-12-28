@@ -1,0 +1,13 @@
+rob REACH-21 six-trick verification: PASS
+# scope: six completed tricks (max k = 1, 7 profiles) and terminal singleton (0, 0, 0)
+# method: exhaustive outer-decodable upper bound + per-support validate_symbolic_trace witness certification
+r_reach21_six_profiles: 7 profiles ([1,1,1], [0,1,1], [1,0,1], [1,1,0], [1,0,0], [0,1,0], [0,0,1])
+r_reach21_six_111: 156,285 reachable (3,276 pools; 156,285 outer-decodable; 0 unresolved)
+r_reach21_six_011: 1,134 reachable (378 pools; 1,134 outer-decodable; 0 unresolved)
+r_reach21_six_101: 1,134 reachable (378 pools; 1,134 outer-decodable; 0 unresolved)
+r_reach21_six_110: 1,134 reachable (378 pools; 1,134 outer-decodable; 0 unresolved)
+r_reach21_six_100: 28 reachable (28 pools; 28 outer-decodable; 0 unresolved)
+r_reach21_six_010: 28 reachable (28 pools; 28 outer-decodable; 0 unresolved)
+r_reach21_six_001: 28 reachable (28 pools; 28 outer-decodable; 0 unresolved)
+r_reach21_six_total: 159,771 reachable (159,771 outer-decodable; 0 unresolved)
+r_reach21_terminal: 1 reachable (1 pool; 1 outer-decodable; 0 unresolved)

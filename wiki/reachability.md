@@ -82,7 +82,9 @@ conformance evidence, not a status upgrade.
 **`|R_Str^m|` = 6,518,424,077,811**, between 2⁴² and 2⁴³, so the optimal fixed-width
 standalone code has **43 bits**. [Exhaustive computation, 2026-12-25, by two programs
 that share no code and use different methods. Not a corpus theorem, not a kernel
-proof, no exchange panel, and **not reproduced by rob**.]
+proof, no exchange panel. **Not reproduced by rob as a whole**; rob reproduces the
+six-completed-trick slice (`159,771`) and terminal singleton (`1`) below — conformance
+evidence only, completed tricks 0–5 remain unreproduced by rob.]
 
 | completed tricks `7 − max k` | reachable supports |
 |---|---:|
@@ -128,6 +130,30 @@ proof, no exchange panel, and **not reproduced by rob**.]
 - **Source.** The programs, their results per class, and the definition check are in
   the project's private papers repository (`verify/exact/`, `verify/exact/second/`,
   `verify/same_question.py`).
+- **Rob six-trick endgame reproduction** [rob conformance receipt, tier 4,
+  2026-12-28 — **six-trick slice and terminal singleton only**; completed tricks 0–5
+  not checked]: `rob/crates/verify` (`verify_reach21_six`, receipt
+  `rob/receipts/verify_reach21_six.txt`, regression suite
+  `rob/crates/verify/tests/r_reach21_six.rs`) independently derives the count for the
+  seven six-completed-trick profiles (`max k = 1`) and the terminal singleton
+  (`(0,0,0)`) using only `rob_core`'s declaration algebra, legal-play rules, and
+  support normal form, without importing either census output. For each profile and
+  each `C(28, n)` pool, it enumerates every distinct `FeasibleSupportNormalForm`
+  statically decodable by at least one `(declaration, void_masks)` passing
+  lead-witness (REACH-07) and schedule admissibility (REACH-06) (upper bound), then
+  constructs a concrete `SymbolicTraceCertificate` for every candidate support and
+  validates it through `rob_core::validate_symbolic_trace` (lower bound). Result:
+  **159,771** distinct reachable supports at six completed tricks (`156,285` at
+  `(1,1,1)` across 3,276 pools; `1,134` at each of `(0,1,1)`, `(1,0,1)`, `(1,1,0)`
+  across 378 pools; `28` at each of `(1,0,0)`, `(0,1,0)`, `(0,0,1)` across 28 pools;
+  `0` unresolved) and **1** at `(0,0,0)` (`0` unresolved), matching the REACH-21
+  rows for completed tricks 6 and 7. At `(1,1,1)`, `4,239` of the `160,524`
+  well-formed feasible supports are unreachable (regression witness: pool
+  `{2:1, 3:1, 3:2}` with one tile excluded per hidden seat). Rerun commands (apple
+  silicon, ~20–25 s wall in release mode):
+  `cd rob && cargo run --quiet --release --bin verify_reach21_six` and
+  `cd rob && cargo test --release --test r_reach21_six` (conformance evidence, not a
+  status upgrade).
 
 ## A test that replays nothing (REACH-22 to REACH-29; OPEN-12)
 
@@ -493,8 +519,10 @@ change ([verification](verification.md)).
 - **[REACH-13 / OPEN-11]**: both packages list the exact `|R_Str^m|` as UNRESOLVED and
   refuse to collapse the interval by guesswork; that text is immutable and dated.
   REACH-21 above answers it by exhaustive computation. Evidentiary note (as of
-  2026-12-27): rob has reproduced none of REACH-18..21; its conformance covers only
-  x:001 (`verify_floor`), x:002 (`verify_unreachable`) and x:004 (`verify_transport`)
+  2026-12-28): rob has reproduced none of REACH-18..20 and has not reproduced the full
+  REACH-21 total; its conformance covers x:001 (`verify_floor`), x:002
+  (`verify_unreachable`), x:004 (`verify_transport`), and the REACH-21 six-trick
+  endgame slice (`159,771`) plus terminal singleton (`1`) (`verify_reach21_six`)
   ([verification](verification.md), [rob-slices](rob-slices.md)).
 
 Boundary [REACH-03A + rec TRANS-08]: standalone reachable support is not a complete
@@ -563,5 +591,5 @@ second witness, the exact count and the whole exchange-tier interval are **not m
 | REACH-27 exact test for the whole second trick (seven profiles, (6,5,6) to (5,5,5)) | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `SecondTrick.lean` `SupportNF.SecondTrick`, `mem_reachableSupports_iff_secondTrick` |
 | REACH-28 the same by counting seen tiles, none named (seven profiles) | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `SecondCounts.lean` `SupportNF.SecondCounts`, `mem_reachableSupports_iff_secondCounts` |
 | REACH-29 exact test by counting for the whole hand (all 50 profiles), with a strength level for each complete trick | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `HandCounts.lean` `SupportNF.HandCounts`, `mem_reachableSupports_iff_handCounts` |
-| REACH-21 exact count 6,518,424,077,811 | two-program exhaustive computation; no row | not mechanized; not reproduced by rob | — |
+| REACH-21 exact count 6,518,424,077,811 | two-program exhaustive computation; no row | not mechanized; rob `verify_reach21_six` reproduces only the 6-trick slice (`159,771`) and terminal singleton (`1`) (conformance evidence); completed tricks 0–5 not reproduced by rob | — |
 | x:004 transport commutation, 9 → 3 classes | exchange tier; no row | not mechanized; rob `verify_transport` conformance | — |

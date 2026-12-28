@@ -301,14 +301,31 @@ Two dated notes on that receipt. (i) The wiki-level interval has since tightened
 ceiling 45 via the REACH-19 filtered census, exchange 007 (dispatched
 2026-07-27T18:15:07Z, harvested 19:01:13Z, `programs/007.py`, 17/17 PASS 44.1 s) —
 both later than S10's recording on the same day. rob has reproduced neither, nor
-REACH-20 (exchange 008), nor the exact count of 2026-12-25 (REACH-21,
-6,518,424,077,811; [reachability](reachability.md)); 007 and 008 are the named slice-03 targets
+REACH-20 (exchange 008), nor the full REACH-21 count of 2026-12-25 (6,518,424,077,811;
+[reachability](reachability.md)); 007 and 008 are the named slice-03 targets
 ([rob-slices](rob-slices.md)), and slice 03 has not begun. (ii) rob's
 `x-r_flo_families` no-void figure **559,316,142** is x:001's grammar-subfamily count,
 which x:008 later showed to be a proper subfamily of the exact no-void slice
 624,892,870 (undercount 65,576,728; [discrepancies D17](discrepancies.md)). rob's
 receipt intentionally still reproduces x:001's construction; do not diff it against
 x:008.
+
+### REACH-21 six-trick endgame slice (recorded 2026-12-28)
+
+`verify_reach21_six` (`rob/crates/verify/src/reach21_six.rs`, byte-diffed receipt
+`rob/receipts/verify_reach21_six.txt`, regression tests
+`rob/crates/verify/tests/r_reach21_six.rs`) independently reproduces **only** the
+six-completed-trick row (**159,771** across the seven `max k = 1` profiles:
+`156,285` at `(1,1,1)`, `1,134` at each of `(0,1,1)`, `(1,0,1)`, `(1,1,0)`, and
+`28` at each of `(1,0,0)`, `(0,1,0)`, `(0,0,1)`) and the terminal singleton (**1**
+at `(0,0,0)`) of REACH-21, with `0` unresolved supports. Completed tricks 0–5 are
+**not** checked. Every counted support is certified by a concrete
+`SymbolicTraceCertificate` validated through `rob_core::validate_symbolic_trace`,
+and the upper bound exhausts all distinct lead-witness + schedule-admissible static
+decodings over all `C(28, n)` pools and all 9 declarations without importing either
+census output. Rerun: `cd rob && cargo run --quiet --release --bin verify_reach21_six`
+and `cd rob && cargo test --release --test r_reach21_six` (~20–25 s release wall).
+Status: rob conformance receipt (tier 4), not a status upgrade.
 
 ### The eleventh receipt: the baseline (evening player v0, demoted 2026-07-28)
 
