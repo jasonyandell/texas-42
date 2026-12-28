@@ -129,11 +129,11 @@ proof, no exchange panel, and **not reproduced by rob**.]
   the project's private papers repository (`verify/exact/`, `verify/exact/second/`,
   `verify/same_question.py`).
 
-## A short test, and where it stops (REACH-22 to REACH-25; OPEN-12)
+## A short test, and where it stops (REACH-22 to REACH-26; OPEN-12)
 
 **[Theorems — kernel-proved 2026-12-28, for every viewer and all nine declarations;
 no corpus row]** Can a support be checked without replaying any history? During the
-first trick, yes; and once more when a hidden seat has just led the second trick. In
+first trick, yes; and still when one hidden seat has played to the second trick. In
 general two things go wrong: one tile gets counted for two tricks (REACH-23), and a
 trick has no winner that fits (REACH-25).
 
@@ -229,14 +229,42 @@ passed distinct tiles and failed because a seat that had shown a void would have
 follow that suit later. [Computation, on supports drawn to have voids; the rates are
 not those of the whole set.]
 
-**Still open.** The other 40 profiles, from (5,6,6) on, where the current trick can
-show a second void context. A test there must give distinct tiles to all tricks at once,
-a fitting winner to each, and respect the order in which voids were shown. No claim is
-made that these three, stated without naming plays, are enough.
+**When only the left has played to the second trick (REACH-26).** Capacities (5,6,6),
+the first profile where the current trick can show a second void context. A support is
+reachable **iff** one of these holds, for some declaration, context `q` and set `V` of
+hidden seats:
+
+- *The left led the second trick.* The support passes the test of REACH-24 with the
+  left as `w`.
+- *The viewer led it.* There are two seen tiles, `t` (the lead) and `y` (the left's
+  answer), such that the support is the normal form of: the seats of `V` void in `q`,
+  and the left void in the suit that `t` leads unless `y` belongs to it. And
+  1. if the left is in `V`, `y` is not in `q`;
+  2. among the *other* seen tiles, one leads `q` and at least `3 − |V|` are in `q`;
+  3. the viewer can have won. Either it followed: one more of those tiles is in `q`, and
+     at least `|V|` of them are neither in `q` nor trumps. Or it trumped: `q` is not the
+     trump suit, a trump is among them, exactly `3 − |V|` of them are in `q`, and `t` is
+     not in `q`.
+
+These are the three demands found above, and here they suffice: distinct tiles
+(condition 2 leaves out `t` and `y`), a winner who leads next (3), and voids that are
+kept (1, and the last clause of 3: a viewer who trumped had no tile of `q` left to
+lead). The test names no deal, no leader and none of the first trick's plays, but it
+does name the two tiles of the second trick, at most 11 · 10 pairs. Whether counts
+alone can replace them is not settled. Before the proof, a SAT decider agreed with the
+test on all 29,156 random supports tried, 18,683 of them reachable; without
+"`t` is not in `q`" the test would have wrongly accepted 11 of the others. [That
+comparison is computation, on supports drawn to have voids; the test is proved.]
+
+**Still open.** The other 39 profiles, from (5,6,5), (6,5,5) and (5,5,6) on, where two
+or three hidden seats have played to the current trick. The construction of REACH-26
+suggests the same shape: name the tiles of the current trick, and ask the other seen
+tiles for the first. No claim is made that this is enough.
 
 Lean: `OpeningSupports.lean` `mem_reachableSupports_iff_firstTrick`;
 `DoubleBooked.lean` `DoubleBooked.not_reachable`, `exists_admissible_not_reachable`;
-`SecondLead.lean` `mem_reachableSupports_iff_secondLead`; `UnwonTrick.lean`
+`SecondLead.lean` `mem_reachableSupports_iff_secondLead`;
+`SecondAnswer.lean` `mem_reachableSupports_iff_secondAnswer`; `UnwonTrick.lean`
 `LegalView.exists_distinctTricks`, `Unwon.not_reachable`,
 `exists_distinctTricks_not_reachable`;
 `TrickHistory.lean` `Reachable.exists_history`, the completed tricks behind a record.
@@ -441,5 +469,6 @@ second witness, the exact count and the whole exchange-tier interval are **not m
 | REACH-23 one-context conditions are not sufficient: a tile counted for two tricks | no row (OPEN-12) | **proved** 2026-12-28, for every contract, viewer, hand and legal prefix | `DoubleBooked.lean` `DoubleBooked.not_reachable`, `exists_admissible_not_reachable` |
 | REACH-24 exact test when the partner or right has led the second trick (capacities (6,5,6), (6,6,5)) | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `SecondLead.lean` `SupportNF.SecondLead`, `mem_reachableSupports_iff_secondLead` |
 | REACH-25 distinct seen tiles for all void contexts at once: necessary at all 50 profiles, not sufficient (no fitting winner) | no row (OPEN-12) | **proved** 2026-12-28 | `UnwonTrick.lean` `LegalView.exists_distinctTricks`, `Unwon.not_reachable`, `exists_distinctTricks_not_reachable` |
+| REACH-26 exact test when only the left has played to the second trick (capacities (5,6,6)) | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `SecondAnswer.lean` `SupportNF.SecondAnswer`, `mem_reachableSupports_iff_secondAnswer` |
 | REACH-21 exact count 6,518,424,077,811 | two-program exhaustive computation; no row | not mechanized; not reproduced by rob | — |
 | x:004 transport commutation, 9 → 3 classes | exchange tier; no row | not mechanized; rob `verify_transport` conformance | — |
