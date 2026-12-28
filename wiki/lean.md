@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | `lean/ci/check.sh` checks both libraries for prohibited proof shortcuts and audits theorem dependencies (§7.3) | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06 in full (the C, D and E rows since 2026-12-27) | kernel |
-| Open ledger rows | 5 priority-1 rows (§10); 9 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06, and D07 at priority 2, in full (the C, D and E rows since 2026-12-27) | kernel |
+| Open ledger rows | 5 priority-1 rows (§10); 8 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -393,7 +393,7 @@ theorem mech_not_injective :
 is Math §6.6's witness: two perfect-recall records differing only in which
 losing seat opened `P(30)` have identical mechanical projections.
 
-### K7 Generic capacitated cell kernel (`Reduction.lean`, `NormalForm.lean`, `HolderEdge.lean`, `CapacityCount.lean`, `CapacitySampler.lean`, PA-C08, C11, C12, C13–C15)
+### K7 Generic capacitated cell kernel (`Reduction.lean`, `NormalForm.lean`, `HolderEdge.lean`, `AlternatingGraph.lean`, `CapacityCount.lean`, `CapacitySampler.lean`, PA-C08, C11, C12, C13–C15, D07)
 
 ```lean
 theorem red_red (C : CellSys H α) : C.red.red = C.red                  -- Reduction.lean:90
@@ -405,6 +405,9 @@ theorem feasible_iff_hall (C : CellSys H α) : C.Feasible ↔ C.Hall      -- Hol
 theorem mem_marginal_iff_force_feasible (hd : d ∈ C.pool) (s : H) :
     d ∈ C.marginal s
       ↔ d ∈ C.allowed s ∧ 0 < C.cap s ∧ (C.force d s).Feasible         -- HolderEdge.lean:140
+theorem mem_marginal_iff_sameComponent (hM : C.IsWorld M) (d : α) (s : H) :
+    d ∈ C.marginal s
+      ↔ d ∈ M s ∨ d ∈ C.allowed s ∧ C.SameComponent M (.inr d) (.inl s) -- AlternatingGraph.lean:206
 ```
 
 Formalized generically over a holder type `H` and tile type `α` first, then
@@ -423,6 +426,21 @@ unused. With `marginal_mono` and `eq_red_iff_least` (the reduction is monotone,
 and is the only least system with its fiber) all seven clauses of the §7.9
 theorem are proved, which completes PA-C15. For the game's own cells:
 `ViewerCtx.exists_world_iff_hall` and `exists_world_mem_iff`.
+
+**[kernel, PA-D07]** `AlternatingGraph.lean` replaces those Hall tests by one
+graph pass. Given any world `M`, `Arc` runs from a seat to each tile it holds in
+`M` and from a pool tile to each other seat allowed to hold it. An unused allowed
+edge is marginal iff the seat reaches the tile, iff the two share a strongly
+connected component. No possible holder is lost (`IsWorld.reaches`): the seats
+reachable from `s` have the same total quota in both worlds, and every tile they
+hold in `M` is held by one of them in the other world too, so the two sets of
+tiles are equal. No impossible holder is kept (`Reaches.mem_marginal`): if the
+forced successor failed the Hall test, some set of seats without `s` would be
+allowed only the tiles it holds in `M`, `d` among them, and no arc enters that
+set. Math §7.10 decomposes into cycles instead. The marginal sets do not mention
+`M`, so every witness gives the same answer. `exists_world_mem_iff_sameComponent`
+is the form for the game's cells. No component algorithm is defined or verified,
+and nothing here is about rob's Rust compiler.
 
 **[kernel, PA-C11]** In `CapacityCount.lean`, `CellSys.card_step` partitions the
 worlds by the holder of any pool tile. Removing that tile gives a bijection
@@ -493,7 +511,8 @@ PA-D06 (2026-12-27) says that any representation `E` from which the fiber can be
 decoded determines the normal form, on any domain of systems; `ncard_totalNF_le`
 adds that on a finite domain the normal form takes one value per fiber and no
 exact representation takes fewer.
-The longest module: 1,528 lines, 60 theorems. Not in the kernel: the SCC marginal compiler (PA-D07), strict
+The longest module: 1,528 lines, 60 theorems. The marginal sets it compiles from can be read off one world
+(PA-D07, under K7). Not in the kernel: strict
 Hall irreducibility and essential exclusions (PA-D08), and the 81-bit census
 `1,830,967,207,309,611,271,596,161` (PA-D17, "REFLECT or keep external",
 priority 4) — that number is **[corpus]** finite verification, **[exchange]**
@@ -989,6 +1008,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `LeadWitness.lean` | 362 | 22 | Reachability, Reduction | seven leadable contexts, lead-witness necessity, a feasible reduced support that is unreachable (K11; added 2026-12-27, after the counts above) | kernel |
 | `CapacityProfiles.lean` | 236 | 12 | Belief, Reachability | exactly 50 hidden-capacity profiles, and which ones (K11; added 2026-12-27, after the counts above) | kernel |
 | `HolderEdge.lean` | 244 | 10 | NormalForm | feasible iff Hall; a holder edge is marginal iff its forced successor is feasible; allowed ≠ marginal; the reduction is monotone and uniquely least (K7; added 2026-12-27, after the counts above) | kernel |
+| `AlternatingGraph.lean` | 247 | 10 | HolderEdge | one world and one strongly-connected-component pass give every marginal holder edge, both directions (K7, PA-D07) | kernel |
 | `ReachableSupport.lean` | 574 | 42 | LeadWitness, NormalForm | the reachable supports; restricting to them merges nothing; the same set for every viewer; not every well-formed form (K11; added 2026-12-27, after the counts above) | kernel |
 | `ReachabilityWitness.lean` | 303 | 14 | Belief, CapacityProfiles, HolderEdge, ReachableSupport | the reachability-witness checker, sound and complete; membership in the reachable supports is decidable and the set is finite (K11; added 2026-12-27, after the counts above) | kernel |
 | `Information.lean` | 58 | 1 | Cells | mechanical ≠ information-state (§6.6 witness) | kernel |
@@ -1038,7 +1058,7 @@ priority 2), PA-B04 (auction history counts, priority 3), PA-D17 (81-bit
 census, priority 4, "REFLECT or keep external"), PA-D18 (26–46-bit interval,
 priority 4). Whether reflection is still the intended route or these stay
 "visibly external", as the ledger's definition of done permits, is undecided.
-Remaining priority-2 rows (C12 and D12 proved 2026-12-27): A12, B14, D07, D08, E12, F02, F03, F04, F06.
+Remaining priority-2 rows (C12, D07 and D12 proved 2026-12-27): A12, B14, D08, E12, F02, F03, F04, F06.
 
 **Also open:** the Straight-42 instantiation of `BeliefProc`; the minimality of
 the 90-world witness; reconciliation of the constellation modules with the
@@ -1233,3 +1253,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-27 | `CapacityCount.lean`: PA-C11, exact capacity recurrence and the 90-world endpoint, standard axioms only | — |
 | 2026-12-27 | `Posterior.lean`: PA-E04–E06, uniform fiber law, exponential tilt, forced actions | — |
 | 2026-12-27 | `CapacitySampler.lean`: PA-C12, uniform law in every order and 1/90 at the endpoint | — |
+| 2026-12-27 | `AlternatingGraph.lean`: PA-D07, the one-assignment component pass, sound and complete; standard axioms only | — |

@@ -103,7 +103,7 @@ merged 0d1bf7ea 2026-08-03), re-checked against the sources 2026-09-12.
   `axiom` under `lean/Texas42/`.
 - **The work queue is v0.7's.** Only v0.7 carries `65_MECHANIZATION_LEDGER.md`
   (83 `PA-` rows; 42 at priority 0, **all 42 kernel-proved**; 5 priority-1 rows,
-  9 priority-2 rows (C12 and D12 proved, all 15 PA-C rows closed), one priority-3 row and two priority-4 rows open —
+  8 priority-2 rows (C12, D07 and D12 proved, all 15 PA-C rows closed), one priority-3 row and two priority-4 rows open —
   [lean-row-index](lean-row-index.md), [proof-assistant-plan](proof-assistant-plan.md)).
   v0.7's type-discipline rows are realized in Lean by construction: TYPE-01
   proof-irrelevant reachability = PA-D10 `CertifiedState` (`Reachability.lean`);

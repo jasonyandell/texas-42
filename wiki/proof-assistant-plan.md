@@ -102,8 +102,8 @@ utility does not centralize partner information);
 the reflection targets PA-A12 (priority 2)
 and PA-B04 (priority 3); the census rows PA-D17/D18 (priority 4); and the
 game-level `BeliefProc` instantiation. B14 and D12 are priority 2, not 1 (the
-list here said otherwise from 2026-08-02 to 2026-09-12); D12 was proved on
-2026-12-27.
+list here said otherwise from 2026-08-02 to 2026-09-12); D12 and D07 (the
+one-assignment component pass, `AlternatingGraph.lean`) were proved on 2026-12-27.
 
 **GPU-native trick-1 foundation added 2026-08-16** (commit 3b4c6d60; tier:
 **kernel as statements about Lean-defined arithmetic; what walt cites them for

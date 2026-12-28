@@ -221,6 +221,9 @@ prose-resolver agreement), which is a deliberate later reflection target.
   Hall test (PA-C08); a tile can lie at a seat iff the forced successor is
   feasible (PA-C14), and being allowed there is not enough (PA-C13); the
   reduction is monotone and the unique least system with its fiber (PA-C15).
+- `Texas42/AlternatingGraph.lean` — one world and one strongly-connected-
+  component pass give every real holder edge (PA-D07, Math §7.10), both
+  directions, for any world; by counting tiles, with no cycle decomposition.
 - `Texas42/CapacityCount.lean` — exact residual-capacity counting in any
   pool order (PA-C11, Math §7.8), evaluated on the §10.4 replay (90 worlds).
 - `Texas42/NormalForm.lean` — the exact support normal form
