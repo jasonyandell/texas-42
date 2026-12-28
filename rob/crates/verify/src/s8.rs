@@ -86,12 +86,7 @@ pub fn decode_generator(
     (rob_core::compile_total_support(&cells, None), profile)
 }
 
-/// `r_unr_reach10` (REACH-10; Math §7.13.5): the corpus witness — 18-tile
-/// pool `σ₀ ∪ doubles ∪ {2:1, 3:1, 3:2, 4:1, 4:2}` with `P₁ = U∖σ₀`,
-/// `P₂ = P₃ = U`: Hall-feasible and already reduced; exactly 2 of the 450
-/// generators decode to it, with lead-fiber sizes (7, 1) and every lead
-/// tile inside the hidden pool (lead-witness failure ⇒ unreachable).
-pub fn reach10_check() -> (u64, u64, (usize, usize)) {
+pub(crate) fn reach10_pool() -> DominoSet {
     let pool = natural_incidence(PIPS[0])
         .union(&DominoSet::from_ids(
             PIPS.iter().map(|&p| rob_core::domino_id(Domino::new(p, p))),
@@ -104,6 +99,17 @@ pub fn reach10_check() -> (u64, u64, (usize, usize)) {
             dom(4, 2),
         ]));
     assert_eq!(pool.len(), 18);
+    pool
+}
+
+/// `r_unr_reach10` (REACH-10; Math §7.13.5): the corpus witness — 18-tile
+/// pool `σ₀ ∪ doubles ∪ {2:1, 3:1, 3:2, 4:1, 4:2}` with `P₁ = U∖σ₀`,
+/// `P₂ = P₃ = U`: Hall-feasible and already reduced; exactly 2 of the 450
+/// generators decode to it, with lead-fiber sizes (7, 1) and every lead
+/// tile inside the hidden pool (lead-witness failure ⇒ unreachable).
+pub fn reach10_check() -> (u64, u64, (usize, usize)) {
+    let pool = reach10_pool();
+
     // The witness cells: P₁ = U ∖ σ₀, P₂ = P₃ = U, capacities (6,6,6).
     let tiles: Vec<DominoId> = pool.iter().collect();
     let sigma0 = natural_incidence(PIPS[0]);

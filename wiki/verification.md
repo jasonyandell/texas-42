@@ -328,6 +328,28 @@ with `cargo test --release --test r_reach21_zero` or diff the output of
 `cargo run --quiet --release --bin verify_reach21_zero` against
 `receipts/verify_reach21_zero.txt`.
 
+### REACH-21 at (6,6,6)
+
+Rob conformance evidence (tier 4, 2026-12-28). `verify_reach21_first` counts
+**2,247,550,740** supports over **13,123,110** labelled pools. Together with
+the opening this covers **3,393,531,587** supports across all eight REACH-22
+profiles. Other profiles with one completed trick remain outside this check.
+
+Each nonvoid hidden seat needs one outside tile in suit. With a spare in suit
+the viewer can lead. Otherwise any nonvoid hidden seat can lead and the viewer
+discards. Ten outside tiles include at least three off suit. The lead must
+always be available outside. For unrestricted support the enumeration finds
+a leadable suit with at least three outside tiles in every pool. For a nonempty
+restriction at least one seat must accept the denied tiles, and at most five
+tiles are denied, so the opening edge argument still applies. The same histogram
+replay uses `validate_symbolic_trace` through trick closure. Rank and points
+can change the winner and score, but neither affects this final support.
+The union over declarations excludes both REACH-10 and x:002.
+
+From `rob`, run `cargo test --release --test r_reach21_first` or compare
+`cargo run --quiet --release --bin verify_reach21_first` byte for byte with
+`receipts/verify_reach21_first.txt`.
+
 ### REACH-21 six-trick endgame slice (recorded 2026-12-28)
 
 `verify_reach21_six` (`rob/crates/verify/src/reach21_six.rs`, byte-diffed receipt
