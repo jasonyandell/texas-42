@@ -174,7 +174,8 @@ strictly finer than the true quotient via the dead-cut lemma
   a near-tie that different samplers decide differently; the level-2 player hoards
   *more*, not less; the hoarding mechanism at exact indifference is the live seat's
   tie-break (`TieRule::LowestTileIndex`). Obligation O5 (the modeled minds' no-void
-  fiber) was measured on the unmerged branch `walt-o5`; "dead heat" is withdrawn.
+  fiber) was measured on branch `walt-o5`, whose record is now `walt/probes/o5/`;
+  "dead heat" is withdrawn.
 - **Partnership, Scheme/Fix and the gym, 2026-09-06/07** (EXPLORATORY, CI-waived;
   [walt-partnership-program](wiki/walt-partnership-program.md),
   [walt-scheme-fix](wiki/walt-scheme-fix.md), [walt-gym](wiki/walt-gym.md)). A
@@ -278,8 +279,7 @@ strictly finer than the true quotient via the dead-cut lemma
   (`codex/nello-player`, "Add doubles-suit Nel-O to the shared Walt player") is
   open and unmerged as of 2026-09-21; the book lists Nel-O as a formal exclusion,
   so a merge would be the first foundation change under the
-  [curator](wiki/curator.md)'s sorting rule ([walt](wiki/walt.md), "The unmerged
-  branches").
+  [curator](wiki/curator.md)'s sorting rule ([walt](wiki/walt.md), "The branches").
 - **Jason's ruling of 2026-09-04**: "follow through on what we have, then invest in a
   simplification/unification attempt" — **no new mathematical parent until the
   consolidation slice lands.** The order (`walt/MAP.md`): the σ0 read-key study
@@ -296,10 +296,11 @@ strictly finer than the true quotient via the dead-cut lemma
   ([[wiki-book-followups]]). In `doing/`: [[gran-anchor-reconstruction]] (open on two
   items) and [[hf-archive-upload]]. Older backlog: [[lean-catchup]],
   [[m2-receipt-reearn]], [[m2-runner-trace]], [[gpu-level2]], [[plunge-walt-sync]].
-- **Two unmerged branches** from the 2026-09-05 readout (`walt/briefs/MORNING-2026-09-05.md`):
-  `walt-o5` (9 commits: O5 measured, the mirrored match with the withdrawn "dead
-  heat") and `walt-g1-l2` (8 commits: level 2 at Gran's seat holds the 6-4; the
-  synthetic lock; the tie-break). Jason's calls (A)–(F) in the readout are open;
+- **The two branches of the 2026-09-05 readout** (`walt/briefs/MORNING-2026-09-05.md`)
+  landed on 2026-12-28: `walt-g1-l2` whole (level 2 at Gran's seat holds the 6-4; the
+  synthetic lock; the tie-break), and of `walt-o5` only the record, `walt/probes/o5/`
+  (O5 measured, the mirrored match with the withdrawn "dead heat"); its code stays at
+  `2981e090`. Jason's other calls in the readout, the void default among them, are open;
   [walt-gran-anchors](wiki/walt-gran-anchors.md) owns the status.
 - **walt's obligations ledger** (`walt/SCENARIO-PLAYER.md` §10): the seat leapt
   first; the bridge is being built behind it, deliberately and on the record. The

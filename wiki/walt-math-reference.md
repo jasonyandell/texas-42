@@ -225,8 +225,7 @@ without being a laydown.
 locked from trick 3 at the walt seat: all 280 deals at trick 4 make whatever
 Gran plays, the four tied tiles are the screenshot panel's four, and level 1
 gives the identical tie set (`walt/briefs/MORNING-2026-09-05.md` item 1;
-record `walt/probes/gran/level2_g2.txt` on branch `walt-g1-l2`, 8 commits not
-in main at `c00717d1`; probe record, not gate-pinned). The doom-census
+record `walt/probes/gran/level2_g2.txt`; probe record, not gate-pinned). The doom-census
 correction of 2026-09-03 travels with the census: a zero doom census moves
 only `d_phys` and says nothing about the `d_info`/`d_policy` split, so the
 opening root's remaining 267‰ is **UNKNOWN in its split**
@@ -1087,8 +1086,8 @@ Result artifacts cited by `results/...` basenames live at
 | **UP0 / UP1a** | the unified player's two rungs and the lazy carry (2,105,672 µs → 0 µs) | `unified_run1.txt`, `unified_run2.txt`; `walt/briefs/UP0-REPORT.md`, `UP1A-REPORT.md` |
 | **FH1 / FH2 / FH3** | the focal-horizon scout, the ladder, and the report of record over 33 coordinates (2026-09-04); the FH4 audit reproduced all three | `focal_run0.txt`, `focal_ladder_run1.txt`, `focal_run1.txt`; `walt/briefs/FH1-REPORT.md`, `FH2-REPORT.md`, `FH3-REPORT.md`, `FH4-AUDIT.md` |
 | **Gran anchors** | G1 transcribed and validated, G2/G3 partial; the waking seat's replay and driven runs on G1 (2026-09-04) | `walt/probes/gran/` (README, `g1.receipt.txt`, `g2g3.receipt.txt`, JSONL, summaries) |
-| **Gran level 2 and the synthetic lock** — *branch only* | the 2026-08-17 level-2 player on G1, G2 and the hand-built lock (2026-09-05); G2 exactly locked from trick 3 | `walt-g1-l2:walt/probes/gran/level2_g1.txt`, `level2_g2.txt`, `level2_lock.txt`, `synthetic_lock.receipt.txt` (tip `6abdd78f`, not in main) |
-| **O5** — *branch only* | the no-void inner simplification measured; the mirrored match at two epochs (33/19/20 live; 76/83/33 reduced), "dead heat" withdrawn | `walt-o5:walt/probes/o5/README.md` (tip `2981e090`, not in main) |
+| **Gran level 2 and the synthetic lock** | the 2026-08-17 level-2 player on G1, G2 and the hand-built lock (2026-09-05); G2 exactly locked from trick 3 | `walt/probes/gran/level2_g1.txt`, `level2_g2.txt`, `level2_lock.txt`, `synthetic_lock.receipt.txt` |
+| **O5** | the no-void inner simplification measured; the mirrored match at two epochs (33/19/20 live; 76/83/33 reduced), "dead heat" withdrawn | `walt/probes/o5/README.md` (its code at `2981e090` only) |
 | **Partnership batteries** | the foundation and default batteries (2026-09-06): 14/14/72, 12/17/71, 9/5/36, 5/8/37 — results files outrank prose | `experiments/partnership/campaigns/*/RESULTS.md` and the per-match `MATCH.md` |
 | **The gym** | 6 / 170 / 433 / 30 exercises with exact, thrice-audited keys (2026-09-06/07) | `walt/gym/RESULTS.md`, `DISCOVERY.md`, `BID-MAKING.md`, `PARTNERSHIP-COMPOSITION.md`; [walt-gym](walt-gym.md) |
 

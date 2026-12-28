@@ -866,7 +866,7 @@ records they concern were not rewritten.
   L2 intake companion's "Gran-anchor gap" note is not yet repointed at
   `walt/probes/gran/` and seed provenance is unavailable for all three;
   [[gran-anchor-reconstruction]] stays open on those two items. The branches
-  the 2026-09-05 readout reported as unmerged (`walt-gran`, `walt-o5`,
+  of the 2026-09-05 readout (`walt-gran`, `walt-o5`,
   `walt-g1-l2`) are outside this page's scope — see
   [walt-gran-anchors](walt-gran-anchors.md).
 - **Cards the builds left open:** [[ladder-policy-store]] (FH2's 3.82M facts

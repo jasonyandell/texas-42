@@ -182,7 +182,7 @@ never claims, and nothing above the walt fence cites them.
   The 2026-09-05 readout concludes another level is not the remedy — the levers are
   the objective (what replaces pmake at exact indifference) and the tie-break — and
   that neither is a feature; the design call (C) is Jason's and is pending. The
-  level-2 runs live on the unmerged branch walt-g1-l2. Owner:
+  level-2 runs are `walt/probes/gran/level2_*.txt`. Owner:
   [walt-gran-anchors](walt-gran-anchors.md); records
   `walt/briefs/MORNING-2026-09-05.md` items 1, 2, 4 and calls (A)–(F),
   `walt/probes/gran/`.
@@ -191,14 +191,14 @@ never claims, and nothing above the walt fence cites them.
   obligations table). Every measurement so far is unresolved and non-composing: the
   foundation battery's voids-vs-voidless pairs were 9/5/36 on 50 random deals and
   5/8/37 on five focal hands × ten completions; the default battery's L2-voids vs L2
-  was 12/17/71 over 100 mirrored deals; the O5 rerun on branch walt-o5 (unmerged)
+  was 12/17/71 over 100 mirrored deals; the O5 rerun on branch walt-o5 (record `walt/probes/o5/`)
   reads +262 of 6,048 at the live epoch and −226 of 16,128 at the reduced epoch,
   "dead heat" withdrawn, "correctness case strong, play case unmade", flag off. The
   voids-counted inner sampler also uses a different deterministic stream from the
   voidless one, so no result isolates void conditioning from stream change; a
   coupled-world ablation is unbuilt. Two implementations exist (walt-o5's
-  `Level0Field::void_aware`; main's `InnerBelief` `voids-counted` strategy via
-  `Kernel`/`FiberDp`) and which goes forward is undecided. Owner:
+  `Level0Field::void_aware`, which stays on its branch; main's `InnerBelief` `voids-counted` strategy via
+  `Kernel`/`FiberDp`); the default is undecided. Owner:
   [walt-gran-anchors](walt-gran-anchors.md) (with
   [walt-partnership-program](walt-partnership-program.md)); records
   `experiments/partnership/INNER-BELIEF.md`,

@@ -3,14 +3,14 @@
 [Home](Home.md) · owns: the hub for the [`walt/`](../walt/) build and the
 [`experiments/`](../experiments/partnership/) directory — the fence around them,
 what walt is now, the map of Parts II–IV of the book, the sources under `walt/`,
-the workspace in one line, the ruling families, and the unmerged branches ·
+the workspace in one line, the ruling families, and the branches ·
 Sources: none upward (this page cites; nothing above the Ideas tier ever cites
 it); [`walt/MAP.md`](../walt/MAP.md), [`walt/LOG.md`](../walt/LOG.md),
 [`walt/CENSUS-RULINGS.md`](../walt/CENSUS-RULINGS.md), `walt/Cargo.toml`,
 `ls walt/` and `git log main..<branch>` measured 2026-09-13 on the tree at
 `c00717d1` (2026-09-07); re-read 2026-09-20 at `afd46420` for cycle 1 of the
 [curator](curator.md) (the dated additions to "What walt is now", the map, the
-sources table, the workspace line, the unmerged table and "Where it stands";
+sources table, the workspace line, the branch table and "Where it stands";
 `gh pr view 90` and `git log main..codex/nello-player` on 2026-09-21). Related: [ideas](ideas.md),
 [idea-seat-context](idea-seat-context.md),
 [idea-retrograde-rank](idea-retrograde-rank.md), [lineage](lineage.md),
@@ -135,7 +135,7 @@ fixed on [vocabulary](vocabulary.md).
 | [`walt/DISCREPANCIES.md`](../walt/DISCREPANCIES.md) | Spec-versus-reference reconciliations, same protocol as the corpus: never pick a plausible reading silently. Carries the 2026-09-03 doom-census correction (the 267‰ split is UNKNOWN) |
 | [`walt/SCENARIO-PLAYER.md`](../walt/SCENARIO-PLAYER.md) | The spec-after-build of the playing seat (2026-08-18), with its proof-obligations ledger (§10) and the 2026-09-06 inner-belief note — the graduation path for everything on [walt-seat-play](walt-seat-play.md) |
 | [`walt/CONTROLLER-PLAYER.md`](../walt/CONTROLLER-PLAYER.md) | The register for the controller variant (`solver::act`, its route labels, the `controller_bridge` / `ctrl` surfaces, the knobs and gates). Estimates never receipts, no strength claim, never the default |
-| [`walt/briefs/`](../walt/briefs/) | The binding assignments `BRIEF-*.md` (CI1, FH0–FH3, FH4-AUDIT, MB0, MB1, SIGMA1-REPAIR, U0, UP0) and the reports of record `*-REPORT.md` / `FH4-AUDIT.md`; the readout `MORNING-2026-09-05.md` (the main-side record of the two unmerged branches, with `walt/LOG.md`'s 2026-09-05 entry); `FH-RESPONSE-TO-PRO.md` (drafted 2026-09-04 for hand-ferry, not a dispatch) |
+| [`walt/briefs/`](../walt/briefs/) | The binding assignments `BRIEF-*.md` (CI1, FH0–FH3, FH4-AUDIT, MB0, MB1, SIGMA1-REPAIR, U0, UP0) and the reports of record `*-REPORT.md` / `FH4-AUDIT.md`; the readout `MORNING-2026-09-05.md` (the readout of `walt-o5` and `walt-g1-l2`, with `walt/LOG.md`'s 2026-09-05 entry); `FH-RESPONSE-TO-PRO.md` (drafted 2026-09-04 for hand-ferry, not a dispatch) |
 | [`walt/math/`](../walt/math/) | The frozen bases, never edited (`unified_information_geometry_v0.4.md`, `equivariant_lumpability_v0.5.md`, `predictive_algebra_v0.6.md`); the maintained errata to v0.5 and its Lean companion (`equivariant_lumpability_v0.5_errata.md`, `.lean`); the received parents byte-for-byte with `.sha256` pins, `_intake.md` companions and scratch-tier `verify_*.py` (decision-sparse and its errata and second audit, signed-pivotal, calculated evidence, targeted level 2, the panel and triple responses, counted belief, anytime proof state, model belief, salvation complex, focal horizon); the 2026-08-17 pmake question/ruling pair (`WALT-MATH-QUESTION-…` / `WALT-MATH-RULING-…`); the GPU guides and rebriefs; the derived `implementers_guide.md` (non-authoritative). Indexed on [walt-math-intakes](walt-math-intakes.md) |
 | [`walt/probes/`](../walt/probes/) | The frozen probe records, one directory per program, each README carrying its own fence: `bidcurve/` (bid calibration), `bundle/` (bundled evaluator vs per-world exact), `exp3a/` and `exp5/` (the rescued Python suites — frozen validators, never source), `factor_belief/` (Slices C–G, Phases 1–8, doom, godgap, horizon, model belief, unified, focal — the `*_run1.txt` records), `factory-results/` (the pre-pivot result summaries; producers archive-only at `648f93a`), `field_cache/` (the two hot-path levers), `fieldswap/`, `fieldswap_screen/`, `fieldswap_cancel/`, `fieldswap_motifs/` (the four field-swap slices), `grammar_residual/` (Slice B), `gran/` (the Gran anchors), `hazard_witness/` (slice 4b), `l2_controller/` (the targeted field-1 controller), `m3/` (the seat-play result files incl. the 2026-08-17 arena), `ordering/` (reorder-not-cull), `root_interval/` (Slice A), `shadow/` (step 7), `step8/` (V5 flip repair), `step9/` (the level-2 detection layer), `waking/` (the waking-seat profile); plus `tilt_arena_2026-08-19.log` |
 | [`walt/gym/`](../walt/gym/) | The exact partnership gym's artifacts: `README`, `RESULTS`, `DISCOVERY`, `BID-MAKING`, `SPECIFICATIONS`, `PARTNERSHIP-COMPOSITION`; `queries/*.scheme`, `scenarios/`, `collections/`, `specs/`, `benchmarks/`, `mining.json` — [walt-gym](walt-gym.md) |
@@ -187,22 +187,21 @@ the railyard **Y1–Y3**, and the probe families **P-A**, **X-A**, **E-A**, **S-
 **R-A**, **PG-A**, **J-A**, **DS-A** (2026-08-10 → 08-13). Ranges are append-only
 and never move; sections are located by heading, never by line number.
 
-## The unmerged branches
+## The branches
 
-Measured with `git log main..<branch>` on 2026-09-13. Both fork from the
+Two branches of the 2026-09-05 readout landed on 2026-12-28. Both fork from the
 `walt-gran` line, which is itself in `main` (`git merge-base`: `walt-o5` at
 `a0d594b2`, `walt-g1-l2` at `8174fa83`; the `walt-gran` tip is `9d6a5a2e`);
-their results reach `main` only
-through `walt/briefs/MORNING-2026-09-05.md`; [walt-gran-anchors](walt-gran-anchors.md)
+the readout is `walt/briefs/MORNING-2026-09-05.md`; [walt-gran-anchors](walt-gran-anchors.md)
 owns the status.
 
-| Branch | Ahead of `main` | Contents |
+| Branch | On `main` | Contents |
 |---|---|---|
-| `walt-o5` | **9 commits** (`0b65efb9` … `2981e090`) | O5 measured: the modeled minds' void-aware inner belief (`Level0Field::void_aware`), its gates and bins, the mirrored match whose "dead heat" is withdrawn after a seed repair; the readout records `check.sh PASS` on the branch. The void-aware *belief* itself reached `main` separately at `dbcc698f` (2026-09-06, default off) — the two-implementation fork is open ([[inner-voids-default]]) |
-| `walt-g1-l2` | **8 commits** (`2d3907bd` … `6abdd78f`) | Level 2 at Gran's seat holds the 6-4 at both G1 nodes; G2 locked from trick 3; the synthetic lock; the tie-break `TieRule::LowestTileIndex` identified as the hoarding mechanism at exact indifference; the over-claim withdrawn |
+| `walt-o5` | **the record only**, [`walt/probes/o5/`](../walt/probes/o5/README.md); the code stays at `2981e090` (9 commits from `0b65efb9`), because Jason ruled for another sampler | O5 measured: the modeled minds' void-aware inner belief (`Level0Field::void_aware`), its gates and bins, the mirrored match whose "dead heat" is withdrawn after a seed repair; the readout records `check.sh PASS` on the branch. The void-aware *belief* itself reached `main` separately at `dbcc698f` (2026-09-06, default off) — the default is still open ([[inner-voids-default]]) |
+| `walt-g1-l2` | **merged** (8 commits, `2d3907bd` … `6abdd78f`), [`walt/probes/gran/`](../walt/probes/gran/README.md) | Level 2 at Gran's seat holds the 6-4 at both G1 nodes; G2 locked from trick 3; the synthetic lock; the tie-break `TieRule::LowestTileIndex` identified as the hoarding mechanism at exact indifference; the over-claim withdrawn |
 
 `walt-gran` and `walt-fh` (PR #88) are fully contained in `main`. Jason's calls
-(A)–(F) in the readout are open.
+(A)–(D) and (F) in the readout are open.
 
 **Added 2026-09-20 (cycle 1; verified 2026-09-21 with `gh pr view 90 --json
 state,title,headRefName` and `git log main..<branch>` in this worktree, local

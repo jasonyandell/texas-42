@@ -422,8 +422,8 @@ did not fire** — σ0 already chose 6-4, so the trick-1 flip is an epoch/baseli
 difference against the live seat's 40-world sampler, not partner modelling; its
 one real wake, at trick 5, reproduced the human play.
 
-The 2026-09-05 morning readout (`walt/briefs/MORNING-2026-09-05.md`, the only
-main-side record of two branches that remain unmerged at `c00717d1`) then
+The 2026-09-05 morning readout (`walt/briefs/MORNING-2026-09-05.md`, the readout
+of two branches whose records landed on 2026-12-28) then
 located the mechanism: G2 is exactly locked from trick 3 (all 280 deals at trick
 4 make whatever Gran plays; level 1 gives the identical tie set); at an exact tie
 at pmake = 1 there is no gradient, and the seat's tie-break
@@ -636,7 +636,7 @@ carded (`kanban/backlog/sigma0-read-key-study.md`,
 or a commit. Beside that queue, not sequenced against it: the Gran calls
 (A)–(F) of 2026-09-05 (more live-epoch match deals; the declarer-side
 measurement; the objective and tie-break design at exact indifference; the void
-flag default; the shape of the two unmerged branches `walt-o5` and `walt-g1-l2`;
+flag default; the shape of the branches, settled 2026-12-28 ([walt](walt.md));
 G4 when the real game recurs); the partnership program's open strength question
 (profile the partner-field decisions; a coupled-world ablation to isolate void
 conditioning); the sampled-table generalization gap (77.8% train vs 25.6% test);
@@ -703,7 +703,7 @@ evidence at all; the human partner as a continuation condition no census
 models); the calibration gap; whether Plunge's forced last bid of 2026-09-20
 belongs to the straight-42 rules profile — a question for Part I; and PR
 #90's Nel-O, which would be the first foundation change ([walt](walt.md),
-"The unmerged branches"). The queue of the paragraph above is otherwise as
+"The branches"). The queue of the paragraph above is otherwise as
 it was.
 
 The summary of results by result lives on [the hub](walt.md) and

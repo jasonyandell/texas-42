@@ -57,7 +57,7 @@ both. Neither stack replaces the other (FH-A10;
 | 10 | **the live default player** | `SCENARIO-PLAYER.md` (the spec); `bin/walt_bridge` (arena seat), `walt-wasm` (the phone/plunge build), `bin/playtable` / `bin/webtable`; `walt2-wasm` = its level-2 browser variant | the level-1 sampling-stack seat: n_outer sampled worlds × level-0 modeled minds, exact pmake on the sample, argmax (Def 6.1); the pre-program player people actually play | untouched by rows 1–9b (FH-A10) and by the partnership program (no default changed); native L1 0.080 s per decision against the archived phone's 0.636 s (150-game calibration, `experiments/partnership/campaigns/native-l1-vs-phone-620600-649/CALIBRATION.md`); 0.228 s per move in the 400-game default battery |
 | 10b | controller variant | `CONTROLLER-PLAYER.md`, `solver/act.rs`, `bin/controller_bridge` | the CE-thread δ-controlled player (six routes, three settled); the waking seat (`solver/waking.rs`, `bin/waking_bridge`, `bin/granrun`) escalates it to σ1 on evidence | the same bill plus the controller; interactive cap 128 ≈ 10 s-scale trick-1 decisions; the waking seat: minutes per natural hand, not affordable as-is |
 | 11 | selection foundation + partnership player | `solver/selection.rs` (246 lines), `solver/partnership.rs` (331), `bin/partnership`; driven from `experiments/partnership/*.py` | one shared fixed / refine / race selection rule for the real root and every modeled mind; player families **L1 default**, **L2 Partner** (partner modeled at L1, opponents at L0), **L2 Partner with voids** | per move 0.228 / 1.127 / 1.318 s (default battery, 400 games on 100 shared deals); no strength gain established — L2 Partner vs L1 14 / 14 / 72, with voids vs without 12 / 17 / 71 |
-| 11b | inner belief | `solver/inner_belief.rs` (165) | `InnerBelief::{Voidless (default), VoidsCounted}` — whether the modeled minds sample the void-conditioned fiber; the O5 alternative on main. A second implementation (`Level0Field::void_aware` behind `Key::voids`) lives on the UNMERGED branch `walt-o5` | opt-in; racing L1 with voids 9 / 5 / 36 (random) and 5 / 8 / 37 (fixed hands); neither implementation discharges O5's cost/strength obligation; the default is Jason's word ([[inner-voids-default]]) |
+| 11b | inner belief | `solver/inner_belief.rs` (165) | `InnerBelief::{Voidless (default), VoidsCounted}` — whether the modeled minds sample the void-conditioned fiber; the O5 alternative on main. A second implementation (`Level0Field::void_aware` behind `Key::voids`) stays on branch `walt-o5` (`2981e090`), not to be merged; its record is `probes/o5/` | opt-in; racing L1 with voids 9 / 5 / 36 (random) and 5 / 8 / 37 (fixed hands); neither implementation discharges O5's cost/strength obligation; the default is Jason's word ([[inner-voids-default]]) |
 | 12 | Scheme/Fix | `src/scheme/` (7 files, 2,704 lines), `bin/scheme`; guide `scheme/README.md` | typed relational expressions over kernel worlds: role bindings, exact event probabilities, belief conditioning, counterexamples (2026-09-06); one-play finite dynamics and executable policies with rigid bindings and a persistent controller mode (2026-09-07) | the README example (partner holds a count tile, receipt hand 0 trick 6) answers 1/3 at work 1084, sub-second; enumeration behind explicit world / work caps (40,000 / 10,000,000); no compression, strength or compact-transducer claim ([[scheme-compact-compiler]]) |
 | 13 | the partnership gym + policy search | `src/gym.rs` (548), `bin/partnership_gym`, `experiments/partnership/gym.py`; `src/policy_search/` (3,141 lines), `bin/policy_lab`, `bin/relational_lab` | exact finite-domain exercises with answer keys under a declared field: 6 starters → 170 (Scheme-driven discovery over 1,929 coordinates) → 433 bid-making (367 unique best, 26 certain swings) → the 30-case composed exam; sampled-table and shared-relational policy constructors on top | 60 coordinates audited in 1.305 s (ten workers); discovery ≈ 13 s; 433 keys in 50.616 s (spec regeneration 67.707 s); the exam: L1 24/30 vs L2 Partner 26/30, 60 decisions in 1.458 s; persistence halves policy search; shared relational actors still trail sampled tables |
 
@@ -70,20 +70,20 @@ both. Neither stack replaces the other (FH-A10;
   reference, five seed panels and 2,000+ independently replay-verified
   games, the strength question open ([[partnership-strength-question]]).
   Status ledger `experiments/partnership/SESSION-STATUS.md`.
-- **Two UNMERGED branches** from the 2026-09-05 readout
-  (`briefs/MORNING-2026-09-05.md`, `9d6a5a2e` — the only main-side
-  record; counts verified 2026-09-13 with `git log main..<branch>`):
-  `walt-o5`, **9 commits** (`0b65efb9..2981e090`; O5 measured — the
+- **The two branches of the 2026-09-05 readout**
+  (`briefs/MORNING-2026-09-05.md`, `9d6a5a2e`), landed 2026-12-28:
+  `walt-o5`, **record only** (`probes/o5/`; the code stays at `2981e090`,
+  the last of its 9 commits; O5 measured — the
   modeled minds' no-void fiber is median 250–363‰ dead from trick 3,
   the σ0 flip rate GROWS with n0 (102‰ → 189‰), the mirrored match is
   epoch-dependent after a seed repair — live 33/19/20 pairs aware, +262
   of 6048; reduced 76/83/33 blind, −226 of 16128 — "dead heat"
-  withdrawn; `check.sh` PASS on the branch); `walt-g1-l2`, **8 commits**
-  (`2d3907bd..6abdd78f`; level 2 at Gran's seat HOLDS the 6-4 at both G1
+  withdrawn; `check.sh` PASS on the branch); `walt-g1-l2`, **merged**
+  (`2d3907bd..6abdd78f`, records in `probes/gran/`; level 2 at Gran's seat HOLDS the 6-4 at both G1
   nodes, G2 exactly locked from trick 3, the synthetic lock's release
   margin moves L1 → L2, tie-break = `TieRule::LowestTileIndex`). Jason's
-  calls (A)–(F) in the readout are open; the merged half is
-  `walt-gran` (G1 anchor, `probes/gran/`, [[gran-anchor-reconstruction]]).
+  other calls in the readout are open ([[inner-voids-default]],
+  [[gran-anchor-reconstruction]]).
 - GPU-native trick 1 (M0–M2 parity gated, M3 gate frozen, no result),
   the Lean side project ([[lean-catchup]]), rob (the exact
   perfect-information engine with byte-diffed receipts; dormant since
@@ -160,8 +160,7 @@ cache is the lever)
 **No new mathematical parent until the consolidation lands** (Jason,
 2026-09-04: "follow through on what we have, then invest in a
 simplification/unification attempt"). Open beside the line, on Jason's
-word: the O5 flag default ([[inner-voids-default]]), the shape of the two
-unmerged branches, the partnership strength question
+word: the O5 flag default ([[inner-voids-default]]), the partnership strength question
 ([[partnership-strength-question]]), and whether the phone still ships
 the archived build ([[plunge-walt-sync]]).
 

@@ -710,9 +710,9 @@ U_{a,1} inside the hierarchy (Proposition FH-cut).
 
 ## The Gran, O5 and inner-belief negatives (2026-09-04 to 2026-09-06)
 
-Anchor page: [Gran anchors](walt-gran-anchors.md). Two of these live on
-branches unmerged at `c00717d1` (`walt-o5`, 9 commits; `walt-g1-l2`, 8
-commits); their only main-side record is `walt/briefs/MORNING-2026-09-05.md`.
+Anchor page: [Gran anchors](walt-gran-anchors.md). Two of these come
+from branches `walt-o5` and `walt-g1-l2`; their records reached `main` on
+2026-12-28, the code of `walt-o5` did not.
 
 ### The waking seat's trick-1 6-4 was not the wake
 
@@ -729,7 +729,7 @@ chairs: 26–16, still set, zero wakes. Record: `walt/probes/gran/README.md`,
 `summary-replay.txt`, `summary-driven.txt` (probe records). "Read loudly: this
 run does not demonstrate that partner-modelling fixes the 6-4 problem."
 
-### Level 2 hoards more, and no rung fixes an exact tie (branch `walt-g1-l2`)
+### Level 2 hoards more, and no rung fixes an exact tie
 
 The 2026-08-17 level-2 player at Gran's seat on G1 **holds the 6-4 at both legal
 nodes** — trick 3 exact over all 17,640 void-consistent deals: 5-2 654‰ vs 6-4
@@ -746,11 +746,11 @@ was untestable (precondition failed, not the mechanism); its release margin
 shifts L1 → L2 by +30/−15/+40/+134/+43/0 at tricks 1–6 and trick 5 exact over
 210 deals flips L1 hold → L2 release. An earlier headline that saturation and the
 6-4 mattering are mutually exclusive was **withdrawn in-record** (`6abdd78f`).
-Records: `walt-g1-l2:walt/probes/gran/level2_g1.txt`, `level2_g2.txt`,
-`level2_lock.txt` (branch only). Design conclusion on the record: another rung
+Records: `walt/probes/gran/level2_g1.txt`, `level2_g2.txt`,
+`level2_lock.txt`. Design conclusion on the record: another rung
 is not the remedy; the levers are the objective and the tie-break.
 
-### The O5 "dead heat" was withdrawn (branch `walt-o5`)
+### The O5 "dead heat" was withdrawn
 
 **Hypothesis (obligation O5).** Modeled minds that sample the no-void fiber the
 record has already refuted (dead fraction medians 0/0/333/363/333/250/0‰ by
@@ -767,8 +767,8 @@ epoch** (n_outer 16, n0 4; 192 deals) 7951 vs 8177, −226 of 16128, pairs
 76 / 83 / 33. **"Dead heat" withdrawn** (`2981e090`): O5 does not say which
 epoch plays better; the correctness case is strong, the play case unmade, the
 flag stays off. A second defect (the level-1 probe printed P(set) on
-T0-declared hands) was label-only. Records: `walt-o5:walt/probes/o5/README.md`,
-`stage4_match_*.txt` (branch only); main-side summary
+T0-declared hands) was label-only. Records: `walt/probes/o5/README.md`,
+`stage4_match_*.txt`; summary
 `walt/briefs/MORNING-2026-09-05.md` item 5. No interval was computed (O6
 unbuilt); the default swap is Jason's call (D).
 
@@ -787,8 +787,8 @@ coupled-world ablation is unbuilt. Records:
 07-worlds), `default-partner-battery/RESULTS.md` (02-voids),
 `experiments/partnership/INNER-BELIEF.md`. This is uniform physical **support**,
 not a likelihood posterior (support ≠ belief); `walt-o5`'s branch
-implementation adds a `voids` field to the same keys with different semantics —
-a merge-conflict surface, named rather than papered over.
+implementation adds a `voids` field to the same keys with different semantics,
+and was not merged.
 
 ## The partnership, policy-synthesis and relational negatives (2026-09-06 to 2026-09-07)
 

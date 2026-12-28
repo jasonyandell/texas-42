@@ -15,8 +15,8 @@ FH-A2..A11), `walt/math/decision_sparse_exact_solving_v0.1_errata.md`,
 verbatim), `walt/briefs/{MB1,U0,U0B,UP0,FH3}-REPORT.md`, `walt/briefs/FH4-AUDIT.md`,
 `walt/MAP.md` ("Next, in order"), `walt/DISCREPANCIES.md`, the records under
 `walt/probes/factor_belief/`, `walt/probes/gran/`, `walt/probes/m3/`, the
-branch-only records `walt-g1-l2:walt/probes/gran/level2_{g1,g2,lock}.txt` (tip
-`6abdd78f`) and `walt-o5:walt/probes/o5/README.md` (tip `2981e090`),
+records `walt/probes/gran/level2_{g1,g2,lock}.txt` and `walt/probes/o5/README.md`
+(on `main` since 2026-12-28),
 `experiments/partnership/campaigns/{foundation-battery,default-partner-battery}/RESULTS.md`,
 `experiments/partnership/packet/` (the three unintaken notes),
 `kanban/backlog/{lean-catchup,ladder-policy-store,gran-anchor-reconstruction}.md`.
@@ -378,8 +378,8 @@ names them, and the catch-up card (opened 2026-08-24) is still backlog
 (grep `CBS-O1`, measured 2026-09-13 on this machine). Where the ledger lives, and whether that
 card owns it, is item 26. On the scenario-player ledger itself no row is marked
 discharged, and exactly one row now has a measurement: **O5**, the cost of the
-no-void inner simplification, run on 2026-09-05 on branch `walt-o5` (unmerged
-at `c00717d1`; record `walt/probes/o5/README.md` at tip `2981e090`, probe
+no-void inner simplification, run on 2026-09-05 on branch `walt-o5` (code
+at `2981e090` only; record `walt/probes/o5/README.md`, probe
 record, not gate-pinned). Its answers in order of confidence: the dead fraction
 of the modeled minds' belief is exact and large (over 392 decision points the
 median decision at tricks 3–6 has a third of its modeled belief refuted by the
@@ -772,7 +772,7 @@ work stays fenced; the precondition's remaining weight has shifted from
 *Annotation (2026-09-01, MB-A3; 2026-09-05, the Gran runs):* the binding gap
 is now a ruling rather than an observation — **no σ₂ exists because
 `F₂ = BR(F₁)` is unbuilt** (MB-A3's registration table, item 10; built only on
-Jason's word). The Gran level-2 records on branch `walt-g1-l2` (item 16) are
+Jason's word). The Gran level-2 records (item 16) are
 best-response-to-a-named-σ1 objects and supply no σ₂ leg either. Nothing else
 changed: the tripwire stays unrun, level-3 work stays fenced, and the
 precondition's weight is where 2026-08-25 left it.
@@ -785,8 +785,7 @@ precondition's weight is where 2026-08-25 left it.
 call (C) in the 2026-09-05 readout, pending.** Owner of the story:
 [walt-gran-anchors](walt-gran-anchors.md) §6; the levers were named in
 `walt/briefs/MORNING-2026-09-05.md` item 4. The measurement that raised it
-lives on branch `walt-g1-l2` (`walt/probes/gran/level2_g2.txt`, tip
-`6abdd78f`, 8 commits not in main at `c00717d1`; probe record, not gate-pinned).
+is `walt/probes/gran/level2_g2.txt` (probe record, not gate-pinned).
 
 **The lock, in exact numbers.** The made Gran hand G2 (bid 31 on sixes,
 36–0) is exactly locked from trick 3 at Gran's seat, over the complete
@@ -865,7 +864,7 @@ public record has already refuted — a bias floor that does not shrink with n0
 
 | measurement | configuration | result (first-named first) | record |
 |---|---|---|---|
-| O5 mirrored match, **live epoch** | n_outer 50 / n0 8, 72 mirrored deals, shared outer seed | aware **33** / blind **19** / level **20** pairs; **+262 of 6,048** points to aware; both halves agree in sign | `walt-o5:walt/probes/o5/README.md` (`2981e090`) |
+| O5 mirrored match, **live epoch** | n_outer 50 / n0 8, 72 mirrored deals, shared outer seed | aware **33** / blind **19** / level **20** pairs; **+262 of 6,048** points to aware; both halves agree in sign | `walt/probes/o5/README.md` |
 | O5 mirrored match, **reduced epoch** | n_outer 16 / n0 4, 192 mirrored deals | blind **83** / aware **76** / level **33**; **−226 of 16,128** for aware | same |
 | foundation battery, random deals | `l1-race-voids` vs `l1-race`, 50 deals | **9 / 5 / 36** (54.0%) | `experiments/partnership/campaigns/foundation-battery/RESULTS.md`, `05-voids/MATCH.md` |
 | foundation battery, focal hands | five focal hands × ten completions | **5 / 8 / 37** (47.0%) | same, `07-worlds/MATCH.md` |

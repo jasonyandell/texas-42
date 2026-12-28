@@ -366,6 +366,10 @@ itself in `main`. Their results reach `main` only through
 `walt/briefs/MORNING-2026-09-05.md`; Jason's calls (A)–(F) in that readout
 are unanswered in-tree. Everything on them is EXPLORATORY.
 
+**Added 2026-12-28.** `walt-g1-l2` is merged, and the probe record of `walt-o5`
+(`walt/probes/o5/`) is on `main`; that branch's code is not. The
+table below is the state of 2026-09-12.
+
 | Branch | Head | Commits ahead of `main` | Contents | Owner |
 |---|---|---|---|---|
 | `walt-o5` | `2981e090` | **9** (`0b65efb9` … `2981e090`, 2026-09-04 22:10 → 09-05 00:42) | O5 void-aware inner minds (stages 1–5), gates, `o5flip`/`o5level1`, the mirrored match with the withdrawn "dead heat" and the seed repair. The readout records `check.sh PASS incl. Lean` on this branch. The void-aware *belief* itself reached `main` separately at `dbcc698f` (2026-09-06) by the partnership session, default off. | [walt-gran-anchors](walt-gran-anchors.md) |

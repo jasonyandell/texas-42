@@ -20,8 +20,8 @@ mismatch between the modeled partner and the executing policy. The gym's
 composed exam points the other way in miniature (L2 Partner 26/30 vs L1
 24/30, mean regret 0.4673 vs 0.8007 pp,
 `walt/gym/PARTNERSHIP-COMPOSITION.md`) but is diagnostic, not strength.
-Related and adverse: level 2 hoards the 6-4 MORE than level 1 on G1 (branch
-`walt-g1-l2`), and at an exact tie no partner model can reach the decision
+Related and adverse: level 2 hoards the 6-4 MORE than level 1 on G1
+(`walt/probes/gran/level2_g1.txt`), and at an exact tie no partner model can reach the decision
 through pmake at all ([[gran-anchor-reconstruction]]).
 
 ## Done when

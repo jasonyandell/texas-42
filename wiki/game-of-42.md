@@ -759,8 +759,8 @@ the problem. The one real wake landed at trick 5 (fiber 300) and chose 4-2, the
 human's play; whole-hand agreement 6 of 7; the seat in all four chairs still goes
 set, 26–16. G2/G3 (bid 31 in sixes, 36–0) is a six-trick prefix whose deal could
 not be recovered; the trick-1 6-4 there was forced. The morning readout of
-2026-09-05 (`walt/briefs/MORNING-2026-09-05.md`; probe records on the unmerged
-branches walt-o5 and walt-g1-l2, not on main) named the mechanism: G2 is exactly
+2026-09-05 (`walt/briefs/MORNING-2026-09-05.md`; probe records
+`walt/probes/gran/level2_*.txt` and `walt/probes/o5/`) named the mechanism: G2 is exactly
 locked from trick 3 — every deal makes whatever the seat plays — and at exact
 indifference the tie is broken by `TieRule::LowestTileIndex`, so a tied seat
 deterministically keeps the 6-4 (tile 25 of 28) and plays the lower tile. The
@@ -768,7 +768,7 @@ design conclusion is that another rung of modelling is not the remedy; the lever
 are the **objective** and the **tie-break**. The same readout repaired a seed
 defect in the O5 match (the cost of the no-void inner belief) and withdrew its
 "dead heat": live epoch +262 of 6,048 pairs void-aware ahead, reduced epoch −226
-of 16,128 behind — measured only on the unmerged branch. On 2026-09-06 the
+of 16,128 behind — a probe record (`walt/probes/o5/`), not a receipt. On 2026-09-06 the
 partnership program's matched roots at native 40/8 showed the same knife-edge:
 baseline 33/40 vs 33/40 → 6-2 by index tie, partner-only 34/40 vs 37/40 → 6-4,
 full level 2 38/40 vs 36/40 → 6-2 (`experiments/partnership/REPORT.md`) — sampled

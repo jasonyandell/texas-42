@@ -1113,3 +1113,12 @@ FH7b's pinned ceilings. Every bound, survivor, verdict, policy id and fact count
 in `focal_ladder_run1.txt` is reproduced; its read counts belong to the code
 before that commit. Ceilings re-pinned, and every stop is now checked by name.
 Full gate: PASS, 159 binaries, doc tests, Lean, 145 s.
+
+
+## 2026-12-28 — the two branches of 2026-09-05 land
+
+EXPLORATORY. `walt-g1-l2` is merged: the level-2 records in `probes/gran/` and the
+`fixture` mode of `level2`. Of `walt-o5` only the record landed, `probes/o5/`. Its
+code stays at `2981e090`: it conflicts with main's `InnerBelief::VoidsCounted`, and
+it draws by shuffle-and-reject where Jason ruled for rank/unrank over a counting DP.
+No default changed; the void default is still his word ([[inner-voids-default]]).
