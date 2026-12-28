@@ -310,6 +310,24 @@ which x:008 later showed to be a proper subfamily of the exact no-void slice
 receipt intentionally still reproduces x:001's construction; do not diff it against
 x:008.
 
+### REACH-21 opening
+
+Rob conformance evidence (tier 4, 2026-12-28). `verify_reach21_zero` reproduces
+**1,145,980,847** supports across the seven profiles with maximum capacity seven.
+It visits every labelled pool. Within a pool it counts unrestricted support once
+and deduplicates each pair of denied tiles and void seats across declarations.
+Each denied tile can still go to any unrestricted seat, and each other tile to
+any seat, since the denied set fits in one unrestricted hand with room to spare.
+These possible holder edges therefore distinguish the supports.
+
+For each declaration and context, the verifier checks a concrete symbolic trace
+per capacity, void mask and outside lead/follow histogram. Bijections within
+the three tile classes preserve the lead, every follow decision and the resulting
+holder edges. No winner is computed before trick completion. Rerun from `rob`
+with `cargo test --release --test r_reach21_zero` or diff the output of
+`cargo run --quiet --release --bin verify_reach21_zero` against
+`receipts/verify_reach21_zero.txt`.
+
 ### REACH-21 six-trick endgame slice (recorded 2026-12-28)
 
 `verify_reach21_six` (`rob/crates/verify/src/reach21_six.rs`, byte-diffed receipt
@@ -318,7 +336,7 @@ x:008.
 six-completed-trick row (**159,771** across the seven `max k = 1` profiles:
 `156,285` at `(1,1,1)`, `1,134` at each of `(0,1,1)`, `(1,0,1)`, `(1,1,0)`, and
 `28` at each of `(1,0,0)`, `(0,1,0)`, `(0,0,1)`) and the terminal singleton (**1**
-at `(0,0,0)`) of REACH-21, with `0` unresolved supports. Completed tricks 0–5 are
+at `(0,0,0)`) of REACH-21, with `0` unresolved supports. Completed tricks 1–5 are
 **not** checked. Every counted support is certified by a concrete
 `SymbolicTraceCertificate` validated through `rob_core::validate_symbolic_trace`,
 and the upper bound exhausts all distinct lead-witness + schedule-admissible static

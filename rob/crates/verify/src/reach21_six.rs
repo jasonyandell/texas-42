@@ -80,18 +80,18 @@ pub struct SixTrickCensus {
 
 /// Precomputed bitmask tables for one declaration, derived directly from
 /// `rob_core::algebra_for(declaration)`.
-struct DeclTables {
+pub(super) struct DeclTables {
     algebra: DeclarationAlgebra,
     /// Contracts indexed by first leader `0..4`.
-    contracts: [Contract; 4],
+    pub(super) contracts: [Contract; 4],
     /// Bitmask of tiles in `lead_fiber(q)` for each context index `0..8`.
-    lead_mask: [u32; 8],
+    pub(super) lead_mask: [u32; 8],
     /// Bitmask of tiles that follow context `q` for each context index `0..8`.
-    follow_mask: [u32; 8],
+    pub(super) follow_mask: [u32; 8],
     /// Context index of `led_suit(d)` for each tile index `0..28`.
     led_ctx: [usize; 28],
     /// Leadable context indices (always 7 of them).
-    lead_ctxs: [usize; 7],
+    pub(super) lead_ctxs: [usize; 7],
 }
 
 fn contract_with(bidder: Seat, declaration: Declaration) -> Contract {
@@ -121,7 +121,7 @@ fn contract_with(bidder: Seat, declaration: Declaration) -> Contract {
 }
 
 impl DeclTables {
-    fn new(declaration: Declaration) -> Self {
+    pub(super) fn new(declaration: Declaration) -> Self {
         let algebra = algebra_for(declaration);
         let contracts = core::array::from_fn(|s| contract_with(Seat::ALL[s], declaration));
         let mut lead_mask = [0u32; 8];
