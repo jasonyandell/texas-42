@@ -27,6 +27,8 @@ import Texas42.SupportCensus
 import Texas42.SupportInterval
 import Texas42.OpeningSupports
 import Texas42.DoubleBooked
+import Texas42.SecondLead
+import Texas42.UnwonTrick
 import Texas42.Belief
 import Texas42.DealCount
 import Texas42.Strategic

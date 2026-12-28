@@ -297,7 +297,8 @@ theorem not_wins_of_discard {i : Fin 4} (ht : ¬ IsTrump δ (plays i))
 def seated (L : Seat) (plays : Fin 4 → Domino) : List (Seat × Domino) :=
   List.ofFn fun i => (L.after i, plays i)
 
-private theorem foldl_key_max (δ : Declaration) (q : Suit) :
+/-- The resolver's fold returns one of the plays, with the greatest key. -/
+theorem foldl_key_max (δ : Declaration) (q : Suit) :
     ∀ (l : List (Seat × Domino)) (a : Seat × Domino),
       l.foldl (fun acc p => if δ.key q acc.2 < δ.key q p.2 then p else acc) a
           ∈ a :: l

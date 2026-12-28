@@ -202,8 +202,8 @@ private theorem turn_facts : ∀ (L : Seat) (n : Fin 4) (s : Seat),
 
 /-- One trick, each seat `s` playing `a s` in its turn, up to `n` plays: it
 is legal when each seat follows or holds nothing to follow with, and the
-record shows just that. -/
-private theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
+record shows just that. After four plays the winner leads. -/
+theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
     ∀ n ≤ 4,
     (∀ s, (s - K.bidder).val < n → a s ∈ ω.hands s
       ∧ (K.declaration.effMem (a s) (K.declaration.ledSuit (a K.bidder))
@@ -219,15 +219,18 @@ private theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
       ∧ (n ≤ 3 → (PubState.replay K ds).leader = K.bidder
         ∧ (PubState.replay K ds).trick
           = (List.range n).map fun j => (K.bidder.after j, a (K.bidder.after j)))
-    := by
+      ∧ (n = 4 → (PubState.replay K ds).trick = []
+        ∧ (PubState.replay K ds).leader = PlayState.trickWinner K.declaration
+          ((List.range 4).map fun j =>
+            (K.bidder.after j, a (K.bidder.after j)))) := by
   intro n
   induction n with
   | zero =>
       exact fun _ _ => ⟨[], trivial, fun s => by simp [PubState.init],
-        fun s => by simp [PubState.init], fun _ => ⟨rfl, rfl⟩⟩
+        fun s => by simp [PubState.init], fun _ => ⟨rfl, rfl⟩, by omega⟩
   | succ n ih =>
       intro hn ha
-      obtain ⟨ds, hds, hpl, hvo, htr⟩ := ih (by omega) fun s hs =>
+      obtain ⟨ds, hds, hpl, hvo, htr, -⟩ := ih (by omega) fun s hs =>
         ha s (by omega)
       obtain ⟨hlead, htrick⟩ := htr (by omega)
       set L := K.bidder with hL
@@ -274,7 +277,7 @@ private theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
             exact hmem
       refine ⟨ds ++ [a (L.after n)],
         (PlayState.legalFrom_append _ _ _).mpr ⟨hds, hlegal, trivial⟩,
-        ?_, ?_, ?_⟩
+        ?_, ?_, ?_, ?_⟩
       · intro s
         rw [PubState.replay_snoc, PubState.step_played]
         change Function.update P.played P.actor
@@ -323,6 +326,12 @@ private theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
         refine ⟨(if_neg hl3).trans hlead, (if_neg hl3).trans ?_⟩
         rw [List.range_succ, List.map_append, ← htrick, hact]
         rfl
+      · intro h4
+        obtain rfl : n = 3 := by omega
+        rw [PubState.replay_snoc]
+        refine ⟨if_pos hlen, (if_pos hlen).trans ?_⟩
+        rw [List.range_succ, List.map_append, ← htrick, hact, hdecl]
+        rfl
 
 /-- The pool, when hidden seat `i + 1` has played `g i` and the viewer's own
 plays come from `H`. -/
@@ -337,6 +346,51 @@ private theorem pool_eq {P : PubState} {H U : Finset Domino}
     Finset.mem_univ, true_and, Finset.mem_union, Finset.mem_biUnion,
     Fin.exists_fin_succ, hg, Finset.mem_compl] at *
   tauto
+
+/-- A legal line of play in which hidden seat `i + 1` has played `g i` and
+is void in `q` just when it belongs to `V` makes the one-void system
+reachable. -/
+theorem compile_mem_of_record {k : Fin 3 → ℕ} {U H : Finset Domino}
+    {δ : Declaration} {q : Suit} {V : Finset (Fin 3)} {K : Contract}
+    {ω : Deal} {ds : List Domino} {g : Fin 3 → Finset Domino}
+    (hω : ω.hands 0 = H) (hds : (PlayState.init ω K).LegalFrom ds)
+    (hδ : K.declaration = δ)
+    (hplg : ∀ i : Fin 3, (PubState.replay K ds).played i.succ = g i)
+    (hvoV : ∀ i : Fin 3, (PubState.replay K ds).voids i.succ
+      = if i ∈ V then {q} else ∅)
+    (hun : H ∪ Finset.univ.biUnion g = Uᶜ)
+    (hgc : ∀ i, (g i).card + k i = 7) :
+    (oneVoid k U δ q V).compile ∈ reachableSupports 0 := by
+  have hseat : ∀ i : Fin 3, hiddenSeat 0 i = i.succ := by decide
+  have hsub : (PubState.replay K ds).played 0 ⊆ H :=
+    hω ▸ (Coheres.replay ω K hds).played_sub 0
+  have hpool : ViewerCtx.pool ⟨0, H⟩ (PubState.replay K ds) = U :=
+    pool_eq hun hsub hplg
+  have hdecl : (PubState.replay K ds).declaration = δ :=
+    (PubState.replay_declaration K ds).trans hδ
+  obtain ⟨h, hst, hctx⟩ : ∃ h : LegalView 0, h.state = PubState.replay K ds
+      ∧ h.ctx = ⟨0, H⟩ := ⟨⟨K, H, ds, ω, hω, hds⟩, rfl, rfl⟩
+  generalize PubState.replay K ds = P at *
+  have hpool' : h.cells.pool = U := by
+    rw [← hpool, ← hst, ← hctx]
+    rfl
+  have hall : ∀ i, h.cells.allowed i = if i ∈ V then U \ δ.effSuit q else U := by
+    intro i
+    have h1 : h.cells.allowed i = h.ctx.allowed h.state (hiddenSeat 0 i) :=
+      h.ctx.hiddenSys_allowed h.state i
+    rw [h1, hst, hctx, ViewerCtx.allowed, hpool, hseat, hvoV, hdecl]
+    split_ifs
+    · rw [Finset.singleton_biUnion]
+    · rw [Finset.biUnion_empty, Finset.sdiff_empty]
+  have hcap : ∀ i, h.cells.cap i = k i := by
+    intro i
+    have h1 : h.cells.cap i = ViewerCtx.capacity h.state (hiddenSeat 0 i) :=
+      h.ctx.hiddenSys_cap h.state i
+    rw [h1, hst, ViewerCtx.capacity, hseat, hplg]
+    have := hgc i
+    omega
+  exact ⟨h, congrArg CellSys.compile
+    (CellSys.cellSys_ext hpool' (funext hall) (funext hcap))⟩
 
 /-- A system with one void context is reachable when tiles for one trick
 are at hand: `a` names the play of each seat that has acted. -/
@@ -450,7 +504,6 @@ private theorem compile_mem_of_plays {k : Fin 3 → ℕ} {U : Finset Domino}
               Declaration.mem_effSuit] at this
             exact this.2
         · exact Or.inl ((hfol i hi).mpr hiV))
-  have hseat : ∀ i : Fin 3, hiddenSeat 0 i = i.succ := by decide
   have hplg : ∀ i : Fin 3, (PubState.replay K ds).played i.succ = g i := by
     intro i
     rw [hpl, hbs]
@@ -466,36 +519,8 @@ private theorem compile_mem_of_plays {k : Fin 3 → ℕ} {U : Finset Domino}
       rw [hq (by omega)]
       simp only [hin, true_and, hfol i hi, not_not]
     · rw [if_neg fun h => hi ((hact i).mp h.1), if_neg fun h => hi (hV i h)]
-  have hsub : (PubState.replay K ds).played 0 ⊆ H :=
-    hω ▸ (Coheres.replay ω K hds).played_sub 0
-  have hpool : ViewerCtx.pool ⟨0, H⟩ (PubState.replay K ds) = U :=
-    pool_eq (Finset.sdiff_union_of_subset hgU) hsub hplg
-  have hdecl : (PubState.replay K ds).declaration = δ :=
-    PubState.replay_declaration K ds
-  obtain ⟨h, hst, hctx⟩ : ∃ h : LegalView 0, h.state = PubState.replay K ds
-      ∧ h.ctx = ⟨0, H⟩ := ⟨⟨K, H, ds, ω, hω, hds⟩, rfl, rfl⟩
-  generalize PubState.replay K ds = P at *
-  have hpool' : h.cells.pool = U := by
-    rw [← hpool, ← hst, ← hctx]
-    rfl
-  have hall : ∀ i, h.cells.allowed i = if i ∈ V then U \ δ.effSuit q else U := by
-    intro i
-    have h1 : h.cells.allowed i = h.ctx.allowed h.state (hiddenSeat 0 i) :=
-      h.ctx.hiddenSys_allowed h.state i
-    rw [h1, hst, hctx, ViewerCtx.allowed, hpool, hseat, hvoV, hdecl]
-    split_ifs
-    · rw [Finset.singleton_biUnion]
-    · rw [Finset.biUnion_empty, Finset.sdiff_empty]
-  have hcap : ∀ i, h.cells.cap i = k i := by
-    intro i
-    have h1 : h.cells.cap i = ViewerCtx.capacity h.state (hiddenSeat 0 i) :=
-      h.ctx.hiddenSys_cap h.state i
-    rw [h1, hst, ViewerCtx.capacity, hseat, hplg]
-    have := hgc i
-    rw [hBc] at this
-    omega
-  exact ⟨h, congrArg CellSys.compile
-    (CellSys.cellSys_ext hpool' (funext hall) (funext hcap))⟩
+  exact compile_mem_of_record hω hds rfl hplg hvoV
+    (Finset.sdiff_union_of_subset hgU) fun i => (hBc i).symm ▸ hgc i
 
 /-! ## Sufficiency: choosing the tiles -/
 
@@ -520,8 +545,8 @@ private theorem exists_hidden_leader : ∀ c : Fin 3 → Bool,
   decide
 
 /-- Distinct tiles for the seats of `V`, from a set that is large enough. -/
-private theorem exists_tiles {V : Finset (Fin 3)} {S : Finset Domino}
-    (h : V.card ≤ S.card) : ∃ x : Fin 3 → Domino,
+theorem exists_tiles {ι : Type*} [DecidableEq ι] {V : Finset ι} {S : Finset Domino}
+    (h : V.card ≤ S.card) : ∃ x : ι → Domino,
       (∀ i ∈ V, x i ∈ S) ∧ ∀ i ∈ V, ∀ j ∈ V, x i = x j → i = j := by
   obtain ⟨f⟩ := Function.Embedding.nonempty_of_card_le (α := V) (β := S)
     (by simpa using h)
@@ -535,11 +560,11 @@ private theorem exists_tiles {V : Finset (Fin 3)} {S : Finset Domino}
     rw [dif_pos hi, dif_pos hj] at hij
     exact congrArg Subtype.val (f.injective (Subtype.ext hij))
 
-private theorem card_effSuit_le : ∀ (δ : Declaration) (q : Suit),
+theorem card_effSuit_le : ∀ (δ : Declaration) (q : Suit),
     (δ.effSuit q).card ≤ 7 := by
   decide +kernel
 
-private theorem led_called : ∀ (δ : Declaration) (d : Domino),
+theorem led_called : ∀ (δ : Declaration) (d : Domino),
     δ.effMem d .called → δ.ledSuit d = .called := by
   decide +kernel
 

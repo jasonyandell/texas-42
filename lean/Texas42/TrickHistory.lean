@@ -63,11 +63,18 @@ theorem head_fst (h : InTurn L T) {p : Seat × Domino}
 
 end InTurn
 
+/-- The tricks `Ts`, latest first, were played one after the other, and the
+winner of each led the next; the winner of the latest is `L`. -/
+def Linked (δ : Declaration) : Seat → List (List (Seat × Domino)) → Prop
+  | _, [] => True
+  | L, T :: Ts => PlayState.trickWinner δ T = L
+      ∧ ∃ L', InTurn L' T ∧ Linked δ L' Ts
+
 namespace PubState
 
 /-- `Ts` are the completed tricks of the record `P`, latest first: every
 play and every void of the record is seen in one of them or in the current
-trick, and no tile is played twice. -/
+trick, no tile is played twice, and the winner of a trick leads the next. -/
 structure History (P : PubState) (Ts : List (List (Seat × Domino))) :
     Prop where
   full : ∀ T ∈ Ts, T.length = 4 ∧ ∃ L, InTurn L T
@@ -78,6 +85,7 @@ structure History (P : PubState) (Ts : List (List (Seat × Domino))) :
   voids : ∀ s q, q ∈ P.voids s ↔ ∃ T ∈ P.trick :: Ts, ∃ p d,
     T.head? = some p ∧ P.declaration.ledSuit p.2 = q ∧ (s, d) ∈ T
       ∧ ¬ P.declaration.effMem d q
+  won : Linked P.declaration P.leader Ts
 
 namespace History
 
@@ -222,7 +230,7 @@ theorem History.step {P : PubState} {Ts : List (List (Seat × Domino))}
   by_cases h3 : P.trick.length = 3
   · have ht : (P.step d).trick = [] := if_pos h3
     refine ⟨X :: Ts, ?_, by simp [ht], ⟨by simp [ht], by simp [ht]⟩, ?_, ?_,
-      ?_⟩
+      ?_, (if_pos h3).symm, _, hturn, h.won⟩
     · intro T hT
       rcases List.mem_cons.mp hT with rfl | hT
       · exact ⟨by omega, _, hturn⟩
@@ -237,7 +245,7 @@ theorem History.step {P : PubState} {Ts : List (List (Seat × Domino))}
       simp [step_declaration]
   · have ht : (P.step d).trick = X := if_neg h3
     have hl : (P.step d).leader = P.leader := if_neg h3
-    refine ⟨Ts, h.full, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨Ts, h.full, ?_, ?_, ?_, ?_, ?_, hl ▸ h.won⟩
     · rw [ht]
       have := h.len
       omega
@@ -260,7 +268,7 @@ theorem Reachable.exists_history {K : Contract} {v : ViewerCtx}
   | nil => exact ⟨[], by simp, by simp [PubState.init],
       ⟨by simp [PubState.init], by simp [PubState.init]⟩,
       by simp [PubState.init], by simp [PubState.init],
-      by simp [PubState.init]⟩
+      by simp [PubState.init], trivial⟩
   | append_singleton l d ih =>
       obtain ⟨hl, hd, -⟩ := (PlayState.legalFrom_append _ l [d]).mp hds
       obtain ⟨Ts, h⟩ := ih hl
