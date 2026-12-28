@@ -187,6 +187,10 @@ prose-resolver agreement), which is a deliberate later reflection target.
   void soundness (`hd_allowed` inside the completeness proof).
 - `Texas42/Reachability.lean` — `Reachable`, `CertifiedState` with
   equality through the projection (PA-D09/D10, TYPE-01).
+- `Texas42/LeadWitness.lean` — seven leadable contexts per declaration with
+  lead fibers of sizes 1 to 7 (PA-D13); a public void needs an already-played
+  tile that leads its context (PA-D14); an 18-tile support that is feasible and
+  already reduced but is the fiber of no reachable state (PA-D16).
 - `Texas42/Information.lean` — `DealLocalInfo` and `mech_not_injective`:
   the Math §6.6 counterexample (PA-F05).
 - `Texas42/Reduction.lean` — the generic capacitated cell kernel

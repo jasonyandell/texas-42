@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | no `sorry`, no `native_decide`, no `axiom` declaration in any of the 27 files (grep, 2026-09-12); receipts for the priority-0 modules live in commit messages, for the M2 module in a committed file diffed by CI | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03 in full; B05, C08, C15 in part | kernel |
-| Open ledger rows | 20 priority-1 rows and three half-rows (§10); 11 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, D13, D14, D16 in full (the D rows since 2026-12-27); B05, C08, C15 in part | kernel |
+| Open ledger rows | 17 priority-1 rows and three half-rows (§10); 11 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -244,7 +244,8 @@ where it should be. The measurements, from commit d190b264 and PROOFS.md
 
 The rule that follows: use `decide +kernel` for anything that evaluates game
 machinery. Read it as a rule for new work rather than a description of the
-library — all 35 `decide +kernel` uses are in `Witness.lean` **[bookkeeping,
+library — 35 `decide +kernel` uses are in `Witness.lean`, and since 2026-12-27
+`LeadWitness.lean` has more **[bookkeeping,
 grep 2026-09-12]**; `Transport.lean`, the constellation modules and the trick-1
 modules use plain `decide` for their finite sweeps.
 
@@ -462,7 +463,7 @@ frame gauges and the Myhill–Nerode quotient are corpus-tier (rec) and, for
 OPEN-01, exchange-tier (x:003) only — see [support-dynamics](support-dynamics.md),
 [reduced-viewer-kernel](reduced-viewer-kernel.md).
 
-### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10)
+### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16)
 
 ```lean
 def Reachable (K : Contract) (v : ViewerCtx) (P : PubState) : Prop :=
@@ -479,10 +480,32 @@ Reachability is a proposition; equality, hashing and serialization factor
 through the projection alone. This is the kernel counterpart of rob's INV-3 and
 the wiki's D3 ruling (necessary outer profile, never certificate — the Lean
 identifier `CertifiedState` is Handoff §5's own name and is quoted as such).
+
+`LeadWitness.lean` (2026-12-27) proves what a void needs, and that being feasible
+is not being reachable:
+
+```lean
+theorem Declaration.leadFiber_sizes : ∀ δ,                              -- PA-D13; with card_leadContexts : … = 7
+    δ.leadContexts.val.map (fun q => (δ.leadFiber q).card) = {1, 2, 3, 4, 5, 6, 7}
+theorem Reachable.exists_lead_outside_pool (hP : Reachable K v P)       -- PA-D14
+    (hq : q ∈ P.voids s) : (P.declaration.leadFiber q \ v.pool P).Nonempty
+theorem BlankVoid.not_reachable (hP : Reachable K v P)                  -- PA-D16; with feasible, red_support
+    (hs : s ≠ v.viewer) : ¬ ∀ A, v.IsWorld P A ↔ (support v.viewer s).IsWorld A
+```
+
+PA-D14 follows from the public record alone: a void is written down only when a
+tile fails to follow a lead, and that lead is already on the table. PA-D16 covers
+every contract, viewer, hand and legal prefix, and any hidden seat as the one
+without blanks. Its proof is shorter than the corpus's and does not enumerate the
+450 static generators. The support forbids `0:0` to one seat but still allows
+that seat every non-blank of the pool. Under each declaration, a context that contains `0:0` and can be
+led from outside the pool also contains a non-blank of the pool. So by PA-D14 no
+record can forbid `0:0` alone, and the deal that hands `0:0` to that seat fits the
+record though not the support.
+
 Not in the kernel: the reachable support image (PA-D11), the 50 hidden-capacity
-profiles (PA-D12), seven leadable contexts (PA-D13), lead-witness necessity
-(PA-D14), witness-validator soundness (PA-D15), the feasible-but-unreachable
-witness (PA-D16), and the 26–46-bit reachable interval (PA-D18, priority 4) —
+profiles (PA-D12), witness-validator soundness (PA-D15), and the 26–46-bit
+reachable interval (PA-D18, priority 4) —
 the interval and its exchange-tier narrowing are owned by
 [reachability](reachability.md), whose dissent caveats travel with them.
 
@@ -839,6 +862,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `Play.lean` | 585 | 20 | Trick, Auction, Deal | contract; reduced play state; legal-set characterization; invariant-preserving step; 28 plays / 7 tricks / 42 points (K5) | kernel |
 | `Cells.lean` | 1,098 | 37 | Play | public record, upper-bound-only voids, derived cells and fiber, **losslessness**, remainder bijection (K6, K8) | kernel |
 | `Reachability.lean` | 59 | 3 | Cells | `Reachable`, `CertifiedState`, extensionality (K11 predicate) | kernel |
+| `LeadWitness.lean` | 362 | 22 | Reachability, Reduction | seven leadable contexts, lead-witness necessity, a feasible reduced support that is unreachable (K11; added 2026-12-27, after the counts above) | kernel |
 | `Information.lean` | 58 | 1 | Cells | mechanical ≠ information-state (§6.6 witness) | kernel |
 | `Reduction.lean` | 180 | 6 | Cells | generic capacitated cell kernel: `red`, idempotence, coarsest exact quotient; game instantiation (K7) | kernel |
 | `NormalForm.lean` | 1,455 | 56 | Reduction | trichotomy, strict Hall, generic capacitated Hall, `SupportNF`, compile/decode inverses, total form classifies fibers (K9) | kernel |
@@ -867,10 +891,10 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 ### 10.1 The ledger queue **[bookkeeping against v0.7 `65_MECHANIZATION_LEDGER.md`]**
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
-all proved; 27 at priority 1, of which 4 are fully proved (A15, A16, A17, B03)
-and 3 partly.
+all proved; 27 at priority 1, of which 7 are fully proved (A15, A16, A17, B03,
+D13, D14, D16) and 3 partly.
 
-**Open priority-1 rows, 20:**
+**Open priority-1 rows, 17:**
 
 | Row | Route | Target |
 |---|---|---|
@@ -882,10 +906,7 @@ and 3 partly.
 | PA-C14 | PROVE | marginal holder edge iff forced successor feasible |
 | PA-D06 | PROVE | global deterministic support minimality/factorization |
 | PA-D11 | PROVE | reachable support image and restricted minimality |
-| PA-D13 | PROVE | seven observable lead contexts per declaration |
-| PA-D14 | PROVE | lead-witness necessity |
 | PA-D15 | PROVE | witness validator soundness/completeness |
-| PA-D16 | WITNESS | feasible-but-unreachable support |
 | PA-E04 | PROVE | physics-only posterior under uniform chance assumptions |
 | PA-E05 | PROVE | finite exponential-tilt form |
 | PA-E06 | PROVE | forced-action world-nondiscrimination |
@@ -1096,3 +1117,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-09-07 | survey for this book: 27 files, 8,504 lines, 365 theorems; no sorry/native_decide/axiom; 32/32 manifest digests match | c00717d1 |
 | 2026-09-12 | this page: counts re-taken; M2 receipt reproduced byte-identically read-only (27 s); M3 `Types.lean` elaborates (3 s); no commit to the Lean sources since 2026-08-17 (the book rewrite adds a status note to `lean/README.md`) | — |
 | 2026-12-27 | default `lake build` passes with the M3 tree unedited; 103-name receipt `trick1_perfect_recall_net_axioms_v2.txt` added; `walt/ci/check.sh` builds and diffs the M3 tree | — |
+| 2026-12-27 | `LeadWitness.lean`: PA-D13, D14 and D16 (seven leadable contexts, lead-witness necessity, the feasible-but-unreachable support); standard axioms only | — |

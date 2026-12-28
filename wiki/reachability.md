@@ -45,7 +45,8 @@ Capacities (6,6,6); 18-tile pool `σ₀ ∪ doubles ∪ {2:1,3:1,3:2,4:1,4:2}`;
 `P₁ = U \ σ₀`, `P₂ = P₃ = U`. Hall-feasible and already reduced — yet among all 450
 static zero/one-void-context generators only two decode to it (zeros-trump called-7
 and NT context-0, both with only seat 1 void), and in both the *entire lead fiber is
-inside the hidden pool*, violating lead-witness necessity. Hence
+inside the hidden pool*, violating lead-witness necessity. In the Lean kernel since
+2026-12-27, by a shorter argument (`LeadWitness.lean`; see [lean](lean.md) §5, K11). Hence
 `R_Str ⊊ N(feasible)`: reachability is not capacities, not schedule, not Hall.
 
 ## Second feasible-but-unreachable witness — and the follower-supply obstruction
@@ -303,9 +304,10 @@ priority-0 rows closed). Row-to-declaration map: [lean-row-index](lean-row-index
 A kernel theorem never promotes a corpus status; rob receipts named here are
 conformance evidence, never a status change; exchange-adjudicated results are a third
 tier, neither corpus nor kernel. Of this page's content only the *definition* of
-reachability and its proof-irrelevance are kernel-proved (both priority 0); every
-reachability theorem, both witnesses, the ceilings and floors, the exact
-count and the whole exchange-tier interval are **not mechanized**.
+reachability and its proof-irrelevance are kernel-proved (both priority 0), and
+since 2026-12-27 so are REACH-05, REACH-07 and REACH-10. The other theorems, the
+second witness, the ceilings and floors, the exact count and the whole
+exchange-tier interval are **not mechanized**.
 
 | Result on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
@@ -313,11 +315,11 @@ count and the whole exchange-tier interval are **not mechanized**.
 | REACH-03 no runtime flag → v0.7 proof-irrelevance (TYPE-01; [discrepancies D1](discrepancies.md)) | PA-D10 (0) | **proved**: `CertifiedState := {P // Reachable K v P}`; equality, hashing and serialization factor through `.val` — the kernel counterpart of rob's INV-3 | `Reachability.lean:33` `CertifiedState`, `.ext`, `.ext_iff` |
 | REACH-01A viewer gauge; REACH-02 restricted-domain minimality | PA-D11 (1) | **open** | — |
 | REACH-04 exactly 50 capacity profiles | PA-D12 (2) | **open**; rob `r_nf_capacity_profiles` (50) conformance | — |
-| REACH-05 seven leadable contexts | PA-D13 (1) | **open**; rob `r_alg_contexts` conformance | — |
+| REACH-05 seven leadable contexts | PA-D13 (1) | **proved** 2026-12-27; also rob `r_alg_contexts` conformance | `LeadWitness.lean` `Declaration.card_leadContexts`, `leadFiber_sizes` |
 | REACH-06/06A schedule language and its census rows | no row | not mechanized; rob `r_out_schedule` reproduces all three rows | — |
-| REACH-07 lead-witness necessity | PA-D14 (1) | **open** | — |
+| REACH-07 lead-witness necessity | PA-D14 (1) | **proved** 2026-12-27 | `LeadWitness.lean` `Reachable.exists_lead_outside_pool` |
 | REACH-08/09 exact witness criterion; decidability | PA-D15 (1) | **open** | — |
-| REACH-10 feasible-but-unreachable witness | PA-D16 (1, WITNESS) | **open**; rob `r_unr_reach10` "450 generators; 2 matches; lead-fiber sizes (7, 1); all lead tiles hidden" conformance | — |
+| REACH-10 feasible-but-unreachable witness | PA-D16 (1, WITNESS) | **proved** 2026-12-27: feasible, already reduced, and the fiber of no reachable state, for every contract, viewer, hand and legal prefix. The proof needs no list of generators; that exhaustion stays with rob: `r_unr_reach10` "450 generators; 2 matches; lead-fiber sizes (7, 1); all lead tiles hidden" conformance | `LeadWitness.lean` `feasible_not_reachable`, `BlankVoid.not_reachable` |
 | REACH-11/11A ceiling 46 (64,123,542,674,901); REACH-12 floor 26 (44,352,165); REACH-13 interval `[26,46]` | PA-D18 (4, PROVE/REFLECT) | **open**, deliberately late in the queue; ingest verifier (re-run 2026-09-12: "proved standalone reachable-support interval: 26..46 bits", identical), rob `r_out_profiles`, `r_nf_floor`, `r_out_interval` conformance | — |
 | REACH-14/15/16 (rec) symbolic support reachability, deal-free replay | no row (rec-only; rec Kernel spine K11) | not mechanized; rob `r_sym_corpus` (108 hands; 3,024 transitions), `r_sym_reject` (324) conformance | — |
 | x:002 outer language not tight; follower-supply obstruction | exchange tier; no row | not mechanized; rob `x-r_unr_002_*` conformance | — |

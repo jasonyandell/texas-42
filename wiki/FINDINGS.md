@@ -209,7 +209,9 @@ I found **no incorrect theorem**. Specific scrutiny:
   branch (declare doubles).
 - The **REACH-10 exhaustion** (450 static generators): its completeness relies on the
   proved fact that capacities (6,6,6) admit at most one void context, and that cells
-  are determined by (declaration, context, membership pattern) — sound.
+  are determined by (declaration, context, membership pattern) — sound. The
+  conclusion no longer rests on it: the kernel proves REACH-10 without the
+  generators (PA-D16, 2026-12-27).
 - The **strict-Hall / essential-exclusion** proofs (CELL-18/19/20) — the slack
   bookkeeping is right; the linear ternary validator's sufficiency argument holds
   because each tile excludes ≤1 seat so every 2-seat subset sees all of `W`.

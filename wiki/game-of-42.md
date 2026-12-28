@@ -247,7 +247,7 @@ simply not producible.
 
 There is an explicit witness: a knowledge state that passes the consistency test,
 is already fully reduced, and that no legal history can generate (REACH-10, corpus
-theorem). A sharper one came from the external channel: a state passing *all four*
+theorem; kernel-proved 2026-12-27). A sharper one came from the external channel: a state passing *all four*
 known necessary tests and still unreachable — 425,520 candidate histories
 enumerated, zero realising it (exchange-adjudicated CONFIRMED, program green, 3 of
 3 referees SOUND; independently reproduced in Rust). Both are permanent regression
@@ -342,7 +342,7 @@ was meant. The second is a real condition — a formalization can be perfectly p
 and about the wrong object — and the project's answer is its trust boundary rule:
 an external `PASS` is never imported as an axiom, and finite claims enter the
 kernel only by direct proof, a proved-sound decision procedure, or proved
-reflection. What it does not guarantee: the priority-1 rows are not covered; the
+reflection. What it does not guarantee: most priority-1 rows are not covered; the
 two big exhaustive receipts (the 737,100-case rule-reader agreement, the auction
 census) are deliberate later reflection targets; and none of the exchange-tier
 reachability numbers are kernel-proved. Nothing under `rob/`, `lean/` or `ingest/`

@@ -95,4 +95,4 @@ predates rec's mathematics — and no kernel coverage.
 | ALG-18/19: `2↔3` transports contextual game order exactly between declaration layers 2 and 3 and no other | PA-A17 (1) | **proved** (a `9×8×28×28` kernel `decide`); the docstring's caveat matches this page — it transports the game-order reduct, not literal numeric rank labels | `Transport.lean:201` `swap23_transport_iff` |
 | ALG-22/23/24 (rec): unscored complement transports, three mechanics classes, 49 transports / 307,328 comparisons | no row (rec-only) | not mechanized; rob `r_alg_unscored_transport` (49; 307,328) and `r_alg_mechanics_classes` (3) conformance | — |
 | x:004 transport commutation `f_{t,u}(R_t) = R_u` | exchange-adjudicated tier; no row | not mechanized; rob `verify_transport` conformance | — |
-| REACH-05: seven leadable contexts, lead-fiber sizes `{1..7}` | PA-D13 (1) | **open**; rob `r_alg_contexts` conformance | — |
+| REACH-05: seven leadable contexts, lead-fiber sizes `{1..7}` | PA-D13 (1) | **proved** 2026-12-27; also rob `r_alg_contexts` conformance | `LeadWitness.lean` `Declaration.card_leadContexts`, `leadFiber_sizes` |
