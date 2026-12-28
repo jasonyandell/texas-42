@@ -326,6 +326,13 @@ prose-resolver agreement), which is a deliberate later reflection target.
     already share; `redundant_observation` — it gains nothing when the belief
     already fixes what it adds.
 
+- `Texas42/ThresholdReversal.lean` — expected points and making the bid can
+  prefer different choices (PA-E12, Math §11.3):
+  - `lottery_reversal` — the two score lotteries of §11.3, at threshold 31;
+  - `Witness.threshold_reversal` — the same at a legal endpoint, one belief and
+    one field: `4-1` has more expected points, `3-1` makes `P(32)` more often,
+    and `4-1` makes `P(35)` more often.
+
 - `Texas42/Witness.lean` — **the exact legal 90-world witness**
   (PA-E10, Math §10.4; K15's named theorem):
   - the §10.4 endpoint internalized — contract `P(31)` no-trump by

@@ -57,7 +57,8 @@ isomorphism theorems and never as "the" strategic quotient.
 
 Named lenses: declaring points, signed differential (`= 2·points − 42`, same ordering,
 UTIL-02), contract success, hand marks, match win. Expected points and contract
-success can rank lotteries **oppositely** [Constructed counterexample, UTIL-03]; the
+success can rank lotteries **oppositely** [Constructed counterexample, UTIL-03], and
+they can prefer different legal leads at one information state **[kernel, PA-E12]**; the
 90-world witness flips the actual best action under all four hand lenses. Best
 response: with finitely many reachable information records, bounded utility, fixed
 field, a deterministic contingent policy attains the max; independent private
@@ -100,9 +101,9 @@ axiom (grep re-verified 2026-09-12), as of commit d190b26 (2026-08-02; all 42
 priority-0 rows closed). Map: [lean-row-index](lean-row-index.md). A kernel theorem
 never promotes a corpus status. Kernel-proved here: strategic
 sufficiency, best-response existence, the coordinate-only criterion, the
-hand-order gauge, the partner-information boundary, and the
+hand-order gauge, the partner-information boundary, the threshold reversal, and the
 information/mechanical non-injectivity;
-the utility lenses, quotients and seat gauges are all open or unlisted.
+the match-win lens, the strategic quotients and the seat gauges are open or unlisted.
 
 | Result on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
@@ -110,13 +111,14 @@ the utility lenses, quotients and seat gauges are all open or unlisted.
 | STR-02 `(c, β)` shorthand | — | not stated | — |
 | STR-04/04A coordinate-only value criterion; scalar ≠ action-value factorization | PA-E09 (1) | **proved** (2026-12-27): a value is a function of a coordinate iff constant on its fibers, for scalars and, given a transport of legal actions, for action values; the two-state example separates the two | `BestResponse.lean` `scalar_factorization_iff`, `action_factorization_iff`, `scalar_factorization_not_action` |
 | UTIL-04A/B deterministic best response attains the max | PA-E08 (1) | **proved** (2026-12-27), generically and for the contracted hand: a deterministic legal policy on public lines attains the maximum, and a private tape choosing among policies cannot beat it | `BestResponse.lean` `exists_bestResponse`, `randomized_le_bestResponse`, `exists_hand_bestResponse` |
-| UTIL-03 expected points vs contract success rank oppositely | PA-E12 (2, WITNESS) | **open** | — |
+| UTIL-03 expected points vs contract success rank oppositely | PA-E12 (2, WITNESS) | **proved** (2026-12-28), and more than the row asks. The two lotteries of Math §11.3: `30 > 29.4` points, make `0 < 0.7`. Then two legal leads at one information state, with one belief and lowest-ID play after the lead: `4-1` has more expected points (`664/25` against `1897/75`), `3-1` makes `P(32)` more often (`1/3` against `8/25`), and `4-1` makes `P(35)` more often (`8/25` against `1/5`) | `ThresholdReversal.lean` `lottery_reversal`, `Witness.threshold_reversal`, `expected_points`, `make_best_low`, `make_best_high` |
+| UTIL-02 points and signed differential give one ordering | no row | **proved** (2026-12-28) for expectations under any two beliefs | `ThresholdReversal.lean` `FinPMF.exp_differential_lt_iff` |
 | TEAM-01 shared utility does not merge partner information | PA-F07 (1, PROVE/BOUNDARY) | **proved** (2026-12-28): a controller that sees both hands has a strictly finer record in every deal; at the 90-world endpoint one that adds partner's hand to the lead decision earns `48/7` where seat 3's own record allows at most `10/7`, same utility and belief; an observation the belief already fixes adds nothing | `Boundaries.lean` `mergedInfo_strict`, `Witness.merged_controller_gains`, `redundant_observation` |
 | HAND-06 local slot order is a gauge | PA-F01 (1) | **proved** (2026-12-28) for the contracted hand: `V(χ') = V(χ)`, `Q_χ'(i) = Q_χ(ρ⁻¹ i)`, and both are the physical values when the belief lives on compatible deals; a rule on slot numbers is not invariant | `HandGauge.lean` `slotVal_reencode`, `slotQ_reencode`, `slotVal_eq_handVal`, `slotQ_eq_handQ`, `fixed_slot_not_invariant` |
 | HAND-01/02/03/04/05/08 marked hand; boundary recoverability; the nine-algebra auction bundle; action as expenditure; non-identifiable attributions | no rows | not mechanized | — |
 | STR-03 Bellman accounting; STR-05 structural isomorphism sufficient, not necessary; FILT-01/02 predicate restriction and stopping frontier | no rows | not mechanized (STR-03's one-segment-boundary discipline is what `Strategic.lean`'s `BeliefProc` *assumes* in its segment reward/filter signature, not a theorem about it) | — |
 | The 90-world witness this page cites | PA-E10 (0) | **proved** — see [belief-vs-support](belief-vs-support.md) | `Witness.lean:728` |
-| QUO-01 / PLAY-07 physical congruence (reduced play state Markov for the hand) | PA-B12 (1) | **open** | — |
+| QUO-01 / PLAY-07 physical congruence (reduced play state Markov for the hand) | PA-B12 (1) | **proved** for the hand; match residue is not mechanized | `Play.lean` `physical_congruence` |
 | INFO-10 mechanical projection ≠ information state (the boundary the quotients respect) | PA-F05 (0) | **proved**: two `DealLocalInfo` records differing only in which losing seat bid `P(30)` are distinct with identical mechanical projections | `Information.lean:47` `mech_not_injective` |
 | QUO-02 field-relative strategic isomorphism; QUO-03/04 evidence cannot be forgotten | PA-F06 (2); no rows | **open** / not mechanized | — |
 | SYM-01 rotations `C₄`; SYM-02 bidder anchoring; SYM-03 reflection fails | PA-F02, PA-F03, PA-F04 (2) | **open** | — |

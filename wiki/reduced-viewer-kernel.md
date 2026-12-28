@@ -119,7 +119,7 @@ bugs live — a prose proof composing four congruences, unmechanized.
 | PLAY-12/13 current-trick fold `χ = (q, r, w, z)`, chain ≤ 13, six pending values | none (rec K12) | **not mechanized**; rob `r_alg_competitive_ordinal` "max 13" conformance; `verify_reduced_kernel.py` "folded trick: 737,100 trick cases; 2,211,300 sequential updates" re-run 2026-09-12, identical | — |
 | PLAY-14 actor from capacities (84 shapes); PLAY-15/16 score recovery (3,132 prefixes), utility-relative residue | none (rec K12) | **not mechanized** | — |
 | PLAY-17 / FAC-02 reduced viewer kernel `K = (δ, H_m, N, τ, α_U)` | none (rec K12) | **not mechanized** | — |
-| QUO-01 / PLAY-07 physical Markov congruence (the reduced play state is Markov for the hand) | PA-B12 (1) | **open** | — |
+| QUO-01 / PLAY-07 physical Markov congruence (the reduced play state is Markov for the hand) | PA-B12 (1) | **proved** for the hand | `Play.lean` `physical_congruence` |
 | QUO-09/10/11 mechanical Myhill–Nerode future equivalence (5,898 machines / 17,560 pairs) | none (rec K14) | **not mechanized** | — |
 | OPEN-01 COLLAPSE: `K` strictly finer than the future-equivalence quotient (dead-cut lemma) | exchange tier x:003; no row | **not a kernel proof**; not reproduced by rob either (a slice-03 regression target, [rob-slices](rob-slices.md)) | — |
 | "Storing both authorities is forbidden" (D2) | design discipline | realized by construction: `Cells.lean` computes cells as derived views of the public record, never as fields | `Cells.lean` module docstring |
