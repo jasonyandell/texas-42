@@ -129,12 +129,12 @@ proof, no exchange panel, and **not reproduced by rob**.]
   the project's private papers repository (`verify/exact/`, `verify/exact/second/`,
   `verify/same_question.py`).
 
-## A short test, and where it stops (REACH-22 to REACH-28; OPEN-12)
+## A test that replays nothing (REACH-22 to REACH-29; OPEN-12)
 
 **[Theorems — kernel-proved 2026-12-28, for every viewer and all nine declarations;
-no corpus row]** Can a support be checked without replaying any history? During the
-first two tricks, yes. In
-general two things go wrong: one tile gets counted for two tricks (REACH-23), and a
+no corpus row]** Can a support be checked without replaying any history? Yes, at all 50
+capacity profiles, by counting seen tiles (REACH-29, at the end of this section). During the
+first trick a short test does it. After that two things go wrong with short tests: one tile gets counted for two tricks (REACH-23), and a
 trick has no winner that fits (REACH-25).
 
 **The first trick (REACH-22).** Let every hidden seat still hold six or seven tiles:
@@ -299,19 +299,62 @@ tried over the seven profiles, 123,842 of them reachable. Without (2) the counts
 63 unreachable supports, all at (5,6,6) and (5,5,6). [Computation, on supports drawn to
 have voids.]
 
-**Still open.** The other 35 profiles, from (4,5,5), (5,4,5) and (5,5,4) on, with two tricks
-complete and a third begun. Naming tiles would name every trick but the first, which is most
-of a history. Counting needs each play to have a set of tiles that fits it on its own. A
-winner has to beat the others in its trick, which is a condition on several tiles at once. In
-the first trick that costs nothing: whichever tiles of `q` are played, the best can go to the
-winner. In a later trick a seat's earlier voids limit what it can play, so tiles cannot
-be passed around freely. Whether counts survive there is not settled.
+**The whole hand (REACH-29).** Counting needs each play to have a set of tiles that fits it
+on its own. A winner has to beat the others in its trick, which is a condition on several
+tiles at once. In the first trick that costs nothing: whichever tiles of `q` are played, the
+best can go to the winner. In a later trick a seat's earlier voids limit what it can play, so
+tiles cannot be passed around freely, and counts that say nothing about strength are wrong
+from (5,5,4) on [computation, below]. One more word in the description repairs them: a
+*level* for each complete trick, a trick key that the winner's tile reaches and the other
+three do not. Now each play has its own condition again.
+
+A description of `j` complete tricks and `c ≤ 3` further plays gives, for each trick `t`, its
+leader, the suit `q_t` led, the seats that have played and did not follow, and a level. The
+winner of a trick is the leader of the next. A tile fits the place of seat `s` in trick `t`
+when
+
+- it leads `q_t`, if `s` leads the trick;
+- it is outside `q_t` exactly if `s` is marked as not following;
+- it reaches the level if `s` leads trick `t + 1`, and is below it if not (complete tricks);
+- it belongs to no suit that `s` failed to follow in an earlier trick.
+
+A support, at any capacity profile, is reachable **iff**, for some such description, it is the
+normal form of its pool and capacities with the voids shown; each hidden seat's capacity is
+seven less its plays; and for every set `X` of places
+
+1. at least `|X|` seen tiles fit some place of `X`;
+2. of the seen tiles in suits the viewer did not follow, those that fit no place of `X` are at
+   most as many as the places outside `X`.
+
+The proof is shorter than those for the second trick, because every play is a place, the
+viewer's too, and no play is argued away. One way reads the description off the history
+behind a view. The other gets distinct tiles from Hall's theorem, deals them, and plays the
+tricks one after the other.
+
+*What this is not.* It is a finite test (only the 28 keys matter as levels), and it names no
+tile, deal or play. It is not short. The descriptions multiply with each trick, and `n` plays
+give `2^n` sets `X`; for a given description, finding distinct tiles by matching is quicker
+than checking the inequalities. It gives no new count of the reachable supports, and it has
+not been run at every profile.
+
+*Against a SAT decider at (5,5,4)* [computation, on supports drawn to have voids]: right has
+won the second trick and led the third. On all 32,257 random
+supports tried (seeds 1 to 7 and 11), 21,810 of them reachable, the counts with levels agreed
+with the decider. Without levels they accepted 119 that cannot arise, and rejected none that
+can. One of the 119: seen `0:0, 1:0, 3:0, 4:0, 6:0, 2:1, 3:1, 4:1, 5:1, 5:2, 5:3, 5:4, 5:5, 6:5`;
+only right can hold `2:0`, only left or partner `5:0`. With fives trumps, trumps were led
+once, to show right void, and blanks once, to show left and partner void. Only `0:0` leads
+blanks, and it is the best of them. Right did not lead it, having no trump to win the first
+trick with; so right could not win the second. The other readings fail too [SAT decider]. The test run there describes the first trick
+as in REACH-28, without a level, and the second with one. Script (this Mac):
+`~/code/shared/109f5cb98d1646a769d4231d/check_third_lead.py`.
 
 Lean: `OpeningSupports.lean` `mem_reachableSupports_iff_firstTrick`;
 `DoubleBooked.lean` `DoubleBooked.not_reachable`, `exists_admissible_not_reachable`;
 `SecondLead.lean` `mem_reachableSupports_iff_secondLead`;
 `SecondTrick.lean` `mem_reachableSupports_iff_secondTrick`; `SecondCounts.lean`
-`mem_reachableSupports_iff_secondCounts`, `exists_covering_iff`; `UnwonTrick.lean`
+`mem_reachableSupports_iff_secondCounts`, `exists_covering_iff`; `HandCounts.lean`
+`mem_reachableSupports_iff_handCounts`; `UnwonTrick.lean`
 `LegalView.exists_distinctTricks`, `Unwon.not_reachable`,
 `exists_distinctTricks_not_reachable`;
 `TrickHistory.lean` `Reachable.exists_history`, the completed tricks behind a record.
@@ -519,5 +562,6 @@ second witness, the exact count and the whole exchange-tier interval are **not m
 | REACH-26 exact test when only the left has played to the second trick (capacities (5,6,6)) | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `SecondTrick.lean` `mem_reachableSupports_iff_secondTrick`, `S = {0}` |
 | REACH-27 exact test for the whole second trick (seven profiles, (6,5,6) to (5,5,5)) | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `SecondTrick.lean` `SupportNF.SecondTrick`, `mem_reachableSupports_iff_secondTrick` |
 | REACH-28 the same by counting seen tiles, none named (seven profiles) | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `SecondCounts.lean` `SupportNF.SecondCounts`, `mem_reachableSupports_iff_secondCounts` |
+| REACH-29 exact test by counting for the whole hand (all 50 profiles), with a strength level for each complete trick | no row (OPEN-12) | **proved** 2026-12-28, both directions, for every viewer | `HandCounts.lean` `SupportNF.HandCounts`, `mem_reachableSupports_iff_handCounts` |
 | REACH-21 exact count 6,518,424,077,811 | two-program exhaustive computation; no row | not mechanized; not reproduced by rob | — |
 | x:004 transport commutation, 9 → 3 classes | exchange tier; no row | not mechanized; rob `verify_transport` conformance | — |

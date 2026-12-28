@@ -269,6 +269,9 @@ Layer A is complete.
 - `Texas42/SecondCounts.lean` — the same by counting seen tiles, with none named:
   `mem_reachableSupports_iff_secondCounts`. `exists_covering_iff` is Hall's theorem for
   filling every place and using up a given set of tiles at once.
+- `Texas42/HandCounts.lean` — the test by counting for the whole hand, every capacity
+  profile: `mem_reachableSupports_iff_handCounts`. A strength level for each complete
+  trick says who won it without comparing tiles.
 - `Texas42/UnwonTrick.lean` — `LegalView.exists_distinctTricks`, distinct tiles for all
   void contexts at once, necessary at every capacity profile; and
   `Unwon.not_reachable`, a support that has them and that no legal play produces.

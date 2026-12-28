@@ -30,6 +30,7 @@ import Texas42.DoubleBooked
 import Texas42.SecondLead
 import Texas42.SecondTrick
 import Texas42.SecondCounts
+import Texas42.HandCounts
 import Texas42.UnwonTrick
 import Texas42.Belief
 import Texas42.DealCount

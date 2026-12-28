@@ -28,7 +28,7 @@ never claims, and nothing above the walt fence cites them.
   *Still open around it:* a reproduction in rob or a kernel proof of the exact count
   (the kernel has the interval [26,46], PA-D18, 2026-12-28); the
   declaration-tagged census `|R~| = 7·r_pip + |R_DT| + |R_NT|`; a practical numbering
-  of the reachable supports; and OPEN-12 below.
+  of the reachable supports.
 - **OPEN-01 (rec form) — RESOLVED, COLLAPSE** [exchange-adjudicated CONFIRMED
   (ALL_PASS 0.43s; 3/3 SOUND) — external tier, not a kernel proof
   ([claim-ledger](claim-ledger.md))]: the reduced viewer kernel `K = (δ, H_m, N, τ, α_U)` is proved
@@ -43,26 +43,23 @@ never claims, and nothing above the walt fence cites them.
   `exchange/adjudication/programs/003.py` + `witnesses/003.json`. See
   [reduced-viewer-kernel](reduced-viewer-kernel.md). The witness is rob slice 03's
   required regression, so it too waits on slice 03.
-- **OPEN-12 (rec form) — SETTLED FOR 15 OF 50 CAPACITY PROFILES, open for the rest** [kernel-proved
-  2026-12-28; no ledger row]: is there a closed-form *support-only* reachability
-  criterion? While every hidden seat holds six or seven tiles (8 of the 50 capacity
-  profiles) there is one: one void context, a seen lead for it, and at most one more
-  seen tile of its suit (REACH-22, an iff). After that the conditions of this kind,
-  each about one void context, are necessary and not sufficient: a support at (5,5,6)
-  passes them all and cannot arise, because `6:4` is counted for two tricks
-  (REACH-23). There is an iff again when the partner or right has just led the second
-  trick, capacities (6,5,6) and (6,6,5): distinct seen tiles for that trick, and a
-  winner that fits (REACH-24). Distinct seen tiles for all void contexts at once are
-  necessary at every profile and not sufficient: a support at (6,5,6) has them and
-  cannot arise, because the seat that leads next could not have won (REACH-25).
-  With a winner that leads the next trick, and voids kept once shown, there is an iff for
-  the whole second trick, (5,6,6) to (5,5,5); that test names the second trick's tiles,
-  at most four (REACH-26, REACH-27). Counts can replace the names: Hall's condition over
-  the plays, and its mirror image for a suit the viewer has run out of (REACH-28).
-  *Still open:* the other 35 profiles, where naming tiles the same way would mean every
-  trick but the first, and where it is not known whether counts suffice. Symbolic public-trace replay is
-  exact for every profile and needs no hidden deal (REACH-14/15), but still carries
-  legal ancestry. Statement and proof idea: [reachability](reachability.md).
+- **OPEN-12 (rec form) — CLOSED 2026-12-28 at all 50 capacity profiles** [kernel-proved;
+  no ledger row]: is there a closed-form *support-only* reachability criterion? There is a
+  finite one that names no tile, deal or play (REACH-29, an iff). Describe the tricks by
+  who led, the suit led, who did not follow, and a strength level that only the winner's
+  tile reached. Each play is then a place with its own set of fitting tiles, and two
+  families of counts over sets of places decide: Hall's condition, and its mirror image
+  for suits the viewer did not follow. It is not short: the descriptions, and the sets of
+  places, multiply with each trick.
+  Shorter tests, also iffs, hold early. In the first trick (8 profiles): one void context, a
+  seen lead for it, and at most one more seen tile of its suit (REACH-22). In the second
+  (7 profiles): naming at most four tiles (REACH-24, REACH-26, REACH-27), or counting
+  without levels (REACH-28). Two simpler conditions are necessary and not sufficient: one
+  void context at a time (REACH-23), and distinct tiles for all of them (REACH-25).
+  *Still open:* whether a test about as short as REACH-22 exists after the first trick, and
+  which of the inequalities can be dropped. Symbolic public-trace replay stays exact for
+  every profile and needs no hidden deal (REACH-14/15). Statement and proof idea:
+  [reachability](reachability.md).
 - **OPEN-02/03**: minimal retained continuation record, minimal latent field-state
   representation, and minimal utility residue for arbitrary history-dependent
   fields/utilities — not established.

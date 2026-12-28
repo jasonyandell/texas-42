@@ -307,10 +307,10 @@ strictly finer than the true quotient via the dead-cut lemma
   decision-sparse economy claim is preserved on
   [walt-decision-sparse](wiki/walt-decision-sparse.md) and was overtaken by the
   counted-belief and focal-horizon programs; its lineage is recorded there.
-- **OPEN-12** — a short test for reachability, without replaying a history. Proved for
-  the first two tricks; open at the other
-  35 of 50 capacity profiles, where the simple conditions are proved insufficient ([open-problems](wiki/open-problems.md)). Its neighbour OPEN-11, the exact count, was
-  closed on 2026-12-25; rob has not reproduced the number.
+- **OPEN-12** — closed on 2026-12-28: reachability has an exact test by counting seen
+  tiles, without replaying a history, proved at all 50 capacity profiles. Whether a *short*
+  one exists after the first trick is open ([open-problems](wiki/open-problems.md)). Its
+  neighbour OPEN-11, the exact count, was closed on 2026-12-25; rob has not reproduced the number.
 - **The constellation direction** (idea tier —
   [idea-retrograde-rank](wiki/idea-retrograde-rank.md)): backward induction over
   constellations, with exchange-tier anchors C1 (x:009 proof chain), R1 (x:010), and

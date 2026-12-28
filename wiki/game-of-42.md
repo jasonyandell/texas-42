@@ -857,11 +857,12 @@ corpus-proved boundary.
 **Open at the corpus and exchange tiers** — inventoried at
 [open-problems](open-problems.md):
 
-- **A support-only reachability test after the second trick.** For the first two tricks
-  short tests are kernel-proved. Later, deciding reachability still requires replaying a
-  history, though one free of any hidden deal: checking each void suit by itself is
+- **A short reachability test after the first trick.** An exact test that only counts seen
+  tiles is kernel-proved for the whole hand (OPEN-12, closed 2026-12-28), and a short one for
+  the first trick. The general one is long: it tries every description of the tricks by
+  suits, seats and strengths. Simpler conditions fail: checking each void suit by itself is
   not enough, because one played tile cannot serve two tricks; and distinct tiles are
-  not enough either, because whoever leads must have won the trick before (OPEN-12).
+  not enough either, because whoever leads must have won the trick before.
 - **Beliefs off the beaten path, and the match horizon.** What a player should
   believe after an event their model called impossible must be *chosen*, not
   derived; and a match with repeated all-pass redeals has no bounded length
