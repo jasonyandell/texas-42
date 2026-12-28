@@ -159,10 +159,11 @@ only, no REACH-\* impact). Owning page:
    `lean/Texas42/Witness.lean` — fiber equality, 90 legal replays, both posteriors,
    and the value columns from 180 kernel-evaluated rollouts, closing with
    `ninety_world_witness`. No external receipt imported (TRUST-01). Its
-   *minimality* is now **refuted** at the rob-verified tier ([open-problems](open-problems.md)
-   #3): `|Φ| ≥ 2` trivially and **2 is attained** both policy-independently at
+   *minimality* is **refuted**, in the kernel since 2026-12-28
+   (`TwoWorldWitness.lean`, [open-problems](open-problems.md) #3): `|Φ| ≥ 2` trivially and **2 is attained** both policy-independently at
    trick 6 play 4 (`(1,1,1)`, `P(31)` NT) and at trick 6 lead (`(2,2,2)`, `P(36)` NT,
-   via active voids), certified in `rob/crates/verify/src/s3.rs` / `r_cell.rs`.
+   via active voids). Lean has the first, against every field; both are certified in
+   `rob/crates/verify/src/s3.rs` / `r_cell.rs`.
 4. **Feasible ≠ reachable with an explicit reduced witness** (REACH-10) plus the
    **[36,45]-bit interval** (corpus-proved [26,46], narrowed to [36,45] at the
    exchange-adjudicated tier by REACH-17 + REACH-18 — combined floor 36,913,384,410 >

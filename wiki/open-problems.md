@@ -118,10 +118,12 @@ never claims, and nothing above the walt fence cites them.
    lead-witness, this witness passes it; the newly established follower-supply
    obstruction is the fifth necessary condition — see [reachability](reachability.md).)
 3. **Minimality of the 90-world witness — RESOLVED (negative; exact minimum is 2)**
-   [rob-verified finite check — not yet mechanized in Lean]: **no**, 90 is not
+   [**kernel-proved** 2026-12-28 with the policy-independent witness,
+   `lean/Texas42/TwoWorldWitness.lean`; rob-verified before that]: **no**, 90 is not
    minimal; the exact global minimum fiber cardinality is **2**. A 1-world fiber
-   admits only a single probability distribution (`μ_A = μ_B`), so `|Φ| ≥ 2` is an
-   unconditional lower bound, and **2 is attained** by two certified legal witnesses
+   admits only a single probability distribution (`μ_A = μ_B`), so `|Φ| ≥ 2` is a
+   lower bound at every record (`two_le_ncard_of_reversal`; the payoff of each
+   choice in each world must be the same after both auctions), and **2 is attained** by two certified legal witnesses
    in `rob/crates/verify/src/s3.rs` (tests in `rob/crates/verify/tests/r_cell.rs`),
    each with exact auction/prefix replay, independent deal-enumeration parity
    (`Φ(derive_rule_cells) = ρ(Ω(I))`), strictly positive exact-rational posteriors
@@ -134,12 +136,15 @@ never claims, and nothing above the walt fence cites them.
      seat 0 leaving `{1-0, 4-1}` split between seats 1 and 2 (`|Φ| = 2`), flipping
      `4-4` vs `5-1` (declaring points `34/18` vs `18/34`). Because every play on
      trick 7 has a singleton legal set (`legal.len() == 1`), the flip holds under
-     **every** post-endpoint opponent policy.
+     **every** post-endpoint opponent policy. Kernel theorem
+     `TwoWorld.two_world_witness`: the fields after the two auctions may even differ
+     and may be random, and any utility that prefers 34 points to 18 will do, so all
+     four §10.4 lenses are instances (`lenses`).
    - **Trick-6-lead `(2,2,2)` witness** (`two_world_trick6_lead_witness_check`):
      empty current trick after 5 completed tricks (exact same phase as §10.4),
      `P(36)` NoTrump, key tile `2-0`; active public voids reduce the 6-tile unseen
      pool from 90 to 2 worlds, flipping leads `4-1` vs `6-5` (declaring points
-     `35/40` vs `40/35` under `lowestLegal`).
+     `35/40` vs `40/35` under `lowestLegal`). Rob tier only, not in Lean.
    (The 90-world witness *itself* remains the proof-assistant kernel theorem PA-E10,
    `ninety_world_witness`, 2026-08-02; its fiber size 90 comes solely from having no
    active void on the 6-tile unseen pool. See [proof-assistant-plan](proof-assistant-plan.md).)

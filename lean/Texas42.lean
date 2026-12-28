@@ -47,6 +47,7 @@ import Texas42.StrategicIso
 import Texas42.Boundaries
 import Texas42.ThresholdReversal
 import Texas42.EarlySettlement
+import Texas42.TwoWorldWitness
 import Texas42.ConstellationCore
 import Texas42.ConstellationSuffix
 import Texas42.ZoraInstance

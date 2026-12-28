@@ -796,7 +796,7 @@ Not in the kernel: the exchange-tier narrowing of the interval and the exact
 count REACH-21, both owned by [reachability](reachability.md), whose dissent
 caveats travel with them.
 
-### K15 Finite belief layer (`Belief.lean`, `Posterior.lean`, `Strategic.lean`, `BestResponse.lean`, `HandGauge.lean`, `SeatGauge.lean`, `StrategicIso.lean`, `Boundaries.lean`, `ThresholdReversal.lean`, `Witness.lean`, PA-E01–E12, F01–F04, F06, F07)
+### K15 Finite belief layer (`Belief.lean`, `Posterior.lean`, `Strategic.lean`, `BestResponse.lean`, `HandGauge.lean`, `SeatGauge.lean`, `StrategicIso.lean`, `Boundaries.lean`, `ThresholdReversal.lean`, `Witness.lean`, PA-E01–E12, F01–F04, F06, F07; `TwoWorldWitness.lean`, no row)
 
 ```lean
 theorem physicalBelief_support_isWorld (prior : FinPMF Deal)
@@ -955,7 +955,8 @@ seat 2 always passes.
 | mark ceiling `min(cap, 5)`, attained at every cap | `Auction.lean`, `AuctionCount.lean` `mark_ceiling_reached` | — |
 | auction history counts 2380…3214, for every cap | `AuctionCount.lean` `card_complete`, `card_complete_table` (PA-B04) | — |
 | `{id, 2↔3}` count-preserving maps; transport exactly at δ ∈ {2, 3} | `Transport.lean` | — |
-| 90 worlds; posterior weight sums 210 and 120; the four values and four make probabilities of §6 | `Witness.lean` | minimality of 90 ([open-problems](open-problems.md) item 3) |
+| 90 worlds; posterior weight sums 210 and 120; the four values and four make probabilities of §6 | `Witness.lean` | — |
+| 2, the least number of worlds with an auction-induced reversal | `TwoWorldWitness.lean` `two_le_ncard_of_reversal`, `TwoWorld.two_world_witness` | the trick-6-lead witness at capacities `(2,2,2)` (rob) |
 | 56,448 = 9·8·28·28 key comparisons | `ConstellationCore.positive_key_injective` (and `swap23_transport_iff`'s sweep) | — |
 | suffix values −11 and 16 | `ConstellationSuffix.lean` examples | the C1 factorization theorem (x:009, exchange tier) |
 | 399,072,960 = 21!/(7!·7!·7!) | `Trick1Foundation.openingDealCount_eq_multinomial` and `Deal.card_with_hand` (PA-B05) | — |
@@ -1013,10 +1014,30 @@ tier it is a finite verification, and since 2026-08-02 it is also a kernel
 theorem. The remaining two §10.4 lenses are positive affine transforms of the
 two proved and are not separately stated.
 
-**What it does not establish.** That 90 is the least fiber size exhibiting the
-flip — minimality is open ([open-problems](open-problems.md) item 3). The
-values `Q` are those of one named field policy (lowest-ID); the theorem is
-about that field, exactly as §10.4 is.
+**What it does not establish.** The values `Q` are those of one named field
+policy (lowest-ID); the theorem is about that field, exactly as §10.4 is. Nor is
+90 the least number of worlds with such a flip.
+
+**The least is two [kernel, no ledger row].** `TwoWorldWitness.lean`, 2026-12-28.
+`two_le_ncard_of_reversal`: at any record, two beliefs that order two choices
+oppositely need two worlds, if each choice has the same payoff in each world after
+both auctions. `TwoWorld.two_world_witness` attains two. The contract is again
+`P(31)`, no-trump, by seat 3; the auctions are `[pass, pass, P30, P31]` and
+`[pass, P30, pass, P31]`; 23 plays are out and seat 3 completes the sixth trick
+with `4-4` or `5-1`. The voids leave `6-4` to seat 0, and seats 1 and 2 hold `1-0`
+and `4-1`, one each:
+
+| `1-0` is with | belief after the first auction | after the second | points for `4-4` | for `5-1` |
+|---|---|---|---|---|
+| seat 1 | 1/5 | 2/3 | 34 | 18 |
+| seat 2 | 4/5 | 1/3 | 18 | 34 |
+
+Every later play is forced, so `value_eq` holds for every `PlayField`: random, with
+its own state, and a different one after each auction. The reversal needs only
+`u 18 < u 34`; `lenses` checks the four utilities of §10.4, and
+`reversal_inhabited` that the hypotheses can be met. As in §10.4 the bidding model is
+chosen: a seat able to bid `P(30)` does so with chance `2/3` holding `1-0`, else
+`1/3`. Rob has the same witness (`two_world_policy_independent_witness_check`).
 
 ---
 
@@ -1297,6 +1318,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `Boundaries.lean` | 247 | 17 | Witness, Information, Posterior | no context-free domino value; partners share utility, not hands (PA-E11, PA-F07) | kernel |
 | `ThresholdReversal.lean` | 503 | 39 | Boundaries | one belief, two legal leads: points and making the bid disagree, and the threshold decides (PA-E12) | kernel |
 | `EarlySettlement.lean` | 348 | 16 | ThresholdReversal, HandGauge | a contract fixed by the banked points can be settled early; points cannot (PA-B14) | kernel |
+| `TwoWorldWitness.lean` | 608 | 36 | BestResponse, ThresholdReversal | two worlds are enough for an auction-induced reversal, against every field, and one is not (K15; added 2026-12-28) | kernel; no ledger row |
 | `Witness.lean` | 757 | 39 | Strategic | **the 90-world witness**, internalized whole (K15, PA-E10) | kernel |
 | `ConstellationCore.lean` | 272 | 3 (+2 ex.) | Mathlib | self-contained core; `unique_winner` by 56,448-case `decide` (x:013) | kernel; no ledger row |
 | `ConstellationSuffix.lean` | 274 | 4 (+2 ex.) | ConstellationCore | suffix positions, exact minimax, `−11` and `16` (x:015) | kernel; no ledger row |
@@ -1536,3 +1558,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-28 | `SecondCounts.lean`: OPEN-12, the second-trick test by counting, through Hall’s theorem. No ledger row; standard axioms only | — |
 | 2026-12-28 | `HandCounts.lean`: OPEN-12 closed, the test by counting at all 50 capacity profiles. No ledger row; standard axioms only | — |
 | 2026-12-28 | `PipTransport.lean`: x:004 (the pip transports carry reachable supports onto reachable supports; three classes of declaration). No ledger row; standard axioms only | — |
+| 2026-12-28 | `TwoWorldWitness.lean`: open problem 3 (the least number of worlds with an auction-induced reversal is two, against every field). No ledger row; standard axioms only | — |

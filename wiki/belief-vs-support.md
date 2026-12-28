@@ -90,8 +90,10 @@ commit that closed the 42 priority-0 rows), internalized whole: the fiber is enu
 and proved equal to the cells, every world is replayed, the posteriors are exact
 rationals, and the values come from kernel-evaluated rollouts of the committed play
 machinery — no external receipt imported (TRUST-01). What the kernel settles is that
-the witness *holds*; whether 90 is the *smallest* such fiber remains **open**
-([open-problems](open-problems.md) item 3).
+the witness *holds*. Ninety is not the *smallest* such fiber: the least is **two**, also
+a kernel theorem since 2026-12-28 (`TwoWorldWitness.lean`; [open-problems](open-problems.md)
+item 3). That smaller witness is at the last play of the sixth trick, and it flips
+against every field, not only lowest-ID play.
 
 Related pointwise fact: the same physical tile `4-1` at the same endpoint has exact
 world-conditional values −22 and +22 in two fiber members — **no context-free scalar
@@ -125,7 +127,7 @@ independent tier. rob's `r_cell_ninety_world_support: 90` is conformance evidenc
 | STR-09: the lead flips under **all four** lenses | PA-E10 | **proved for two lenses** — expected signed differential (`−160/21, 10/7, −217/30, −52/5`) and contract-make probability (`1/3, 16/35, 1/3, 1/5`); the remaining two §10.4 lenses (expected declaring points; one-mark hand utility) are positive affine transforms of these and are **not separately stated** in Lean — the four-lens claim stays at corpus finite-verification tier | `Witness.lean:400` `expected_differentials`, `:438` `make_probabilities`, `:477` `posterior_action_reversal`, `:728` `ninety_world_witness` |
 | STR-10 no strategy fusion (every own action forced after the root lead) | — | not a named kernel theorem; the values `Q` come from 180 deterministic lowest-ID rollouts of the committed `PlayState.step` (`Witness.lowestLegal`, `rollout`) | — |
 | HAND-07 world-conditional values `−22` / `+22` of `4-1` | PA-E11 (1, WITNESS) | **proved** (2026-12-28): both values occur in deals compatible with the one record, so no function of the tile, or of the tile with the viewer's hand and the public play record, is the exact value; the same for expected values under the two auction beliefs | `Boundaries.lean` `lead_values_opposite`, `no_contextfree_value`, `no_record_value`, `no_record_expected_value` |
-| Minimality of 90 | no row | **open** | — |
+| Minimality of 90 | no row | **refuted** (2026-12-28): the least number of worlds is 2. One world admits one belief; two worlds suffice against every field and for every utility that prefers 34 points to 18 | `TwoWorldWitness.lean` `two_le_ncard_of_reversal`, `TwoWorld.two_world_witness` |
 
 Cost record (engineering, not a game result): `Witness.lean` verifies in 33 s under
 `decide +kernel` (all 35 such uses in the library are in this file); the elaborator

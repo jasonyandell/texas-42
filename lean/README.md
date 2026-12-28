@@ -460,6 +460,19 @@ Layer A is complete.
     under both the expected-differential and contract-make lenses.
     Mechanical state alone is not an exact strategic state.
 
+- `Texas42/TwoWorldWitness.lean` — two worlds are enough for that reversal, and
+  one is not (open problem 3; no ledger row):
+  - `two_le_ncard_of_reversal` — at any record, two beliefs that order two
+    choices oppositely, each choice having one payoff in each world, need at
+    least two worlds;
+  - `latentVal_of_forced` — when every later play is forced, a choice is worth
+    the utility of that one line, whatever the field;
+  - **`TwoWorld.two_world_witness`** — two legal auctions with one result, 23
+    common plays, exactly two worlds, both possible after either auction, and
+    opposite best plays (`4-4`, `5-1`) against every field, even one that knows
+    the auction, for every utility that prefers 34 points to 18;
+  - `reversal_inhabited` — such policies, beliefs and fields exist.
+
 - `Texas42/ConstellationCore.lean` — the constellation thread's core, in its
   own `Constellation` namespace (x:013):
   - `Pip`, `Domino` (canonical `(high, low)` subtype), `countPoints`, the nine
