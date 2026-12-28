@@ -36,8 +36,8 @@ support normal form as the coarsest exact quotient, exact rational Bayes
 conditioning on the fiber, strategic sufficiency of the belief state, and the
 90-world witness that separates support from belief. All 42 priority-0 rows of
 the v0.7 mechanization ledger are kernel-proved **[kernel; scoreboard
-bookkeeping]** (2026-08-02, commit d190b264). The reflection targets and the
-priority-1 rows listed in §10 are open.
+bookkeeping]** (2026-08-02, commit d190b264). All 27 priority-1 rows are proved
+too (2026-12-28). The reflection targets and the rows listed in §10 are open.
 
 **For the engineer.** 27 `.lean` files, 8,504 lines, 365 theorem/lemma
 declarations **[bookkeeping, counted 2026-09-12]**; toolchain
@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | `lean/ci/check.sh` checks both libraries for prohibited proof shortcuts and audits theorem dependencies (§7.3) | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06, E08, E09, and D07 at priority 2, in full (the C, D and E rows since 2026-12-27) | kernel |
-| Open ledger rows | 3 priority-1 rows (§10); 8 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06, E08, E09, E11, F01, F07, and D07 at priority 2, in full (the C, D, E and F rows since 2026-12-27) | kernel |
+| Open ledger rows | none at priority 1; 8 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -345,7 +345,7 @@ The first is proved by the specification's forcing argument (`5:5` forces
 permutations; the second is a 9 × 8 × 28 × 28 kernel `decide`. The docstring
 caveat travels with it: PA-A17 preserves the game-semantic order reduct, not
 numeric rank labels. Not in the kernel: K4's census of the three unscored
-mechanics classes as a theorem, and the seat/slot gauges (PA-F01–F04).
+mechanics classes as a theorem, and the seat gauges (PA-F02–F04). The slot gauge PA-F01 is under K15.
 
 ### K5 Objective contracted hand (`Auction.lean`, `Deal.lean`, `Play.lean`, PA-B01–B03, B05–B13)
 
@@ -641,7 +641,7 @@ Not in the kernel: the 26–46-bit reachable interval (PA-D18, priority 4) —
 the interval and its exchange-tier narrowing are owned by
 [reachability](reachability.md), whose dissent caveats travel with them.
 
-### K15 Finite belief layer (`Belief.lean`, `Posterior.lean`, `Strategic.lean`, `BestResponse.lean`, `Witness.lean`, PA-E01–E10)
+### K15 Finite belief layer (`Belief.lean`, `Posterior.lean`, `Strategic.lean`, `BestResponse.lean`, `HandGauge.lean`, `Boundaries.lean`, `Witness.lean`, PA-E01–E11, F01, F07)
 
 ```lean
 theorem physicalBelief_support_isWorld (prior : FinPMF Deal)
@@ -672,8 +672,8 @@ integrates the ground-truth latent value at every horizon, so every fixed
 admissible strategy's value and any finite-class best response is a function
 of `B = (c, e, β)`. The Straight-42 instantiation of the process is `handProc`
 (below); its belief is a parameter, and no theorem yet feeds it `physicalBelief`.
-The witness is §6. Not in the kernel: the context-free domino
-value counterexample (PA-E11), the threshold-utility reversal (PA-E12).
+The witness is §6. Not in the kernel: the threshold-utility
+reversal (PA-E12).
 
 **[kernel, PA-E04–E06]** `Posterior.lean` says what can move this posterior.
 `physics_belief_uniform`: if every deal consistent with the viewer's hand has
@@ -710,6 +710,32 @@ of a coordinate iff it is constant on the fibers of the projection;
 actions as data. `scalar_factorization_not_action` is the two-state example of
 Math §10.3: the best value factors, the action values do not, and no action is
 optimal in both states.
+
+**[kernel, PA-F01]** `HandGauge.lean`. An encoding `χ` puts the seven dealt tiles
+into slots, and `slotProc` is `handProc` with the viewer naming slots.
+`slotVal_reencode` is `V(χ') = V(χ)`; `slotQ_reencode` is `Q_χ'(i) = Q_χ(ρ⁻¹ i)`,
+where an action value is the best over policies that start with that action.
+`slotVal_eq_handVal` and `slotQ_eq_handQ` identify both with the physical values
+when the belief lives on deals compatible with the record.
+`fixed_slot_not_invariant` is the caveat of Math §9.6: the rule "play slot `i`"
+does not obey the gauge by itself.
+
+**[kernel, PA-E11]** `Boundaries.lean`. In two compatible deals of the 90-world
+endpoint the legal lead `4-1` is worth `-22` and `22`
+(`lead_values_opposite`), so no function of the tile is its exact value
+(`no_contextfree_value`). Adding the viewer's hand and the public play record
+does not help, for worlds (`no_record_value`) or for beliefs, where the two
+auctions of PA-E10 give `10/7` and `-52/5` (`no_record_expected_value`).
+
+**[kernel, PA-F07]** `mergedInfo_strict`: in every deal, for every seat, a
+controller that also sees the partner's hand separates deals that the seat
+cannot. `merged_controller_gains` shows that this matters under the same shared
+utility: at the 90-world endpoint, under the belief of auction A and lowest-ID
+play after the lead, every legal lead rule on seat 3's record earns at most
+`10/7`, and "lead `4-1` if the partner was dealt `4-4`, else `3-1`" earns `48/7`.
+`redundant_observation` is the exception: an observation the belief already
+fixes is worth nothing. The controller here changes only the lead, not
+the partner's later plays.
 
 ### 5.1 Which numbers are kernel-proved and which remain external
 
@@ -1039,6 +1065,8 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `Posterior.lean` | 438 | 26 | CapacitySampler | physics-only uniformity, exponential tilt, forced actions (K15, PA-E04–E06) | kernel |
 | `Strategic.lean` | 294 | 7 | Belief | `BeliefProc`, strategic sufficiency, best response as a function of `B` (K15) | kernel |
 | `BestResponse.lean` | 379 | 14 | Strategic, CapacityProfiles, Posterior | a deterministic best response exists, generically and for the contracted hand; when a coordinate determines the value (K15, PA-E08, PA-E09) | kernel |
+| `HandGauge.lean` | 389 | 19 | BestResponse | the slot order of a hand is a gauge: values ignore it, action values move with it (PA-F01) | kernel |
+| `Boundaries.lean` | 247 | 17 | Witness, Information, Posterior | no context-free domino value; partners share utility, not hands (PA-E11, PA-F07) | kernel |
 | `Witness.lean` | 757 | 39 | Strategic | **the 90-world witness**, internalized whole (K15, PA-E10) | kernel |
 | `ConstellationCore.lean` | 272 | 3 (+2 ex.) | Mathlib | self-contained core; `unique_winner` by 56,448-case `decide` (x:013) | kernel; no ledger row |
 | `ConstellationSuffix.lean` | 274 | 4 (+2 ex.) | ConstellationCore | suffix positions, exact minimax, `−11` and `16` (x:015) | kernel; no ledger row |
@@ -1062,16 +1090,8 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 ### 10.1 The ledger queue **[bookkeeping against v0.7 `65_MECHANIZATION_LEDGER.md`]**
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
-all proved; 27 at priority 1, of which 24 are fully proved (A15, A16, A17, B03, B05, B11–B13,
-C08, C11, C13, C14, C15, D06, D11, D13, D14, D15, D16, E04, E05, E06, E08, E09).
-
-**Open priority-1 rows, 3:**
-
-| Row | Route | Target |
-|---|---|---|
-| PA-E11 | WITNESS | context-free domino value counterexample |
-| PA-F01 | PROVE | local hand-order invariant/equivariant gauge |
-| PA-F07 | PROVE/BOUNDARY | shared utility does not centralize partner information |
+all proved; 27 at priority 1, all proved (the last three, E11, F01 and F07, on 2026-12-28). What is open is at
+priority 2 and above.
 
 **Reflection targets and census rows:** PA-A12 (737,100 winner cases,
 priority 2), PA-B04 (auction history counts, priority 3), PA-D17 (81-bit
@@ -1275,3 +1295,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-27 | `CapacitySampler.lean`: PA-C12, uniform law in every order and 1/90 at the endpoint | — |
 | 2026-12-27 | `AlternatingGraph.lean`: PA-D07, the one-assignment component pass, sound and complete; standard axioms only | — |
 | 2026-12-27 | `BestResponse.lean`: PA-E08 (deterministic best response, also for the contracted hand) and PA-E09 (coordinate-only values); standard axioms only | — |
+| 2026-12-28 | `HandGauge.lean`: PA-F01 (slot order is a gauge); `Boundaries.lean`: PA-E11 (no context-free domino value) and PA-F07 (shared utility does not merge partner information). No priority-1 row is open; standard axioms only | — |

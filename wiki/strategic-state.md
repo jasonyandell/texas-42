@@ -99,9 +99,10 @@ Rows are **v0.7** `65_MECHANIZATION_LEDGER.md` `PA-` rows (priority in parenthes
 axiom (grep re-verified 2026-09-12), as of commit d190b26 (2026-08-02; all 42
 priority-0 rows closed). Map: [lean-row-index](lean-row-index.md). A kernel theorem
 never promotes a corpus status. Kernel-proved here: strategic
-sufficiency, best-response existence, the coordinate-only criterion, and the
+sufficiency, best-response existence, the coordinate-only criterion, the
+hand-order gauge, the partner-information boundary, and the
 information/mechanical non-injectivity;
-the utility lenses, quotients and gauges are all open or unlisted.
+the utility lenses, quotients and seat gauges are all open or unlisted.
 
 | Result on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
@@ -110,8 +111,8 @@ the utility lenses, quotients and gauges are all open or unlisted.
 | STR-04/04A coordinate-only value criterion; scalar ≠ action-value factorization | PA-E09 (1) | **proved** (2026-12-27): a value is a function of a coordinate iff constant on its fibers, for scalars and, given a transport of legal actions, for action values; the two-state example separates the two | `BestResponse.lean` `scalar_factorization_iff`, `action_factorization_iff`, `scalar_factorization_not_action` |
 | UTIL-04A/B deterministic best response attains the max | PA-E08 (1) | **proved** (2026-12-27), generically and for the contracted hand: a deterministic legal policy on public lines attains the maximum, and a private tape choosing among policies cannot beat it | `BestResponse.lean` `exists_bestResponse`, `randomized_le_bestResponse`, `exists_hand_bestResponse` |
 | UTIL-03 expected points vs contract success rank oppositely | PA-E12 (2, WITNESS) | **open** | — |
-| TEAM-01 shared utility does not merge partner information | PA-F07 (1, PROVE/BOUNDARY) | **open** | — |
-| HAND-06 local slot order is a gauge | PA-F01 (1) | **open** | — |
+| TEAM-01 shared utility does not merge partner information | PA-F07 (1, PROVE/BOUNDARY) | **proved** (2026-12-28): a controller that sees both hands has a strictly finer record in every deal; at the 90-world endpoint one that adds partner's hand to the lead decision earns `48/7` where seat 3's own record allows at most `10/7`, same utility and belief; an observation the belief already fixes adds nothing | `Boundaries.lean` `mergedInfo_strict`, `Witness.merged_controller_gains`, `redundant_observation` |
+| HAND-06 local slot order is a gauge | PA-F01 (1) | **proved** (2026-12-28) for the contracted hand: `V(χ') = V(χ)`, `Q_χ'(i) = Q_χ(ρ⁻¹ i)`, and both are the physical values when the belief lives on compatible deals; a rule on slot numbers is not invariant | `HandGauge.lean` `slotVal_reencode`, `slotQ_reencode`, `slotVal_eq_handVal`, `slotQ_eq_handQ`, `fixed_slot_not_invariant` |
 | HAND-01/02/03/04/05/08 marked hand; boundary recoverability; the nine-algebra auction bundle; action as expenditure; non-identifiable attributions | no rows | not mechanized | — |
 | STR-03 Bellman accounting; STR-05 structural isomorphism sufficient, not necessary; FILT-01/02 predicate restriction and stopping frontier | no rows | not mechanized (STR-03's one-segment-boundary discipline is what `Strategic.lean`'s `BeliefProc` *assumes* in its segment reward/filter signature, not a theorem about it) | — |
 | The 90-world witness this page cites | PA-E10 (0) | **proved** — see [belief-vs-support](belief-vs-support.md) | `Witness.lean:728` |

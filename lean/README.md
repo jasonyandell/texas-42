@@ -301,6 +301,25 @@ prose-resolver agreement), which is a deliberate later reflection target.
     `scalar_factorization_not_action` — the scalar form does not give the
     action form.
 
+- `Texas42/HandGauge.lean` — local hand order is a gauge (PA-F01, Math §9.6):
+  - `slotProc` — the contracted hand played by naming slots of an encoding `χ`;
+  - `slotVal_reencode`, `slotQ_reencode` — `V(χ') = V(χ)` and
+    `Q_χ'(i) = Q_χ(ρ⁻¹ i)`;
+  - `slotVal_eq_handVal`, `slotQ_eq_handQ` — slots compute the physical
+    values, when the belief lives on compatible deals;
+  - `fixed_slot_not_invariant` — the rule "play slot `i`" is not invariant.
+
+- `Texas42/Boundaries.lean` — two boundaries read off the 90-world witness
+  (PA-E11, PA-F07, Math §§9.7, 11.5):
+  - `Witness.no_contextfree_value`, `no_record_value`,
+    `no_record_expected_value` — the value of `4-1` is no function of the
+    tile, nor of the tile with the viewer's hand and the public play record;
+  - `mergedInfo_strict` — a controller that sees both partners' hands has a
+    strictly finer record, in every deal; `Witness.merged_controller_gains` —
+    it gains (`48/7` against at most `10/7`) with the utility the partners
+    already share; `redundant_observation` — it gains nothing when the belief
+    already fixes what it adds.
+
 - `Texas42/Witness.lean` — **the exact legal 90-world witness**
   (PA-E10, Math §10.4; K15's named theorem):
   - the §10.4 endpoint internalized — contract `P(31)` no-trump by

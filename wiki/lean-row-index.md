@@ -193,14 +193,13 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-E06 | 1 | `PolicyKernel.Behavioral.forced` (BEL-12), `likelihood_forced`, `posterior_forced`, `posterior_odds_forced` (`Posterior.lean`) |
 | PA-E08 | 1 | `BeliefProc.exists_bestResponse`, `randomized_le_bestResponse`, `isGreatest_bestVal`; for the game `handProc`, `handProc_latentVal_congr`, `exists_hand_bestResponse` (`BestResponse.lean`) |
 | PA-E09 | 1 | `scalar_factorization_iff`, `BeliefProc.bestVal_factorization_iff`, `action_factorization_iff`, `scalar_factorization_not_action` (`BestResponse.lean`) |
+| PA-E11 | 1 | `Witness.lead_values_opposite`, `no_contextfree_value`, `no_record_value`, `no_record_expected_value` (`Boundaries.lean`) |
+| PA-F01 | 1 | `slotVal_reencode`, `slotQ_reencode`, `slotChoices_reencode`; against the physical values `slotVal_eq_handVal`, `slotQ_eq_handQ`; the boundary `fixed_slot_not_invariant` (`HandGauge.lean`) |
+| PA-F07 | 1 | `mergedInfo_eq_iff`, `mergedInfo_strict`, `Seat.team_partner`, `redundant_observation`, `Witness.merged_controller_gains` (`Boundaries.lean`) |
 
-### Priority-1 rows open, 3 — the live queue
+### Priority-1 rows open: none
 
-| Row | Route | Target |
-|---|---|---|
-| PA-E11 | WITNESS | context-free domino value counterexample |
-| PA-F01 | PROVE | local hand-order invariant/equivariant gauge |
-| PA-F07 | PROVE/BOUNDARY | shared utility does not centralize partner information |
+The last three (PA-E11, PA-F01, PA-F07) were proved on 2026-12-28.
 
 (Any list that names PA-B14 or PA-D12 as priority 1 is wrong: both are priority
 2 in the ledger. [proof-assistant-plan](proof-assistant-plan.md) carried that

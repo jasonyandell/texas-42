@@ -26,6 +26,8 @@ import Texas42.CapacityCount
 import Texas42.CapacitySampler
 import Texas42.Posterior
 import Texas42.BestResponse
+import Texas42.HandGauge
+import Texas42.Boundaries
 import Texas42.ConstellationCore
 import Texas42.ConstellationSuffix
 import Texas42.ZoraInstance

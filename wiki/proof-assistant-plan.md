@@ -82,6 +82,12 @@ and for the contracted hand, which `handProc` builds as a concrete
 `BeliefProc`. It also proves when a coordinate determines a value. Feeding
 `handProc` the posterior `physicalBelief` is not done: its belief is a
 parameter.
+**The last priority-1 rows landed 2026-12-28: PA-E11, PA-F01, PA-F07.**
+`HandGauge.lean` plays the contracted hand in slot coordinates and proves that
+values ignore the slot order and action values move with it. `Boundaries.lean`
+reads two boundaries off the 90-world witness: a domino has no context-free
+value, and a controller that sees both partners' hands does strictly better
+with the utility the partners already share.
 **The 90-world witness internalized: PA-E10 kernel-proved — Layer P0
 complete.** `lean/Texas42/Witness.lean` carries §10.4 whole: the endpoint
 (contract `P(31)` no-trump, five-trick prefix, six-tile pool) with its cells
@@ -100,10 +106,8 @@ Full scenario and the piece-by-piece table: [lean](lean.md) §6.
 **Priority-0 scoreboard: 42 of 42 rows kernel-proved. The first-release
 target of the mechanization ledger is closed.** Next tiers, corrected against
 the ledger on 2026-09-07 ([lean-row-index](lean-row-index.md) has the full
-table): the **3 open priority-1 rows** (B11–B13, C08, C11, C13–C15, D06, D11, D13–D16, E04–E06, E08, E09 closed 2026-12-27) —
-E11
-(context-free domino value counterexample); F01 (hand-order gauge), F07 (shared
-utility does not centralize partner information);
+table): **no priority-1 row is open** (the last three, E11, F01 and F07, closed 2026-12-28);
+eight priority-2 rows are, among them
 the reflection targets PA-A12 (priority 2)
 and PA-B04 (priority 3); and the census rows PA-D17/D18 (priority 4). B14 and D12 are priority 2, not 1 (the
 list here said otherwise from 2026-08-02 to 2026-09-12); D12 and D07 (the
