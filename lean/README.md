@@ -354,6 +354,14 @@ closing line and records what the layout omits.
 - Context, counts and the open queue: `wiki/lean.md` (the chapter),
   `wiki/lean-row-index.md`, `wiki/proof-assistant-plan.md`.
 
+## Checking both libraries
+
+Run `./lean/ci/check.sh` from the repository root with Python 3 and Lake.
+It rejects `sorry`, `admit` and `native_decide` in code, builds Texas42 and Zora,
+then checks every theorem in both libraries with Lean’s `collectAxioms`.
+Only `propext`, `Classical.choice` and `Quot.sound` may occur transitively.
+Keep recording the receipts required by [PROOFS.md](PROOFS.md).
+
 ## Building
 
 ```sh

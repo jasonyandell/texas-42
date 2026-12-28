@@ -45,8 +45,8 @@ declarations **[bookkeeping, counted 2026-09-12]**; toolchain
 `lake build` from `lean/` after `lake exe cache get`; incremental full build of
 the priority-0 library 47 s once the cache is warm **[engineering, commit
 d190b264]**. The trick-1 modules, including the M3 tree, are built and
-axiom-audited by `walt/ci/check.sh` on every run; the other modules are built by
-no gate (§7.3), and the whole default build last passed on 2026-12-27 (§12.2).
+axiom-audited by `walt/ci/check.sh` on every run; the standalone Lean gate covers both
+libraries (§7.3).
 Build instructions and the receipt format are in §12.
 
 **The other library here.** The same Lake project also holds `Zora`
@@ -65,7 +65,7 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 | Item | Status | Tier |
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
-| Axiom hygiene | no `sorry`, no `native_decide`, no `axiom` declaration in any of the 27 files (grep, 2026-09-12); receipts for the priority-0 modules live in commit messages, for the M2 module in a committed file diffed by CI | engineering |
+| Axiom hygiene | `lean/ci/check.sh` checks both libraries for prohibited proof shortcuts and audits theorem dependencies (§7.3) | engineering |
 | Rows above priority 0 also proved | PA-A15, A16, A17, B03, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
 | Open ledger rows | 11 priority-1 rows and one half-row (§10); 9 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
@@ -789,8 +789,16 @@ theorem.
 
 ### 7.3 The CI wiring **[engineering]**
 
-Contrary to the 2026-08-13 version of this page, a Lean gate exists, since
-813d5e81 (2026-08-17):
+Run `./lean/ci/check.sh` from the repository root. It scans both source trees
+and their umbrella files for `sorry`, `admit` and `native_decide` in code, then
+builds Texas42 and Zora. It imports every source module explicitly so a new
+file is covered even before it joins the umbrella imports. [Audit.lean](../lean/ci/Audit.lean)
+selects theorems by defining module, regardless of declaration namespace, and
+uses Lean's `collectAxioms` to check transitive dependencies against
+`propext`, `Classical.choice` and `Quot.sound`. An unused axiom declaration
+alone does not fail this dependency check.
+
+Walt additionally checks exact receipts for selected modules:
 
 | Script | What it does with Lean | When |
 |---|---|---|
@@ -807,15 +815,6 @@ from this worktree against the main checkout's built oleans (via `LEAN_PATH`,
 no `lake`, nothing written) reproduced the committed receipt byte-identically,
 exit 0, 27 s wall.
 
-What the gate transitively builds: `Basic`, `Trick`, `Auction`, `Deal`, `Play`,
-`Trick1Foundation`, `Trick1MetalFoundation` and, since 2026-12-27, the nine-file M3
-tree — 16 of the 27 modules counted on 2026-09-12. **The other 11 —
-`Transport`, `Cells`, `Reachability`, `Information`, `Reduction`, `NormalForm`,
-`Belief`, `Strategic`, `Witness` and both constellation modules — are built by no
-gate**, though the default build of 2026-12-27 compiled them all. Their axiom
-hygiene rests on the commit
-receipts of 2026-07-28 → 08-02 (e.g. d190b264's `Receipts` block naming ten
-theorems), the main checkout's `.lake` oleans dated 2026-08-03, and today's grep.
 The `lean/.github/` workflows are inert (GitHub runs workflows only from a
 repository root, and there is no `.github/` at the root) and are kept against a
 possible split. `rob/ci/check.sh` never touches Lean.
