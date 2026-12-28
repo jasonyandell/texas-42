@@ -107,11 +107,12 @@ Full scenario and the piece-by-piece table: [lean](lean.md) §6.
 target of the mechanization ledger is closed.** Next tiers, corrected against
 the ledger on 2026-09-07 ([lean-row-index](lean-row-index.md) has the full
 table): **no priority-1 row is open** (the last three, E11, F01 and F07, closed 2026-12-28);
-eight priority-2 rows are, among them
+seven priority-2 rows are, among them
 the reflection targets PA-A12 (priority 2)
 and PA-B04 (priority 3); and the census rows PA-D17/D18 (priority 4). B14 and D12 are priority 2, not 1 (the
 list here said otherwise from 2026-08-02 to 2026-09-12); D12 and D07 (the
-one-assignment component pass, `AlternatingGraph.lean`) were proved on 2026-12-27.
+one-assignment component pass, `AlternatingGraph.lean`) were proved on 2026-12-27, and D08 (strict Hall and
+essential exclusions, `StrictHall.lean`) on 2026-12-28.
 
 **GPU-native trick-1 foundation added 2026-08-16** (commit 3b4c6d60; tier:
 **kernel as statements about Lean-defined arithmetic; what walt cites them for

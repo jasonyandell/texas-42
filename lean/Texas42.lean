@@ -16,6 +16,7 @@ import Texas42.CapacityProfiles
 import Texas42.NormalForm
 import Texas42.HolderEdge
 import Texas42.AlternatingGraph
+import Texas42.StrictHall
 import Texas42.ReachableSupport
 import Texas42.ReachabilityWitness
 import Texas42.Belief

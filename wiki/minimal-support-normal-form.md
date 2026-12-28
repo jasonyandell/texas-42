@@ -60,6 +60,13 @@ minimum state count in `ncard_totalNF_le` (same file, 2026-12-27).
   valid iff residuals are positive, conserved, and `n − n_s ≥ r_s + 1` per seat —
   three comparisons, no matching search.
 
+All three are kernel-proved since 2026-12-28 (PA-D08, `lean/Texas42/StrictHall.lean`).
+The kernel proof also says why strict Hall holds **[kernel]**: a set of seats that is
+exactly filled shares no ambiguous tile with the seats outside it (`tight_separates`,
+any number of seats), and each side then needs two active seats of its own. Three seats
+cannot supply that. Four can, and there strict Hall fails: `twoPairs_tight` has two
+pairs of seats, each pair sharing two tiles.
+
 ## Compilation: one assignment + one SCC pass
 
 **[Theorem — proved, CELL-15]**: orient the used holder edges `s→d` and unused allowed
@@ -137,7 +144,7 @@ singleton Hall inequalities through the generic capacitated Hall lemma.
 | CELL-14 global factorization half (every exact deterministic representation factors onto it) | PA-D06 (1) | **proved** 2026-12-27, on any domain of systems, with the state count on finite ones | `NormalForm.lean:1496` `existsUnique_totalNF_factor`, `:1509` `ncard_totalNF_le` |
 | CELL-15/16 one-assignment SCC compiler; erasable witness | PA-D07 (2) | CELL-15 **proved** (2026-12-27), both directions, for any world `M` and any finite holder type; the result does not depend on `M`. No component algorithm is formalized, and CELL-16's supply of `M` from a reachable state is not a separate theorem; rob `r_nf_quotient` "22,620 SCC compilations" conformance | `AlternatingGraph.lean:206` `mem_marginal_iff_sameComponent`, `:182` `mem_marginal_iff_reaches`; for the game `:229` `exists_world_mem_iff_sameComponent` |
 | CELL-17 zero supplemental bits | no row (corollary; the TYPE/derived-view discipline) | not mechanized; rob `r_nf_zero_supplemental` conformance | — |
-| CELL-18/19/20 strict Hall, essential exclusions, linear validator | PA-D08 (2) | **open** as a row; the §7.11 strict singleton inequality (an active seat's ambiguous marginal neighbourhood has at least `r_s + 1` tiles) *is* proved and is the well-formedness condition the decoder's feasibility rests on; rob `r_nf_quotient` "2,151 essential exclusions" conformance | `NormalForm.lean:241` `strict_singleton_hall` |
+| CELL-18/19/20 strict Hall, essential exclusions, linear validator | PA-D08 (2) | **proved** 2026-12-28: strict Hall for every nonempty proper set of active seats, and the only tight sets are none and all; a new world, with `d` at `s`, for each stored exclusion `ε(d) = s` removed; the validator as an equivalence with "has a world and every stated edge is real", and `WellFormed` accepts exactly the compiled forms of feasible systems. Nothing here is about rob's Rust validator; rob `r_nf_quotient` "2,151 essential exclusions" conformance | `StrictHall.lean:85`, `:188` `strict_hall` (cells, payload), `:124` `tight_iff`, `:254` `exists_new_world_of_excl`, `:267` `fiber_ssubset_dropExcl`, `:282` `ternary_validator`, `:343` `wellFormed_iff_exists_compile`; the singleton case `NormalForm.lean:241` `strict_singleton_hall` |
 | CELL-21/22/23 ternary signature census, `S₃` orbits, stabilizer sampling; Burnside profile (x:005) | no row; x:005 is exchange-adjudicated tier | not mechanized; rob `r_nf_ternary_census`, `x-r_out_burnside` conformance | — |
 | CELL-24/25/25A/26 complement-elided codes, completion automaton, world rank | no row | not mechanized; rob `r_nf_quotient` "22,620 rank/unrank" conformance | — |
 | CELL-27 81-bit standalone census | PA-D17 (4, "REFLECT or keep external") | **deliberately external** — ingest verifier (re-run 2026-09-12, identical), x:005 independent reproduction, rob `r_nf_census_81` in exact `BigUint` | — |

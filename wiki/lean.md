@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | `lean/ci/check.sh` checks both libraries for prohibited proof shortcuts and audits theorem dependencies (§7.3) | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06, E08, E09, E11, F01, F07, and D07 at priority 2, in full (the C, D, E and F rows since 2026-12-27) | kernel |
-| Open ledger rows | none at priority 1; 8 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06, E08, E09, E11, F01, F07, and D07 and D08 at priority 2, in full (the C, D, E and F rows since 2026-12-27) | kernel |
+| Open ledger rows | none at priority 1; 7 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -483,7 +483,7 @@ remainder map is a bijection between compatible deals and the fiber.
 (PA-C06). This layer is the keystone of [support-fiber](support-fiber.md)
 (CELL-05/07 at corpus tier). `Cells.lean` is 1,098 lines and 37 theorems.
 
-### K9 Marginal support and the normal form (`NormalForm.lean`, PA-D01–D06)
+### K9 Marginal support and the normal form (`NormalForm.lean`, `StrictHall.lean`, PA-D01–D06, D08)
 
 ```lean
 theorem active_trichotomy {C : CellSys H α} (hH : Fintype.card H = 3)
@@ -512,8 +512,21 @@ decoded determines the normal form, on any domain of systems; `ncard_totalNF_le`
 adds that on a finite domain the normal form takes one value per fiber and no
 exact representation takes fewer.
 The longest module: 1,528 lines, 60 theorems. The marginal sets it compiles from can be read off one world
-(PA-D07, under K7). Not in the kernel: strict
-Hall irreducibility and essential exclusions (PA-D08), and the 81-bit census
+(PA-D07, under K7).
+
+**[kernel, PA-D08]** `StrictHall.lean` proves Math §7.11. With at most three
+active seats, every nonempty proper set of them can hold at least one more
+ambiguous tile than its quotas ask (`strict_hall`, :85 for cells, :188 for the
+payload). The proof is `tight_separates` (:62): when a set is exactly filled,
+no tile it can hold can lie outside it. `twoPairs_tight` (:146) shows that four
+seats are too many. Removing one stored exclusion `ε(d) = s` keeps the
+payload well formed and adds a world with `d` at `s` (`exists_new_world_of_excl`,
+:254). For a ternary payload meeting the common conditions, the three
+comparisons hold iff it has a world and every edge it states is real
+(`ternary_validator`, :282), and `WellFormed` accepts exactly the compiled forms of
+feasible systems (`wellFormed_iff_exists_compile`, :343).
+
+Not in the kernel: the 81-bit census
 `1,830,967,207,309,611,271,596,161` (PA-D17, "REFLECT or keep external",
 priority 4) — that number is **[corpus]** finite verification, **[exchange]**
 x:005 and **[rob]** `r_nf_census_81`, never kernel.
@@ -1056,6 +1069,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `CapacityProfiles.lean` | 236 | 12 | Belief, Reachability | exactly 50 hidden-capacity profiles, and which ones (K11; added 2026-12-27, after the counts above) | kernel |
 | `HolderEdge.lean` | 244 | 10 | NormalForm | feasible iff Hall; a holder edge is marginal iff its forced successor is feasible; allowed ≠ marginal; the reduction is monotone and uniquely least (K7; added 2026-12-27, after the counts above) | kernel |
 | `AlternatingGraph.lean` | 247 | 10 | HolderEdge | one world and one strongly-connected-component pass give every marginal holder edge, both directions (K7, PA-D07) | kernel |
+| `StrictHall.lean` | 353 | 16 | NormalForm | strict Hall for every proper set of active seats, every stored exclusion essential, the linear ternary validator as an equivalence (K9, PA-D08) | kernel |
 | `ReachableSupport.lean` | 574 | 42 | LeadWitness, NormalForm | the reachable supports; restricting to them merges nothing; the same set for every viewer; not every well-formed form (K11; added 2026-12-27, after the counts above) | kernel |
 | `ReachabilityWitness.lean` | 303 | 14 | Belief, CapacityProfiles, HolderEdge, ReachableSupport | the reachability-witness checker, sound and complete; membership in the reachable supports is decidable and the set is finite (K11; added 2026-12-27, after the counts above) | kernel |
 | `Information.lean` | 58 | 1 | Cells | mechanical ≠ information-state (§6.6 witness) | kernel |
@@ -1098,7 +1112,7 @@ priority 2), PA-B04 (auction history counts, priority 3), PA-D17 (81-bit
 census, priority 4, "REFLECT or keep external"), PA-D18 (26–46-bit interval,
 priority 4). Whether reflection is still the intended route or these stay
 "visibly external", as the ledger's definition of done permits, is undecided.
-Remaining priority-2 rows (C12, D07 and D12 proved 2026-12-27): A12, B14, D08, E12, F02, F03, F04, F06.
+Remaining priority-2 rows (C12, D07 and D12 proved 2026-12-27, D08 on 2026-12-28): A12, B14, E12, F02, F03, F04, F06.
 
 **Also open:** the Straight-42 instantiation of `BeliefProc`; the minimality of
 the 90-world witness; reconciliation of the constellation modules with the
@@ -1296,3 +1310,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-27 | `AlternatingGraph.lean`: PA-D07, the one-assignment component pass, sound and complete; standard axioms only | — |
 | 2026-12-27 | `BestResponse.lean`: PA-E08 (deterministic best response, also for the contracted hand) and PA-E09 (coordinate-only values); standard axioms only | — |
 | 2026-12-28 | `HandGauge.lean`: PA-F01 (slot order is a gauge); `Boundaries.lean`: PA-E11 (no context-free domino value) and PA-F07 (shared utility does not merge partner information). No priority-1 row is open; standard axioms only | — |
+| 2026-12-28 | `StrictHall.lean`: PA-D08 (strict Hall, essential exclusions, linear ternary validator); standard axioms only | — |

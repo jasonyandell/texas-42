@@ -224,6 +224,12 @@ prose-resolver agreement), which is a deliberate later reflection target.
 - `Texas42/AlternatingGraph.lean` — one world and one strongly-connected-
   component pass give every real holder edge (PA-D07, Math §7.10), both
   directions, for any world; by counting tiles, with no cycle decomposition.
+- `Texas42/StrictHall.lean` — nothing in the ambiguity component can be split
+  off or dropped (PA-D08, Math §7.11): the strict Hall inequality for every
+  nonempty proper set of active seats (CELL-18), a new world for every stored
+  exclusion removed (CELL-19), and the linear ternary validator as an
+  equivalence (CELL-20). The first needs at most three active seats:
+  `twoPairs_tight` is a counterexample with four.
 - `Texas42/CapacityCount.lean` — exact residual-capacity counting in any
   pool order (PA-C11, Math §7.8), evaluated on the §10.4 replay (90 worlds).
 - `Texas42/NormalForm.lean` — the exact support normal form

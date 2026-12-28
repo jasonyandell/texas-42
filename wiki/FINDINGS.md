@@ -215,6 +215,7 @@ I found **no incorrect theorem**. Specific scrutiny:
 - The **strict-Hall / essential-exclusion** proofs (CELL-18/19/20) — the slack
   bookkeeping is right; the linear ternary validator's sufficiency argument holds
   because each tile excludes ≤1 seat so every 2-seat subset sees all of `W`.
+  All three are now also proved in the kernel (PA-D08, `StrictHall.lean`, 2026-12-28).
 - The **schedule-language theorem** (REACH-06) is carefully scoped as
   projection-exact only — it would be wrong as a physical-reachability claim, and the
   packages never claim that.

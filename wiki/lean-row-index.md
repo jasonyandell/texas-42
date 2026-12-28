@@ -183,6 +183,7 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-C15 | 1 | `CellSys.red`, `isWorld_red_iff`, `red_red`, `fiber_eq_iff_red_eq`, `isWorld_iff_cellSys` (`Reduction.lean`); `marginal_mono`, `eq_red_iff_least` (`HolderEdge.lean`) |
 | PA-D06 | 1 | `CellSys.existsUnique_totalNF_factor`, `ncard_totalNF_le` (`NormalForm.lean`) |
 | PA-D07 | 2 | `CellSys.mem_marginal_iff_sameComponent`, `mem_marginal_iff_reaches`, `IsWorld.reaches`, `Reaches.mem_marginal`; for the game `ViewerCtx.exists_world_mem_iff_sameComponent` (`AlternatingGraph.lean`) |
+| PA-D08 | 2 | `CellSys.strict_hall`, `tight_separates`, `tight_iff` and, on the payload, `SupportNF.strict_hall` (CELL-18); `SupportNF.exists_new_world_of_excl`, `fiber_ssubset_dropExcl` (CELL-19); `SupportNF.ternary_validator`, `wellFormed_iff_exists_compile` (CELL-20); the four-seat counterexample `CellSys.twoPairs_tight` (`StrictHall.lean`) |
 | PA-D11 | 1 | `reachableSupports`, `LegalView.code_eq_iff`, `LegalView.existsUnique_factor`, `Reachable.compile_eq_iff`, `reachableSupports_eq` (viewer gauge), `reachableSupports_ssubset` (`ReachableSupport.lean`) |
 | PA-D13 | 1 | `Declaration.card_leadContexts`, `leadContexts_eq`, `leadFiber_sizes`, `doubles_blanks_followed_not_led` (`LeadWitness.lean`) |
 | PA-D14 | 1 | `Reachable.exists_lead_outside_pool`, `PubState.exists_played_lead_of_void`, `Reachable.voids_subset_leadContexts` (`LeadWitness.lean`) |
@@ -211,11 +212,11 @@ PA-D12 (exactly 50 hidden-capacity profiles) was proved on 2026-12-27:
 `mem_capacityProfiles`, `ncard_capacityProfiles`, `Reachable.capacity_le_succ`,
 `Reachable.exists_capacity_level` (`CapacityProfiles.lean`). PA-C12 closes all 15 cell rows (2026-12-27). `CapacitySampler.lean` proves
 `CellSys.weight_nonneg`, `weight_total`, `telescope`, `pathMass_eq`,
-`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`). Eight priority-2 rows remain open:
+`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`), and PA-D08 (strict Hall, essential exclusions, linear validator) on 2026-12-28 (`StrictHall.lean`). Seven priority-2 rows remain open:
 
 | Priority | Rows |
 |---|---|
-| 2 | PA-A12 (737,100-case resolver agreement, REFLECT), PA-B14, PA-D08, PA-E12, PA-F02, PA-F03, PA-F04, PA-F06 |
+| 2 | PA-A12 (737,100-case resolver agreement, REFLECT), PA-B14, PA-E12, PA-F02, PA-F03, PA-F04, PA-F06 |
 | 3 | PA-B04 (exact auction history counts for caps 1..7, REFLECT) |
 | 4 | PA-D17 (81-bit support census, "REFLECT or keep external"), PA-D18 (26–46-bit reachable interval) |
 
