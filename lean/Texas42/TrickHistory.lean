@@ -40,6 +40,11 @@ theorem exists_mem_iff (h : InTurn L T) (s : Seat) :
   rw [← h.2, List.mem_map]
   exact ⟨fun ⟨d, hd⟩ => ⟨_, hd, rfl⟩, fun ⟨⟨_, d⟩, hd, hs⟩ => ⟨d, hs ▸ hd⟩⟩
 
+theorem nodup (h : InTurn L T) : T.Nodup := by
+  refine List.Nodup.of_map Prod.fst ?_
+  rw [h.2]
+  exact (after_nodup L ⟨T.length, Nat.lt_succ_of_le h.1⟩).1
+
 /-- A seat plays at most one tile to a trick. -/
 theorem unique (h : InTurn L T) {s : Seat} {d e : Domino}
     (hd : (s, d) ∈ T) (he : (s, e) ∈ T) : d = e := by
@@ -150,6 +155,65 @@ theorem follows (h : P.History Ts) {T : List (Seat × Domino)}
     P.declaration.effMem d (P.declaration.ledSuit p.2) := by
   by_contra hne
   exact hs ((h.voids s _).mpr ⟨T, hT, p, d, hp, rfl, hd, hne⟩)
+
+/-- A seat has played one tile to each completed trick, and one more if its
+turn has come in the current one. -/
+theorem card_played (H : P.History Ts) (s : Seat) :
+    (P.played s).card
+      = (if (s - P.leader).val < P.trick.length then 1 else 0)
+        + Ts.length := by
+  classical
+  have hone : ∀ {L : Seat} {T : List (Seat × Domino)}, InTurn L T →
+      (T.filter fun x => x.1 = s).length
+        = if (s - L).val < T.length then 1 else 0 := by
+    intro L T hT
+    have hmem := hT.exists_mem_iff s
+    have hn : (T.filter fun x => x.1 = s).Nodup :=
+      List.Nodup.filter _ hT.nodup
+    have hle : (T.filter fun x => x.1 = s).length ≤ 1 := by
+      rw [← List.toFinset_card_of_nodup hn, Finset.card_le_one]
+      rintro ⟨s1, d⟩ h1 ⟨s2, e⟩ h2
+      simp only [List.mem_toFinset, List.mem_filter, decide_eq_true_eq]
+        at h1 h2
+      obtain ⟨h1, rfl⟩ := h1
+      obtain ⟨h2, rfl⟩ := h2
+      rw [hT.unique h1 h2]
+    split_ifs with h
+    · obtain ⟨d, hd⟩ := hmem.mpr h
+      have : 0 < (T.filter fun x => x.1 = s).length :=
+        List.length_pos_of_mem (List.mem_filter.mpr ⟨hd, by simp⟩)
+      omega
+    · rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
+      rintro ⟨s', d⟩ hd hs
+      obtain rfl : s' = s := by simpa using hs
+      exact h (hmem.mp ⟨d, hd⟩)
+  have hfull : ∀ Rs : List (List (Seat × Domino)), (∀ T ∈ Rs, T ∈ Ts) →
+      (Rs.flatten.filter fun x => x.1 = s).length = Rs.length := by
+    intro Rs
+    induction Rs with
+    | nil => exact fun _ => rfl
+    | cons T Rs ih =>
+        intro h
+        obtain ⟨h4, L, hL⟩ := H.full T (h T List.mem_cons_self)
+        rw [List.flatten_cons, List.filter_append, List.length_append,
+          ih fun T' hT' => h T' (List.mem_cons_of_mem _ hT'), hone hL,
+          if_pos (by rw [h4]; exact (s - L).isLt), List.length_cons, add_comm]
+  have hset : P.played s = (((P.trick :: Ts).flatten.filter
+      fun x => x.1 = s).map Prod.snd).toFinset := by
+    ext d
+    rw [H.played, List.mem_toFinset, List.mem_map]
+    constructor
+    · rintro ⟨T, hT, hd⟩
+      exact ⟨(s, d), List.mem_filter.mpr
+        ⟨List.mem_flatten.mpr ⟨T, hT, hd⟩, by simp⟩, rfl⟩
+    · rintro ⟨⟨s', d'⟩, hd, rfl⟩
+      obtain ⟨hd', hs⟩ := List.mem_filter.mp hd
+      obtain rfl : s' = s := by simpa using hs
+      exact List.mem_flatten.mp hd'
+  rw [hset, List.toFinset_card_of_nodup
+    ((List.filter_sublist.map Prod.snd).nodup H.nodup), List.length_map,
+    List.flatten_cons, List.filter_append, List.length_append, hone H.turn,
+    hfull Ts fun _ h => h]
 
 end History
 

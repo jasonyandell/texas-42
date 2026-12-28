@@ -217,40 +217,43 @@ private theorem turn_facts : ∀ (L : Seat) (n : Fin 4) (s : Seat),
       ∧ ¬ (L.after n.val - L).val < n.val := by
   decide
 
-/-- One trick, each seat `s` playing `a s` in its turn, up to `n` plays: it
-is legal when each seat follows or holds nothing to follow with, and the
-record shows just that. After four plays the winner leads. -/
-theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
+/-- One more trick, each seat `s` playing `a s` in its turn, up to `n` plays:
+it is legal when each seat follows or holds nothing to follow with, and it
+adds just that to the record. After four plays the winner leads. -/
+theorem play_trick (ω : Deal) (K : Contract) {ds₀ : List Domino}
+    (h₀ : (PlayState.init ω K).LegalFrom ds₀) {P₀ : PubState}
+    (hP₀ : PubState.replay K ds₀ = P₀) (ht₀ : P₀.trick = [])
+    (a : Seat → Domino) :
     ∀ n ≤ 4,
-    (∀ s, (s - K.bidder).val < n → a s ∈ ω.hands s
-      ∧ (K.declaration.effMem (a s) (K.declaration.ledSuit (a K.bidder))
-        ∨ ∀ e ∈ ω.hands s, ¬ K.declaration.effMem e
-          (K.declaration.ledSuit (a K.bidder)))) →
+    (∀ s, (s - P₀.leader).val < n → a s ∈ ω.hands s \ P₀.played s
+      ∧ (K.declaration.effMem (a s) (K.declaration.ledSuit (a P₀.leader))
+        ∨ ∀ e ∈ ω.hands s \ P₀.played s, ¬ K.declaration.effMem e
+          (K.declaration.ledSuit (a P₀.leader)))) →
     ∃ ds, (PlayState.init ω K).LegalFrom ds
-      ∧ (∀ s, (PubState.replay K ds).played s
-        = if (s - K.bidder).val < n then {a s} else ∅)
-      ∧ (∀ s, (PubState.replay K ds).voids s
-        = if (s - K.bidder).val < n ∧ ¬ K.declaration.effMem (a s)
-            (K.declaration.ledSuit (a K.bidder))
-          then {K.declaration.ledSuit (a K.bidder)} else ∅)
-      ∧ (n ≤ 3 → (PubState.replay K ds).leader = K.bidder
-        ∧ (PubState.replay K ds).trick
-          = (List.range n).map fun j => (K.bidder.after j, a (K.bidder.after j)))
+      ∧ (∀ s, (PubState.replay K ds).played s = P₀.played s
+        ∪ if (s - P₀.leader).val < n then {a s} else ∅)
+      ∧ (∀ s, (PubState.replay K ds).voids s = P₀.voids s
+        ∪ if (s - P₀.leader).val < n ∧ ¬ K.declaration.effMem (a s)
+            (K.declaration.ledSuit (a P₀.leader))
+          then {K.declaration.ledSuit (a P₀.leader)} else ∅)
+      ∧ (n ≤ 3 → (PubState.replay K ds).leader = P₀.leader
+        ∧ (PubState.replay K ds).trick = (List.range n).map fun j =>
+          (P₀.leader.after j, a (P₀.leader.after j)))
       ∧ (n = 4 → (PubState.replay K ds).trick = []
         ∧ (PubState.replay K ds).leader = PlayState.trickWinner K.declaration
           ((List.range 4).map fun j =>
-            (K.bidder.after j, a (K.bidder.after j)))) := by
+            (P₀.leader.after j, a (P₀.leader.after j)))) := by
   intro n
   induction n with
   | zero =>
-      exact fun _ _ => ⟨[], trivial, fun s => by simp [PubState.init],
-        fun s => by simp [PubState.init], fun _ => ⟨rfl, rfl⟩, by omega⟩
+      exact fun _ _ => ⟨ds₀, h₀, fun s => by simp [hP₀],
+        fun s => by simp [hP₀], fun _ => by simp [hP₀, ht₀], by omega⟩
   | succ n ih =>
       intro hn ha
       obtain ⟨ds, hds, hpl, hvo, htr, -⟩ := ih (by omega) fun s hs =>
         ha s (by omega)
       obtain ⟨hlead, htrick⟩ := htr (by omega)
-      set L := K.bidder with hL
+      set L := P₀.leader with hL
       set δ := K.declaration with hδ
       set q := δ.ledSuit (a L) with hq
       set P := PubState.replay K ds with hP
@@ -263,10 +266,11 @@ theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
       have hC := Coheres.replay ω K hds
       set X := (PlayState.init ω K).replayFrom ds with hX
       have hXact : X.actor = L.after n := hC.actor ▸ hact
-      have hhand : X.hands X.actor = ω.hands (L.after n) := by
+      have hhand : X.hands X.actor
+          = ω.hands (L.after n) \ P₀.played (L.after n) := by
         rw [hC.hands, hXact]
         change _ \ P.played _ = _
-        rw [hpl, if_neg (hfact 0).2, Finset.sdiff_empty]
+        rw [hpl, if_neg (hfact 0).2, Finset.union_empty]
       obtain ⟨hmem, hfol⟩ := ha (L.after n) ((hfact _).1.mpr (Or.inr rfl))
       have hXd : X.declaration = δ := hC.declaration.symm.trans hdecl
       have hhead : ∀ x, P.trick.head? = some x → x = (L, a L) := by
@@ -299,10 +303,11 @@ theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
         rw [PubState.replay_snoc, PubState.step_played]
         change Function.update P.played P.actor
           (insert _ (P.played P.actor)) s = _
-        rw [hact, hpl (L.after n), if_neg (hfact 0).2]
+        rw [hact, hpl (L.after n), if_neg (hfact 0).2, Finset.union_empty]
         rcases eq_or_ne s (L.after n) with rfl | hs
         · rw [Function.update_self, if_pos ((hfact _).1.mpr (Or.inr rfl)),
-            insert_empty_eq]
+            Finset.union_comm]
+          rfl
         · rw [Function.update_of_ne hs, hpl]
           simp only [(hfact s).1, hs, or_false]
       · intro s
@@ -326,7 +331,7 @@ theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
         · obtain rfl := hhead x hh
           by_cases hf : δ.effMem (a (L.after n)) q
           · rw [P.voidsAfter_follow _ hh (by rw [hdecl]; exact hf), hvo]
-            refine if_congr (and_congr_left fun h2 => ?_) rfl rfl
+            refine congrArg _ (if_congr (and_congr_left fun h2 => ?_) rfl rfl)
             rw [(hfact s).1, or_iff_left]
             rintro rfl
             exact h2 hf
@@ -334,7 +339,8 @@ theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
             rcases eq_or_ne s (L.after n) with rfl | hs
             · rw [Function.update_self, hvo, if_neg fun h => (hfact 0).2 h.1,
                 if_pos ⟨(hfact _).1.mpr (Or.inr rfl), hf⟩, hdecl,
-                insert_empty_eq]
+                Finset.union_empty, Finset.union_comm]
+              rfl
             · rw [Function.update_of_ne hs, hvo]
               simp only [(hfact s).1, hs, or_false]
       · intro h3
@@ -349,6 +355,33 @@ theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
         refine ⟨if_pos hlen, (if_pos hlen).trans ?_⟩
         rw [List.range_succ, List.map_append, ← htrick, hact, hdecl]
         rfl
+
+/-- The first trick, by `play_trick`: the record shows just its plays. -/
+theorem play_one (ω : Deal) (K : Contract) (a : Seat → Domino) :
+    ∀ n ≤ 4,
+    (∀ s, (s - K.bidder).val < n → a s ∈ ω.hands s
+      ∧ (K.declaration.effMem (a s) (K.declaration.ledSuit (a K.bidder))
+        ∨ ∀ e ∈ ω.hands s, ¬ K.declaration.effMem e
+          (K.declaration.ledSuit (a K.bidder)))) →
+    ∃ ds, (PlayState.init ω K).LegalFrom ds
+      ∧ (∀ s, (PubState.replay K ds).played s
+        = if (s - K.bidder).val < n then {a s} else ∅)
+      ∧ (∀ s, (PubState.replay K ds).voids s
+        = if (s - K.bidder).val < n ∧ ¬ K.declaration.effMem (a s)
+            (K.declaration.ledSuit (a K.bidder))
+          then {K.declaration.ledSuit (a K.bidder)} else ∅)
+      ∧ (n ≤ 3 → (PubState.replay K ds).leader = K.bidder
+        ∧ (PubState.replay K ds).trick
+          = (List.range n).map fun j => (K.bidder.after j, a (K.bidder.after j)))
+      ∧ (n = 4 → (PubState.replay K ds).trick = []
+        ∧ (PubState.replay K ds).leader = PlayState.trickWinner K.declaration
+          ((List.range 4).map fun j =>
+            (K.bidder.after j, a (K.bidder.after j)))) := by
+  intro n hn ha
+  obtain ⟨ds, h1, h2, h3, h4, h5⟩ := play_trick ω K (ds₀ := []) trivial rfl
+    rfl a n hn (by simpa [PubState.init] using ha)
+  exact ⟨ds, h1, fun s => (h2 s).trans (Finset.empty_union _),
+    fun s => (h3 s).trans (Finset.empty_union _), h4, h5⟩
 
 /-- The pool, when hidden seat `i + 1` has played `g i` and the viewer's own
 plays come from `H`. -/

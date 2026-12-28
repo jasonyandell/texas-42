@@ -264,8 +264,8 @@ Layer A is complete.
   context at a time and that no legal play produces.
 - `Texas42/SecondLead.lean` — the test once more, when the partner or the right-hand
   seat has just led the second trick: `mem_reachableSupports_iff_secondLead`.
-- `Texas42/SecondAnswer.lean` — and when only the left-hand seat has played to the second
-  trick, which can show a second void: `mem_reachableSupports_iff_secondAnswer`.
+- `Texas42/SecondTrick.lean` — one test for the whole second trick, whichever hidden seats
+  have played to it: `mem_reachableSupports_iff_secondTrick`.
 - `Texas42/UnwonTrick.lean` — `LegalView.exists_distinctTricks`, distinct tiles for all
   void contexts at once, necessary at every capacity profile; and
   `Unwon.not_reachable`, a support that has them and that no legal play produces.
