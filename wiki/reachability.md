@@ -536,6 +536,7 @@ change ([verification](verification.md)).
   and all eight REACH-22 profiles (`3,393,531,587` together, `verify_reach21_zero` and `verify_reach21_first`)
   and both REACH-24 profiles (`3,474,948,235` each, `verify_reach21_second`)
   and REACH-26 (`21,553,664,016`, `verify_reach21_left`)
+  and REACH-27 at (5,5,6) only in addition to those cases (`63,098,211,495`, `verify_reach21_pair`)
   ([verification](verification.md), [rob-slices](rob-slices.md)).
 
 Boundary [REACH-03A + rec TRANS-08]: standalone reachable support is not a complete

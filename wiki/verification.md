@@ -385,7 +385,7 @@ byte comparison against `receipts/verify_reach21_second.txt`.
 `verify_reach21_left` counts **21,553,664,016** distinct supports at
 (5,6,6) over 21,474,180 labelled pools. This agrees with the independent
 `texas-42-papers/verify/exact/second/numbers.txt` row j=1, low=1.
-Four one-trick profiles and tricks two through five remain unchecked by Rob.
+See the following (5,5,6) check for the remaining scope.
 
 For each declaration and first suit, enumerate hidden void masks. All three
 cannot be void since the pool contains followers whenever only the viewer
@@ -411,6 +411,33 @@ Thus the key recovers the support and vice versa.
 
 Run `cargo test --release --test r_reach21_left` in `rob` for the byte
 comparison with `receipts/verify_reach21_left.txt`.
+
+### REACH-27 left and partner (Rob conformance, 2026-12-28)
+
+At (5,5,6), `verify_reach21_pair` finds **63,098,211,495** supports over
+30,421,755 labelled pools. The independent comparison is row 1, mask 3
+of `texas-42-papers/verify/exact/second/numbers.txt`. Three one-trick
+profiles and tricks two through five remain unchecked by Rob.
+
+For each declaration, reserve either left's lead and partner's answer or
+the viewer's lead and both answers. Each hidden seat void on trick one
+must still lack that suit among its reserved plays. A following winner
+needs a harmless discard for every void seat, including a void viewer.
+A cutting winner needs a trump. If the viewer cuts, every remaining tile
+of the first suit must be played on trick one. The REACH-23 example
+fails across all declarations. Its two tricks compete for the same 6:4.
+
+Rob uses 8,630 representatives of the seen sets. For each assignment of
+distinct plays it intersects the two lead tests over all 5,040 pip orders.
+Among eligible winners the strongest tile can always be assigned to the
+required seat. The verifier closes tight hand and pair capacities, then
+unions the order bits by the three resulting sets of forbidden tiles.
+It divides by the number of permutations fixing the seen set. For each
+declaration, suit pair, winner, follow or cut and pair of void masks
+encountered when adding an order, Rob validates a concrete symbolic trace.
+
+Run `cargo test --release --test r_reach21_pair` in `rob` for the byte
+comparison with `receipts/verify_reach21_pair.txt`.
 
 ### REACH-21 six-trick endgame slice (recorded 2026-12-28)
 

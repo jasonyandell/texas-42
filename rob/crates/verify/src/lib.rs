@@ -30,3 +30,5 @@ pub mod s6;
 pub mod s7;
 pub mod s8;
 pub mod s9;
+
+pub mod reach21_pair;
