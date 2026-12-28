@@ -559,10 +559,21 @@ comparisons hold iff it has a world and every edge it states is real
 (`ternary_validator`, :282), and `WellFormed` accepts exactly the compiled forms of
 feasible systems (`wellFormed_iff_exists_compile`, :343).
 
-Not in the kernel: the 81-bit census
-`1,830,967,207,309,611,271,596,161` (PA-D17, "REFLECT or keep external",
-priority 4) — that number is **[corpus]** finite verification, **[exchange]**
-x:005 and **[rob]** `r_nf_census_81`, never kernel.
+The 81-bit census is in the kernel since 2026-12-28 (PA-D17, `SupportCensus.lean`).
+Over every cell system on the 28 tiles with three hidden seats and capacities at
+most seven, the total normal form takes exactly `1,830,967,207,309,611,271,596,161`
+values (`support_census`), and the systems present as many distinct sets of hidden
+deals (`fiber_census`), `Empty` included. The determinate, binary and ternary
+counts are separate theorems. A code of `b` bits exists iff `b ≥ 81`
+(`fixedWidth_support_code`).
+
+The proof does not list ternary signatures. Fix the residual vector `r` and an
+ambiguous pool `W` of size `r₁ + r₂ + r₃`. A well-formed form is then two
+independent choices of the same kind, three disjoint sets of bounded size: the
+exclusion fibers inside `W`, and the certain sets outside it (`wellFormed_iff`).
+So one formula covers every branch, for any tile type and capacity bound
+(`ncard_native`), and the kernel adds 512 terms in about 10 s. **[corpus]**,
+**[exchange]** x:005 and **[rob]** `r_nf_census_81` give the same four integers.
 
 ### K10 Dynamic support, K12 folded kernel, K13 seat-frame gauges, K14 future-equivalence minimum
 
@@ -883,7 +894,7 @@ seat 2 always passes.
 | 737,100 unique-winner / prose-resolver cases; 4,422,600 ordered tricks | `ProseRules.lean` `card_cases`, `card_ordered_tricks`, `trickWinner_eq_iff` (PA-A12) | — (also corpus finite verification, rob `r_alg_unique_winner`, `r_alg_prose_agreement`) |
 | 472,518,347,558,400 ordered deals | `Deal.card_deal` (PA-B05) | — |
 | 50 hidden-capacity profiles | `CapacityProfiles.lean` `ncard_capacityProfiles` | — (also rob `r_nf_capacity_profiles`) |
-| 81-bit census 1,830,967,207,309,611,271,596,161 | — | PA-D17 (priority 4): corpus, x:005, rob `r_nf_census_81` |
+| 81-bit census 1,830,967,207,309,611,271,596,161 | `SupportCensus.lean` `support_census`, `fiber_census` (PA-D17) | — (also corpus, x:005, rob `r_nf_census_81`) |
 | 64,123,542,674,901 outer profiles; 7,124,838,074,989 a declaration; at most 839,220,930,919 a declaration and capacity profile | `SupportCeiling.lean` `card_outerProfiles`, `OuterCount.sum_card_block`, `OuterCount.card_block_le` (PA-D18) | — (also rob `r_out_profiles`) |
 | 44,352,165 reachable supports at least; 26 to 46 bits | `SupportInterval.lean` `le_ncard_reachableSupports`, `clog_ncard_reachableSupports` (PA-D18) | the exchange-tier narrowing, the stratum count and the exact count: see [reachability](reachability.md) with its dissent |
 
@@ -1192,6 +1203,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `ReachableSupport.lean` | 574 | 42 | LeadWitness, NormalForm | the reachable supports; restricting to them merges nothing; the same set for every viewer; not every well-formed form (K11; added 2026-12-27, after the counts above) | kernel |
 | `ReachabilityWitness.lean` | 303 | 14 | Belief, CapacityProfiles, HolderEdge, ReachableSupport | the reachability-witness checker, sound and complete; membership in the reachable supports is decidable and the set is finite (K11; added 2026-12-27, after the counts above) | kernel |
 | `SupportCeiling.lean` | 928 | 34 | CapacityProfiles, ReachabilityWitness | the necessary outer profiles, counted exactly; every reachable support has one, so 46 bits suffice (PA-D18; added 2026-12-28) | kernel |
+| `SupportCensus.lean` | 631 | 27 | NormalForm | the exact number of normal forms over the native domain, by branch, and 81 bits both ways (K9, PA-D17; added 2026-12-28) | kernel |
 | `SupportInterval.lean` | 472 | 17 | SupportCeiling | every pool occurs while the hidden hands hold six or seven; the interval of 26 to 46 bits (PA-D18; added 2026-12-28) | kernel |
 | `Information.lean` | 58 | 1 | Cells | mechanical ≠ information-state (§6.6 witness) | kernel |
 | `Reduction.lean` | 180 | 6 | Cells | generic capacitated cell kernel: `red`, idempotence, coarsest exact quotient; game instantiation (K7) | kernel |
@@ -1230,15 +1242,11 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
 all proved; 27 at priority 1, all proved (the last three, E11, F01 and F07, on 2026-12-28). PA-B04, the one
-priority-3 row, and PA-D18 (the 26–46-bit interval, priority 4) were proved that day too. One row is open.
+priority-3 row, and the two priority-4 rows, PA-D18 (the 26–46-bit interval) and PA-D17 (the 81-bit
+census), were proved that day too. **No row is open: all 83 are proved.**
+(The last priority-2 rows: C12, D07 and D12 proved 2026-12-27; A12, B14, D08, E12, F02–F04 and F06 on 2026-12-28).
 
-**Census row:** PA-D17 (81-bit
-census, priority 4, "REFLECT or keep external"). Whether reflection is still the
-intended route or it stays "visibly external", as the ledger's definition of done
-permits, is undecided.
-No priority-2 row is open (C12, D07 and D12 proved 2026-12-27; A12, B14, D08, E12, F02–F04 and F06 on 2026-12-28).
-
-**Also open:** the Straight-42 instantiation of `BeliefProc`; the minimality of
+**Open outside the ledger:** the Straight-42 instantiation of `BeliefProc`; the minimality of
 the 90-world witness; reconciliation of the constellation modules with the
 spine; the two citation gaps (PA-C05 uncited in source, PA-C03 cited only in a
 section-header comment at `Cells.lean:412`).
@@ -1441,3 +1449,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-28 | `ProseRules.lean`: PA-A12 (the resolver agrees with the written trick rules, winner and points, by a general proof). No priority-2 row is open; standard axioms only | — |
 | 2026-12-28 | `AuctionCount.lean`: PA-B04 (the number of complete auctions, a formula for every cap). Only the census rows PA-D17/D18 are open; standard axioms only | — |
 | 2026-12-28 | `SupportCeiling.lean`, `SupportInterval.lean`: PA-D18 (a reachable support takes 26 to 46 bits). Only the census row PA-D17 is open; standard axioms only | — |
+| 2026-12-28 | `SupportCensus.lean`: PA-D17 (the exact 81-bit support census). All 83 ledger rows are proved; standard axioms only | — |

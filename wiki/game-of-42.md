@@ -220,7 +220,7 @@ factors through it, and no two distinct normal forms can be merged without losin
 exactness ([minimal-support-normal-form](minimal-support-normal-form.md), CELL-14,
 kernel-proved in Lean). Standalone, over the full space of well-formed such
 states, there are exactly 1,830,967,207,309,611,271,596,161 of them, so **81 bits**
-are necessary and sufficient.
+are necessary and sufficient (kernel-proved, `SupportCensus.lean`).
 
 A note on that unit, since it recurs below: sizes here are quoted as bits, meaning
 the base-two logarithm of a count — the number of yes/no answers you would need to

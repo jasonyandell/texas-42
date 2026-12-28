@@ -239,6 +239,13 @@ Layer A is complete.
   - `card_outerProfiles` — there are exactly 64,123,542,674,901;
   - `ncard_reachableSupports_le`, and the ceilings with the declaration, the
     capacities or both supplied.
+- `Texas42/SupportCensus.lean` — the exact 81-bit support census (PA-D17):
+  - `wellFormed_iff`, `ncard_native` — a normal form is an ambiguous pool and two
+    choices of three disjoint bounded sets; the count for any tile type and cap;
+  - `ncard_determinate`, `ncard_binary`, `ncard_ternary` — the three branches;
+  - `support_census`, `fiber_census` — 1,830,967,207,309,611,271,596,161 normal
+    forms, and as many distinct sets of hidden deals;
+  - `fixedWidth_support_code` — `b` bits are enough iff `b ≥ 81`.
 - `Texas42/SupportInterval.lean` — at least 26 bits, and the interval (PA-D18):
   - `exists_view_of_pool` — while every hidden seat holds six or seven tiles, every
     pool of the right size occurs;

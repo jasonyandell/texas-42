@@ -111,8 +111,8 @@ the ledger on 2026-09-07 ([lean-row-index](lean-row-index.md) has the full
 table): **no priority-1 row is open** (the last three, E11, F01 and F07, closed 2026-12-28);
 **no priority-2 row is open** (the last, A12, closed the same day);
 the one priority-3 row, PA-B04 (auction counts), closed the same day, and so did PA-D18 (the
-26–46-bit interval, priority 4, `SupportCeiling.lean` and `SupportInterval.lean`); the one open
-row is the 81-bit census PA-D17 (priority 4). B14 and D12 are priority 2, not 1 (the
+26–46-bit interval, priority 4, `SupportCeiling.lean` and `SupportInterval.lean`) and PA-D17 (the
+81-bit census, priority 4, `SupportCensus.lean`). **All 83 rows are proved.** B14 and D12 are priority 2, not 1 (the
 list here said otherwise from 2026-08-02 to 2026-09-12); D12 and D07 (the
 one-assignment component pass, `AlternatingGraph.lean`) were proved on 2026-12-27, and D08 (strict Hall and
 essential exclusions, `StrictHall.lean`), E12 (the threshold reversal,

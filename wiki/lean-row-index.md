@@ -191,6 +191,7 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-D14 | 1 | `Reachable.exists_lead_outside_pool`, `PubState.exists_played_lead_of_void`, `Reachable.voids_subset_leadContexts` (`LeadWitness.lean`) |
 | PA-D15 | 1 | `SupportWitness.accepts`, `accepts_iff`, `sound`, `LegalView.exists_accepts`, `mem_reachableSupports_iff_accepts`, `mem_reachableSupports_iff_search`, `decidableMemReachableSupports` (`ReachabilityWitness.lean`) |
 | PA-D16 | 1 | `feasible_not_reachable`; for every viewer and hidden seat, `BlankVoid.feasible`, `.red_support`, `.not_reachable` (`LeadWitness.lean`) |
+| PA-D17 | 4 | `SupportCensus.support_census`, `fiber_census` (the same number for the sets of hidden deals), `ncard_determinate`, `ncard_binary`, `ncard_ternary`, `fixedWidth_support_code` (81 bits, both directions); on any tile type and capacity bound `ncard_native` (`SupportCensus.lean`) |
 | PA-D18 | 4 | `Reachable.exists_outerProfile`, `card_outerProfiles`, `ncard_reachableSupports_le`, `ncard_supports_of_declaration_le`, `ncard_supports_of_capacities_le`, `ncard_supports_of_declaration_capacities_le` (`SupportCeiling.lean`); `exists_trumps`, `exists_view_of_pool`, `le_ncard_reachableSupports`, `reachableSupports_interval`, `clog_ncard_reachableSupports`, `fixedWidth_code` (`SupportInterval.lean`) |
 | PA-E04 | 1 | `physics_belief_uniform` (BEL-07), `physics_belief_uniform_latent`, `physicalBelief_uniform`; BEL-07A is `physics_holder_marginal` and `physics_belief_eq_sampler` (`Posterior.lean`) |
 | PA-E05 | 1 | `FinPMF.exponential_tilt` on any finite domain, `posterior_exponential_tilt`, `posterior_odds` (`Posterior.lean`) |
@@ -220,15 +221,11 @@ PA-D12 (exactly 50 hidden-capacity profiles) was proved on 2026-12-27:
 `mem_capacityProfiles`, `ncard_capacityProfiles`, `Reachable.capacity_le_succ`,
 `Reachable.exists_capacity_level` (`CapacityProfiles.lean`). PA-C12 closes all 15 cell rows (2026-12-27). `CapacitySampler.lean` proves
 `CellSys.weight_nonneg`, `weight_total`, `telescope`, `pathMass_eq`,
-`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`), and PA-D08 (strict Hall, essential exclusions, linear validator) on 2026-12-28 (`StrictHall.lean`). PA-E12 (threshold reversal) followed that day (`ThresholdReversal.lean`), and then PA-F02, F03 and F04 (seat turns, bidder anchoring, reflection failure; `SeatGauge.lean`), PA-F06 (strategic quotient, `StrategicIso.lean`) and PA-B14 (early settlement, `EarlySettlement.lean`), and last PA-A12 (agreement with the written rules, `ProseRules.lean`), by a general proof where the ledger planned reflection. No priority-2 row is open. PA-B04 (auction counts, priority 3, `AuctionCount.lean`) was proved the same day, and so was PA-D18 (the 26–46-bit interval, priority 4, `SupportCeiling.lean` and `SupportInterval.lean`). Still open:
+`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`), and PA-D08 (strict Hall, essential exclusions, linear validator) on 2026-12-28 (`StrictHall.lean`). PA-E12 (threshold reversal) followed that day (`ThresholdReversal.lean`), and then PA-F02, F03 and F04 (seat turns, bidder anchoring, reflection failure; `SeatGauge.lean`), PA-F06 (strategic quotient, `StrategicIso.lean`) and PA-B14 (early settlement, `EarlySettlement.lean`), and last PA-A12 (agreement with the written rules, `ProseRules.lean`), by a general proof where the ledger planned reflection. No priority-2 row is open. PA-B04 (auction counts, priority 3, `AuctionCount.lean`) was proved the same day, and so was PA-D18 (the 26–46-bit interval, priority 4, `SupportCeiling.lean` and `SupportInterval.lean`). The last row was PA-D17 (the 81-bit support census, priority 4,
+`SupportCensus.lean`), proved the same day. The ledger allowed it to stay external; it turned
+out to follow from the normal form in one 631-line module, with no list of the 136,514
+ternary signatures. **All 83 rows are now proved.**
 
-| Priority | Rows |
-|---|---|
-| 4 | PA-D17 (81-bit support census, "REFLECT or keep external") |
-
-PA-D17 is a
-receipt the ledger's definition of done allows to "remain visibly external";
-whether reflection is still the intended route for it is undecided.
 [proof-assistant-plan](proof-assistant-plan.md) owns the scoreboard; the
 walt-era programs with no kernel coverage (CBS-O1..O15, PS-T1..T15, MB-O1..O20,
 SC-O1..O15, the [[lean-catchup]] card) are listed in [lean](lean.md) §10.2 —
