@@ -333,7 +333,7 @@ theorem tiles_union (S T : Finset Domino) :
 theorem tiles_univ : f.tiles Finset.univ = Finset.univ :=
   Finset.map_univ_equiv _
 
-theorem tiles_biUnion {ι : Type} [DecidableEq ι] (s : Finset ι)
+theorem tiles_biUnion {ι : Type} (s : Finset ι)
     (A : ι → Finset Domino) :
     s.biUnion (fun i => f.tiles (A i)) = f.tiles (s.biUnion A) := by
   ext x; simp [tiles, Finset.mem_map_equiv]
