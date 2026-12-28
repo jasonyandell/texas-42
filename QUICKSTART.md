@@ -308,8 +308,8 @@ strictly finer than the true quotient via the dead-cut lemma
   [walt-decision-sparse](wiki/walt-decision-sparse.md) and was overtaken by the
   counted-belief and focal-horizon programs; its lineage is recorded there.
 - **OPEN-12** — a short test for reachability, without replaying a history. Proved for
-  the first trick and until one hidden seat has played to the second; open at the other
-  39 of 50 capacity profiles, where the simple conditions are proved insufficient ([open-problems](wiki/open-problems.md)). Its neighbour OPEN-11, the exact count, was
+  the first two tricks; open at the other
+  35 of 50 capacity profiles, where the simple conditions are proved insufficient ([open-problems](wiki/open-problems.md)). Its neighbour OPEN-11, the exact count, was
   closed on 2026-12-25; rob has not reproduced the number.
 - **The constellation direction** (idea tier —
   [idea-retrograde-rank](wiki/idea-retrograde-rank.md)): backward induction over

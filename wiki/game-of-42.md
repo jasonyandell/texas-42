@@ -857,9 +857,8 @@ corpus-proved boundary.
 **Open at the corpus and exchange tiers** — inventoried at
 [open-problems](open-problems.md):
 
-- **A support-only reachability test after the first trick.** During the first trick a
-  short test is kernel-proved, and more until one hidden player has played to the
-  second. Later, deciding reachability still requires replaying a
+- **A support-only reachability test after the second trick.** For the first two tricks
+  short tests are kernel-proved. Later, deciding reachability still requires replaying a
   history, though one free of any hidden deal: checking each void suit by itself is
   not enough, because one played tile cannot serve two tricks; and distinct tiles are
   not enough either, because whoever leads must have won the trick before (OPEN-12).

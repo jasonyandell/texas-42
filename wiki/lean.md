@@ -583,7 +583,7 @@ frame gauges and the Myhill–Nerode quotient are corpus-tier (rec) and, for
 OPEN-01, exchange-tier (x:003) only — see [support-dynamics](support-dynamics.md),
 [reduced-viewer-kernel](reduced-viewer-kernel.md).
 
-### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12; `ReachableSupport.lean`, PA-D11; `ReachabilityWitness.lean`, PA-D15; `SupportCeiling.lean` and `SupportInterval.lean`, PA-D18; `TrickHistory.lean`, `OpeningSupports.lean`, `DoubleBooked.lean`, `SecondLead.lean`, `SecondAnswer.lean` and `UnwonTrick.lean`, OPEN-12)
+### K11 Symbolic reachability (`Reachability.lean`, PA-D09–D10; `LeadWitness.lean`, PA-D13, D14, D16; `CapacityProfiles.lean`, PA-D12; `ReachableSupport.lean`, PA-D11; `ReachabilityWitness.lean`, PA-D15; `SupportCeiling.lean` and `SupportInterval.lean`, PA-D18; `TrickHistory.lean`, `OpeningSupports.lean`, `DoubleBooked.lean`, `SecondLead.lean`, `SecondTrick.lean` and `UnwonTrick.lean`, OPEN-12)
 
 ```lean
 def Reachable (K : Contract) (v : ViewerCtx) (P : PubState) : Prop :=
@@ -731,8 +731,8 @@ theorem DoubleBooked.not_reachable (m : Seat) :                                -
     support.compile ∉ reachableSupports m
 theorem mem_reachableSupports_iff_secondLead (hw : w ≠ 0)                      -- REACH-24
     (hk : N.decode.cap = leadCap w) : N ∈ reachableSupports m ↔ N.SecondLead w
-theorem mem_reachableSupports_iff_secondAnswer                                 -- REACH-26
-    (hk : N.decode.cap = leadCap 0) : N ∈ reachableSupports m ↔ N.SecondAnswer
+theorem mem_reachableSupports_iff_secondTrick (hS : S.Nonempty)                -- REACH-27
+    (hk : N.decode.cap = midCap S) : N ∈ reachableSupports m ↔ N.SecondTrick S
 theorem LegalView.exists_distinctTricks (h : LegalView m) :                    -- REACH-25
     ∃ δ M T, DistinctTricks m h.cells.cap h.cells.pool δ M T
       ∧ h.cells = voidCells h.cells.cap h.cells.pool δ M
@@ -756,12 +756,14 @@ for each void context, a trick of the history that shows it: different contexts 
 in different tricks, so the tiles are distinct. Its counterexample is refuted by the
 `SecondLead` test.
 
-`SecondAnswer.lean` adds the order of the voids (`ordered`, in the history: a seat never
-plays a context after showing itself void in it). If the left has led the second trick
-the `SecondLead` test applies with `w = 0`. If not, the viewer won the first trick and
-led `t`, and the left answered `y`. `exists_first_plays` picks the four tiles of a first
-trick that the viewer wins from the other nine seen tiles or more;
-`compile_mem_of_answer` plays all six.
+`SecondTrick.lean` treats every set `S` of hidden seats that have played to the second
+trick at once, and the viewer as a seat like the others. It adds the order of the voids
+(`ordered`, in the history: a seat never plays a context after showing itself void in it).
+`History.card_played` counts a seat's plays, so the capacities give the two tricks
+(`exists_two_tricks`; at (5,5,5) the second may already be complete). For sufficiency
+`exists_first_plays` picks the four tiles of the first trick from the nine or more seen
+tiles that are not named, and `play_trick`, the general form of `play_one`, plays the
+second after it, with any legal tile for a viewer who answers.
 
 Not in the kernel: the exchange-tier narrowing of the interval and the exact
 count REACH-21, both owned by [reachability](reachability.md), whose dissent
@@ -1246,11 +1248,11 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `SupportCeiling.lean` | 928 | 34 | CapacityProfiles, ReachabilityWitness | the necessary outer profiles, counted exactly; every reachable support has one, so 46 bits suffice (PA-D18; added 2026-12-28) | kernel |
 | `SupportCensus.lean` | 631 | 27 | NormalForm | the exact number of normal forms over the native domain, by branch, and 81 bits both ways (K9, PA-D17; added 2026-12-28) | kernel |
 | `SupportInterval.lean` | 485 | 18 | SupportCeiling | every pool occurs while the hidden hands hold six or seven; the interval of 26 to 46 bits (PA-D18; added 2026-12-28) | kernel |
-| `TrickHistory.lean` | 308 | 12 | LeadWitness | the completed tricks behind a public record: every play and void has its trick, no tile twice, the winner leads next, voids are kept (K11; added 2026-12-28) | kernel |
-| `OpeningSupports.lean` | 756 | 17 | SupportInterval, TrickHistory | reachability decided from the support alone while the hidden hands hold six or seven (K11, OPEN-12; added 2026-12-28) | kernel |
+| `TrickHistory.lean` | 372 | 14 | LeadWitness | the completed tricks behind a public record: every play and void has its trick, no tile twice, the winner leads next, voids are kept (K11; added 2026-12-28) | kernel |
+| `OpeningSupports.lean` | 789 | 18 | SupportInterval, TrickHistory | reachability decided from the support alone while the hidden hands hold six or seven (K11, OPEN-12; added 2026-12-28) | kernel |
 | `DoubleBooked.lean` | 317 | 15 | SupportCeiling, TrickHistory | a support that meets every one-context condition and is unreachable (K11, OPEN-12; added 2026-12-28) | kernel |
 | `SecondLead.lean` | 838 | 20 | OpeningSupports, ProseRules | reachability decided from the support alone when the partner or right has led the second trick (K11, OPEN-12; added 2026-12-28) | kernel |
-| `SecondAnswer.lean` | 695 | 8 | SecondLead | reachability decided from the support alone when only the left has played to the second trick (K11, OPEN-12; added 2026-12-28) | kernel |
+| `SecondTrick.lean` | 771 | 10 | SecondLead | reachability decided from the support alone for the whole second trick (K11, OPEN-12; added 2026-12-28) | kernel |
 | `UnwonTrick.lean` | 332 | 10 | DoubleBooked, SecondLead | distinct tiles for all void contexts at once: necessary at every profile, not sufficient (K11, OPEN-12; added 2026-12-28) | kernel |
 | `Information.lean` | 58 | 1 | Cells | mechanical ≠ information-state (§6.6 witness) | kernel |
 | `Reduction.lean` | 180 | 6 | Cells | generic capacitated cell kernel: `red`, idempotence, coarsest exact quotient; game instantiation (K7) | kernel |
@@ -1500,3 +1502,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-28 | `TrickHistory.lean`, `OpeningSupports.lean`, `DoubleBooked.lean`: OPEN-12, a support-only reachability test for the first trick, and a proof that such conditions fail in the second. No ledger row; standard axioms only | — |
 | 2026-12-28 | `SecondLead.lean`, `UnwonTrick.lean`: OPEN-12, the test extended to capacities (6,5,6) and (6,6,5); distinct tiles for all tricks are necessary everywhere and not sufficient. `TrickHistory.lean` now records that winners lead. No ledger row; standard axioms only | — |
 | 2026-12-28 | `SecondAnswer.lean`: OPEN-12, the test extended to capacities (5,6,6), where two contexts can be void. `TrickHistory.lean` now records that a void is kept. No ledger row; standard axioms only | — |
+| 2026-12-28 | `SecondTrick.lean`: OPEN-12, one test for the whole second trick, seven capacity profiles; it replaces `SecondAnswer.lean`. `play_trick` in `OpeningSupports.lean` plays a trick after any legal line. No ledger row; standard axioms only | — |

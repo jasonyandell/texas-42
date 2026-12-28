@@ -43,7 +43,7 @@ never claims, and nothing above the walt fence cites them.
   `exchange/adjudication/programs/003.py` + `witnesses/003.json`. See
   [reduced-viewer-kernel](reduced-viewer-kernel.md). The witness is rob slice 03's
   required regression, so it too waits on slice 03.
-- **OPEN-12 (rec form) — SETTLED FOR 11 OF 50 CAPACITY PROFILES, open for the rest** [kernel-proved
+- **OPEN-12 (rec form) — SETTLED FOR 15 OF 50 CAPACITY PROFILES, open for the rest** [kernel-proved
   2026-12-28; no ledger row]: is there a closed-form *support-only* reachability
   criterion? While every hidden seat holds six or seven tiles (8 of the 50 capacity
   profiles) there is one: one void context, a seen lead for it, and at most one more
@@ -55,10 +55,11 @@ never claims, and nothing above the walt fence cites them.
   winner that fits (REACH-24). Distinct seen tiles for all void contexts at once are
   necessary at every profile and not sufficient: a support at (6,5,6) has them and
   cannot arise, because the seat that leads next could not have won (REACH-25).
-  With a winner that leads the next trick, and voids kept once shown, there is an iff at
-  (5,6,6) too, the first profile where two contexts can be void; that test names the two
-  tiles of the second trick (REACH-26).
-  *Still open:* the other 39 profiles, and a test at (5,6,6) by counting alone. Symbolic public-trace replay is
+  With a winner that leads the next trick, and voids kept once shown, there is an iff for
+  the whole second trick, (5,6,6) to (5,5,5); that test names the second trick's tiles,
+  at most four (REACH-26, REACH-27).
+  *Still open:* the other 35 profiles, where naming tiles the same way would mean every
+  trick but the first; and a test in the second trick by counting alone. Symbolic public-trace replay is
   exact for every profile and needs no hidden deal (REACH-14/15), but still carries
   legal ancestry. Statement and proof idea: [reachability](reachability.md).
 - **OPEN-02/03**: minimal retained continuation record, minimal latent field-state
