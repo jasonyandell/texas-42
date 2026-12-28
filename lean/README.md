@@ -200,8 +200,12 @@ prose-resolver agreement), which is a deliberate later reflection target.
   (rec K7): `CellSys`, marginal holder support, and the canonical
   reduction — fiber-preserving, contractive, idempotent, coordinatewise
   least, with the coarsest-exact-quotient equivalence
-  `Φ(C) = Φ(Q) ↔ red(C) = red(Q)` (Math §7.9, PA-C15 backbone); the game
+  `Φ(C) = Φ(Q) ↔ red(C) = red(Q)` (Math §7.9, PA-C15); the game
   cells instantiate it (`ViewerCtx.cellSys`).
+- `Texas42/HolderEdge.lean` — a cell system has a world iff it passes the
+  Hall test (PA-C08); a tile can lie at a seat iff the forced successor is
+  feasible (PA-C14), and being allowed there is not enough (PA-C13); the
+  reduction is monotone and the unique least system with its fiber (PA-C15).
 - `Texas42/NormalForm.lean` — the exact support normal form
   (Math §§7.10–7.11, PA-D01–D05):
   - the marginal anatomy of a feasible system — exact holder sets
@@ -213,7 +217,7 @@ prose-resolver agreement), which is a deliberate later reflection target.
   - `strict_singleton_hall` — the §7.11 inequality `|N({s})| ≥ r_s + 1`,
     proved at the marginal level with no matching theory;
   - `exists_partition_of_hall` — a generic capacitated Hall lemma by
-    slot expansion into mathlib's Hall theorem (PA-C08 groundwork);
+    slot expansion into mathlib's Hall theorem (used for PA-C08);
   - `SupportNF` with `WellFormed` — the validated normal-form type of
     handoff §6, its ternary branch carrying the §7.11 linear validator
     (PA-D02);

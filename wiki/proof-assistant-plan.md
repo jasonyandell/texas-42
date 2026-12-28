@@ -39,13 +39,13 @@ four-case induction (PA-C05/C07), plus the fixed-history bijection (PA-C09) and
 viewer-play identity (PA-C10). Mechanization finding: the reverse construction
 uses a fact implicit in the prose — a hidden seat's played tile must respect its
 own previously recorded voids (derived from true-trajectory void soundness,
-`hd_allowed`). Remaining P0 in C: none — C01–C07/C09/C10 are covered; C08 Hall
-(P1, generic groundwork proved), the counting DP (C11), the local-vs-marginal
-witness (C13) and the marginal-edge characterization (C14) are the next C-layer
-targets.
+`hd_allowed`). Remaining P0 in C: none — C01–C07/C09/C10 are covered; C08 Hall,
+the local-vs-marginal witness (C13), the marginal-edge characterization (C14) and
+the rest of C15 were proved on 2026-12-27 (`HolderEdge.lean`); the counting DP
+(C11) is the next C-layer target.
 **Also landed**: PA-D09/D10 (Reachable + CertifiedState), PA-F05 (mechanical ≠
 information, the §6.6 witness), the generic K7 cell kernel with the §7.9
-canonical reduction and its coarsest-exact-quotient theorem (PA-C15 backbone),
+canonical reduction and its coarsest-exact-quotient theorem (PA-C15),
 and the finite belief layer PA-E01–E03 (rational FinPMF, Bayes conditioning
 with normalization and the chain rule, policy-kernel history likelihood,
 posterior, pushforward) closing with `physicalBelief_support_isWorld`: the
@@ -59,7 +59,7 @@ active-seat trichotomy `{0,2,3}` with its binary/ternary holder patterns
 linear ternary validator (PA-D02), and proves the full inverse suite: decode
 is feasible and reconstructs exactly the declared marginal relation via a
 generic capacitated Hall lemma (slot expansion into mathlib Hall — also the
-PA-C08 groundwork), `decode ∘ compile = red`, `compile ∘ decode = id`
+used for PA-C08), `decode ∘ compile = red`, `compile ∘ decode = id`
 (PA-D03/D04), and the global classification `Φ(C) = Φ(Q) ↔ 𝒩̄(C) = 𝒩̄(Q)`
 over all systems, feasible or not (PA-D05). No solver is imported anywhere —
 feasibility flows from the linear validator through Hall, exactly as §7.11
@@ -95,16 +95,14 @@ Full scenario and the piece-by-piece table: [lean](lean.md) §6.
 **Priority-0 scoreboard: 42 of 42 rows kernel-proved. The first-release
 target of the mechanization ledger is closed.** Next tiers, corrected against
 the ledger on 2026-09-07 ([lean-row-index](lean-row-index.md) has the full
-table): the **17 open priority-1 rows** (D13, D14, D16 closed 2026-12-27) — B11, B12, B13 (graded play graph,
-Markov congruence, settlement); C11 (counting DP), C13 (local ≠ marginal
-holder), C14 (marginal-edge characterization); D06 (factorization), D11, D15
+table): the **15 open priority-1 rows** (C08, C13–C15, D13, D14, D16 closed 2026-12-27) — B11, B12, B13 (graded play graph,
+Markov congruence, settlement); C11 (counting DP); D06 (factorization), D11, D15
 (reachable image, validator soundness); E04, E05, E06
 (physics-only posterior, exponential tilt, forced-action nondiscrimination),
 E08, E09 (best-response existence, coordinate factorization criterion), E11
 (context-free domino value counterexample); F01 (hand-order gauge), F07 (shared
-utility does not centralize partner information) — plus the remaining halves
-of B05 (deal cardinalities), C08 (game-level Hall/max-flow equivalence) and C15
-(the specialization through C14); the reflection targets PA-A12 (priority 2)
+utility does not centralize partner information) — plus the remaining half
+of B05 (deal cardinalities); the reflection targets PA-A12 (priority 2)
 and PA-B04 (priority 3); the census rows PA-D17/D18 (priority 4); and the
 game-level `BeliefProc` instantiation. B14 and D12 are priority 2, not 1 (the
 list here said otherwise from 2026-08-02 to 2026-09-12); D12 was proved on

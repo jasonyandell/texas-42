@@ -20,7 +20,7 @@ classifies exact fibers over *all* systems, feasible or not (PA-D05).
 
 No solver is imported: feasibility of well-formed normal forms is proved
 from the §7.11 strict singleton Hall inequalities through one generic
-capacitated Hall lemma (also the PA-C08 groundwork), whose matching side
+capacitated Hall lemma (used for PA-C08 in `HolderEdge`), whose matching side
 is mathlib's `Finset.all_card_le_biUnion_card_iff_exists_injective`.
 -/
 
@@ -373,7 +373,7 @@ theorem excl_card_le_one_of_three {C : CellSys H α} (hC : C.Feasible)
   rw [Finset.card_sdiff_of_subset hsub]
   omega
 
-/-! ## The generic capacitated Hall lemma (PA-C08 groundwork)
+/-! ## The generic capacitated Hall lemma (for PA-C08)
 
 Quota-respecting exact partitions exist whenever the grouped Hall
 condition holds; proved by slot expansion `(s : H) × Fin (r s)` into

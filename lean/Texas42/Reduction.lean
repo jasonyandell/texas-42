@@ -8,7 +8,7 @@ import Texas42.Cells
 /-!
 # Texas 42 — the canonical support reduction (generic cell kernel)
 
-K7 groundwork and PA-C15 (Math §7.9): over a generic finite capacitated
+K7 and PA-C15 (Math §7.9): over a generic finite capacitated
 cell system, the marginal holder support `P_h⋆ = ⋃_{ω ∈ Φ(C)} H_h(ω)`
 defines the canonical support reduction `red(C)`. It preserves the
 fiber, is contractive and idempotent, is the unique coordinatewise-least

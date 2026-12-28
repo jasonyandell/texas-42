@@ -172,19 +172,21 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-A16 | 1 | `countPreserving_iff` (`Transport.lean`) |
 | PA-A17 | 1 | `swap23_transport_iff` (`Transport.lean`) |
 | PA-B03 | 1 | `mark_le_ceiling`, `mark_five_reachable` (`Auction.lean`) |
+| PA-C08 | 1 | `CellSys.feasible_iff_hall`; for the game `ViewerCtx.exists_world_iff_hall` (`HolderEdge.lean`), over `exists_partition_of_hall` (`NormalForm.lean`). The Hall form of Math §7.7; no flow network is defined |
+| PA-C13 | 1 | `CellSys.allowed_not_marginal` (`HolderEdge.lean`) |
+| PA-C14 | 1 | `CellSys.mem_marginal_iff_force_feasible`, `mem_marginal_iff_force_hall`; for the game `ViewerCtx.exists_world_mem_iff` (`HolderEdge.lean`) |
+| PA-C15 | 1 | `CellSys.red`, `isWorld_red_iff`, `red_red`, `fiber_eq_iff_red_eq`, `isWorld_iff_cellSys` (`Reduction.lean`); `marginal_mono`, `eq_red_iff_least` (`HolderEdge.lean`) |
 | PA-D13 | 1 | `Declaration.card_leadContexts`, `leadContexts_eq`, `leadFiber_sizes`, `doubles_blanks_followed_not_led` (`LeadWitness.lean`) |
 | PA-D14 | 1 | `Reachable.exists_lead_outside_pool`, `PubState.exists_played_lead_of_void`, `Reachable.voids_subset_leadContexts` (`LeadWitness.lean`) |
 | PA-D16 | 1 | `feasible_not_reachable`; for every viewer and hidden seat, `BlankVoid.feasible`, `.red_support`, `.not_reachable` (`LeadWitness.lean`) |
 
-### Priority-1 rows proved in part (three half-rows)
+### Priority-1 rows proved in part (one half-row)
 
 | Row | Proved | Open |
 |---|---|---|
 | PA-B05 | `Deal` and its lemmas `biUnion_eq_univ`, `existsUnique_mem`, `owner_eq` (`Deal.lean`) — the define half | the cardinalities `28!/(7!)⁴ = 472,518,347,558,400` and `21!/(7!)³ = 399,072,960` as cardinalities of the deal type (`Trick1Foundation.openingDealCount_eq_multinomial` proves the second only as a `Nat` identity) |
-| PA-C08 | `CellSys.exists_partition_of_hall` (`NormalForm.lean`) — the generic capacitated Hall lemma by slot expansion into mathlib's Hall theorem | the game-level Hall/max-flow feasibility equivalence |
-| PA-C15 | `CellSys.red`, `red_red`, `fiber_eq_iff_red_eq`, `isWorld_iff_cellSys` (`Reduction.lean`) — the backbone: reduction is fiber-preserving, idempotent, and the coarsest exact quotient | the row's dependence on the open PA-C14 (marginal holder edge iff forced successor feasible); no finer statement of the residue is recorded anywhere |
 
-### Priority-1 rows open, 17 — the live queue
+### Priority-1 rows open, 15 — the live queue
 
 | Row | Route | Target |
 |---|---|---|
@@ -192,8 +194,6 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-B12 | PROVE | objective physical Markov congruence |
 | PA-B13 | PROVE | deterministic contract/mark settlement |
 | PA-C11 | PROVE | exact capacity-DP count recurrence and soundness |
-| PA-C13 | WITNESS | local possible holder is not marginal possible holder |
-| PA-C14 | PROVE | marginal holder edge iff forced successor feasible |
 | PA-D06 | PROVE | global deterministic support minimality/factorization |
 | PA-D11 | PROVE | reachable support image and restricted minimality |
 | PA-D15 | PROVE | witness validator soundness/completeness |

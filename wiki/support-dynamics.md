@@ -98,7 +98,7 @@ What the kernel does cover is the *substrate* the calculus updates, at priority 
 | Object | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
 | The typed transitions TRANS-01..05 (hidden removal is a bijection; viewer play is the identity) — the inverse transition the K10 proof is meant to use | PA-C09, PA-C10 (0) | **proved** | `Cells.lean:1075` `remainder_injective`, `:717` `allowed_step_viewer` |
-| The canonical reduction `red(C)` — fiber-preserving, contractive, idempotent, coarsest exact quotient — i.e. the "recompile matching-supported core" step's target | PA-C15 (1, backbone) | **proved** over the generic capacitated kernel | `Reduction.lean:90` `red_red`, `:112` `fiber_eq_iff_red_eq` |
+| The canonical reduction `red(C)` — fiber-preserving, contractive, idempotent, coarsest exact quotient — i.e. the "recompile matching-supported core" step's target | PA-C15 (1) | **proved** over the generic capacitated kernel | `Reduction.lean:90` `red_red`, `:112` `fiber_eq_iff_red_eq` |
 | The normal form `N` itself (compile/decode inverse laws, total classification) | PA-D01..D05 (0) | **proved** | `NormalForm.lean` |
 | TRANS-08 successor normal form `N' = N(ϑ_{s,d}(⟦N⟧ ∩ E_o))`; TRANS-09 matching-minor update ≡ conditioning + pushforward | none (rec K10) | **not mechanized** ([discrepancies D5](discrepancies.md): confidence medium-high for the theorem itself for exactly this reason) | — |
 | TRANS-10/11/12 holder-edge and ambiguity-phase monotonicity; the 63-edge budget | none (rec K10) | **not mechanized** | — |

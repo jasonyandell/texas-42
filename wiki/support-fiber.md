@@ -105,7 +105,7 @@ never a status change. Layer C closed at priority 0 on 2026-07-29 (commit a904c1
 | Result on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
 | The three domains (deal / remainder / fiber) and the cells `U`, `V_s`, `P_s`, `k_s` as **derived views** of the public record | PA-C01, PA-C02, PA-C04 (0) | **defined** (cells are functions of `PubState` + viewer hand, never fields — the D2 discipline realized by construction) | `Cells.lean` `PubState`, `ViewerCtx.pool`/`.allowed`/`.capacity`, `.IsWorld`, `.Compatible`, `.remainder` |
-| CELL-01 dependent cells; Hall statement | PA-C03 (0, DEFINE) | definitions in place (`CellSys.Feasible`); the two-tile counterexample itself is not a named theorem; rob `r_cell_dependent` "2 of 4" conformance | `NormalForm.lean` |
+| CELL-01 dependent cells; Hall statement | PA-C03 (0, DEFINE) | definitions in place (`CellSys.Feasible`, `CellSys.Hall`; equivalent by `feasible_iff_hall`); the two-tile counterexample itself is not a named theorem; rob `r_cell_dependent` "2 of 4" conformance | `NormalForm.lean` |
 | CELL-02A fiber factors through the cell system | — | `isWorld_iff_cellSys` ties the game cells to the generic capacitated kernel | `Reduction.lean:152` |
 | **CELL-05 losslessness** `Φ(c) = ρ(Ω(I))` | PA-C05, PA-C07 (0) | **proved** — soundness from coherence, completeness by the four-case induction | `Cells.lean:1060` `losslessness`; `:736` `exists_deal_of_isWorld` |
 | CELL-06 no positive clause; voids are an upper-bound-only update | PA-C06 (0) | **proved** | `Cells.lean:282` `voids_mono` and the `voidsAfter` lead/follow/slough lemmas |

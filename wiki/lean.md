@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | no `sorry`, no `native_decide`, no `axiom` declaration in any of the 27 files (grep, 2026-09-12); receipts for the priority-0 modules live in commit messages, for the M2 module in a committed file diffed by CI | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, D12, D13, D14, D16 in full (the D rows since 2026-12-27); B05, C08, C15 in part | kernel |
-| Open ledger rows | 17 priority-1 rows and three half-rows (§10); 10 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, C08, C13, C14, C15, D12, D13, D14, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
+| Open ledger rows | 15 priority-1 rows and one half-row (§10); 10 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -245,7 +245,7 @@ where it should be. The measurements, from commit d190b264 and PROOFS.md
 The rule that follows: use `decide +kernel` for anything that evaluates game
 machinery. Read it as a rule for new work rather than a description of the
 library — 35 `decide +kernel` uses are in `Witness.lean`, and since 2026-12-27
-`LeadWitness.lean` and `CapacityProfiles.lean` have more **[bookkeeping,
+`LeadWitness.lean`, `CapacityProfiles.lean` and `HolderEdge.lean` have more **[bookkeeping,
 grep 2026-09-12]**; `Transport.lean`, the constellation modules and the trick-1
 modules use plain `decide` for their finite sweeps.
 
@@ -385,7 +385,7 @@ theorem mech_not_injective :
 is Math §6.6's witness: two perfect-recall records differing only in which
 losing seat opened `P(30)` have identical mechanical projections.
 
-### K7 Generic capacitated cell kernel (`Reduction.lean`, `NormalForm.lean`, PA-C15 backbone, C08 groundwork)
+### K7 Generic capacitated cell kernel (`Reduction.lean`, `NormalForm.lean`, `HolderEdge.lean`, PA-C08, C13–C15)
 
 ```lean
 theorem red_red (C : CellSys H α) : C.red.red = C.red                  -- Reduction.lean:90
@@ -393,16 +393,31 @@ theorem fiber_eq_iff_red_eq {C Q : CellSys H α} (hpool : C.pool = Q.pool)
     (hcap : C.cap = Q.cap) :
     (∀ A, C.IsWorld A ↔ Q.IsWorld A) ↔ C.red = Q.red                   -- Reduction.lean:112
 theorem exists_partition_of_hall (W : Finset α) (r : H → ℕ) …          -- NormalForm.lean:383
+theorem feasible_iff_hall (C : CellSys H α) : C.Feasible ↔ C.Hall      -- HolderEdge.lean:45
+theorem mem_marginal_iff_force_feasible (hd : d ∈ C.pool) (s : H) :
+    d ∈ C.marginal s
+      ↔ d ∈ C.allowed s ∧ 0 < C.cap s ∧ (C.force d s).Feasible         -- HolderEdge.lean:140
 ```
 
 Formalized generically over a holder type `H` and tile type `α` first, then
 specialized: `isWorld_iff_cellSys` (`Reduction.lean:152`) instantiates the
 game's cells. The capacitated Hall lemma is by slot expansion into mathlib's
-Hall theorem, exactly the route rec Kernel §3 K7 allows. Not in the kernel: the
-game-level Hall/max-flow equivalence (PA-C08's remaining half), the exact
-capacity-DP count recurrence (PA-C11), the count-ratio sampler (PA-C12), the
-local-vs-marginal holder witness (PA-C13), and the marginal-edge
-characterization (PA-C14).
+Hall theorem, exactly the route rec Kernel §3 K7 allows.
+
+`HolderEdge.lean` (2026-12-27) says which holder edges are real **[kernel]**. A
+system has a world iff it passes the Hall test (PA-C08; Math §7.7 states no
+max-flow form, and none is defined). `C.force d s` is the forced successor
+`C^{d→s}`: tile `d` gone, the quota of `s` one lower. Tile `d` lies at `s` in some
+world iff the edge is allowed, `s` has room, and the forced successor is
+feasible, that is, passes one Hall test (PA-C14). `allowed_not_marginal`
+(PA-C13) is Math §7.9's two-tile system: its only world leaves an allowed edge
+unused. With `marginal_mono` and `eq_red_iff_least` (the reduction is monotone,
+and is the only least system with its fiber) all seven clauses of the §7.9
+theorem are proved, which completes PA-C15. For the game's own cells:
+`ViewerCtx.exists_world_iff_hall` and `exists_world_mem_iff`.
+
+Not in the kernel: the exact capacity-DP count recurrence (PA-C11) and the
+count-ratio sampler (PA-C12).
 
 ### K8 Straight cell losslessness (`Cells.lean`, PA-C05–C07, C09, C10)
 
@@ -880,6 +895,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `Reachability.lean` | 59 | 3 | Cells | `Reachable`, `CertifiedState`, extensionality (K11 predicate) | kernel |
 | `LeadWitness.lean` | 362 | 22 | Reachability, Reduction | seven leadable contexts, lead-witness necessity, a feasible reduced support that is unreachable (K11; added 2026-12-27, after the counts above) | kernel |
 | `CapacityProfiles.lean` | 236 | 12 | Belief, Reachability | exactly 50 hidden-capacity profiles, and which ones (K11; added 2026-12-27, after the counts above) | kernel |
+| `HolderEdge.lean` | 244 | 10 | NormalForm | feasible iff Hall; a holder edge is marginal iff its forced successor is feasible; allowed ≠ marginal; the reduction is monotone and uniquely least (K7; added 2026-12-27, after the counts above) | kernel |
 | `Information.lean` | 58 | 1 | Cells | mechanical ≠ information-state (§6.6 witness) | kernel |
 | `Reduction.lean` | 180 | 6 | Cells | generic capacitated cell kernel: `red`, idempotence, coarsest exact quotient; game instantiation (K7) | kernel |
 | `NormalForm.lean` | 1,455 | 56 | Reduction | trichotomy, strict Hall, generic capacitated Hall, `SupportNF`, compile/decode inverses, total form classifies fibers (K9) | kernel |
@@ -908,10 +924,10 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 ### 10.1 The ledger queue **[bookkeeping against v0.7 `65_MECHANIZATION_LEDGER.md`]**
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
-all proved; 27 at priority 1, of which 7 are fully proved (A15, A16, A17, B03,
-D13, D14, D16) and 3 partly.
+all proved; 27 at priority 1, of which 11 are fully proved (A15, A16, A17, B03,
+C08, C13, C14, C15, D13, D14, D16) and one partly.
 
-**Open priority-1 rows, 17:**
+**Open priority-1 rows, 15:**
 
 | Row | Route | Target |
 |---|---|---|
@@ -919,8 +935,6 @@ D13, D14, D16) and 3 partly.
 | PA-B12 | PROVE | objective physical Markov congruence |
 | PA-B13 | PROVE | deterministic contract/mark settlement |
 | PA-C11 | PROVE | exact capacity-DP count recurrence and soundness |
-| PA-C13 | WITNESS | local possible holder is not marginal possible holder |
-| PA-C14 | PROVE | marginal holder edge iff forced successor feasible |
 | PA-D06 | PROVE | global deterministic support minimality/factorization |
 | PA-D11 | PROVE | reachable support image and restricted minimality |
 | PA-D15 | PROVE | witness validator soundness/completeness |
@@ -933,14 +947,9 @@ D13, D14, D16) and 3 partly.
 | PA-F01 | PROVE | local hand-order invariant/equivariant gauge |
 | PA-F07 | PROVE/BOUNDARY | shared utility does not centralize partner information |
 
-**The three half-rows (priority 1):** PA-B05 — `Deal` and its lemmas are
+**The half-row (priority 1):** PA-B05 — `Deal` and its lemmas are
 defined, the cardinalities `28!/(7!)⁴` and `21!/(7!)³` as cardinalities of the
-type are open; PA-C08 — the generic capacitated Hall lemma
-(`exists_partition_of_hall`) is proved, the game-level Hall/max-flow feasibility
-equivalence is open; PA-C15 — the reduction's fiber preservation, idempotence
-and coarsest-exact-quotient theorem are proved, and the row's dependence on the
-open PA-C14 marks what the docstrings and [lean-row-index](lean-row-index.md)
-call the "backbone" as the proved part.
+type are open.
 
 **Reflection targets and census rows:** PA-A12 (737,100 winner cases,
 priority 2), PA-B04 (auction history counts, priority 3), PA-D17 (81-bit
@@ -1136,3 +1145,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-27 | default `lake build` passes with the M3 tree unedited; 103-name receipt `trick1_perfect_recall_net_axioms_v2.txt` added; `walt/ci/check.sh` builds and diffs the M3 tree | — |
 | 2026-12-27 | `LeadWitness.lean`: PA-D13, D14 and D16 (seven leadable contexts, lead-witness necessity, the feasible-but-unreachable support); standard axioms only | — |
 | 2026-12-27 | `CapacityProfiles.lean`: PA-D12 (exactly 50 hidden-capacity profiles); standard axioms only | — |
+| 2026-12-27 | `HolderEdge.lean`: PA-C08, C13, C14, and the rest of C15 (Hall feasibility, allowed ≠ marginal, the forced-successor test, monotone and uniquely least reduction); standard axioms only | — |
