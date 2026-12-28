@@ -1,0 +1,458 @@
+O5 STAGE 1 — DEAD-SAMPLE CENSUS — EXPLORATORY tier, exact integer counts
+
+what this costs the reader: nothing is sampled here. Every number is an exact
+integer count from the kernel authorities — |sizes-fiber| =
+Kernel::unconstrained_count (σ0's actual sampling space, Def 4.3) and
+|lawful fiber| = Kernel::count (the §2.1 grouped-multinomial DP over Φ(C)).
+DEAD = sizes − lawful: worlds σ0 can draw that the public record has already
+refuted. Per-mille figures are floored toward zero. The all-dead column is
+the exact probability that EVERY one of a mind's n0 draws is impossible.
+
+corpus:
+  verify_player: 13 hands
+  g1.receipt: 1 hands
+decision points: 392 (28 per hand: 7 tricks x 4 seats)
+
+DOMAIN: these are the played line's own information states. The modeled minds
+σ0 consults inside a solve share this public record but sit at SAMPLED hands,
+so their pools differ. This is the record-derived first-order measurement.
+
+#### PER TRICK — every decision point ####
+trick 1    n=56   dead‰ min 0    med 0    max 838  | all-dead‰ n0=2 min 0    med 0    max 702  | n0=8 med 0    max 243  | nodes with a live void 6/56
+trick 2    n=56   dead‰ min 0    med 0    max 888  | all-dead‰ n0=2 min 0    med 0    max 788  | n0=8 med 0    max 387  | nodes with a live void 26/56
+trick 3    n=56   dead‰ min 0    med 333  max 979  | all-dead‰ n0=2 min 0    med 111  max 960  | n0=8 med 0    max 849  | nodes with a live void 39/56
+trick 4    n=56   dead‰ min 0    med 363  max 988  | all-dead‰ n0=2 min 0    med 132  max 976  | n0=8 med 0    max 908  | nodes with a live void 49/56
+trick 5    n=56   dead‰ min 0    med 333  max 982  | all-dead‰ n0=2 min 0    med 111  max 964  | n0=8 med 0    max 865  | nodes with a live void 56/56
+trick 6    n=56   dead‰ min 0    med 250  max 933  | all-dead‰ n0=2 min 0    med 62   max 871  | n0=8 med 0    max 575  | nodes with a live void 56/56
+trick 7    n=56   dead‰ min 0    med 0    max 666  | all-dead‰ n0=2 min 0    med 0    max 444  | n0=8 med 0    max 39   | nodes with a live void 56/56
+
+#### PER TRICK — UNFORCED points only (legal > 1: where a mind actually samples) ####
+trick 1    n=39   dead‰ min 0    med 0    max 815  | all-dead‰ n0=2 min 0    med 0    max 665  | n0=8 med 0    max 195  | nodes with a live void 4/39
+trick 2    n=36   dead‰ min 0    med 333  max 888  | all-dead‰ n0=2 min 0    med 111  max 788  | n0=8 med 0    max 387  | nodes with a live void 20/36
+trick 3    n=42   dead‰ min 0    med 333  max 979  | all-dead‰ n0=2 min 0    med 111  max 960  | n0=8 med 0    max 849  | nodes with a live void 30/42
+trick 4    n=43   dead‰ min 0    med 363  max 965  | all-dead‰ n0=2 min 0    med 132  max 931  | n0=8 med 0    max 754  | nodes with a live void 37/43
+trick 5    n=42   dead‰ min 0    med 285  max 982  | all-dead‰ n0=2 min 0    med 81   max 964  | n0=8 med 0    max 865  | nodes with a live void 42/42
+trick 6    n=41   dead‰ min 0    med 333  max 933  | all-dead‰ n0=2 min 0    med 111  max 871  | n0=8 med 0    max 575  | nodes with a live void 41/41
+trick 7: (no nodes)
+
+#### PER SEAT — every decision point ####
+S0         n=98   dead‰ min 0    med 0    max 979  | all-dead‰ n0=2 min 0    med 0    max 960  | n0=8 med 0    max 849  | nodes with a live void 75/98
+S1         n=98   dead‰ min 0    med 0    max 988  | all-dead‰ n0=2 min 0    med 0    max 976  | n0=8 med 0    max 908  | nodes with a live void 70/98
+S2         n=98   dead‰ min 0    med 0    max 933  | all-dead‰ n0=2 min 0    med 0    max 871  | n0=8 med 0    max 575  | nodes with a live void 67/98
+S3         n=98   dead‰ min 0    med 0    max 979  | all-dead‰ n0=2 min 0    med 0    max 958  | n0=8 med 0    max 845  | nodes with a live void 76/98
+
+#### PER PLY IN TRICK — every decision point ####
+ply 0      n=98   dead‰ min 0    med 0    max 965  | all-dead‰ n0=2 min 0    med 0    max 931  | n0=8 med 0    max 754  | nodes with a live void 69/98
+ply 1      n=98   dead‰ min 0    med 0    max 982  | all-dead‰ n0=2 min 0    med 0    max 964  | n0=8 med 0    max 865  | nodes with a live void 66/98
+ply 2      n=98   dead‰ min 0    med 0    max 979  | all-dead‰ n0=2 min 0    med 0    max 958  | n0=8 med 0    max 845  | nodes with a live void 74/98
+ply 3      n=98   dead‰ min 0    med 0    max 988  | all-dead‰ n0=2 min 0    med 0    max 976  | n0=8 med 0    max 908  | nodes with a live void 79/98
+
+#### VOID LIVENESS — how many hidden slots carry a deduced void ####
+0 seat(s)  n=104  dead‰ min 0    med 0    max 0    | all-dead‰ n0=2 min 0    med 0    max 0    | n0=8 med 0    max 0    | nodes with a live void 0/104
+1 seat(s)  n=75   dead‰ min 0    med 571  max 916  | all-dead‰ n0=2 min 0    med 326  max 840  | n0=8 med 11   max 498  | nodes with a live void 75/75
+2 seat(s)  n=103  dead‰ min 0    med 333  max 988  | all-dead‰ n0=2 min 0    med 111  max 976  | n0=8 med 0    max 908  | nodes with a live void 103/103
+3 seat(s)  n=110  dead‰ min 0    med 250  max 979  | all-dead‰ n0=2 min 0    med 62   max 960  | n0=8 med 0    max 849  | nodes with a live void 110/110
+
+total deduced void contexts by trick (sum over the 3 hidden slots, all nodes):
+  trick 1: 6 contexts over 56 nodes; 6 nodes have at least one
+  trick 2: 27 contexts over 56 nodes; 26 nodes have at least one
+  trick 3: 61 contexts over 56 nodes; 39 nodes have at least one
+  trick 4: 98 contexts over 56 nodes; 49 nodes have at least one
+  trick 5: 149 contexts over 56 nodes; 56 nodes have at least one
+  trick 6: 199 contexts over 56 nodes; 56 nodes have at least one
+  trick 7: 258 contexts over 56 nodes; 56 nodes have at least one
+
+#### EVERY DECISION POINT ####
+source hand trick seat ply legal | sizes-fiber lawful-fiber dead‰ alldead‰(n0=2) alldead‰(n0=8) voidseats voidctx
+verify_player  0   1 S1  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player  0   1 S2  1   2 |    133024320    133024320     0      0      0   0   0
+verify_player  0   1 S3  2   1 |     46558512     46558512     0      0      0   0   0
+verify_player  0   1 S0  3   1 |     17153136     17153136     0      0      0   0   0
+verify_player  0   2 S2  0   6 |     17153136     17153136     0      0      0   0   0
+verify_player  0   2 S3  1   1 |      5717712      5717712     0      0      0   0   0
+verify_player  0   2 S0  2   2 |      2018016      2018016     0      0      0   0   0
+verify_player  0   2 S1  3   1 |       756756       756756     0      0      0   0   0
+verify_player  0   3 S2  0   5 |       756756       756756     0      0      0   0   0
+verify_player  0   3 S3  1   1 |       252252       252252     0      0      0   0   0
+verify_player  0   3 S0  2   1 |        90090        90090     0      0      0   0   0
+verify_player  0   3 S1  3   3 |        34650        34650     0      0      0   0   0
+verify_player  0   4 S1  0   4 |        34650        34650     0      0      0   0   0
+verify_player  0   4 S2  1   1 |        11550        11550     0      0      0   0   0
+verify_player  0   4 S3  2   4 |         4200         4200     0      0      0   0   0
+verify_player  0   4 S0  3   4 |         1680         1120   333    111      0   1   1
+verify_player  0   5 S1  0   3 |         1680         1680     0      0      0   2   2
+verify_player  0   5 S2  1   3 |          560          560     0      0      0   2   2
+verify_player  0   5 S3  2   3 |          210          210     0      0      0   2   2
+verify_player  0   5 S0  3   3 |           90           90     0      0      0   2   2
+verify_player  0   6 S1  0   2 |           90           90     0      0      0   3   3
+verify_player  0   6 S2  1   2 |           30           30     0      0      0   2   2
+verify_player  0   6 S3  2   2 |           12            9   250     62      0   2   3
+verify_player  0   6 S0  3   1 |            6            6     0      0      0   2   4
+verify_player  0   7 S1  0   1 |            6            6     0      0      0   3   5
+verify_player  0   7 S2  1   1 |            2            2     0      0      0   2   3
+verify_player  0   7 S3  2   1 |            1            1     0      0      0   2   4
+verify_player  0   7 S0  3   1 |            1            1     0      0      0   2   5
+verify_player  1   1 S2  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player  1   1 S3  1   2 |    133024320    133024320     0      0      0   0   0
+verify_player  1   1 S0  2   7 |     46558512     46558512     0      0      0   0   0
+verify_player  1   1 S1  3   1 |     17153136      2774772   838    702    243   1   1
+verify_player  1   2 S2  0   6 |     17153136     11435424   333    111      0   1   1
+verify_player  1   2 S3  1   1 |      5717712      2312310   595    354     15   1   1
+verify_player  1   2 S0  2   6 |      2018016      2018016     0      0      0   0   0
+verify_player  1   2 S1  3   6 |       756756       324324   571    326     11   1   1
+verify_player  1   3 S2  0   5 |       756756       756756     0      0      0   2   2
+verify_player  1   3 S3  1   2 |       252252        16632   934    872    579   2   2
+verify_player  1   3 S0  2   2 |        90090        32340   641    410     28   1   1
+verify_player  1   3 S1  3   1 |        34650        14700   575    331     12   1   1
+verify_player  1   4 S2  0   4 |        34650        34650     0      0      0   2   2
+verify_player  1   4 S3  1   4 |        11550         3150   727    528     78   2   2
+verify_player  1   4 S0  2   4 |         4200         1260   700    490     57   2   2
+verify_player  1   4 S1  3   4 |         1680          560   666    444     39   2   2
+verify_player  1   5 S2  0   3 |         1680         1680     0      0      0   3   3
+verify_player  1   5 S3  1   3 |          560          560     0      0      0   2   2
+verify_player  1   5 S0  2   3 |          210          210     0      0      0   2   2
+verify_player  1   5 S1  3   3 |           90           90     0      0      0   2   2
+verify_player  1   6 S2  0   2 |           90           90     0      0      0   3   3
+verify_player  1   6 S3  1   1 |           30           30     0      0      0   2   2
+verify_player  1   6 S0  2   2 |           12           12     0      0      0   2   2
+verify_player  1   6 S1  3   1 |            6            6     0      0      0   2   3
+verify_player  1   7 S2  0   1 |            6            6     0      0      0   3   4
+verify_player  1   7 S3  1   1 |            2            2     0      0      0   2   3
+verify_player  1   7 S0  2   1 |            1            1     0      0      0   2   2
+verify_player  1   7 S1  3   1 |            1            1     0      0      0   2   4
+verify_player  2   1 S3  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player  2   1 S0  1   1 |    133024320    133024320     0      0      0   0   0
+verify_player  2   1 S1  2   2 |     46558512     46558512     0      0      0   0   0
+verify_player  2   1 S2  3   7 |     17153136     17153136     0      0      0   0   0
+verify_player  2   2 S1  0   6 |     17153136      4624620   730    533     80   1   1
+verify_player  2   2 S2  1   1 |      5717712      5717712     0      0      0   0   0
+verify_player  2   2 S3  2   1 |      2018016      1387386   312     97      0   1   1
+verify_player  2   2 S0  3   2 |       756756       116424   846    715    262   1   1
+verify_player  2   3 S2  0   5 |       756756       756756     0      0      0   0   0
+verify_player  2   3 S3  1   5 |       252252       180180   285     81      0   1   1
+verify_player  2   3 S0  2   1 |        90090         9492   894    800    410   2   2
+verify_player  2   3 S1  3   1 |        34650         6930   800    640    167   2   2
+verify_player  2   4 S3  0   4 |        34650        23100   333    111      0   1   1
+verify_player  2   4 S0  1   4 |        11550         2485   784    615    143   2   2
+verify_player  2   4 S1  2   1 |         4200          735   825    680    214   3   3
+verify_player  2   4 S2  3   4 |         1680         1120   333    111      0   2   2
+verify_player  2   5 S3  0   3 |         1680         1680     0      0      0   2   2
+verify_player  2   5 S0  1   3 |          560          270   517    268      5   2   2
+verify_player  2   5 S1  2   3 |          210           50   761    580    113   3   3
+verify_player  2   5 S2  3   1 |           90           27   700    490     57   3   3
+verify_player  2   6 S3  0   2 |           90           36   600    360     16   3   3
+verify_player  2   6 S0  1   2 |           30           15   500    250      3   3   3
+verify_player  2   6 S1  2   1 |           12            3   750    562    100   3   4
+verify_player  2   6 S2  3   2 |            6            3   500    250      3   3   4
+verify_player  2   7 S1  0   1 |            6            2   666    444     39   3   5
+verify_player  2   7 S2  1   1 |            2            1   500    250      3   3   4
+verify_player  2   7 S3  2   1 |            1            1     0      0      0   3   6
+verify_player  2   7 S0  3   1 |            1            1     0      0      0   3   6
+verify_player  3   1 S0  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player  3   1 S1  1   1 |    133024320    133024320     0      0      0   0   0
+verify_player  3   1 S2  2   1 |     46558512     46558512     0      0      0   0   0
+verify_player  3   1 S3  3   1 |     17153136     17153136     0      0      0   0   0
+verify_player  3   2 S2  0   6 |     17153136     17153136     0      0      0   0   0
+verify_player  3   2 S3  1   2 |      5717712      5717712     0      0      0   0   0
+verify_player  3   2 S0  2   1 |      2018016      2018016     0      0      0   0   0
+verify_player  3   2 S1  3   2 |       756756       756756     0      0      0   0   0
+verify_player  3   3 S2  0   5 |       756756       756756     0      0      0   0   0
+verify_player  3   3 S3  1   5 |       252252       252252     0      0      0   0   0
+verify_player  3   3 S0  2   5 |        90090        15876   823    678    212   1   1
+verify_player  3   3 S1  3   2 |        34650         3150   909    826    466   2   2
+verify_player  3   4 S2  0   4 |        34650        11550   666    444     39   2   2
+verify_player  3   4 S3  1   4 |        11550         2450   787    620    148   1   1
+verify_player  3   4 S0  2   4 |         4200          350   916    840    498   1   2
+verify_player  3   4 S1  3   1 |         1680           20   988    976    908   2   4
+verify_player  3   5 S0  0   3 |         1680          200   880    776    362   1   2
+verify_player  3   5 S1  1   3 |          560           10   982    964    865   2   4
+verify_player  3   5 S2  2   3 |          210          150   285     81      0   3   5
+verify_player  3   5 S3  3   3 |           90           18   800    640    167   3   4
+verify_player  3   6 S0  0   2 |           90           36   600    360     16   3   5
+verify_player  3   6 S1  1   2 |           30            3   900    810    430   3   6
+verify_player  3   6 S2  2   2 |           12           12     0      0      0   3   6
+verify_player  3   6 S3  3   2 |            6            4   333    111      0   3   4
+verify_player  3   7 S0  0   1 |            6            4   333    111      0   3   5
+verify_player  3   7 S1  1   1 |            2            1   500    250      3   3   6
+verify_player  3   7 S2  2   1 |            1            1     0      0      0   3   7
+verify_player  3   7 S3  3   1 |            1            1     0      0      0   3   6
+verify_player  4   1 S1  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player  4   1 S2  1   2 |    133024320    133024320     0      0      0   0   0
+verify_player  4   1 S3  2   1 |     46558512     46558512     0      0      0   0   0
+verify_player  4   1 S0  3   1 |     17153136     17153136     0      0      0   0   0
+verify_player  4   2 S3  0   6 |     17153136     17153136     0      0      0   0   0
+verify_player  4   2 S0  1   2 |      5717712      5717712     0      0      0   0   0
+verify_player  4   2 S1  2   1 |      2018016      2018016     0      0      0   0   0
+verify_player  4   2 S2  3   1 |       756756       756756     0      0      0   0   0
+verify_player  4   3 S3  0   5 |       756756       756756     0      0      0   0   0
+verify_player  4   3 S0  1   1 |       252252       252252     0      0      0   0   0
+verify_player  4   3 S1  2   2 |        90090        90090     0      0      0   0   0
+verify_player  4   3 S2  3   1 |        34650        34650     0      0      0   0   0
+verify_player  4   4 S1  0   4 |        34650        34650     0      0      0   0   0
+verify_player  4   4 S2  1   4 |        11550        11550     0      0      0   0   0
+verify_player  4   4 S3  2   1 |         4200         4200     0      0      0   1   1
+verify_player  4   4 S0  3   4 |         1680         1680     0      0      0   1   1
+verify_player  4   5 S1  0   3 |         1680         1680     0      0      0   2   2
+verify_player  4   5 S2  1   1 |          560          560     0      0      0   1   1
+verify_player  4   5 S3  2   2 |          210          210     0      0      0   2   2
+verify_player  4   5 S0  3   1 |           90           90     0      0      0   1   1
+verify_player  4   6 S2  0   2 |           90           90     0      0      0   1   1
+verify_player  4   6 S3  1   2 |           30           30     0      0      0   2   2
+verify_player  4   6 S0  2   1 |           12           12     0      0      0   2   2
+verify_player  4   6 S1  3   2 |            6            6     0      0      0   3   3
+verify_player  4   7 S1  0   1 |            6            6     0      0      0   3   3
+verify_player  4   7 S2  1   1 |            2            2     0      0      0   3   3
+verify_player  4   7 S3  2   1 |            1            1     0      0      0   3   3
+verify_player  4   7 S0  3   1 |            1            1     0      0      0   3   4
+verify_player  5   1 S2  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player  5   1 S3  1   1 |    133024320    133024320     0      0      0   0   0
+verify_player  5   1 S0  2   3 |     46558512     46558512     0      0      0   0   0
+verify_player  5   1 S1  3   7 |     17153136     17153136     0      0      0   0   0
+verify_player  5   2 S0  0   6 |     17153136      7399392   568    323     10   1   1
+verify_player  5   2 S1  1   1 |      5717712      5717712     0      0      0   0   0
+verify_player  5   2 S2  2   2 |      2018016       924924   541    293      7   1   1
+verify_player  5   2 S3  3   1 |       756756       116424   846    715    262   1   1
+verify_player  5   3 S2  0   5 |       756756       324324   571    326     11   1   1
+verify_player  5   3 S3  1   2 |       252252        31752   874    764    340   1   1
+verify_player  5   3 S0  2   1 |        90090        32340   641    410     28   1   1
+verify_player  5   3 S1  3   1 |        34650        34650     0      0      0   0   0
+verify_player  5   4 S2  0   4 |        34650        14700   575    331     12   1   1
+verify_player  5   4 S3  1   4 |        11550         1225   893    799    407   1   1
+verify_player  5   4 S0  2   4 |         4200          340   919    844    508   2   2
+verify_player  5   4 S1  3   3 |         1680          560   666    444     39   2   2
+verify_player  5   5 S1  0   3 |         1680          560   666    444     39   2   2
+verify_player  5   5 S2  1   1 |          560          100   821    674    207   3   3
+verify_player  5   5 S3  2   3 |          210           24   885    784    378   2   2
+verify_player  5   5 S0  3   3 |           90           27   700    490     57   2   2
+verify_player  5   6 S0  0   2 |           90           27   700    490     57   2   2
+verify_player  5   6 S1  1   1 |           30           30     0      0      0   2   2
+verify_player  5   6 S2  2   2 |           12            9   250     62      0   3   3
+verify_player  5   6 S3  3   2 |            6            2   666    444     39   3   3
+verify_player  5   7 S2  0   1 |            6            4   333    111      0   3   3
+verify_player  5   7 S3  1   1 |            2            1   500    250      3   3   3
+verify_player  5   7 S0  2   1 |            1            1     0      0      0   3   4
+verify_player  5   7 S1  3   1 |            1            1     0      0      0   3   4
+verify_player  6   1 S3  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player  6   1 S0  1   3 |    133024320    133024320     0      0      0   0   0
+verify_player  6   1 S1  2   2 |     46558512     46558512     0      0      0   0   0
+verify_player  6   1 S2  3   7 |     17153136     17153136     0      0      0   0   0
+verify_player  6   2 S0  0   6 |     17153136     11435424   333    111      0   1   1
+verify_player  6   2 S1  1   1 |      5717712      3699696   352    124      0   1   1
+verify_player  6   2 S2  2   6 |      2018016      2018016     0      0      0   0   0
+verify_player  6   2 S3  3   6 |       756756       504504   333    111      0   1   1
+verify_player  6   3 S0  0   5 |       756756       756756     0      0      0   2   2
+verify_player  6   3 S1  1   5 |       252252       252252     0      0      0   2   2
+verify_player  6   3 S2  2   5 |        90090        90090     0      0      0   2   2
+verify_player  6   3 S3  3   5 |        34650        34650     0      0      0   2   2
+verify_player  6   4 S3  0   4 |        34650        34650     0      0      0   2   2
+verify_player  6   4 S0  1   1 |        11550        11550     0      0      0   3   3
+verify_player  6   4 S1  2   1 |         4200         4200     0      0      0   2   2
+verify_player  6   4 S2  3   4 |         1680         1680     0      0      0   2   2
+verify_player  6   5 S3  0   3 |         1680         1680     0      0      0   2   3
+verify_player  6   5 S0  1   1 |          560          560     0      0      0   3   4
+verify_player  6   5 S1  2   1 |          210          210     0      0      0   2   3
+verify_player  6   5 S2  3   3 |           90           90     0      0      0   2   2
+verify_player  6   6 S2  0   2 |           90           90     0      0      0   2   2
+verify_player  6   6 S3  1   2 |           30           30     0      0      0   2   4
+verify_player  6   6 S0  2   1 |           12           12     0      0      0   3   5
+verify_player  6   6 S1  3   2 |            6            6     0      0      0   2   4
+verify_player  6   7 S2  0   1 |            6            4   333    111      0   2   3
+verify_player  6   7 S3  1   1 |            2            2     0      0      0   2   5
+verify_player  6   7 S0  2   1 |            1            1     0      0      0   3   6
+verify_player  6   7 S1  3   1 |            1            1     0      0      0   3   5
+verify_player  7   1 S0  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player  7   1 S1  1   3 |    133024320    133024320     0      0      0   0   0
+verify_player  7   1 S2  2   7 |     46558512     46558512     0      0      0   0   0
+verify_player  7   1 S3  3   2 |     17153136      7399392   568    323     10   1   1
+verify_player  7   2 S0  0   6 |     17153136      4624620   730    533     80   1   1
+verify_player  7   2 S1  1   2 |      5717712      3699696   352    124      0   1   1
+verify_player  7   2 S2  2   1 |      2018016      2018016     0      0      0   0   0
+verify_player  7   2 S3  3   1 |       756756       504504   333    111      0   1   1
+verify_player  7   3 S1  0   5 |       756756       504504   333    111      0   1   1
+verify_player  7   3 S2  1   5 |       252252       252252     0      0      0   0   0
+verify_player  7   3 S3  2   5 |        90090        41580   538    289      7   1   2
+verify_player  7   3 S0  3   1 |        34650        14700   575    331     12   2   3
+verify_player  7   4 S3  0   4 |        34650        23100   333    111      0   1   2
+verify_player  7   4 S0  1   4 |        11550         7350   363    132      0   2   3
+verify_player  7   4 S1  2   1 |         4200         4200     0      0      0   3   4
+verify_player  7   4 S2  3   4 |         1680         1680     0      0      0   2   2
+verify_player  7   5 S0  0   3 |         1680         1680     0      0      0   2   3
+verify_player  7   5 S1  1   1 |          560          560     0      0      0   3   4
+verify_player  7   5 S2  2   1 |          210          210     0      0      0   2   2
+verify_player  7   5 S3  3   3 |           90           90     0      0      0   2   3
+verify_player  7   6 S0  0   2 |           90           90     0      0      0   2   4
+verify_player  7   6 S1  1   2 |           30           30     0      0      0   3   5
+verify_player  7   6 S2  2   2 |           12           12     0      0      0   3   4
+verify_player  7   6 S3  3   2 |            6            6     0      0      0   3   5
+verify_player  7   7 S0  0   1 |            6            6     0      0      0   3   6
+verify_player  7   7 S1  1   1 |            2            2     0      0      0   3   6
+verify_player  7   7 S2  2   1 |            1            1     0      0      0   3   5
+verify_player  7   7 S3  3   1 |            1            1     0      0      0   3   7
+verify_player  8   1 S1  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player  8   1 S2  1   7 |    133024320    133024320     0      0      0   0   0
+verify_player  8   1 S3  2   3 |     46558512     13741728   704    496     60   1   1
+verify_player  8   1 S0  3   1 |     17153136      2774772   838    702    243   1   1
+verify_player  8   2 S0  0   6 |     17153136      2774772   838    702    243   1   1
+verify_player  8   2 S1  1   6 |      5717712      2312310   595    354     15   1   1
+verify_player  8   2 S2  2   3 |      2018016       924924   541    293      7   1   1
+verify_player  8   2 S3  3   6 |       756756        84672   888    788    387   2   2
+verify_player  8   3 S1  0   5 |       756756        59976   920    847    516   2   2
+verify_player  8   3 S2  1   5 |       252252        27720   890    792    394   2   2
+verify_player  8   3 S3  2   1 |        90090         1875   979    958    845   2   3
+verify_player  8   3 S0  3   2 |        34650          700   979    960    849   3   4
+verify_player  8   4 S1  0   4 |        34650         1200   965    931    754   2   3
+verify_player  8   4 S2  1   4 |        11550         1260   890    793    396   2   2
+verify_player  8   4 S3  2   1 |         4200          216   948    899    655   2   4
+verify_player  8   4 S0  3   1 |         1680          120   928    862    552   3   5
+verify_player  8   5 S3  0   3 |         1680           92   945    893    637   2   4
+verify_player  8   5 S0  1   1 |          560           30   946    895    643   3   5
+verify_player  8   5 S1  2   3 |          210            8   961    925    732   2   4
+verify_player  8   5 S2  3   1 |           90            6   933    871    575   2   3
+verify_player  8   6 S3  0   2 |           90            7   922    850    523   2   5
+verify_player  8   6 S0  1   2 |           30            6   800    640    167   3   6
+verify_player  8   6 S1  2   1 |           12            3   750    562    100   3   5
+verify_player  8   6 S2  3   2 |            6            2   666    444     39   3   4
+verify_player  8   7 S1  0   1 |            6            2   666    444     39   3   5
+verify_player  8   7 S2  1   1 |            2            1   500    250      3   3   4
+verify_player  8   7 S3  2   1 |            1            1     0      0      0   3   7
+verify_player  8   7 S0  3   1 |            1            1     0      0      0   3   8
+verify_player  9   1 S2  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player  9   1 S3  1   2 |    133024320    133024320     0      0      0   0   0
+verify_player  9   1 S0  2   1 |     46558512     46558512     0      0      0   0   0
+verify_player  9   1 S1  3   1 |     17153136     17153136     0      0      0   0   0
+verify_player  9   2 S2  0   6 |     17153136     17153136     0      0      0   0   0
+verify_player  9   2 S3  1   1 |      5717712      5717712     0      0      0   0   0
+verify_player  9   2 S0  2   6 |      2018016      2018016     0      0      0   0   0
+verify_player  9   2 S1  3   2 |       756756       199584   736    542     86   1   1
+verify_player  9   3 S2  0   5 |       756756       504504   333    111      0   1   1
+verify_player  9   3 S3  1   5 |       252252        58212   769    591    122   1   1
+verify_player  9   3 S0  2   5 |        90090        26460   706    498     61   1   1
+verify_player  9   3 S1  3   1 |        34650         3150   909    826    466   2   2
+verify_player  9   4 S2  0   4 |        34650        34650     0      0      0   2   2
+verify_player  9   4 S3  1   4 |        11550         7350   363    132      0   1   1
+verify_player  9   4 S0  2   4 |         4200         2940   300     90      0   1   1
+verify_player  9   4 S1  3   4 |         1680          560   666    444     39   2   2
+verify_player  9   5 S2  0   3 |         1680         1680     0      0      0   3   3
+verify_player  9   5 S3  1   3 |          560          140   750    562    100   2   2
+verify_player  9   5 S0  2   1 |          210           24   885    784    378   2   3
+verify_player  9   5 S1  3   2 |           90           30   666    444     39   2   3
+verify_player  9   6 S1  0   2 |           90           30   666    444     39   2   3
+verify_player  9   6 S2  1   2 |           30           18   400    160      0   3   4
+verify_player  9   6 S3  2   2 |           12            9   250     62      0   3   3
+verify_player  9   6 S0  3   1 |            6            3   500    250      3   3   4
+verify_player  9   7 S2  0   1 |            6            4   333    111      0   3   4
+verify_player  9   7 S3  1   1 |            2            2     0      0      0   3   3
+verify_player  9   7 S0  2   1 |            1            1     0      0      0   3   4
+verify_player  9   7 S1  3   1 |            1            1     0      0      0   3   5
+verify_player 10   1 S3  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player 10   1 S0  1   1 |    133024320    133024320     0      0      0   0   0
+verify_player 10   1 S1  2   1 |     46558512     46558512     0      0      0   0   0
+verify_player 10   1 S2  3   2 |     17153136     17153136     0      0      0   0   0
+verify_player 10   2 S3  0   6 |     17153136     17153136     0      0      0   0   0
+verify_player 10   2 S0  1   1 |      5717712      5717712     0      0      0   0   0
+verify_player 10   2 S1  2   1 |      2018016      2018016     0      0      0   0   0
+verify_player 10   2 S2  3   2 |       756756       756756     0      0      0   0   0
+verify_player 10   3 S1  0   5 |       756756       756756     0      0      0   0   0
+verify_player 10   3 S2  1   5 |       252252       252252     0      0      0   0   0
+verify_player 10   3 S3  2   3 |        90090        26460   706    498     61   1   1
+verify_player 10   3 S0  3   2 |        34650         8820   745    555     95   1   1
+verify_player 10   4 S1  0   4 |        34650         8820   745    555     95   1   1
+verify_player 10   4 S2  1   2 |        11550        11550     0      0      0   0   0
+verify_player 10   4 S3  2   4 |         4200         1960   533    284      6   1   1
+verify_player 10   4 S0  3   2 |         1680          500   702    493     59   2   2
+verify_player 10   5 S3  0   3 |         1680          700   583    340     13   1   1
+verify_player 10   5 S0  1   3 |          560          160   714    510     67   2   2
+verify_player 10   5 S1  2   3 |          210           29   861    742    304   3   3
+verify_player 10   5 S2  3   1 |           90           60   333    111      0   3   3
+verify_player 10   6 S1  0   2 |           90           19   788    622    150   3   3
+verify_player 10   6 S2  1   1 |           30           18   400    160      0   3   3
+verify_player 10   6 S3  2   1 |           12            9   250     62      0   3   3
+verify_player 10   6 S0  3   2 |            6            3   500    250      3   3   3
+verify_player 10   7 S0  0   1 |            6            3   500    250      3   3   3
+verify_player 10   7 S1  1   1 |            2            1   500    250      3   3   4
+verify_player 10   7 S2  2   1 |            1            1     0      0      0   3   5
+verify_player 10   7 S3  3   1 |            1            1     0      0      0   3   5
+verify_player 11   1 S0  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player 11   1 S1  1   7 |    133024320    133024320     0      0      0   0   0
+verify_player 11   1 S2  2   2 |     46558512      8588580   815    665    195   1   1
+verify_player 11   1 S3  3   2 |     17153136      4624620   730    533     80   1   1
+verify_player 11   2 S0  0   6 |     17153136      7399392   568    323     10   1   1
+verify_player 11   2 S1  1   3 |      5717712      5717712     0      0      0   0   0
+verify_player 11   2 S2  2   1 |      2018016       594594   705    497     61   1   1
+verify_player 11   2 S3  3   6 |       756756       199584   736    542     86   1   1
+verify_player 11   3 S2  0   5 |       756756        64638   914    836    489   2   2
+verify_player 11   3 S3  1   1 |       252252        99792   604    365     17   1   1
+verify_player 11   3 S0  2   2 |        90090        41580   538    289      7   2   2
+verify_player 11   3 S1  3   5 |        34650        23100   333    111      0   1   1
+verify_player 11   4 S3  0   4 |        34650        23100   333    111      0   1   1
+verify_player 11   4 S0  1   4 |        11550         5880   490    240      3   2   2
+verify_player 11   4 S1  2   1 |         4200         1435   658    433     35   2   2
+verify_player 11   4 S2  3   1 |         1680          500   702    493     59   3   3
+verify_player 11   5 S0  0   3 |         1680         1120   333    111      0   2   2
+verify_player 11   5 S1  1   2 |          560          270   517    268      5   2   2
+verify_player 11   5 S2  2   1 |          210           48   771    595    125   3   3
+verify_player 11   5 S3  3   3 |           90           90     0      0      0   2   2
+verify_player 11   6 S0  0   2 |           90           36   600    360     16   2   3
+verify_player 11   6 S1  1   1 |           30           24   200     40      0   2   3
+verify_player 11   6 S2  2   2 |           12            5   583    340     13   3   4
+verify_player 11   6 S3  3   2 |            6            6     0      0      0   3   3
+verify_player 11   7 S0  0   1 |            6            4   333    111      0   3   4
+verify_player 11   7 S1  1   1 |            2            2     0      0      0   3   4
+verify_player 11   7 S2  2   1 |            1            1     0      0      0   3   5
+verify_player 11   7 S3  3   1 |            1            1     0      0      0   3   4
+verify_player 12   1 S1  0   7 |    399072960    399072960     0      0      0   0   0
+verify_player 12   1 S2  1   1 |    133024320    133024320     0      0      0   0   0
+verify_player 12   1 S3  2   1 |     46558512     46558512     0      0      0   0   0
+verify_player 12   1 S0  3   2 |     17153136     17153136     0      0      0   0   0
+verify_player 12   2 S0  0   6 |     17153136     17153136     0      0      0   0   0
+verify_player 12   2 S1  1   2 |      5717712      5717712     0      0      0   0   0
+verify_player 12   2 S2  2   1 |      2018016      2018016     0      0      0   0   0
+verify_player 12   2 S3  3   1 |       756756       756756     0      0      0   0   0
+verify_player 12   3 S0  0   5 |       756756       756756     0      0      0   0   0
+verify_player 12   3 S1  1   5 |       252252       252252     0      0      0   0   0
+verify_player 12   3 S2  2   2 |        90090        62370   307     94      0   1   1
+verify_player 12   3 S3  3   1 |        34650        23100   333    111      0   1   1
+verify_player 12   4 S1  0   4 |        34650        34650     0      0      0   0   0
+verify_player 12   4 S2  1   4 |        11550        11550     0      0      0   1   1
+verify_player 12   4 S3  2   4 |         4200         2940   300     90      0   2   2
+verify_player 12   4 S0  3   1 |         1680         1680     0      0      0   3   3
+verify_player 12   5 S3  0   3 |         1680         1680     0      0      0   2   2
+verify_player 12   5 S0  1   3 |          560          560     0      0      0   3   3
+verify_player 12   5 S1  2   3 |          210          150   285     81      0   3   3
+verify_player 12   5 S2  3   3 |           90           18   800    640    167   3   3
+verify_player 12   6 S3  0   2 |           90            6   933    871    575   3   4
+verify_player 12   6 S0  1   1 |           30            3   900    810    430   3   4
+verify_player 12   6 S1  2   2 |           12            3   750    562    100   3   4
+verify_player 12   6 S2  3   1 |            6            2   666    444     39   3   4
+verify_player 12   7 S1  0   1 |            6            2   666    444     39   3   4
+verify_player 12   7 S2  1   1 |            2            1   500    250      3   3   4
+verify_player 12   7 S3  2   1 |            1            1     0      0      0   3   5
+verify_player 12   7 S0  3   1 |            1            1     0      0      0   3   5
+g1.receipt     0   1 S0  0   7 |    399072960    399072960     0      0      0   0   0
+g1.receipt     0   1 S1  1   2 |    133024320    133024320     0      0      0   0   0
+g1.receipt     0   1 S2  2   2 |     46558512     46558512     0      0      0   0   0
+g1.receipt     0   1 S3  3   7 |     17153136     17153136     0      0      0   0   0
+g1.receipt     0   2 S0  0   6 |     17153136      7399392   568    323     10   1   1
+g1.receipt     0   2 S1  1   2 |      5717712      1387386   757    573    108   1   1
+g1.receipt     0   2 S2  2   2 |      2018016       432432   785    617    145   1   1
+g1.receipt     0   2 S3  3   1 |       756756       756756     0      0      0   0   0
+g1.receipt     0   3 S0  0   5 |       756756       324324   571    326     11   1   1
+g1.receipt     0   3 S1  1   2 |       252252        58212   769    591    122   1   1
+g1.receipt     0   3 S2  2   5 |        90090        17640   804    646    174   1   1
+g1.receipt     0   3 S3  3   2 |        34650        23100   333    111      0   1   1
+g1.receipt     0   4 S2  0   4 |        34650         8820   745    555     95   1   1
+g1.receipt     0   4 S3  1   2 |        11550         8400   272     74      0   1   1
+g1.receipt     0   4 S0  2   1 |         4200         2100   500    250      3   2   2
+g1.receipt     0   4 S1  3   4 |         1680          700   583    340     13   2   2
+g1.receipt     0   5 S2  0   3 |         1680          300   821    674    207   2   2
+g1.receipt     0   5 S3  1   3 |          560          270   517    268      5   2   2
+g1.receipt     0   5 S0  2   3 |          210           42   800    640    167   3   4
+g1.receipt     0   5 S1  3   1 |           90           60   333    111      0   3   4
+g1.receipt     0   6 S0  0   2 |           90           42   533    284      6   3   4
+g1.receipt     0   6 S1  1   1 |           30           30     0      0      0   3   4
+g1.receipt     0   6 S2  2   2 |           12           12     0      0      0   3   4
+g1.receipt     0   6 S3  3   2 |            6            4   333    111      0   3   4
+g1.receipt     0   7 S1  0   1 |            6            6     0      0      0   3   5
+g1.receipt     0   7 S2  1   1 |            2            2     0      0      0   3   4
+g1.receipt     0   7 S3  2   1 |            1            1     0      0      0   3   5
+g1.receipt     0   7 S0  3   1 |            1            1     0      0      0   3   7
