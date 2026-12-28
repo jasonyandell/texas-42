@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | no `sorry`, no `native_decide`, no `axiom` declaration in any of the 27 files (grep, 2026-09-12); receipts for the priority-0 modules live in commit messages, for the M2 module in a committed file diffed by CI | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, C08, C11, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
-| Open ledger rows | 11 priority-1 rows and one half-row (§10); 10 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16 in full (the C and D rows since 2026-12-27); B05 in part | kernel |
+| Open ledger rows | 11 priority-1 rows and one half-row (§10); 9 at priority 2, one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -385,7 +385,7 @@ theorem mech_not_injective :
 is Math §6.6's witness: two perfect-recall records differing only in which
 losing seat opened `P(30)` have identical mechanical projections.
 
-### K7 Generic capacitated cell kernel (`Reduction.lean`, `NormalForm.lean`, `HolderEdge.lean`, `CapacityCount.lean`, PA-C08, C11, C13–C15)
+### K7 Generic capacitated cell kernel (`Reduction.lean`, `NormalForm.lean`, `HolderEdge.lean`, `CapacityCount.lean`, `CapacitySampler.lean`, PA-C08, C11, C12, C13–C15)
 
 ```lean
 theorem red_red (C : CellSys H α) : C.red.red = C.red                  -- Reduction.lean:90
@@ -422,7 +422,14 @@ with the corresponding forced successor. `count_eq_card` proves that for any
 duplicate-free listing of the pool, the residual-capacity recurrence counts
 exactly the assignments satisfying `IsWorld`. An empty pool contributes one
 iff every quota is zero. `Witness.endpoint_count` computes 90 in the kernel
-from the cells after five tricks in Math §10.4. The sampler (PA-C12) is open.
+from the cells after five tricks in Math §10.4.
+
+**[kernel, PA-C12]** In `CapacitySampler.lean`, `holder` normalizes the
+continuation counts over eligible seats. `telescope` cancels each positive
+successor count along a world’s path. `pathMass_eq` gives zero outside the
+fiber and reciprocal cardinality inside, so `sampler_order` identifies the
+same rational law for every ordering. `Witness.endpoint_mass` gives 1/90
+per world. All 15 PA-C rows are now proved.
 
 ### K8 Straight cell losslessness (`Cells.lean`, PA-C05–C07, C09, C10)
 
@@ -1021,7 +1028,7 @@ priority 2), PA-B04 (auction history counts, priority 3), PA-D17 (81-bit
 census, priority 4, "REFLECT or keep external"), PA-D18 (26–46-bit interval,
 priority 4). Whether reflection is still the intended route or these stay
 "visibly external", as the ledger's definition of done permits, is undecided.
-Remaining priority-2 rows (D12 was proved 2026-12-27): B14, C12, D07, D08, E12, F02, F03, F04, F06.
+Remaining priority-2 rows (C12 and D12 proved 2026-12-27): A12, B14, D07, D08, E12, F02, F03, F04, F06.
 
 **Also open:** the Straight-42 instantiation of `BeliefProc`; the minimality of
 the 90-world witness; reconciliation of the constellation modules with the
@@ -1214,3 +1221,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-27 | `ReachableSupport.lean`: PA-D11 (the reachable supports, restricted minimality, viewer gauge); PA-D06 in `NormalForm.lean` (every exact representation factors onto the normal form); standard axioms only | — |
 | 2026-12-27 | `ReachabilityWitness.lean`: PA-D15 (the witness checker is sound and complete; membership is decidable); `Fintype Deal` in `Belief.lean` is now computable; standard axioms only | — |
 | 2026-12-27 | `CapacityCount.lean`: PA-C11, exact capacity recurrence and the 90-world endpoint, standard axioms only | — |
+| 2026-12-27 | `CapacitySampler.lean`: PA-C12, uniform law in every order and 1/90 at the endpoint | — |

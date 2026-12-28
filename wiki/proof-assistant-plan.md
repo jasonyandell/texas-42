@@ -42,7 +42,7 @@ own previously recorded voids (derived from true-trajectory void soundness,
 `hd_allowed`). Remaining P0 in C: none — C01–C07/C09/C10 are covered; C08 Hall,
 the local-vs-marginal witness (C13), the marginal-edge characterization (C14) and
 the rest of C15 were proved on 2026-12-27 (`HolderEdge.lean`); PA-C11 (counting by residual capacities)
-was proved the same day in `CapacityCount.lean`. PA-C12 (sampling) remains open.
+was proved the same day in `CapacityCount.lean`. PA-C12 (uniform sampling) followed in `CapacitySampler.lean`, closing all 15 PA-C rows.
 **Also landed**: PA-D09/D10 (Reachable + CertifiedState), PA-F05 (mechanical ≠
 information, the §6.6 witness), the generic K7 cell kernel with the §7.9
 canonical reduction and its coarsest-exact-quotient theorem (PA-C15),
