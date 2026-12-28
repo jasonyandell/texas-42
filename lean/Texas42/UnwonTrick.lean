@@ -26,14 +26,6 @@ each trick is the next obstruction.
 
 namespace Texas42
 
-/-- The cells of a void record: hidden seat `i` is void in the contexts of
-`M i`. -/
-def voidCells (k : Fin 3 → ℕ) (U : Finset Domino) (δ : Declaration)
-    (M : Fin 3 → Finset Suit) : CellSys (Fin 3) Domino where
-  pool := U
-  allowed i := U \ (M i).biUnion δ.effSuit
-  cap := k
-
 /-- The tricks `T q`, one for each context `q` in which some hidden seat is
 void, can all have been played, but for who wins them and in which order. -/
 structure DistinctTricks (m : Seat) (k : Fin 3 → ℕ) (U : Finset Domino)

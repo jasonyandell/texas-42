@@ -254,7 +254,8 @@ Layer A is complete.
     `fixedWidth_code` — between 26 and 46 bits, for every viewer.
 - `Texas42/TrickHistory.lean` — the completed tricks behind a public record:
   `Reachable.exists_history` gives every play and every void its trick, with no tile
-  played twice and the winner of a trick leading the next.
+  played twice, the winner of a trick leading the next, and no seat playing a suit it
+  has shown itself void in.
 - `Texas42/OpeningSupports.lean` — a short reachability test for the first trick
   (OPEN-12, no ledger row): `mem_reachableSupports_iff_firstTrick`, for hidden hands of
   six or seven tiles.
@@ -263,6 +264,8 @@ Layer A is complete.
   context at a time and that no legal play produces.
 - `Texas42/SecondLead.lean` — the test once more, when the partner or the right-hand
   seat has just led the second trick: `mem_reachableSupports_iff_secondLead`.
+- `Texas42/SecondAnswer.lean` — and when only the left-hand seat has played to the second
+  trick, which can show a second void: `mem_reachableSupports_iff_secondAnswer`.
 - `Texas42/UnwonTrick.lean` — `LegalView.exists_distinctTricks`, distinct tiles for all
   void contexts at once, necessary at every capacity profile; and
   `Unwon.not_reachable`, a support that has them and that no legal play produces.

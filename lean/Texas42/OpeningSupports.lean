@@ -36,6 +36,23 @@ def oneVoid (k : Fin 3 → ℕ) (U : Finset Domino) (δ : Declaration) (q : Suit
   allowed i := if i ∈ V then U \ δ.effSuit q else U
   cap := k
 
+/-- The cells of a void record: hidden seat `i` is void in the contexts of
+`M i`. -/
+def voidCells (k : Fin 3 → ℕ) (U : Finset Domino) (δ : Declaration)
+    (M : Fin 3 → Finset Suit) : CellSys (Fin 3) Domino where
+  pool := U
+  allowed i := U \ (M i).biUnion δ.effSuit
+  cap := k
+
+theorem oneVoid_eq_voidCells (k : Fin 3 → ℕ) (U : Finset Domino)
+    (δ : Declaration) (q : Suit) (V : Finset (Fin 3)) :
+    oneVoid k U δ q V = voidCells k U δ fun i => if i ∈ V then {q} else ∅ := by
+  refine CellSys.cellSys_ext rfl (funext fun i => ?_) rfl
+  simp only [oneVoid, voidCells]
+  split_ifs
+  · rw [Finset.singleton_biUnion]
+  · rw [Finset.biUnion_empty, Finset.sdiff_empty]
+
 /-- The first trick can have shown the seats of `V` void in `q`. A capacity
 of six marks a seat that has played. -/
 structure Supplied (k : Fin 3 → ℕ) (U : Finset Domino) (δ : Declaration)
@@ -348,19 +365,17 @@ private theorem pool_eq {P : PubState} {H U : Finset Domino}
   tauto
 
 /-- A legal line of play in which hidden seat `i + 1` has played `g i` and
-is void in `q` just when it belongs to `V` makes the one-void system
-reachable. -/
+has shown the voids `M i` makes the system of those voids reachable. -/
 theorem compile_mem_of_record {k : Fin 3 → ℕ} {U H : Finset Domino}
-    {δ : Declaration} {q : Suit} {V : Finset (Fin 3)} {K : Contract}
+    {δ : Declaration} {M : Fin 3 → Finset Suit} {K : Contract}
     {ω : Deal} {ds : List Domino} {g : Fin 3 → Finset Domino}
     (hω : ω.hands 0 = H) (hds : (PlayState.init ω K).LegalFrom ds)
     (hδ : K.declaration = δ)
     (hplg : ∀ i : Fin 3, (PubState.replay K ds).played i.succ = g i)
-    (hvoV : ∀ i : Fin 3, (PubState.replay K ds).voids i.succ
-      = if i ∈ V then {q} else ∅)
+    (hvoM : ∀ i : Fin 3, (PubState.replay K ds).voids i.succ = M i)
     (hun : H ∪ Finset.univ.biUnion g = Uᶜ)
     (hgc : ∀ i, (g i).card + k i = 7) :
-    (oneVoid k U δ q V).compile ∈ reachableSupports 0 := by
+    (voidCells k U δ M).compile ∈ reachableSupports 0 := by
   have hseat : ∀ i : Fin 3, hiddenSeat 0 i = i.succ := by decide
   have hsub : (PubState.replay K ds).played 0 ⊆ H :=
     hω ▸ (Coheres.replay ω K hds).played_sub 0
@@ -374,14 +389,11 @@ theorem compile_mem_of_record {k : Fin 3 → ℕ} {U H : Finset Domino}
   have hpool' : h.cells.pool = U := by
     rw [← hpool, ← hst, ← hctx]
     rfl
-  have hall : ∀ i, h.cells.allowed i = if i ∈ V then U \ δ.effSuit q else U := by
+  have hall : ∀ i, h.cells.allowed i = U \ (M i).biUnion δ.effSuit := by
     intro i
     have h1 : h.cells.allowed i = h.ctx.allowed h.state (hiddenSeat 0 i) :=
       h.ctx.hiddenSys_allowed h.state i
-    rw [h1, hst, hctx, ViewerCtx.allowed, hpool, hseat, hvoV, hdecl]
-    split_ifs
-    · rw [Finset.singleton_biUnion]
-    · rw [Finset.biUnion_empty, Finset.sdiff_empty]
+    rw [h1, hst, hctx, ViewerCtx.allowed, hpool, hseat, hvoM, hdecl]
   have hcap : ∀ i, h.cells.cap i = k i := by
     intro i
     have h1 : h.cells.cap i = ViewerCtx.capacity h.state (hiddenSeat 0 i) :=
@@ -391,6 +403,39 @@ theorem compile_mem_of_record {k : Fin 3 → ℕ} {U H : Finset Domino}
     omega
   exact ⟨h, congrArg CellSys.compile
     (CellSys.cellSys_ext hpool' (funext hall) (funext hcap))⟩
+
+/-- A deal behind a possible world `B`, when hidden seat `i + 1` has played
+`g i`: the viewer holds the other seen tiles. -/
+theorem exists_deal_of_played {C : CellSys (Fin 3) Domino}
+    {B g : Fin 3 → Finset Domino} (hB : C.IsWorld B)
+    (hgk : ∀ i, (g i).card + C.cap i = 7)
+    (hgd : ∀ i j, i ≠ j → Disjoint (g i) (g j))
+    (hgU : Finset.univ.biUnion g ⊆ C.poolᶜ) :
+    ∃ ω : Deal, ω.hands 0 = C.poolᶜ \ Finset.univ.biUnion g
+      ∧ ∀ i : Fin 3, ω.hands i.succ = g i ∪ B i := by
+  have hBU : ∀ i, B i ⊆ C.pool := fun i =>
+    (Finset.subset_biUnion_of_mem B (Finset.mem_univ i)).trans hB.2.2.le
+  have hgc : ∀ i, (g i).card + (B i).card = 7 := fun i =>
+    (hB.1 i).2.symm ▸ hgk i
+  refine exists_deal ?_ hgc
+    (fun i => Finset.disjoint_of_subset_right
+      (Finset.subset_biUnion_of_mem g (Finset.mem_univ i))
+      Finset.sdiff_disjoint) hgd (Finset.sdiff_union_of_subset hgU) hB.2.1 hBU
+  have h1 : C.pool.card = ∑ i, (B i).card := by
+    rw [← Finset.card_biUnion fun i _ j _ hij => hB.2.1 i j hij]
+    exact congrArg Finset.card hB.2.2.symm
+  have h2 := Finset.card_biUnion fun i (_ : i ∈ Finset.univ) j
+    (_ : j ∈ Finset.univ) hij => hgd i j hij
+  have h3 : C.pool.card ≤ 28 :=
+    (Finset.card_le_univ _).trans Domino.card_domino.le
+  rw [Finset.card_sdiff_of_subset hgU, Finset.card_compl, Domino.card_domino,
+    h1, h2]
+  rw [h1] at h3
+  have := hgc 0
+  have := hgc 1
+  have := hgc 2
+  simp only [Fin.sum_univ_three] at *
+  omega
 
 /-- A system with one void context is reachable when tiles for one trick
 are at hand: `a` names the play of each seat that has acted. -/
@@ -408,16 +453,13 @@ private theorem compile_mem_of_plays {k : Fin 3 → ℕ} {U : Finset Domino}
     (oneVoid k U δ q V).compile ∈ reachableSupports 0 := by
   obtain ⟨B, hB⟩ := hC
   have hBc : ∀ i, (B i).card = k i := fun i => (hB.1 i).2
-  have hBU : ∀ i, B i ⊆ U := fun i =>
-    (Finset.subset_biUnion_of_mem B (Finset.mem_univ i)).trans hB.2.2.le
   let g : Fin 3 → Finset Domino := fun i => if k i = 6 then {a i.succ} else ∅
   have hg : ∀ i d, d ∈ g i ↔ k i = 6 ∧ d = a i.succ := by
     intro i d
     simp only [g]
     split_ifs with h <;> simp [h]
-  have hgc : ∀ i, (g i).card + (B i).card = 7 := by
+  have hgk : ∀ i, (g i).card + k i = 7 := by
     intro i
-    rw [hBc]
     simp only [g]
     rcases hk i with h | h <;> simp [h]
   have hgd : ∀ i j, i ≠ j → Disjoint (g i) (g j) := by
@@ -431,33 +473,19 @@ private theorem compile_mem_of_plays {k : Fin 3 → ℕ} {U : Finset Domino}
     obtain ⟨hk6, rfl⟩ := (hg i d).mp hi
     exact Finset.mem_compl.mpr (hU i hk6)
   let H := Uᶜ \ Finset.univ.biUnion g
-  have hH : H.card = 7 := by
-    have h1 : U.card = ∑ i, (B i).card := by
-      rw [← Finset.card_biUnion fun i _ j _ hij => hB.2.1 i j hij]
-      exact congrArg Finset.card hB.2.2.symm
-    have h2 := Finset.card_biUnion fun i (_ : i ∈ Finset.univ) j
-      (_ : j ∈ Finset.univ) hij => hgd i j hij
-    have h3 : U.card ≤ 28 := (Finset.card_le_univ U).trans Domino.card_domino.le
-    rw [Finset.card_sdiff_of_subset hgU, Finset.card_compl, Domino.card_domino,
-      h1, h2]
-    rw [h1] at h3
-    have := hgc 0
-    have := hgc 1
-    have := hgc 2
-    simp only [Fin.sum_univ_three] at *
-    omega
-  obtain ⟨ω, hω, hωg⟩ := exists_deal hH hgc
-    (fun i => Finset.disjoint_of_subset_right
-      (Finset.subset_biUnion_of_mem g (Finset.mem_univ i))
-      Finset.sdiff_disjoint) hgd (Finset.sdiff_union_of_subset hgU) hB.2.1 hBU
+  obtain ⟨ω, hω, hωg⟩ := exists_deal_of_played hB hgk hgd hgU
   -- the viewer plays anything legal, unless leading
+  have hH : 0 < H.card := by
+    have := ω.card_hands 0
+    rw [hω] at this
+    exact this ▸ Nat.succ_pos 6
   obtain ⟨w, hwH, hw⟩ : ∃ w ∈ H,
       δ.effMem w q ∨ ∀ e ∈ H, ¬ δ.effMem e q := by
     by_cases h : ∃ w ∈ H, δ.effMem w q
     · obtain ⟨w, h1, h2⟩ := h
       exact ⟨w, h1, Or.inl h2⟩
     · push Not at h
-      obtain ⟨w, hw⟩ := Finset.card_pos.mp (show 0 < H.card by omega)
+      obtain ⟨w, hw⟩ := Finset.card_pos.mp hH
       exact ⟨w, hw, Or.inr h⟩
   let b : Seat → Domino := fun s => if s = 0 ∧ ℓ ≠ 0 then w else a s
   have hbs : ∀ i : Fin 3, b i.succ = a i.succ := fun i =>
@@ -519,8 +547,9 @@ private theorem compile_mem_of_plays {k : Fin 3 → ℕ} {U : Finset Domino}
       rw [hq (by omega)]
       simp only [hin, true_and, hfol i hi, not_not]
     · rw [if_neg fun h => hi ((hact i).mp h.1), if_neg fun h => hi (hV i h)]
+  rw [oneVoid_eq_voidCells]
   exact compile_mem_of_record hω hds rfl hplg hvoV
-    (Finset.sdiff_union_of_subset hgU) fun i => (hBc i).symm ▸ hgc i
+    (Finset.sdiff_union_of_subset hgU) hgk
 
 /-! ## Sufficiency: choosing the tiles -/
 

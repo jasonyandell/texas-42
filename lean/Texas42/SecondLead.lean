@@ -76,29 +76,29 @@ theorem trickWinner_max {δ : Declaration} {T : List (Seat × Domino)}
   · exact (congrArg (· ∈ p :: T') h).mpr List.mem_cons_self
   · exact h
 
-private theorem tier_two {δ : Declaration} {q : Suit} {d : Domino}
+theorem tier_two {δ : Declaration} {q : Suit} {d : Domino}
     (h : δ.effMem d .called) : δ.tier q d = 2 := if_pos h
 
-private theorem tier_one {δ : Declaration} {q : Suit} {d : Domino}
+theorem tier_one {δ : Declaration} {q : Suit} {d : Domino}
     (h : ¬ δ.effMem d .called) (hq : δ.effMem d q) : δ.tier q d = 1 :=
   (if_neg h).trans (if_pos hq)
 
-private theorem tier_zero {δ : Declaration} {q : Suit} {d : Domino}
+theorem tier_zero {δ : Declaration} {q : Suit} {d : Domino}
     (h : ¬ δ.effMem d .called) (hq : ¬ δ.effMem d q) : δ.tier q d = 0 :=
   (if_neg h).trans (if_neg hq)
 
-private theorem tier_le {δ : Declaration} {q : Suit} {d e : Domino}
+theorem tier_le {δ : Declaration} {q : Suit} {d e : Domino}
     (h : δ.key q d ≤ δ.key q e) : δ.tier q d ≤ δ.tier q e := by
   rcases Prod.Lex.le_iff.mp h with h | h
   · exact h.le
   · exact h.1.le
 
-private theorem key_lt {δ : Declaration} {q : Suit} {d e : Domino}
+theorem key_lt {δ : Declaration} {q : Suit} {d e : Domino}
     (h : δ.tier q d < δ.tier q e) : δ.key q d < δ.key q e :=
   Prod.Lex.lt_iff.mpr (Or.inl h)
 
 /-- A tile that counts and has the greatest key of a set beats the rest. -/
-private theorem exists_top {δ : Declaration} {q : Suit} {S : Finset Domino}
+theorem exists_top {δ : Declaration} {q : Suit} {S : Finset Domino}
     {c : Domino} (hc : c ∈ S) (h0 : 0 < δ.tier q c) :
     ∃ x ∈ S, δ.tier q c ≤ δ.tier q x
       ∧ ∀ e ∈ S, e ≠ x → δ.key q e < δ.key q x := by
@@ -107,7 +107,7 @@ private theorem exists_top {δ : Declaration} {q : Suit} {S : Finset Domino}
   exact ⟨x, hx, h1, fun e he hne => lt_of_le_of_ne (hmax e he) fun h =>
     hne (Declaration.eq_of_key_eq (d₁ := x) (by omega) h.symm).symm⟩
 
-private theorem not_called : ∀ (δ : Declaration) (q : Suit) (d : Domino),
+theorem not_called : ∀ (δ : Declaration) (q : Suit) (d : Domino),
     q ≠ .called → δ.effMem d q → ¬ δ.effMem d .called := by
   decide +kernel
 
@@ -118,12 +118,12 @@ private theorem leader_eq : ∀ (L m : Seat) (n : Fin 5) (w : Fin 3), w ≠ 0 �
       (∀ i ≠ w, ¬ (hiddenSeat m i - L).val < n.val) → L = hiddenSeat m w := by
   decide
 
-/-- After one trick and a lead by the partner or by the right, the first
-trick holds all that the hidden seats have shown. -/
-theorem LegalView.exists_won {m : Seat} (h : LegalView m) {w : Fin 3}
-    (hw : w ≠ 0) (hk : h.cells.cap = leadCap w) :
-    ∃ δ q V, (V = ∅ ∨ Won h.cells.pool δ q V w)
-      ∧ h.cells = oneVoid (leadCap w) h.cells.pool δ q V := by
+/-- With capacities `leadCap w` one trick `A` is complete, and `w` is the
+only hidden seat that has played to the next. -/
+theorem LegalView.exists_first_trick {m : Seat} (h : LegalView m) {w : Fin 3}
+    (hk : h.cells.cap = leadCap w) :
+    ∃ A y, h.state.History [A] ∧ (hiddenSeat m w, y) ∈ h.state.trick
+      ∧ ∀ i ≠ w, ∀ x, (hiddenSeat m i, x) ∉ h.state.trick := by
   set P := h.state with hP
   have hcap : ∀ i, leadCap w i = 7 - (P.played (hiddenSeat m i)).card :=
     fun i => hk ▸ h.ctx.hiddenSys_cap P i
@@ -135,14 +135,7 @@ theorem LegalView.exists_won {m : Seat} (h : LegalView m) {w : Fin 3}
     have := hcap i
     simp only [leadCap, if_neg hi] at this
     omega
-  have hout : ∀ s, ∀ d ∈ P.played s, d ∉ h.cells.pool := fun s d hd =>
-    h.ctx.notMem_pool_of_played
-      (Finset.mem_biUnion.mpr ⟨s, Finset.mem_univ s, hd⟩)
-  have hallow : ∀ i, h.cells.allowed i = h.cells.pool
-      \ (P.voids (hiddenSeat m i)).biUnion P.declaration.effSuit :=
-    fun i => h.ctx.hiddenSys_allowed P i
   obtain ⟨Ts, H⟩ : ∃ Ts, P.History Ts := h.reachable.exists_history
-  -- `w` has played to two tricks, the others to one: `A`, which is complete
   obtain ⟨d, hd, e, he, hde⟩ := Finset.one_lt_card.mp
     (show 1 < (P.played (hiddenSeat m w)).card by omega)
   obtain ⟨T, hT, hdT⟩ := (H.played _ d).mp hd
@@ -151,7 +144,7 @@ theorem LegalView.exists_won {m : Seat} (h : LegalView m) {w : Fin 3}
     rintro rfl
     obtain ⟨L, hL⟩ := H.inTurn hT
     exact hde (hL.unique hdT heT')
-  obtain ⟨u, huw⟩ : ∃ u : Fin 3, u ≠ w := ⟨0, hw.symm⟩
+  obtain ⟨u, huw⟩ : ∃ u : Fin 3, u ≠ w := exists_ne w
   have hsame : ∀ B ∈ Ts, ∀ C ∈ P.trick :: Ts, ∀ i ≠ w, ∀ x,
       (hiddenSeat m i, x) ∈ C → C = B := by
     intro B hB C hC i hi x hx
@@ -161,32 +154,59 @@ theorem LegalView.exists_won {m : Seat} (h : LegalView m) {w : Fin 3}
     intro B hB C hC
     obtain ⟨y, hy⟩ := H.exists_mem_full hB (hiddenSeat m u)
     exact hsame C hC B (List.mem_cons_of_mem _ hB) u huw y hy
-  obtain ⟨A, hA, x2, hx2⟩ : ∃ A ∈ Ts, ∃ x, (hiddenSeat m w, x) ∈ P.trick := by
+  obtain ⟨A, hA, y, hy⟩ : ∃ A ∈ Ts, ∃ x, (hiddenSeat m w, x) ∈ P.trick := by
     rcases List.mem_cons.mp hT with rfl | hT
     · exact ⟨T', (List.mem_cons.mp hT').resolve_left (Ne.symm hTT), d, hdT⟩
     · rcases List.mem_cons.mp hT' with rfl | hT'
       · exact ⟨T, hT, e, heT'⟩
       · exact absurd (hfull _ hT _ hT') hTT
-  have hAt : A ∈ P.trick :: Ts := List.mem_cons_of_mem _ hA
   have hPA : P.trick ≠ A := by
     intro hh
     have h4 := (H.full A hA).1
     have := H.len
     rw [← hh] at h4
     omega
-  have hcur : ∀ i ≠ w, ∀ x, (hiddenSeat m i, x) ∉ P.trick := fun i hi x hx =>
-    hPA (hsame A hA _ List.mem_cons_self i hi x hx)
-  have hlead : P.leader = hiddenSeat m w :=
+  have hTs : Ts = [A] := by
+    obtain ⟨x, hx⟩ := H.exists_mem_full hA (hiddenSeat m w)
+    have hn := H.nodup
+    rcases Ts with - | ⟨B, _ | ⟨C, R⟩⟩
+    · cases hA
+    · rw [List.mem_singleton.mp hA]
+    · obtain rfl : A = B := hfull _ hA _ List.mem_cons_self
+      obtain rfl : A = C :=
+        hfull _ hA _ (List.mem_cons_of_mem _ List.mem_cons_self)
+      simp only [List.flatten_cons, List.map_append] at hn
+      have h2 := (List.nodup_append.mp (List.nodup_append.mp hn).2.1).2.2
+      exact absurd rfl (h2 x (List.mem_map.mpr ⟨_, hx, rfl⟩) x
+        (List.mem_append_left _ (List.mem_map.mpr ⟨_, hx, rfl⟩)))
+  exact ⟨A, y, hTs ▸ H, hy, fun i hi x hx =>
+    hPA (hsame A hA _ List.mem_cons_self i hi x hx)⟩
+
+/-- If hidden seat `w` has led the second trick, the first trick holds all
+that the hidden seats have shown. For the partner and for the right the
+capacities say that `w` has led. -/
+theorem LegalView.exists_won {m : Seat} (h : LegalView m) {w : Fin 3}
+    (hk : h.cells.cap = leadCap w)
+    (hw : w ≠ 0 ∨ h.state.leader = hiddenSeat m w) :
+    ∃ δ q V, (V = ∅ ∨ Won h.cells.pool δ q V w)
+      ∧ h.cells = oneVoid (leadCap w) h.cells.pool δ q V := by
+  obtain ⟨A, x2, H, hx2, hcur⟩ := h.exists_first_trick hk
+  set P := h.state with hP
+  have hout : ∀ s, ∀ d ∈ P.played s, d ∉ h.cells.pool := fun s d hd =>
+    h.ctx.notMem_pool_of_played
+      (Finset.mem_biUnion.mpr ⟨s, Finset.mem_univ s, hd⟩)
+  have hallow : ∀ i, h.cells.allowed i = h.cells.pool
+      \ (P.voids (hiddenSeat m i)).biUnion P.declaration.effSuit :=
+    fun i => h.ctx.hiddenSys_allowed P i
+  have hA : A ∈ [A] := List.mem_cons_self
+  have hAt : A ∈ P.trick :: [A] := List.mem_cons_of_mem _ hA
+  have hlead : P.leader = hiddenSeat m w := hw.elim (fun hw =>
     leader_eq P.leader m ⟨P.trick.length, by have := H.len; omega⟩ w hw
       ((H.turn.exists_mem_iff _).mp ⟨_, hx2⟩) fun i hi hlt =>
-        ((H.turn.exists_mem_iff _).mpr hlt).elim (hcur i hi)
+        ((H.turn.exists_mem_iff _).mpr hlt).elim (hcur i hi)) id
   -- so `w` won `A`
-  obtain ⟨A', Ts', hTs⟩ := List.exists_cons_of_ne_nil (List.ne_nil_of_mem hA)
-  obtain rfl : A = A' := hfull _ hA _ (hTs ▸ List.mem_cons_self)
-  have hwon : PlayState.trickWinner P.declaration A = hiddenSeat m w := by
-    have := H.won
-    rw [hTs] at this
-    exact this.1.trans hlead
+  have hwon : PlayState.trickWinner P.declaration A = hiddenSeat m w :=
+    H.won.1.trans hlead
   obtain ⟨p, hp⟩ : ∃ p, A.head? = some p := by
     have h4 := (H.full A hA).1
     rcases hA' : A with - | ⟨p, A''⟩
@@ -213,7 +233,7 @@ theorem LegalView.exists_won {m : Seat} (h : LegalView m) {w : Fin 3}
           rw [H.turn.unique hd h2] at hne
           exact hne (P.declaration.effMem_ledSuit _)
         · exact absurd hd (hcur i hi d)
-      · exact hfull _ hC _ hA
+      · exact List.mem_singleton.mp hC
     obtain rfl : p = p' := Option.some.inj (hp.symm.trans hp')
     exact ⟨hq.symm, d, hd, hq ▸ hne⟩
   let V : Finset (Fin 3) :=
@@ -289,10 +309,10 @@ theorem LegalView.exists_won {m : Seat} (h : LegalView m) {w : Fin 3}
 
 /-! ## Sufficiency: a trick and a lead with given tiles -/
 
-private theorem turn_of_sub : ∀ L s : Seat, L.after (s - L).val = s := by
+theorem turn_of_sub : ∀ L s : Seat, L.after (s - L).val = s := by
   decide
 
-private theorem mem_plays {L : Seat} {a : Seat → Domino} {p : Seat × Domino} :
+theorem mem_plays {L : Seat} {a : Seat → Domino} {p : Seat × Domino} :
     p ∈ (List.range 4).map (fun j => (L.after j, a (L.after j)))
       ↔ p.2 = a p.1 := by
   rw [List.mem_map]
@@ -318,9 +338,6 @@ private theorem compile_mem_of_lead {w : Fin 3} {U : Finset Domino}
     (hwin : ∀ s, s ≠ w.succ → δ.key q (a s) < δ.key q (a w.succ)) :
     (oneVoid (leadCap w) U δ q V).compile ∈ reachableSupports 0 := by
   obtain ⟨B, hB⟩ := hC
-  have hBc : ∀ i, (B i).card = leadCap w i := fun i => (hB.1 i).2
-  have hBU : ∀ i, B i ⊆ U := fun i =>
-    (Finset.subset_biUnion_of_mem B (Finset.mem_univ i)).trans hB.2.2.le
   let g : Fin 3 → Finset Domino := fun i =>
     if i = w then {y, a i.succ} else {a i.succ}
   have hg : ∀ i d, d ∈ g i ↔ d = a i.succ ∨ (i = w ∧ d = y) := by
@@ -335,7 +352,6 @@ private theorem compile_mem_of_lead {w : Fin 3} {U : Finset Domino}
     split_ifs with h
     · rw [Finset.card_pair (hay _).symm]
     · rw [Finset.card_singleton]
-  have hgc : ∀ i, (g i).card + (B i).card = 7 := fun i => hBc i ▸ hgk i
   have hgd : ∀ i j, i ≠ j → Disjoint (g i) (g j) := by
     refine fun i j hij => Finset.disjoint_left.mpr fun d hd hd' => hij ?_
     rcases (hg i d).mp hd with rfl | ⟨rfl, rfl⟩
@@ -355,26 +371,7 @@ private theorem compile_mem_of_lead {w : Fin 3} {U : Finset Domino}
   have hmemH : ∀ e, e ∈ H ↔ e ∉ U ∧ ∀ i, e ∉ g i := by
     intro e
     simp [H]
-  have hH : H.card = 7 := by
-    have h1 : U.card = ∑ i, (B i).card := by
-      rw [← Finset.card_biUnion fun i _ j _ hij => hB.2.1 i j hij]
-      exact congrArg Finset.card hB.2.2.symm
-    have h2 := Finset.card_biUnion fun i (_ : i ∈ Finset.univ) j
-      (_ : j ∈ Finset.univ) hij => hgd i j hij
-    have h3 : U.card ≤ 28 := (Finset.card_le_univ U).trans Domino.card_domino.le
-    rw [Finset.card_sdiff_of_subset hgU, Finset.card_compl, Domino.card_domino,
-      h1, h2]
-    rw [h1] at h3
-    have := hgc 0
-    have := hgc 1
-    have := hgc 2
-    simp only [Fin.sum_univ_three] at *
-    omega
-  have hun : H ∪ Finset.univ.biUnion g = Uᶜ := Finset.sdiff_union_of_subset hgU
-  obtain ⟨ω, hω, hωg⟩ := exists_deal hH hgc
-    (fun i => Finset.disjoint_of_subset_right
-      (Finset.subset_biUnion_of_mem g (Finset.mem_univ i))
-      Finset.sdiff_disjoint) hgd hun hB.2.1 hBU
+  obtain ⟨ω, hω, hωg⟩ := exists_deal_of_played hB hgk hgd hgU
   let K : Contract := ⟨ℓ, .point, 30, δ⟩
   obtain ⟨ds, hds, hpl, hvo, -, h4⟩ := play_one ω K a 4 le_rfl (by
     intro s _
@@ -437,9 +434,10 @@ private theorem compile_mem_of_lead {w : Fin 3} {U : Finset Domino}
     · change y ∉ P.played _
       rw [hpl, if_pos (Fin.isLt _), Finset.mem_singleton]
       exact (hay _).symm
+  rw [oneVoid_eq_voidCells]
   refine compile_mem_of_record (K := K) (ds := ds ++ [y]) (g := g) hω
     ((PlayState.legalFrom_append _ _ _).mpr ⟨hds, hylegal, trivial⟩) rfl
-    (fun i => ?_) (fun i => ?_) hun hgk
+    (fun i => ?_) (fun i => ?_) (Finset.sdiff_union_of_subset hgU) hgk
   · rw [PubState.replay_snoc, PubState.step_played]
     change Function.update P.played P.actor (insert _ (P.played P.actor)) _ = _
     rw [hact]
@@ -475,66 +473,32 @@ private theorem card_followers : ∀ (V : Finset (Fin 3)) (b : Bool) (w : Fin 3)
       ∧ ((0 : Seat) ∈ followers V b ↔ b = true) := by
   decide
 
-/-- Four tiles for the first trick, one the lead `t` and one the winner `x`:
-the followers play from `A`, the tiles of the suit led, and the others from
-`Z`. The viewer follows when a tile of `A` is left over. -/
-private theorem exists_plays {κ : Type*} [LinearOrder κ] (key : Domino → κ)
-    {w : Fin 3} {V : Finset (Fin 3)} {A Z S : Finset Domino} (hAS : A ⊆ S)
+/-- Four tiles for the first trick, one the lead `t` and one the winner `x`
+of seat `w`: the seats of `F` play from `A`, the tiles of the suit led, and
+the others from `Z`. -/
+theorem exists_first_plays {κ : Type*} [LinearOrder κ] (key : Domino → κ)
+    {w : Seat} {F : Finset Seat} {A Z S : Finset Domino} (hAS : A ⊆ S)
     (hZS : Z ⊆ S) (hAZ : Disjoint A Z) {x t : Domino} (hxS : x ∈ S)
-    (hxZ : x ∉ Z) (hxA : x ∈ A ↔ w ∉ V) (ht : t ∈ A)
-    (hcard : Vᶜ.card ≤ A.card)
-    (hZ : V.card + 1 ≤ Z.card + (if w ∈ V then 1 else 0)
-      + (decide (Vᶜ.card < A.card)).toNat)
+    (hxZ : x ∉ Z) (hwF : w ∈ F ↔ x ∈ A) (ht : t ∈ A)
+    (hF : (F.erase w).card ≤ (A.erase x).card)
+    (hZ : (Fᶜ.erase w).card ≤ Z.card) (hl : t = x ∨ (F.erase w).Nonempty)
     (hbA : ∀ e ∈ A, e ≠ x → key e < key x) (hbZ : ∀ e ∈ Z, key e < key x) :
     ∃ a : Seat → Domino, Function.Injective a ∧ (∀ s, a s ∈ S)
-      ∧ (∃ ℓ, a ℓ = t) ∧ (∀ i : Fin 3, a i.succ ∈ A ↔ i ∉ V)
-      ∧ (a 0 ∈ A ∨ ∀ e ∈ A, ∃ i : Fin 3, e = a i.succ)
-      ∧ ∀ s, s ≠ w.succ → key (a s) < key (a w.succ) := by
-  obtain ⟨b, hb⟩ : ∃ b, b = decide (Vᶜ.card < A.card) := ⟨_, rfl⟩
-  rw [← hb] at hZ
-  obtain ⟨c1, c2, c3, hmem, hmem0⟩ := card_followers V b w
-  set F := followers V b with hF
-  have hbt : Vᶜ.card + b.toNat ≤ A.card := by
-    cases b
-    · simpa using hcard
-    · have := of_decide_eq_true hb.symm
-      simpa using this
-  have hwF : w.succ ∈ F ↔ x ∈ A := (hmem w).trans hxA.symm
-  -- the followers other than the winner
-  have hle : (F.erase w.succ).card ≤ (A.erase x).card := by
-    by_cases hw : w ∈ V
-    · rw [if_pos hw] at c2
-      rw [Finset.erase_eq_of_notMem fun h => hxA.mp h hw]
-      omega
-    · rw [if_neg hw] at c2
-      rw [Finset.card_erase_of_mem (hxA.mpr hw)]
-      omega
-  obtain ⟨f, hfA, hfi⟩ := exists_tiles hle
+      ∧ (∃ ℓ, a ℓ = t) ∧ a w = x ∧ (∀ s, a s ∈ A ↔ s ∈ F)
+      ∧ (∀ s, s ≠ w → s ∉ F → a s ∈ Z)
+      ∧ (A.card ≤ F.card → ∀ e ∈ A, ∃ s ∈ F, e = a s)
+      ∧ ∀ s, s ≠ w → key (a s) < key (a w) := by
+  obtain ⟨f, hfA, hfi⟩ := exists_tiles hF
   obtain ⟨f, hfA, hfi, hft⟩ : ∃ f : Seat → Domino,
-      (∀ s ∈ F.erase w.succ, f s ∈ A.erase x)
-        ∧ (∀ s ∈ F.erase w.succ, ∀ s' ∈ F.erase w.succ, f s = f s' → s = s')
-        ∧ (t = x ∨ ∃ s ∈ F.erase w.succ, f s = t) := by
+      (∀ s ∈ F.erase w, f s ∈ A.erase x)
+        ∧ (∀ s ∈ F.erase w, ∀ s' ∈ F.erase w, f s = f s' → s = s')
+        ∧ (t = x ∨ ∃ s ∈ F.erase w, f s = t) := by
     by_cases htx : t = x
     · exact ⟨f, hfA, hfi, Or.inl htx⟩
-    by_cases hr : ∃ s ∈ F.erase w.succ, f s = t
+    by_cases hr : ∃ s ∈ F.erase w, f s = t
     · exact ⟨f, hfA, hfi, Or.inr hr⟩
     push Not at hr
-    obtain ⟨s0, hs0⟩ : (F.erase w.succ).Nonempty := by
-      refine Finset.card_pos.mp ?_
-      have hbf : b.toNat = 1 ∨ A.card ≤ Vᶜ.card := by
-        cases b
-        · exact Or.inr (not_lt.mp (of_decide_eq_false hb.symm))
-        · exact Or.inl rfl
-      by_cases hw : w ∈ V
-      · rw [if_pos hw] at c2
-        have : 0 < A.card := Finset.card_pos.mpr ⟨t, ht⟩
-        omega
-      · rw [if_neg hw] at c2
-        have : 1 < A.card :=
-          Finset.one_lt_card.mpr ⟨t, ht, x, hxA.mpr hw, htx⟩
-        have h1 : 0 < Vᶜ.card :=
-          Finset.card_pos.mpr ⟨w, Finset.mem_compl.mpr hw⟩
-        omega
+    obtain ⟨s0, hs0⟩ := hl.resolve_left htx
     refine ⟨Function.update f s0 t, fun s hs => ?_, fun s hs s' hs' hss => ?_,
       Or.inr ⟨s0, hs0, Function.update_self ..⟩⟩
     · by_cases h : s = s0
@@ -551,24 +515,23 @@ private theorem exists_plays {κ : Type*} [LinearOrder κ] (key : Domino → κ)
       · rw [Function.update_of_ne h, Function.update_of_ne h'] at hss
         exact hfi s hs s' hs' hss
   -- the seats that do not follow
-  obtain ⟨g, hgZ, hgi⟩ := exists_tiles
-    (show (Fᶜ.erase w.succ).card ≤ Z.card by omega)
+  obtain ⟨g, hgZ, hgi⟩ := exists_tiles hZ
   let a : Seat → Domino := fun s =>
-    if s = w.succ then x else if s ∈ F then f s else g s
-  have aw : a w.succ = x := if_pos rfl
-  have a1 : ∀ s, s ≠ w.succ → s ∈ F → a s ∈ A ∧ a s ≠ x ∧ a s = f s := by
+    if s = w then x else if s ∈ F then f s else g s
+  have aw : a w = x := if_pos rfl
+  have a1 : ∀ s, s ≠ w → s ∈ F → a s ∈ A ∧ a s ≠ x ∧ a s = f s := by
     intro s h1 h2
     have h3 : a s = f s := (if_neg h1).trans (if_pos h2)
     have := Finset.mem_erase.mp (hfA s (Finset.mem_erase.mpr ⟨h1, h2⟩))
     exact ⟨h3 ▸ this.2, h3 ▸ this.1, h3⟩
-  have a2 : ∀ s, s ≠ w.succ → s ∉ F → a s ∈ Z ∧ a s ≠ x ∧ a s = g s := by
+  have a2 : ∀ s, s ≠ w → s ∉ F → a s ∈ Z ∧ a s ≠ x ∧ a s = g s := by
     intro s h1 h2
     have h3 : a s = g s := (if_neg h1).trans (if_neg h2)
     have := hgZ s (Finset.mem_erase.mpr ⟨h1, Finset.mem_compl.mpr h2⟩)
     exact ⟨h3 ▸ this, fun h => hxZ (h ▸ h3 ▸ this), h3⟩
   have haA : ∀ s, a s ∈ A ↔ s ∈ F := by
     intro s
-    by_cases h1 : s = w.succ
+    by_cases h1 : s = w
     · rw [h1, aw, hwF]
     · by_cases h2 : s ∈ F
       · exact iff_of_true (a1 s h1 h2).1 h2
@@ -577,7 +540,7 @@ private theorem exists_plays {κ : Type*} [LinearOrder κ] (key : Domino → κ)
   have hai : Function.Injective a := by
     intro s s' hss
     have hFF : s ∈ F ↔ s' ∈ F := by rw [← haA, ← haA, hss]
-    by_cases h : s = w.succ <;> by_cases h' : s' = w.succ
+    by_cases h : s = w <;> by_cases h' : s' = w
     · exact h.trans h'.symm
     · rw [h, aw] at hss
       by_cases h2 : s' ∈ F
@@ -596,9 +559,9 @@ private theorem exists_plays {κ : Type*} [LinearOrder κ] (key : Domino → κ)
         rw [(a2 s h h2).2.2, (a2 s' h' h2').2.2] at hss
         exact hgi s (Finset.mem_erase.mpr ⟨h, Finset.mem_compl.mpr h2⟩) s'
           (Finset.mem_erase.mpr ⟨h', Finset.mem_compl.mpr h2'⟩) hss
-  refine ⟨a, hai, fun s => ?_, ?_, fun i => (haA _).trans (hmem i), ?_,
-    fun s hs => ?_⟩
-  · by_cases h : s = w.succ
+  refine ⟨a, hai, fun s => ?_, ?_, aw, haA,
+    fun s h1 h2 => (a2 s h1 h2).1, fun hAc e he => ?_, fun s hs => ?_⟩
+  · by_cases h : s = w
     · rw [h, aw]
       exact hxS
     · by_cases h2 : s ∈ F
@@ -608,31 +571,79 @@ private theorem exists_plays {κ : Type*} [LinearOrder κ] (key : Domino → κ)
     · exact ⟨_, aw⟩
     · obtain ⟨h1, h2⟩ := Finset.mem_erase.mp hs
       exact ⟨s, (a1 s h1 h2).2.2.trans hst⟩
-  · rw [haA, hmem0]
-    by_cases hbb : b = true
-    · exact Or.inl hbb
-    right
-    have hbF : b = false := by simpa using hbb
-    have hAc : A.card ≤ F.card := by
-      rw [c1, hbF]
-      have := of_decide_eq_false (hbF ▸ hb).symm
-      simpa using this
-    have himg : F.image a = A := by
+  · have himg : F.image a = A := by
       refine Finset.eq_of_subset_of_card_le (fun e he => ?_) ?_
       · obtain ⟨s, hs, rfl⟩ := Finset.mem_image.mp he
         exact (haA s).mpr hs
       · rwa [Finset.card_image_of_injective _ hai]
-    intro e he
     obtain ⟨s, hs, rfl⟩ := Finset.mem_image.mp (himg.symm ▸ he)
-    obtain ⟨i, rfl⟩ := Fin.exists_succ_eq.mpr fun h : s = 0 =>
-      hbb (hmem0.mp (h ▸ hs))
-    exact ⟨i, rfl⟩
+    exact ⟨s, hs, rfl⟩
   · rw [aw]
     by_cases h2 : s ∈ F
     · exact hbA _ (a1 s hs h2).1 (a1 s hs h2).2.1
     · exact hbZ _ (a2 s hs h2).1
 
-private theorem card_effSuit_natural : ∀ (δ : Declaration) (q : Suit),
+/-- The same when hidden seat `w` wins. The viewer follows when a tile of
+`A` is left over. -/
+private theorem exists_plays {κ : Type*} [LinearOrder κ] (key : Domino → κ)
+    {w : Fin 3} {V : Finset (Fin 3)} {A Z S : Finset Domino} (hAS : A ⊆ S)
+    (hZS : Z ⊆ S) (hAZ : Disjoint A Z) {x t : Domino} (hxS : x ∈ S)
+    (hxZ : x ∉ Z) (hxA : x ∈ A ↔ w ∉ V) (ht : t ∈ A)
+    (hcard : Vᶜ.card ≤ A.card)
+    (hZ : V.card + 1 ≤ Z.card + (if w ∈ V then 1 else 0)
+      + (decide (Vᶜ.card < A.card)).toNat)
+    (hbA : ∀ e ∈ A, e ≠ x → key e < key x) (hbZ : ∀ e ∈ Z, key e < key x) :
+    ∃ a : Seat → Domino, Function.Injective a ∧ (∀ s, a s ∈ S)
+      ∧ (∃ ℓ, a ℓ = t) ∧ (∀ i : Fin 3, a i.succ ∈ A ↔ i ∉ V)
+      ∧ (a 0 ∈ A ∨ ∀ e ∈ A, ∃ i : Fin 3, e = a i.succ)
+      ∧ ∀ s, s ≠ w.succ → key (a s) < key (a w.succ) := by
+  obtain ⟨b, hb⟩ : ∃ b, b = decide (Vᶜ.card < A.card) := ⟨_, rfl⟩
+  rw [← hb] at hZ
+  obtain ⟨c1, c2, c3, hmem, hmem0⟩ := card_followers V b w
+  have hbt : Vᶜ.card + b.toNat ≤ A.card := by
+    cases b
+    · simpa using hcard
+    · have := of_decide_eq_true hb.symm
+      simpa using this
+  have hbf : b = false → A.card ≤ Vᶜ.card := fun h =>
+    not_lt.mp (of_decide_eq_false (h ▸ hb).symm)
+  -- the followers other than the winner
+  have hle : ((followers V b).erase w.succ).card ≤ (A.erase x).card := by
+    by_cases hw : w ∈ V
+    · rw [if_pos hw] at c2
+      rw [Finset.erase_eq_of_notMem fun h => hxA.mp h hw]
+      omega
+    · rw [if_neg hw] at c2
+      rw [Finset.card_erase_of_mem (hxA.mpr hw)]
+      omega
+  have hl : t = x ∨ ((followers V b).erase w.succ).Nonempty := by
+    refine or_iff_not_imp_left.mpr fun htx => Finset.card_pos.mp ?_
+    have hbf : b.toNat = 1 ∨ A.card ≤ Vᶜ.card := by
+      cases b
+      · exact Or.inr (hbf rfl)
+      · exact Or.inl rfl
+    by_cases hw : w ∈ V
+    · rw [if_pos hw] at c2
+      have : 0 < A.card := Finset.card_pos.mpr ⟨t, ht⟩
+      omega
+    · rw [if_neg hw] at c2
+      have : 1 < A.card :=
+        Finset.one_lt_card.mpr ⟨t, ht, x, hxA.mpr hw, htx⟩
+      have h1 : 0 < Vᶜ.card :=
+        Finset.card_pos.mpr ⟨w, Finset.mem_compl.mpr hw⟩
+      omega
+  obtain ⟨a, hai, haS, hat, -, haF, -, hall, hwin⟩ := exists_first_plays key hAS
+    hZS hAZ hxS hxZ ((hmem w).trans hxA.symm) ht hle (by omega) hl hbA hbZ
+  refine ⟨a, hai, haS, hat, fun i => (haF _).trans (hmem i), ?_, hwin⟩
+  rw [haF, hmem0]
+  refine or_iff_not_imp_left.mpr fun hbb e he => ?_
+  have hb0 : b = false := by simpa using hbb
+  obtain ⟨s, hs, rfl⟩ := hall (by rw [c1, hb0]; exact hbf hb0) e he
+  obtain ⟨i, rfl⟩ := Fin.exists_succ_eq.mpr fun h : s = 0 =>
+    hbb (hmem0.mp (h ▸ hs))
+  exact ⟨i, rfl⟩
+
+theorem card_effSuit_natural : ∀ (δ : Declaration) (q : Suit),
     q ≠ .called → (δ.effSuit .called).Nonempty → (δ.effSuit q).card ≤ 6 := by
   decide +kernel
 
@@ -817,7 +828,7 @@ theorem mem_reachableSupports_iff_secondLead {m : Seat} {w : Fin 3}
     have hpool : h.code.decode.pool = h.cells.pool := by rw [hdec]; rfl
     unfold SupportNF.SecondLead
     rw [hpool]
-    obtain ⟨δ, q, V, hV, hcells⟩ := h.exists_won hw (hcap ▸ hk)
+    obtain ⟨δ, q, V, hV, hcells⟩ := h.exists_won (hcap ▸ hk) (Or.inl hw)
     exact ⟨δ, q, V, hV, hcells ▸ h.feasible,
       congrArg CellSys.compile hcells.symm⟩
   · rintro ⟨δ, q, V, hV, hC, hN⟩

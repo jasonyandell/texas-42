@@ -74,7 +74,8 @@ namespace PubState
 
 /-- `Ts` are the completed tricks of the record `P`, latest first: every
 play and every void of the record is seen in one of them or in the current
-trick, no tile is played twice, and the winner of a trick leads the next. -/
+trick, no tile is played twice, the winner of a trick leads the next, and a
+seat that has shown a void does not play that context later. -/
 structure History (P : PubState) (Ts : List (List (Seat × Domino))) :
     Prop where
   full : ∀ T ∈ Ts, T.length = 4 ∧ ∃ L, InTurn L T
@@ -86,6 +87,10 @@ structure History (P : PubState) (Ts : List (List (Seat × Domino))) :
     T.head? = some p ∧ P.declaration.ledSuit p.2 = q ∧ (s, d) ∈ T
       ∧ ¬ P.declaration.effMem d q
   won : Linked P.declaration P.leader Ts
+  ordered : (P.trick :: Ts).Pairwise fun T' T => ∀ p s d e,
+    T.head? = some p → (s, d) ∈ T →
+      ¬ P.declaration.effMem d (P.declaration.ledSuit p.2) →
+        (s, e) ∈ T' → ¬ P.declaration.effMem e (P.declaration.ledSuit p.2)
 
 namespace History
 
@@ -149,7 +154,8 @@ theorem follows (h : P.History Ts) {T : List (Seat × Domino)}
 end History
 
 theorem History.step {P : PubState} {Ts : List (List (Seat × Domino))}
-    (h : P.History Ts) {d : Domino} (hd : d ∉ P.playedTiles) :
+    (h : P.History Ts) {d : Domino} (hd : d ∉ P.playedTiles)
+    (hv : ∀ q ∈ P.voids P.actor, ¬ P.declaration.effMem d q) :
     ∃ Ts', (P.step d).History Ts' := by
   set X := P.trick ++ [(P.actor, d)] with hX
   have hXl : X.length = P.trick.length + 1 := by simp [hX]
@@ -227,10 +233,22 @@ theorem History.step {P : PubState} {Ts : List (List (Seat × Domino))}
             · exact Or.inr (Or.inr hT)
         · rw [Function.update_of_ne hs, hold]
           simp only [hs, false_and, or_false]
+  have hordered : (X :: Ts).Pairwise fun T' T => ∀ p s d e,
+      T.head? = some p → (s, d) ∈ T →
+        ¬ P.declaration.effMem d (P.declaration.ledSuit p.2) →
+          (s, e) ∈ T' →
+            ¬ P.declaration.effMem e (P.declaration.ledSuit p.2) := by
+    obtain ⟨h1, h2⟩ := List.pairwise_cons.mp h.ordered
+    refine List.pairwise_cons.mpr ⟨fun T hT p s a e hp ha hne he => ?_, h2⟩
+    rcases List.mem_append.mp he with he | he
+    · exact h1 T hT p s a e hp ha hne he
+    · cases List.mem_singleton.mp he
+      exact hv _ ((h.voids _ _).mpr
+        ⟨T, List.mem_cons_of_mem _ hT, p, a, hp, rfl, ha, hne⟩)
   by_cases h3 : P.trick.length = 3
   · have ht : (P.step d).trick = [] := if_pos h3
     refine ⟨X :: Ts, ?_, by simp [ht], ⟨by simp [ht], by simp [ht]⟩, ?_, ?_,
-      ?_, (if_pos h3).symm, _, hturn, h.won⟩
+      ?_, ⟨(if_pos h3).symm, _, hturn, h.won⟩, ?_⟩
     · intro T hT
       rcases List.mem_cons.mp hT with rfl | hT
       · exact ⟨by omega, _, hturn⟩
@@ -243,9 +261,12 @@ theorem History.step {P : PubState} {Ts : List (List (Seat × Domino))}
     · intro s q
       rw [hvoids, ht, List.exists_mem_cons_iff (a := [])]
       simp [step_declaration]
+    · rw [ht]
+      exact List.pairwise_cons.mpr
+        ⟨fun T _ p s a e _ _ _ he => absurd he List.not_mem_nil, hordered⟩
   · have ht : (P.step d).trick = X := if_neg h3
     have hl : (P.step d).leader = P.leader := if_neg h3
-    refine ⟨Ts, h.full, ?_, ?_, ?_, ?_, ?_, hl ▸ h.won⟩
+    refine ⟨Ts, h.full, ?_, ?_, ?_, ?_, ?_, hl ▸ h.won, ?_⟩
     · rw [ht]
       have := h.len
       omega
@@ -257,6 +278,8 @@ theorem History.step {P : PubState} {Ts : List (List (Seat × Domino))}
       exact hnodup
     · rw [ht, step_declaration]
       exact hvoids
+    · rw [ht]
+      exact hordered
 
 end PubState
 
@@ -268,14 +291,15 @@ theorem Reachable.exists_history {K : Contract} {v : ViewerCtx}
   | nil => exact ⟨[], by simp, by simp [PubState.init],
       ⟨by simp [PubState.init], by simp [PubState.init]⟩,
       by simp [PubState.init], by simp [PubState.init],
-      by simp [PubState.init], trivial⟩
+      by simp [PubState.init], trivial, by simp⟩
   | append_singleton l d ih =>
       obtain ⟨hl, hd, -⟩ := (PlayState.legalFrom_append _ l [d]).mp hds
       obtain ⟨Ts, h⟩ := ih hl
       rw [PubState.replay_snoc]
-      refine h.step fun hmem => ?_
       have hC := Coheres.replay ω K hl
       have hdh := PlayState.legalSet_subset _ hd
+      refine h.step (fun hmem => ?_) fun q hq he =>
+        hC.voids_sound _ q (hC.actor ▸ hq) d hdh (hC.declaration ▸ he)
       rw [hC.hands, Finset.mem_sdiff] at hdh
       obtain ⟨s, -, hs⟩ := Finset.mem_biUnion.mp hmem
       obtain rfl := (ω.existsUnique_mem d).unique (hC.played_sub s hs) hdh.1
