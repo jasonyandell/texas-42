@@ -363,6 +363,13 @@ Layer A is complete.
   fixed-field best-response value over any finite strategy class is a
   function of `B`.
 
+- [`Texas42/Walt.lean`](Texas42/Walt.lean) — sampled play with fixed tapes,
+  nested seats and one-move delegation. `attained` and `upper_bound` give
+  the exact maximum over contingent plans without delegation. `dominates`
+  and `root_optimal` compare legal record policies, including the opening
+  choice. `walt_optimal` specializes the guarantee to each level, even when
+  smaller seats delegate. This is a generic finite game with supplied sampling, menus and
+  scoring. Rust correspondence and population optimality remain open.
 - `Texas42/BestResponse.lean` — best responses and coordinate-only values
   (PA-E08, PA-E09, Math §§10.3, 11.4):
   - `exists_bestResponse` — a deterministic policy on information records
