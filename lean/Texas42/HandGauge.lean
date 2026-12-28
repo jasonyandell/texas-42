@@ -279,20 +279,9 @@ theorem handProc_latentVal_policy_congr (v : ViewerCtx) (F : PlayField K Z)
       rcases (((handProc v F U).kernel ds (σ ds) (ω, z)).nonneg y).eq_or_lt
         with zero | pos
       · rw [← zero, zero_mul, zero_mul]
-      obtain ⟨d, hd, rfl⟩ := FinPMF.exists_preimage_of_mem_support_map pos
-      have legal : d ∈ ((PlayState.init ω K).replayFrom ds).legalSet := by
-        rw [← co.legalSet, ← co.actor]
-        split_ifs at hd with turn
-        · rw [own turn] at some ⊢
-          have choice := hσ ds
-          rw [handChoices, if_pos ⟨turn, some⟩] at choice
-          have : d = σ ds := by
-            by_contra hne
-            simp [FinPMF.pure, hne] at hd
-          exact this ▸ choice
-        · exact F.legal _ _ _ _ rfl some hd
-      rw [ih (ds ++ [d]) ⟨hω.1, (PlayState.legalFrom_append _ _ _).mpr
-          ⟨hω.2, legal, trivial⟩⟩ (by simp; omega)]
+      obtain ⟨d, x⟩ := y
+      obtain ⟨rfl, next⟩ := handProc_next v F U hσ hω (by omega) pos
+      rw [ih (ds ++ [d]) next (by simp; omega)]
 
 /-- Every policy on tiles is played by a policy on slots. -/
 theorem exists_slot_policy (v : ViewerCtx) (χ : SlotOrder v)

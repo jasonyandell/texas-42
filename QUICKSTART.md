@@ -320,9 +320,9 @@ strictly finer than the true quotient via the dead-cut lemma
   census) and x:008 (no-void slice) in Rust; the belief/filtering layer with the
   90-world regression is the unassigned slice 6
   ([first-implementation-slice](wiki/first-implementation-slice.md)).
-- **Mechanization** (no activity since 2026-08-17): the priority-1 tiers and the
-  PA-A12/B04 reflection targets ([proof-assistant-plan](wiki/proof-assistant-plan.md)
-  — priority 0 is closed).
+- **Mechanization**: the PA-A12/B04 reflection targets and the census rows
+  PA-D17/D18 ([proof-assistant-plan](wiki/proof-assistant-plan.md); every other
+  ledger row is proved, 2026-12-28).
 
 ## Traps that have bitten before
 

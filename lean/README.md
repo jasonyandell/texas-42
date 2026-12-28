@@ -325,6 +325,20 @@ prose-resolver agreement), which is a deliberate later reflection target.
   - `reflection_fails` — the mirrored table waits for the wrong seat after any
     lead; `Seat.commutes_next_iff` — only the four turns keep the order.
 
+- `Texas42/StrategicIso.lean` — the field-relative strategic quotient (PA-F06,
+  Math §12.2):
+  - `BeliefProc.StrategicMap` — the hypotheses: records, legal actions,
+    observations, latent states, kernel, update, reward and utility correspond;
+    `optVal_eq`, `optQ_eq` — then every continuation and action value agrees,
+    also when the map merges records;
+  - `bestVal_eq`, `actionVal_eq` — the same for the best policies on records
+    when no records merge; `bestVal_eq_optVal` — with perfect recall those
+    policies attain the Bellman optimum;
+  - `slotMap`, `turnMap` — PA-F01 and PA-F02 as instances; `handVal_eq_pub`,
+    `handQ_eq_pub` — a field and utility that read only `PubState` let the
+    order of past tricks be forgotten; `Witness.replay_merges` — this merges
+    legal lines.
+
 - `Texas42/Boundaries.lean` — two boundaries read off the 90-world witness
   (PA-E11, PA-F07, Math §§9.7, 11.5):
   - `Witness.no_contextfree_value`, `no_record_value`,
@@ -342,6 +356,17 @@ prose-resolver agreement), which is a deliberate later reflection target.
   - `Witness.threshold_reversal` — the same at a legal endpoint, one belief and
     one field: `4-1` has more expected points, `3-1` makes `P(32)` more often,
     and `4-1` makes `P(35)` more often.
+
+- `Texas42/EarlySettlement.lean` — early settlement is a scoped quotient
+  (PA-B14, Math §12.9):
+  - `PlayState.settlement_of_fixed`, `marks_of_fixed` — once the banked points
+    fix the contract (`Contract.fixed`), every legal end of the hand has that
+    settlement, those marks and that match end;
+  - `stoppedVal_eq`, `isGreatest_stoppedVal`, `match_value_of_fixed` — stopping
+    there changes no value of a utility that reads only the settlement;
+  - `Witness.early_settlement_not_full_play`, `points_survive_settlement` — at
+    a set `P(41)` the bidders can still take 40 or 18, and the leads differ in
+    expected points.
 
 - `Texas42/Witness.lean` — **the exact legal 90-world witness**
   (PA-E10, Math §10.4; K15's named theorem):

@@ -176,6 +176,7 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-B11 | 1 | `finite_play_graph`, `replay_grade`, `no_cycle` (`Play.lean`) |
 | PA-B12 | 1 | `physical_congruence` (`Play.lean`, fixed hand) |
 | PA-B13 | 1 | `settlement_unique`, `sweep_iff`, `mark_iff_sweep` (`Play.lean`) |
+| PA-B14 | 2 | `Contract.fixed`, `fixed_eq_none_iff`; `PlayState.settlement_of_fixed`, `marks_of_fixed`; values `stoppedVal_eq`, `isGreatest_stoppedVal`, `handVal_of_fixed`, `match_value_of_fixed`; the scope `Witness.early_settlement_not_full_play`, `points_survive_settlement` (`EarlySettlement.lean`) |
 | PA-C08 | 1 | `CellSys.feasible_iff_hall`; for the game `ViewerCtx.exists_world_iff_hall` (`HolderEdge.lean`), over `exists_partition_of_hall` (`NormalForm.lean`). The Hall form of Math §7.7; no flow network is defined |
 | PA-C11 | 1 | `CellSys.card_step`, `count_eq_card`, `Witness.endpoint_count` (90 worlds, `CapacityCount.lean`) |
 | PA-C13 | 1 | `CellSys.allowed_not_marginal` (`HolderEdge.lean`) |
@@ -200,6 +201,7 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-F02 | 2 | the four turns compose: `PlayState.turn_turn`, `turn_zero`; auction `legalAuction_turn_iff`, `result_turn`; play `step_turn`, `legalFrom_turn`, `settlement_turn`; records `PubState.step_turn`, `ViewerCtx.isWorld_turn`, `DealLocalInfo.mech_turn`; belief `posterior_turn`; values `handVal_turn`, `handQ_turn`; team labels `Seat.team_turn_eq`, `margin_turn_odd` (`SeatGauge.lean`) |
 | PA-F03 | 2 | `DealLocalInfo.anchor_spec`, `anchor_turn`, `anchor_eq_iff`, `anchor_eq_none_iff`; `PlayState.anchor_step`, `anchor_play`, `anchor_score`; `anchor_values` (`SeatGauge.lean`) |
 | PA-F04 | 2 | `reflection_fails`, `reflection_witness`, `Seat.commutes_next_iff` (`SeatGauge.lean`) |
+| PA-F06 | 2 | `StrategicMap`, `optVal_eq`, `optQ_eq`; on policies `bestVal_eq`, `actionVal_eq`, `bestVal_eq_optVal`, `actionVal_eq_optQ`; for the game `slotMap`, `turnMap`, `handVal_eq_pub`, `handQ_eq_pub`, `Witness.replay_merges` (`StrategicIso.lean`) |
 | PA-F07 | 1 | `mergedInfo_eq_iff`, `mergedInfo_strict`, `Seat.team_partner`, `redundant_observation`, `Witness.merged_controller_gains` (`Boundaries.lean`) |
 
 ### Priority-1 rows open: none
@@ -216,11 +218,11 @@ PA-D12 (exactly 50 hidden-capacity profiles) was proved on 2026-12-27:
 `mem_capacityProfiles`, `ncard_capacityProfiles`, `Reachable.capacity_le_succ`,
 `Reachable.exists_capacity_level` (`CapacityProfiles.lean`). PA-C12 closes all 15 cell rows (2026-12-27). `CapacitySampler.lean` proves
 `CellSys.weight_nonneg`, `weight_total`, `telescope`, `pathMass_eq`,
-`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`), and PA-D08 (strict Hall, essential exclusions, linear validator) on 2026-12-28 (`StrictHall.lean`). PA-E12 (threshold reversal) followed that day (`ThresholdReversal.lean`), and then PA-F02, F03 and F04 (seat turns, bidder anchoring, reflection failure; `SeatGauge.lean`). Three priority-2 rows remain open:
+`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`), and PA-D08 (strict Hall, essential exclusions, linear validator) on 2026-12-28 (`StrictHall.lean`). PA-E12 (threshold reversal) followed that day (`ThresholdReversal.lean`), and then PA-F02, F03 and F04 (seat turns, bidder anchoring, reflection failure; `SeatGauge.lean`), PA-F06 (strategic quotient, `StrategicIso.lean`) and PA-B14 (early settlement, `EarlySettlement.lean`). One priority-2 row remains open:
 
 | Priority | Rows |
 |---|---|
-| 2 | PA-A12 (737,100-case resolver agreement, REFLECT), PA-B14, PA-F06 |
+| 2 | PA-A12 (737,100-case resolver agreement, REFLECT) |
 | 3 | PA-B04 (exact auction history counts for caps 1..7, REFLECT) |
 | 4 | PA-D17 (81-bit support census, "REFLECT or keep external"), PA-D18 (26–46-bit reachable interval) |
 

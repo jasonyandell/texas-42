@@ -29,8 +29,10 @@ import Texas42.Posterior
 import Texas42.BestResponse
 import Texas42.HandGauge
 import Texas42.SeatGauge
+import Texas42.StrategicIso
 import Texas42.Boundaries
 import Texas42.ThresholdReversal
+import Texas42.EarlySettlement
 import Texas42.ConstellationCore
 import Texas42.ConstellationSuffix
 import Texas42.ZoraInstance

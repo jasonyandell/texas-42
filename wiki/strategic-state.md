@@ -101,9 +101,9 @@ axiom (grep re-verified 2026-09-12), as of commit d190b26 (2026-08-02; all 42
 priority-0 rows closed). Map: [lean-row-index](lean-row-index.md). A kernel theorem
 never promotes a corpus status. Kernel-proved here: strategic
 sufficiency, best-response existence, the coordinate-only criterion, the
-hand-order gauge, the seat gauges, the partner-information boundary, the threshold reversal, and the
-information/mechanical non-injectivity;
-the match-win lens and the strategic quotients are open or unlisted.
+hand-order gauge, the seat gauges, the partner-information boundary, the threshold reversal, the
+information/mechanical non-injectivity, the strategic quotient and early settlement;
+the match-win lens is unlisted.
 
 | Result on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
@@ -120,9 +120,10 @@ the match-win lens and the strategic quotients are open or unlisted.
 | The 90-world witness this page cites | PA-E10 (0) | **proved** — see [belief-vs-support](belief-vs-support.md) | `Witness.lean:728` |
 | QUO-01 / PLAY-07 physical congruence (reduced play state Markov for the hand) | PA-B12 (1) | **proved** for the hand; match residue is not mechanized | `Play.lean` `physical_congruence` |
 | INFO-10 mechanical projection ≠ information state (the boundary the quotients respect) | PA-F05 (0) | **proved**: two `DealLocalInfo` records differing only in which losing seat bid `P(30)` are distinct with identical mechanical projections | `Information.lean:47` `mech_not_injective` |
-| QUO-02 field-relative strategic isomorphism; QUO-03/04 evidence cannot be forgotten | PA-F06 (2); no rows | **open** / not mechanized | — |
+| QUO-02 field-relative strategic isomorphism | PA-F06 (2) | **proved** (2026-12-28) for any two finite-horizon decision processes: if records, legal actions, observations, latent states, kernel, record update, reward and utility correspond, every continuation and action value agrees, also when records are merged. In Straight 42, a field and utility that read only the reduced public record allow the order of past tricks to be forgotten; the belief is still an argument of the value | `StrategicIso.lean` `StrategicMap`, `optVal_eq`, `optQ_eq`, `bestVal_eq`, `handVal_eq_pub`, `handQ_eq_pub` |
+| QUO-03/04 evidence cannot be forgotten | no rows | not mechanized | — |
 | SYM-01 rotations `C₄` | PA-F02 (2) | **proved** (2026-12-28): auction, play, settlement, records, hidden worlds, posterior, and the hand's value and action values commute with a turn of all seats; an odd turn exchanges the team labels, and the sign of a fixed-label margin | `SeatGauge.lean` `step_turn`, `legalAuction_turn_iff`, `settlement_turn`, `posterior_turn`, `handVal_turn`, `handQ_turn`, `margin_turn_odd` |
 | SYM-02 bidder anchoring | PA-F03 (2) | **proved** (2026-12-28): two records with a bidder have one anchored record exactly when one is a turn of the other; undefined exactly without a bidder | `SeatGauge.lean` `anchor_spec`, `anchor_eq_iff`, `anchor_eq_none_iff`, `anchor_values` |
 | SYM-03 reflection fails | PA-F04 (2) | **proved** (2026-12-28), in every deal: after any lead the mirrored table waits for the wrong seat, and no legal reply is legal there | `SeatGauge.lean` `reflection_fails`, `reflection_witness`, `Seat.commutes_next_iff` |
 | SYM-04 (rec) oriented `D₄` gauge | no row (rec Kernel spine K13) | not mechanized | — |
-| QUO-07/08 early settlement is a scoped quotient | PA-B14 (2) | **open** | — |
+| QUO-07/08 early settlement is a scoped quotient | PA-B14 (2) | **proved** (2026-12-28): banked points that fix the contract fix the settlement, marks and match end of every legal completion, and stopping there keeps every value of a utility of the settlement, including a match continuation that reads only marks and shaker. Final points and the public line stay open: at a set `P(41)` the bidders can still take 40 or 18 | `EarlySettlement.lean` `settlement_of_fixed`, `marks_of_fixed`, `stoppedVal_eq`, `match_value_of_fixed`, `Witness.early_settlement_not_full_play` |

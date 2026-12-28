@@ -301,6 +301,35 @@ theorem handChoices_nonempty (K : Contract) (v : ViewerCtx)
   · exact h.2
   · exact ⟨Domino.ofPips 0 0, Finset.mem_univ _⟩
 
+/-- PA-E08: in a compatible deal every possible step of the process is a legal
+play, whoever is to move, and the latent state stays. -/
+theorem handProc_next (v : ViewerCtx) (F : PlayField K Z)
+    (U : Deal × Z → List Domino → ℚ) {ρ : List Domino → Domino}
+    (hρ : ρ ∈ BeliefProc.Policies (handChoices K v)) {ω : Deal} {z : Z}
+    {ds : List Domino} (hω : v.Compatible K ds ω) (short : ds.length < 28)
+    {y : Domino × (Deal × Z)}
+    (pos : 0 < ((handProc v F U).kernel ds (ρ ds) (ω, z)).mass y) :
+    y.2 = (ω, z) ∧ v.Compatible K (ds ++ [y.1]) ω := by
+  obtain ⟨d, hd, rfl⟩ := FinPMF.exists_preimage_of_mem_support_map pos
+  have co := Coheres.replay ω K hω.2
+  have some := PlayState.legalSet_nonempty_of_lt hω.2 short
+  have legal : d ∈ ((PlayState.init ω K).replayFrom ds).legalSet := by
+    rw [← co.legalSet, ← co.actor] at some ⊢
+    split_ifs at hd with turn
+    · have own : (⟨(PubState.replay K ds).actor,
+          ω.hands (PubState.replay K ds).actor⟩ : ViewerCtx) = v := by
+        rw [turn, hω.1]
+      rw [own] at some ⊢
+      have choice := hρ ds
+      rw [handChoices, if_pos ⟨turn, some⟩] at choice
+      have : d = ρ ds := by
+        by_contra hne
+        simp [FinPMF.pure, hne] at hd
+      exact this ▸ choice
+    · exact F.legal _ _ _ _ rfl some hd
+  exact ⟨rfl, hω.1, (PlayState.legalFrom_append _ _ _).mpr
+    ⟨hω.2, legal, trivial⟩⟩
+
 /-- PA-E08: in a compatible deal the process plays the actual game. If two
 utilities agree at every legal, completed line that extends the record, then
 every policy has the same value under both: no other line is ever paid. -/
@@ -327,25 +356,9 @@ theorem handProc_latentVal_congr (v : ViewerCtx) (F : PlayField K Z)
       rcases (((handProc v F U).kernel ds (ρ ds) (ω, z)).nonneg y).eq_or_lt
         with zero | pos
       · rw [← zero, zero_mul, zero_mul]
-      obtain ⟨d, hd, rfl⟩ := FinPMF.exists_preimage_of_mem_support_map pos
-      have co := Coheres.replay ω K hω.2
-      have some := PlayState.legalSet_nonempty_of_lt hω.2 (by omega)
-      have legal : d ∈ ((PlayState.init ω K).replayFrom ds).legalSet := by
-        rw [← co.legalSet, ← co.actor] at some ⊢
-        split_ifs at hd with turn
-        · have own : (⟨(PubState.replay K ds).actor,
-              ω.hands (PubState.replay K ds).actor⟩ : ViewerCtx) = v := by
-            rw [turn, hω.1]
-          rw [own] at some ⊢
-          have choice := hρ ds
-          rw [handChoices, if_pos ⟨turn, some⟩] at choice
-          have : d = ρ ds := by
-            by_contra hne
-            simp [FinPMF.pure, hne] at hd
-          exact this ▸ choice
-        · exact F.legal _ _ _ _ rfl some hd
-      rw [ih (ds ++ [d]) ⟨hω.1, (PlayState.legalFrom_append _ _ _).mpr
-          ⟨hω.2, legal, trivial⟩⟩ (by simp; omega)
+      obtain ⟨d, x⟩ := y
+      obtain ⟨rfl, next⟩ := handProc_next v F U hρ hω (by omega) pos
+      rw [ih (ds ++ [d]) next (by simp; omega)
         fun line pre => agree line ((List.prefix_append ds [d]).trans pre)]
 
 /-- PA-E08 (**UTIL-04A**, Math §11.4) for Straight 42: from any public line,
