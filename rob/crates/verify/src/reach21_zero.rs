@@ -10,8 +10,8 @@ use rob_core::{
 use std::collections::HashSet;
 use std::fmt::Write;
 
-const FULL: u32 = (1 << 28) - 1;
-fn tiles(bits: u32) -> impl Iterator<Item = DominoId> {
+pub(super) const FULL: u32 = (1 << 28) - 1;
+pub(super) fn tiles(bits: u32) -> impl Iterator<Item = DominoId> {
     all_ids().filter(move |id| bits & (1 << id.index()) != 0)
 }
 
@@ -98,7 +98,7 @@ impl Context<'_> {
     }
 }
 
-fn viewer_bits(trace: &[Play]) -> u32 {
+pub(super) fn viewer_bits(trace: &[Play]) -> u32 {
     trace
         .iter()
         .filter(|p| p.actor == Seat::ALL[0])

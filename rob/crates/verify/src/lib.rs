@@ -15,6 +15,7 @@ pub mod p3;
 pub mod p4;
 pub mod p5;
 pub mod prose_resolver;
+pub mod reach21_second;
 pub mod reach21_six;
 pub mod reach21_zero;
 pub mod receipt;

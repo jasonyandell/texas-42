@@ -333,7 +333,7 @@ with `cargo test --release --test r_reach21_zero` or diff the output of
 Rob conformance evidence (tier 4, 2026-12-28). `verify_reach21_first` counts
 **2,247,550,740** supports over **13,123,110** labelled pools. Together with
 the opening this covers **3,393,531,587** supports across all eight REACH-22
-profiles. Other profiles with one completed trick remain outside this check.
+profiles. The next two profiles are checked below.
 
 Each nonvoid hidden seat needs one outside tile in suit. With a spare in suit
 the viewer can lead. Otherwise any nonvoid hidden seat can lead and the viewer
@@ -349,6 +349,36 @@ The union over declarations excludes both REACH-10 and x:002.
 From `rob`, run `cargo test --release --test r_reach21_first` or compare
 `cargo run --quiet --release --bin verify_reach21_first` byte for byte with
 `receipts/verify_reach21_first.txt`.
+
+### REACH-21 second lead (2026-12-28)
+
+Rob conformance evidence (tier 4). For each of (6,5,6) and (6,6,5),
+`verify_reach21_second` visits 21,474,180 labelled pools. The lead and
+follow conditions alone admit 3,667,406,310 supports. Requiring the next
+leader to have won removes 192,458,075 per profile, leaving **3,474,948,235**
+each. The partner-void REACH-25 example passes the first filter and fails
+the winner test across the union of declarations. The comparison supplied
+for job 0424 starts at D = 3,474,984,355 and subtracts E = 36,120. Rob
+checks the resulting count independently. Its broader starting set includes
+even void winners on trump leads, so this check does not establish D or E.
+
+For each pool the union key is the denied tile set and the void seats.
+Six denied tiles require a seven-tile suit with only one outside follower,
+hence two void seats. The only accepting seat would need six slots. If it
+has six, the five-slot winner is void and cannot cut since every seven-tile
+suit is either trump or played under no-trump. With at most five, every denied tile can go
+to any nonvoid seat. Even when five fill the only accepting hand, its forced
+tiles identify the restriction. Empty restrictions count once.
+
+Replay one witness per used declaration, context, winner, void mask and
+outside counts of leadable tiles, followers and off-suit trumps. Assign the
+strongest eligible winner, preserving a lead and enough hidden followers.
+A void winner has an off-suit second lead available since at least four tiles
+are off suit. Rank within each class can change the assignment, so choose
+the strongest afresh. The fifth play tests who won via `validate_symbolic_trace`.
+
+From `rob`, run `cargo test --release --test r_reach21_second` for the
+byte comparison against `receipts/verify_reach21_second.txt`.
 
 ### REACH-21 six-trick endgame slice (recorded 2026-12-28)
 
