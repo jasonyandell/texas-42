@@ -66,7 +66,8 @@ the highest tile of the led suit wins, "highest" meaning the double first and th
 by pip total. The winner leads the next trick. That a trick always has exactly one
 winner is not an assumption here: it is a theorem, proved from injectivity of the
 ranking and separately checked against an independently coded rule-reader on all
-737,100 possible cases (ALG-12).
+737,100 possible cases (ALG-12). Lean also proves that the ranking gives the winner the
+written rules name, in every order of play (PA-A12).
 
 **The points.** Each trick is worth one point for being taken — seven across the
 hand. Five tiles carry extra value, called *count*: 5-5 and 6-4 are worth ten
@@ -342,9 +343,8 @@ was meant. The second is a real condition — a formalization can be perfectly p
 and about the wrong object — and the project's answer is its trust boundary rule:
 an external `PASS` is never imported as an axiom, and finite claims enter the
 kernel only by direct proof, a proved-sound decision procedure, or proved
-reflection. What it does not guarantee: one priority-2 row is not covered; the
-two big exhaustive receipts (the 737,100-case rule-reader agreement, the auction
-census) are deliberate later reflection targets; and none of the exchange-tier
+reflection. What it does not guarantee: one big exhaustive receipt, the auction
+census, is a deliberate later reflection target; and none of the exchange-tier
 reachability numbers are kernel-proved. Nothing under `rob/`, `lean/` or `ingest/`
 changed between 2026-08-24 and 2026-09-07: every landing in that window is
 exploratory, and the claim-tier picture above is exactly as the ledgers left it.

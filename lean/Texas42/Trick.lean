@@ -20,8 +20,8 @@ sets, effective suits, led context, rank, tier, and the total trick key
 Per the dependency spine (K3), the unique winner is derived from key
 injectivity — a structural argument on the shared-pip arithmetic of
 `Texas42.Domino.eq_of_hasPip_of_pipSum_eq` — not by enumerating the
-737,100 finite trick cases (that exhaustive receipt is PA-A12, a separate
-reflection target).
+737,100 finite trick cases. That the winner is the one the written rules name
+is PA-A12, in `Texas42.ProseRules`.
 -/
 
 namespace Texas42

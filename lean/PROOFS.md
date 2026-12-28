@@ -36,8 +36,8 @@ case sweeps. Measured capacity on this machine: a 9 × 8 × 28 × 28 sweep
 (≈ 56k trick-key comparisons, `swap23_transport_iff`) elaborates in seconds.
 Structure still matters where the spine demands it: the unique trick winner
 is derived from key injectivity (PA-A10 → PA-A11), with `decide` nowhere in
-the chain — the 737,100-case enumeration stays a separate reflection target
-(PA-A12). Don't `decide` over permutation/function spaces (`Equiv.Perm`
+the chain, and its agreement with the written rules (PA-A12, 737,100 cases
+outside the kernel) is a general proof in `ProseRules.lean`. Don't `decide` over permutation/function spaces (`Equiv.Perm`
 enumeration does not kernel-reduce in reasonable time; 7^7 function sweeps
 don't either) — use the spec's analytic argument instead
 (see `countPreserving_iff`).

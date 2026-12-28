@@ -71,10 +71,9 @@ None of the five appears in the tables below.
 | PA-A13 | PROVE | contextual BEATS exactness | `Trick.lean` | `Beats`, `beats_exact`, `beatsSet`, `threat` |
 | PA-A14 | PROVE | live-threat monotonicity | `Trick.lean` | `threat_removal_mono` |
 
-Layer A is complete at priority 0. The one conspicuous absence is **PA-A12**
-(priority 2), the exhaustive 737,100-case agreement with an independent prose
-resolver, which stays a deliberate reflection target rather than being folded
-into PA-A11 — the winner theorem is proved structurally, not by enumeration.
+Layer A is complete. PA-A12 (priority 2), the agreement with an independent
+prose resolver, was proved on 2026-12-28 and is listed with the rows above
+priority 0 below.
 
 ## B — auction, contract, and objective hand (7 rows)
 
@@ -176,6 +175,7 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-B11 | 1 | `finite_play_graph`, `replay_grade`, `no_cycle` (`Play.lean`) |
 | PA-B12 | 1 | `physical_congruence` (`Play.lean`, fixed hand) |
 | PA-B13 | 1 | `settlement_unique`, `sweep_iff`, `mark_iff_sweep` (`Play.lean`) |
+| PA-A12 | 2 | the written rules `Prose.IsTrump`, `Follows`, `HigherInPip`, `HigherTrump`, `Wins`, `count`; the agreement `wins_iff_key_lt`, `existsUnique_wins`, `trickWinner_eq_iff`, `trickPoints_eq`; the size `card_cases`, `card_ordered_tricks` (`ProseRules.lean`) |
 | PA-B14 | 2 | `Contract.fixed`, `fixed_eq_none_iff`; `PlayState.settlement_of_fixed`, `marks_of_fixed`; values `stoppedVal_eq`, `isGreatest_stoppedVal`, `handVal_of_fixed`, `match_value_of_fixed`; the scope `Witness.early_settlement_not_full_play`, `points_survive_settlement` (`EarlySettlement.lean`) |
 | PA-C08 | 1 | `CellSys.feasible_iff_hall`; for the game `ViewerCtx.exists_world_iff_hall` (`HolderEdge.lean`), over `exists_partition_of_hall` (`NormalForm.lean`). The Hall form of Math §7.7; no flow network is defined |
 | PA-C11 | 1 | `CellSys.card_step`, `count_eq_card`, `Witness.endpoint_count` (90 worlds, `CapacityCount.lean`) |
@@ -218,15 +218,14 @@ PA-D12 (exactly 50 hidden-capacity profiles) was proved on 2026-12-27:
 `mem_capacityProfiles`, `ncard_capacityProfiles`, `Reachable.capacity_le_succ`,
 `Reachable.exists_capacity_level` (`CapacityProfiles.lean`). PA-C12 closes all 15 cell rows (2026-12-27). `CapacitySampler.lean` proves
 `CellSys.weight_nonneg`, `weight_total`, `telescope`, `pathMass_eq`,
-`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`), and PA-D08 (strict Hall, essential exclusions, linear validator) on 2026-12-28 (`StrictHall.lean`). PA-E12 (threshold reversal) followed that day (`ThresholdReversal.lean`), and then PA-F02, F03 and F04 (seat turns, bidder anchoring, reflection failure; `SeatGauge.lean`), PA-F06 (strategic quotient, `StrategicIso.lean`) and PA-B14 (early settlement, `EarlySettlement.lean`). One priority-2 row remains open:
+`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`), and PA-D08 (strict Hall, essential exclusions, linear validator) on 2026-12-28 (`StrictHall.lean`). PA-E12 (threshold reversal) followed that day (`ThresholdReversal.lean`), and then PA-F02, F03 and F04 (seat turns, bidder anchoring, reflection failure; `SeatGauge.lean`), PA-F06 (strategic quotient, `StrategicIso.lean`) and PA-B14 (early settlement, `EarlySettlement.lean`), and last PA-A12 (agreement with the written rules, `ProseRules.lean`), by a general proof where the ledger planned reflection. No priority-2 row is open. Above it:
 
 | Priority | Rows |
 |---|---|
-| 2 | PA-A12 (737,100-case resolver agreement, REFLECT) |
 | 3 | PA-B04 (exact auction history counts for caps 1..7, REFLECT) |
 | 4 | PA-D17 (81-bit support census, "REFLECT or keep external"), PA-D18 (26–46-bit reachable interval) |
 
-The two pure-`REFLECT` rows (PA-A12, PA-B04) and the two census rows are the
+The pure-`REFLECT` row PA-B04 and the two census rows are the
 receipts the ledger's definition of done allows to "remain visibly external";
 whether reflection is still the intended route for them is undecided.
 [proof-assistant-plan](proof-assistant-plan.md) owns the scoreboard; the

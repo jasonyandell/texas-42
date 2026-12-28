@@ -66,8 +66,8 @@ they carry, before that adapter; [zora](zora.md) owns the rest.
 |---|---|---|
 | Priority-0 ledger rows | 42 of 42 kernel-proved (13 A, 7 B, 9 C, 7 D, 5 E, 1 F) | kernel; ledger recount |
 | Axiom hygiene | `lean/ci/check.sh` checks both libraries for prohibited proof shortcuts and audits theorem dependencies (§7.3) | engineering |
-| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06, E08, E09, E11, F01, F07, and B14, D07, D08, E12, F02–F04 and F06 at priority 2, in full (the C, D, E and F rows since 2026-12-27) | kernel |
-| Open ledger rows | none at priority 1; 1 at priority 2 (PA-A12), one at priority 3, two at priority 4 | bookkeeping |
+| Rows above priority 0 also proved | PA-A15, A16, A17, B03, B05, B11, B12, B13, C08, C11, C12, C13, C14, C15, D06, D11, D12, D13, D14, D15, D16, E04, E05, E06, E08, E09, E11, F01, F07, and A12, B14, D07, D08, E12, F02–F04 and F06 at priority 2, in full (the C, D, E and F rows since 2026-12-27) | kernel |
+| Open ledger rows | none at priority 1 or 2; one at priority 3, two at priority 4 | bookkeeping |
 | Trick-1 modules (`Trick1Foundation`, `Trick1MetalFoundation`) | 25 + 8 theorems, kernel-checked as statements about Lean-defined arithmetic; built and receipt-diffed by `walt/ci/check.sh`; what they certify about walt is exploratory (§7) | kernel as arithmetic; exploratory as meaning |
 | `Trick1PerfectRecallNet` tree (M3) | facade + 8 submodules, 103 theorems, kernel-checked 2026-12-27 with no source change, standard axioms only; gated and receipt-diffed since that day; says nothing about any Rust or Metal program (§7.4) | kernel as abstract statements; exploratory as meaning |
 | Constellation modules (x:013/x:015) | sorry-free, kernel-evaluated; self-contained, unreconciled, no ledger row (§8) | kernel; exchange provenance |
@@ -221,10 +221,10 @@ Permission to compute is not permission to stop thinking. The unique trick
 winner is derived from key injectivity — a structural argument about shared
 pips (PA-A10 → PA-A11) — with `decide` nowhere in the chain, because the spine
 (rec Kernel §3 K3) demands the *reason*: "The formal proof should use
-injectivity of nonzero trick keys, not case enumeration." The 737,100-case
-agreement with an independent prose resolver stays a separate, deliberately
-deferred reflection target (PA-A12, priority 2) rather than being conflated with
-the theorem. The constellation modules (§8) make the opposite choice one level
+injectivity of nonzero trick keys, not case enumeration." The
+agreement with an independent prose resolver (PA-A12) is a separate theorem, and
+it is structural too: the key order is compared with the written rules tier by
+tier, so the 737,100 cases are never enumerated. The constellation modules (§8) make the opposite choice one level
 down and the page says so.
 
 ### 4.4 `decide +kernel` and the cost model
@@ -304,7 +304,7 @@ theorem incidence_inter : ∀ p q : Pip, p ≠ q → …  -- σ_p ∩ σ_q = {p:
 `Domino` is the canonical `(high, low)` pair with `low ≤ high`, exactly as
 Handoff §3 recommends. Not in the kernel: nothing at this layer.
 
-### K2–K3 Declaration mechanics and trick order (`Trick.lean`, PA-A05–A11, A13–A15)
+### K2–K3 Declaration mechanics and trick order (`Trick.lean`, `ProseRules.lean`, PA-A05–A15)
 
 ```lean
 theorem card_declaration : Fintype.card Declaration = 9                -- Trick.lean:38
@@ -324,9 +324,19 @@ the three follower plays is not assumed. `beats_exact` (:277, PA-A13),
 `threat_removal_mono` (:295, PA-A14) and the no-trump lead-threat
 incompleteness witness `lead_threat_incomplete` (:304, PA-A15: `0:0` and `1:1`
 have empty when-led threat sets yet different follow behaviour) close the
-layer. Not in the kernel: the 737,100-case prose-resolver agreement (PA-A12,
-REFLECT, priority 2) — **[corpus]** finite verification and **[rob]** receipt
-`r_alg_prose_agreement` only.
+layer.
+
+**[kernel, PA-A12]** `ProseRules.lean` writes the trick rules of v0.7
+`10_RULES.md` (§§5–7) from the two ends of a domino, with no called set, suit, rank,
+tier or key. `Prose.Wins` is R-WIN-01/02: the highest trump, or with no trump the
+highest domino that follows. A play wins by these rules exactly when its trick key is
+strictly above the others (`wins_iff_key_lt`), so the rules name one winner
+(`existsUnique_wins`) and `PlayState.trickWinner`, the function `step` uses, returns
+that seat (`trickWinner_eq_iff`); the points agree (`trickPoints_eq`). This holds for
+every declaration, leader and ordered trick of four distinct dominoes. The external
+receipts fix one order of the followers, 737,100 cases (`card_cases`); the theorem
+covers all six, 4,422,600 tricks. What stays outside the kernel is the reading of the
+English rules into `Prose`; three examples in the file check it on named tricks.
 
 ### K4 Transports (`Transport.lean`, PA-A16–A17)
 
@@ -830,7 +840,7 @@ seat 2 always passes.
 | 399,072,960 = 21!/(7!·7!·7!) | `Trick1Foundation.openingDealCount_eq_multinomial` and `Deal.card_with_hand` (PA-B05) | — |
 | 420 = lcm(1..7) divisibility; 2²¹¹ ≤ D < 2²¹²; 2²¹⁶ ≤ 42D < 2²¹⁷; opening-cell counts 7980, 1140, 2166, 3408, 5172, 7800, 11730 | `Trick1Foundation.lean` | the projector formulas that produce them in Rust (§7.1) |
 | 79,800 slots; 5,109,296 and 2,359,424 arena bytes; 46 GradeMatching tasks; ≤ 10 matching vectors | `Trick1MetalFoundation.lean` | Rust/Lean and Metal/Rust correspondence (§7.2) |
-| 737,100 unique-winner / prose-resolver cases | — | PA-A12 (REFLECT, priority 2): corpus finite verification, rob `r_alg_unique_winner`, `r_alg_prose_agreement` |
+| 737,100 unique-winner / prose-resolver cases; 4,422,600 ordered tricks | `ProseRules.lean` `card_cases`, `card_ordered_tricks`, `trickWinner_eq_iff` (PA-A12) | — (also corpus finite verification, rob `r_alg_unique_winner`, `r_alg_prose_agreement`) |
 | 472,518,347,558,400 ordered deals | `Deal.card_deal` (PA-B05) | — |
 | 50 hidden-capacity profiles | `CapacityProfiles.lean` `ncard_capacityProfiles` | — (also rob `r_nf_capacity_profiles`) |
 | 81-bit census 1,830,967,207,309,611,271,596,161 | — | PA-D17 (priority 4): corpus, x:005, rob `r_nf_census_81` |
@@ -1129,6 +1139,7 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `Auction.lean` | 230 | 3 | Basic | Straight auction: bids, decidable legality, deterministic step, mark ceiling `min(cap, 5)` | kernel |
 | `Deal.lean` | 72 | 5 | Basic | ordered deal worlds, computable owner (cardinalities open) | kernel |
 | `Play.lean` | 585 | 20 | Trick, Auction, Deal | contract; reduced play state; legal-set characterization; invariant-preserving step; 28 plays / 7 tricks / 42 points (K5) | kernel |
+| `ProseRules.lean` | 402 | 20 | Play | the trick rules as written, from the ends of a domino; the resolver and the points agree with them on every trick (K3, PA-A12) | kernel |
 | `Cells.lean` | 1,098 | 37 | Play | public record, upper-bound-only voids, derived cells and fiber, **losslessness**, remainder bijection (K6, K8) | kernel |
 | `Reachability.lean` | 59 | 3 | Cells | `Reachable`, `CertifiedState`, extensionality (K11 predicate) | kernel |
 | `LeadWitness.lean` | 362 | 22 | Reachability, Reduction | seven leadable contexts, lead-witness necessity, a feasible reduced support that is unreachable (K11; added 2026-12-27, after the counts above) | kernel |
@@ -1175,14 +1186,13 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
 all proved; 27 at priority 1, all proved (the last three, E11, F01 and F07, on 2026-12-28). What is open is at
-priority 2 and above.
+priority 3 and above.
 
-**Reflection targets and census rows:** PA-A12 (737,100 winner cases,
-priority 2), PA-B04 (auction history counts, priority 3), PA-D17 (81-bit
+**Reflection target and census rows:** PA-B04 (auction history counts, priority 3), PA-D17 (81-bit
 census, priority 4, "REFLECT or keep external"), PA-D18 (26–46-bit interval,
 priority 4). Whether reflection is still the intended route or these stay
 "visibly external", as the ledger's definition of done permits, is undecided.
-Remaining priority-2 row (C12, D07 and D12 proved 2026-12-27, B14, D08, E12, F02–F04 and F06 on 2026-12-28): A12.
+No priority-2 row is open (C12, D07 and D12 proved 2026-12-27; A12, B14, D08, E12, F02–F04 and F06 on 2026-12-28).
 
 **Also open:** the Straight-42 instantiation of `BeliefProc`; the minimality of
 the 90-world witness; reconciliation of the constellation modules with the
@@ -1384,3 +1394,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-28 | `ThresholdReversal.lean`: PA-E12 (expected points against making the bid, as lotteries and as legal leads); standard axioms only | — |
 | 2026-12-28 | `SeatGauge.lean`: PA-F02 (seat turns), PA-F03 (bidder anchoring), PA-F04 (reflection fails); standard axioms only | — |
 | 2026-12-28 | `StrategicIso.lean`: PA-F06 (field-relative strategic quotient, with the reduced public record as an instance); `EarlySettlement.lean`: PA-B14 (early settlement as a scoped quotient); standard axioms only | — |
+| 2026-12-28 | `ProseRules.lean`: PA-A12 (the resolver agrees with the written trick rules, winner and points, by a general proof). No priority-2 row is open; standard axioms only | — |

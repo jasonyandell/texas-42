@@ -92,8 +92,20 @@ surface. The dependency direction is enforced: nothing in `Zora/` imports
     and `swap23_transport_iff` — the swap transports contextual game order
     exactly between the layers of declarations 2 and 3 (PA-A17).
 
-Layer A is complete except PA-A12 (the 737,100-case exhaustive
-prose-resolver agreement), which is a deliberate later reflection target.
+- `Texas42/ProseRules.lean` — the trick rules as written, and their agreement
+  with the algebra (PA-A12; imports `Play.lean` for `trickWinner`):
+  - `Prose.IsTrump`, `Follows`, `HigherInPip`, `HigherTrump`, `Wins`, `count` —
+    R-SUIT, R-PLAY, R-FOLLOW, R-RANK, R-WIN and R-SCORE from the two ends of a
+    domino, with nothing taken from `Trick.lean` but the declaration names;
+  - `wins_iff_key_lt`, `existsUnique_wins`, `not_wins_of_discard` — winning by
+    the rules is having the strictly highest trick key;
+  - `trickWinner_eq_iff`, `trickPoints_eq` — the resolver used in play returns
+    that winner and those points, for every ordered trick of four distinct
+    dominoes;
+  - `card_cases`, `card_ordered_tricks` — the external receipt's 737,100 cases
+    and the 4,422,600 ordered tricks covered here.
+
+Layer A is complete.
 
 - `Texas42/Auction.lean` — Layer B, the Straight auction (Math §4.3):
   - `Bid` (with the `P(30) < ⋯ < P(41) < M(1) < ⋯` value embedding),

@@ -30,7 +30,9 @@ type is declaration-relative — the package thesis.
 a designated lead have a unique maximal trick key (lead is never tier 0; ranks are
 injective within the winning tier). Checked against an independently coded prose-rule
 resolver on all `9·28·C(27,3) = 737,100` cases
-[Theorem — exhaustive finite verification, ALG-12].
+[Theorem — exhaustive finite verification, ALG-12]. The rules as written are also a
+Lean definition, and the trick key agrees with them on every ordered trick of four
+distinct dominoes, by proof and not by enumeration [kernel, PA-A12].
 
 `BEATS_δ(q,d)` is exactly the set of keys above `d`'s in context `q`
 [Theorem — proved, Math §3.7]; live-threat removal is monotone [ALG-14] but threat is
@@ -88,7 +90,7 @@ predates rec's mathematics — and no kernel coverage.
 | ALG-20/21 (rec): looped-`K₇` edge set, antidiagonal count decoration | no row (rec-only) | not mechanized; rob `r_alg_k7` conformance | — |
 | ALG-05..10: called/powered/effective suits, absorption, one-or-two memberships, follow exactness, tier, lead never tier 0 | PA-A05..A09 (0) | **proved** | `Trick.lean` `Declaration.called/powered/effMem/ledSuit`, `:93` `effMem_ledSuit`, `:115` `card_effMem`, `:150` `tier_ledSuit_pos` |
 | ALG-11 unique trick winner | PA-A10, PA-A11 (0) | **proved structurally** from key injectivity inside the winning tier — no enumeration anywhere in the chain | `Trick.lean:234` `eq_of_key_eq`, `:319` `existsUnique_winner` |
-| ALG-12: 737,100-case agreement with the prose resolver | PA-A12 (2, REFLECT) | **open** — external finite receipt (ingest verifier "unique-winner cases: 737,100"; rob `r_alg_unique_winner` and `r_alg_prose_agreement`, both 737,100) | — |
+| ALG-12: 737,100-case agreement with the prose resolver | PA-A12 (2, REFLECT) | **proved** (2026-12-28) by a general argument, not a sweep: for every declaration, leader and ordered trick of four distinct dominoes (4,422,600 tricks, six orders for each of the 737,100 cases), `trickWinner` returns the seat the written rules name, and the points agree. The finite receipts stand beside it (ingest verifier; rob `r_alg_unique_winner` and `r_alg_prose_agreement`, both 737,100) | `ProseRules.lean` `Prose.Wins`, `wins_iff_key_lt`, `existsUnique_wins`, `trickWinner_eq_iff`, `trickPoints_eq`, `card_cases` |
 | ALG-13/14: `BEATS` exactness; live-threat removal monotone | PA-A13, PA-A14 (0) | **proved** | `Trick.lean:277` `beats_exact`, `:295` `threat_removal_mono` |
 | ALG-15: NT `0-0` / `1-1` threat-incompleteness witness | PA-A15 (1, WITNESS) | **proved** (by `decide`) | `Trick.lean:304` `lead_threat_incomplete` |
 | ALG-17: count-preserving pip permutations = {identity, `2↔3`} | PA-A16 (1) | **proved** by the spec's analytic forcing argument, not by sweeping the 5,040 permutations | `Transport.lean:95` `countPreserving_iff` |

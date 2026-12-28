@@ -15,9 +15,10 @@ and the K2/K3 declaration algebra: nine declarations, effective suits with
 membership bounds and called absorption (PA-A05/A06), follow exactness (PA-A07),
 rank/tier/trick key (PA-A08), lead-nonzero-tier (PA-A09), key injectivity in
 nonzero tiers (PA-A10), and the **unique trick winner** (PA-A11) — proved via
-key injectivity as the spine demands, not by enumerating the 737,100 cases
-(that receipt stays PA-A12, reflection, open). **Layer A is complete** apart
-from PA-A12: BEATS exactness (PA-A13), threat monotonicity (PA-A14), the
+key injectivity as the spine demands, not by enumerating the 737,100 cases.
+**Layer A is complete**: the resolver agrees with the rules as written, winner and
+points, on every ordered trick (PA-A12, `ProseRules.lean`, 2026-12-28, also without
+enumeration), BEATS exactness (PA-A13), threat monotonicity (PA-A14), the
 lead-threat incompleteness witness (PA-A15), the count-preserving classification
 `σ ∈ {id, 2↔3}` by the analytic forcing argument (PA-A16), and the scoped `2↔3`
 transport — order-isomorphic exactly between layers 2 and 3 (PA-A17). All depend
@@ -107,14 +108,16 @@ Full scenario and the piece-by-piece table: [lean](lean.md) §6.
 target of the mechanization ledger is closed.** Next tiers, corrected against
 the ledger on 2026-09-07 ([lean-row-index](lean-row-index.md) has the full
 table): **no priority-1 row is open** (the last three, E11, F01 and F07, closed 2026-12-28);
-the open rows are the reflection targets PA-A12 (the only one at priority 2)
-and PA-B04 (priority 3); and the census rows PA-D17/D18 (priority 4). B14 and D12 are priority 2, not 1 (the
+**no priority-2 row is open** (the last, A12, closed the same day);
+the open rows are the reflection target PA-B04 (priority 3) and the census rows
+PA-D17/D18 (priority 4). B14 and D12 are priority 2, not 1 (the
 list here said otherwise from 2026-08-02 to 2026-09-12); D12 and D07 (the
 one-assignment component pass, `AlternatingGraph.lean`) were proved on 2026-12-27, and D08 (strict Hall and
 essential exclusions, `StrictHall.lean`), E12 (the threshold reversal,
 `ThresholdReversal.lean`), F02–F04 (seat turns, bidder anchoring, reflection
-failure, `SeatGauge.lean`), F06 (the strategic quotient, `StrategicIso.lean`) and
-B14 (early settlement, `EarlySettlement.lean`) on 2026-12-28.
+failure, `SeatGauge.lean`), F06 (the strategic quotient, `StrategicIso.lean`),
+B14 (early settlement, `EarlySettlement.lean`) and A12 (agreement with the written
+rules, `ProseRules.lean`) on 2026-12-28.
 
 **GPU-native trick-1 foundation added 2026-08-16** (commit 3b4c6d60; tier:
 **kernel as statements about Lean-defined arithmetic; what walt cites them for
@@ -285,7 +288,8 @@ definitions; losslessness induction; typed bijections; normal-form
 trichotomy/compile/decode; reachability predicate + proof irrelevance; finite PMF
 Bayes; strategic sufficiency; **the 90-world witness (PA-E10)**. All closed.
 
-Receipt routes (Handoff §9): 737,100 winner cases → reflection; Hall corpus → prove
+Receipt routes (Handoff §9): 737,100 winner cases → reflection (proved in general
+instead, PA-A12); Hall corpus → prove
 Hall generally, demote corpus to implementation test; 81-bit census → proved
 enumerator + reflected cardinality or stay external; 26–46 interval → formal
 injections for the bounds, external count stays a receipt; feasible-unreachable and

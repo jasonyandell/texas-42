@@ -103,7 +103,7 @@ merged 0d1bf7ea 2026-08-03), re-checked against the sources 2026-09-12.
   `axiom` under `lean/Texas42/`.
 - **The work queue is v0.7's.** Only v0.7 carries `65_MECHANIZATION_LEDGER.md`
   (83 `PA-` rows; 42 at priority 0, **all 42 kernel-proved**, and all 27 at priority 1;
-  1 priority-2 row (B14, C12, D07, D08, D12, E12, F02–F04 and F06 proved, all 15 PA-C rows closed), one priority-3 row and two priority-4 rows open —
+  every priority-2 row proved by 2026-12-28, A12 last; one priority-3 row and two priority-4 rows open —
   [lean-row-index](lean-row-index.md), [proof-assistant-plan](proof-assistant-plan.md)).
   v0.7's type-discipline rows are realized in Lean by construction: TYPE-01
   proof-irrelevant reachability = PA-D10 `CertifiedState` (`Reachability.lean`);
@@ -119,8 +119,7 @@ merged 0d1bf7ea 2026-08-03), re-checked against the sources 2026-09-12.
   discharged through v0.7's PA-E01..E03, E07 and E10 (the 90-world witness,
   `Witness.lean`). The generic capacitated cell kernel `CellSys` (`Reduction.lean`)
   is the K7 groundwork both packages share.
-- **What stays visibly external by design:** PA-A12 (737,100-case resolver
-  agreement), PA-B04 (auction census), PA-D17 (81-bit census), PA-D18 (26–46-bit
+- **What stays visibly external by design:** PA-B04 (auction census), PA-D17 (81-bit census), PA-D18 (26–46-bit
   interval), the deal cardinalities (PA-B05 prove half) — reflection targets or
   deliberately external receipts; and every exchange-adjudicated result, which has
   no ledger row at all.
