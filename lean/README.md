@@ -114,6 +114,16 @@ Layer A is complete.
     deterministic `step`; `LegalAuction` derivations (PA-B02);
   - `mark_le_ceiling` and `mark_five_reachable` — the structural
     reachable mark ceiling `min(maxMarkBid, 5)` (PA-B03).
+- `Texas42/AuctionCount.lean` — the number of complete legal auctions (PA-B04):
+  - `legalAuction_congr_cap` — caps with the same `min cap 5` have the same legal
+    auctions, so the tree is constant from cap five up;
+  - `histories`, `mem_histories` — a finite enumeration, proved to be exactly the
+    states with `LegalAuction` and `Complete`;
+  - `card_complete` — the count at every cap, as the binomial formula
+    `historyCount`; `card_complete_table` (2380, 3060, 3196, 3213, 3214, 3214,
+    3214) and `card_complete_of_five_le`;
+  - `card_contract` — one fewer make a contract, since the all-pass history is
+    counted; `mark_ceiling_reached` — the ceiling is attained at every cap.
 - `Texas42/Deal.lean` — Layer B, ordered deal worlds (Math §4.1, PA-B05
   define and prove): `Deal` (four labeled seven-tile hands, pairwise disjoint),
   `biUnion_eq_univ`, `existsUnique_mem`, computable `owner`.

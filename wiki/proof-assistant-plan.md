@@ -29,8 +29,9 @@ ceiling (PA-B01–B03), deal worlds and counts (PA-B05), contract (PA-B06), the 
 play state with legal-set characterization (PA-B07/B08), invariant-preserving
 atomic transition (PA-B09), and conservation — 28 plays, seven tricks, 42 points
 (PA-B10). The finite graded hand graph, physical congruence and unique settlement
-including sweeps are proved (PA-B11–B13). Open in B: auction census (B04,
-reflect, priority 3) and B14 (priority 2).
+including sweeps are proved (PA-B11–B13). Early settlement (B14) and the
+auction counts (B04, `AuctionCount.lean`: a formula for every cap) followed on
+2026-12-28. **Layer B is complete.**
 **Layer C keystone landed (K6/K8): the losslessness theorem is kernel-proved.**
 `lean/Texas42/Cells.lean` builds the public-record machine (played-by-seat,
 voids, upper-bound-only updates — PA-C01/C02/C06), the coherence invariant with
@@ -109,8 +110,8 @@ target of the mechanization ledger is closed.** Next tiers, corrected against
 the ledger on 2026-09-07 ([lean-row-index](lean-row-index.md) has the full
 table): **no priority-1 row is open** (the last three, E11, F01 and F07, closed 2026-12-28);
 **no priority-2 row is open** (the last, A12, closed the same day);
-the open rows are the reflection target PA-B04 (priority 3) and the census rows
-PA-D17/D18 (priority 4). B14 and D12 are priority 2, not 1 (the
+the one priority-3 row, PA-B04 (auction counts), closed the same day; the open rows
+are the census rows PA-D17/D18 (priority 4). B14 and D12 are priority 2, not 1 (the
 list here said otherwise from 2026-08-02 to 2026-09-12); D12 and D07 (the
 one-assignment component pass, `AlternatingGraph.lean`) were proved on 2026-12-27, and D08 (strict Hall and
 essential exclusions, `StrictHall.lean`), E12 (the threshold reversal,

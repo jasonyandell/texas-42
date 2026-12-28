@@ -115,7 +115,7 @@ never a status change. Layer C closed at priority 0 on 2026-07-29 (commit a904c1
 | TRANS-01..05 typed transitions: hidden removal is a bijection, viewer play is the identity | PA-C09, PA-C10 (0) | **proved** | `Cells.lean:1075`; `:717` `allowed_step_viewer`, `:105` `hands_step_ne`, `:113` `legalSet_congr` |
 | TRANS-06/07 receipts (864 transitions; 14,412 / 56,460 / 56,460) | external receipts | not kernel targets; rob `r_cell_transitions`, `r_cell_tiny_updates` conformance | — |
 | AUC-07/08 initial cells (`U` = 21 unseen tiles, `P_s = U`, `k_s = 7`) | no named theorem — the empty-prefix cell shape appears only as internal steps of the completeness induction; rob `r_cell_initial` conformance | — | — |
-| The `21!/(7!)³ = 399,072,960` fiber bound | PA-B05 (1, prove half) | **open** as a cardinality of the deal type (the arithmetic identity is proved in `Trick1Foundation.lean`, which carries no ledger row and whose walt meaning is exploratory) | — |
+| The `21!/(7!)³ = 399,072,960` fiber bound | PA-B05 (1) | **proved** as a count of deals with one hand known | `DealCount.lean` `Deal.card_with_hand` |
 
 **Mechanization finding (Layer C).** The completeness half of the losslessness
 induction needs a fact the prose leaves implicit: a hidden seat's publicly played tile

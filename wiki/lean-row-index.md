@@ -171,6 +171,7 @@ two at priority 4. **[bookkeeping against the ledger, 2026-09-07]**
 | PA-A16 | 1 | `countPreserving_iff` (`Transport.lean`) |
 | PA-A17 | 1 | `swap23_transport_iff` (`Transport.lean`) |
 | PA-B03 | 1 | `mark_le_ceiling`, `mark_five_reachable` (`Auction.lean`) |
+| PA-B04 | 3 | `card_complete`, `historyCount`, `card_complete_table`, `card_complete_of_five_le`, `legalAuction_congr_cap`, `mem_histories`, `card_contract`, `mark_ceiling_reached` (`AuctionCount.lean`) |
 | PA-B05 | 1 | `Deal` (`Deal.lean`), `Deal.card_deal` and `Deal.card_with_hand` (`DealCount.lean`) — 472,518,347,558,400 deals, 399,072,960 for any fixed seven-tile hand at any seat |
 | PA-B11 | 1 | `finite_play_graph`, `replay_grade`, `no_cycle` (`Play.lean`) |
 | PA-B12 | 1 | `physical_congruence` (`Play.lean`, fixed hand) |
@@ -218,14 +219,13 @@ PA-D12 (exactly 50 hidden-capacity profiles) was proved on 2026-12-27:
 `mem_capacityProfiles`, `ncard_capacityProfiles`, `Reachable.capacity_le_succ`,
 `Reachable.exists_capacity_level` (`CapacityProfiles.lean`). PA-C12 closes all 15 cell rows (2026-12-27). `CapacitySampler.lean` proves
 `CellSys.weight_nonneg`, `weight_total`, `telescope`, `pathMass_eq`,
-`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`), and PA-D08 (strict Hall, essential exclusions, linear validator) on 2026-12-28 (`StrictHall.lean`). PA-E12 (threshold reversal) followed that day (`ThresholdReversal.lean`), and then PA-F02, F03 and F04 (seat turns, bidder anchoring, reflection failure; `SeatGauge.lean`), PA-F06 (strategic quotient, `StrategicIso.lean`) and PA-B14 (early settlement, `EarlySettlement.lean`), and last PA-A12 (agreement with the written rules, `ProseRules.lean`), by a general proof where the ledger planned reflection. No priority-2 row is open. Above it:
+`sampler_order` and `Witness.endpoint_mass`. PA-D07 (one-assignment component pass) was proved the same day (`AlternatingGraph.lean`), and PA-D08 (strict Hall, essential exclusions, linear validator) on 2026-12-28 (`StrictHall.lean`). PA-E12 (threshold reversal) followed that day (`ThresholdReversal.lean`), and then PA-F02, F03 and F04 (seat turns, bidder anchoring, reflection failure; `SeatGauge.lean`), PA-F06 (strategic quotient, `StrategicIso.lean`) and PA-B14 (early settlement, `EarlySettlement.lean`), and last PA-A12 (agreement with the written rules, `ProseRules.lean`), by a general proof where the ledger planned reflection. No priority-2 row is open. PA-B04 (auction counts, priority 3, `AuctionCount.lean`) was proved the same day. Still open:
 
 | Priority | Rows |
 |---|---|
-| 3 | PA-B04 (exact auction history counts for caps 1..7, REFLECT) |
 | 4 | PA-D17 (81-bit support census, "REFLECT or keep external"), PA-D18 (26–46-bit reachable interval) |
 
-The pure-`REFLECT` row PA-B04 and the two census rows are the
+The two census rows are
 receipts the ledger's definition of done allows to "remain visibly external";
 whether reflection is still the intended route for them is undecided.
 [proof-assistant-plan](proof-assistant-plan.md) owns the scoreboard; the

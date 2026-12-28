@@ -119,7 +119,7 @@ merged 0d1bf7ea 2026-08-03), re-checked against the sources 2026-09-12.
   discharged through v0.7's PA-E01..E03, E07 and E10 (the 90-world witness,
   `Witness.lean`). The generic capacitated cell kernel `CellSys` (`Reduction.lean`)
   is the K7 groundwork both packages share.
-- **What stays visibly external by design:** PA-B04 (auction census), PA-D17 (81-bit census), PA-D18 (26–46-bit
-  interval), the deal cardinalities (PA-B05 prove half) — reflection targets or
-  deliberately external receipts; and every exchange-adjudicated result, which has
+- **What stays visibly external by design:** PA-D17 (81-bit census) and PA-D18 (26–46-bit
+  interval), deliberately external receipts (the auction census PA-B04 and the deal
+  cardinalities PA-B05 are now proved); and every exchange-adjudicated result, which has
   no ledger row at all.

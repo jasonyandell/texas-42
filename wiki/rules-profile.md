@@ -21,8 +21,8 @@ theorems.
   shuffle plus slicing yields the uniform ordered-deal law [Proposition, Math §4.2,
   DEAL-03]. Both integers are printed by the ingest verifier and reproduced by rob's
   `r_obj_deals` / `r_obj_hidden` (conformance evidence,
-  [verification](verification.md)); in the kernel they are the open prove-half of
-  PA-B05 (table below).
+  [verification](verification.md)); in the kernel they are PA-B05,
+  `Deal.card_deal` and `Deal.card_with_hand` (`DealCount.lean`).
 
 ## Auction (one round)
 - Left of shaker acts first; each seat acts exactly once: pass or a bid exceeding the
@@ -46,9 +46,11 @@ theorems.
   census** (AUC-05A) is a corpus THEOREM — finite verification (`verify_foundation.py`,
   line "auction terminal histories for caps 1..7"; re-run 2026-09-12 on this machine,
   identical), reproduced in Rust by rob's receipt `r_obj_auction_census` — conformance
-  evidence, never a status change ([verification](verification.md)); its kernel
-  reflection PA-B04 (priority 3) is **open**, so the seven integers remain visibly
-  external to the kernel.
+  evidence, never a status change ([verification](verification.md)). It is now a kernel
+  theorem as well: PA-B04 `card_complete_table` (`lean/Texas42/AuctionCount.lean`,
+  2026-12-28), with a formula for every cap (`card_complete`) and equal trees for
+  equal `min(m_max, 5)`. The counts fix the shaker and include the all-pass history, so
+  3213 of the 3214 make a contract.
 
 ## Declaration and contract
 - Winner publicly declares one of **nine** options: pips 0–6 trump, doubles trump,
@@ -136,10 +138,10 @@ conformance evidence, never a status change ([Home](Home.md)).
 
 | Rule / claim on this page | Ledger row (priority) | Kernel status (d190b26) | Declaration (`lean/Texas42/`) |
 |---|---|---|---|
-| R-SET-01, R-DEAL-01: one double-six set (28), four seats, seven each | PA-A01, PA-A02 (0); PA-B05 (1) | proved (finite types; `Fintype.card Domino = 28`); `Deal` defined; the deal cardinalities `28!/(7!)⁴` and `21!/(7!)³` **open** (PA-B05 prove half) | `Basic.lean:60` `card_domino`; `Deal.lean` `Deal`, `biUnion_eq_univ` |
+| R-SET-01, R-DEAL-01: one double-six set (28), four seats, seven each | PA-A01, PA-A02 (0); PA-B05 (1) | proved (finite types; `Fintype.card Domino = 28`); `Deal` defined; the deal cardinalities `28!/(7!)⁴` and `21!/(7!)³` proved (`DealCount.lean`) | `Basic.lean:60` `card_domino`; `Deal.lean` `Deal`, `biUnion_eq_univ` |
 | R-AUC-01..08: one round, one action per seat, ordered bids, mark entry ≤2, +1 overcalls | PA-B01, PA-B02 (0) | proved: decidable `legalBid`, deterministic `step`, `LegalAuction` derivations | `Auction.lean` |
 | R-AUC-12 / CFG-03: mark ceiling `min(m_max,5)`, chain to `M(5)` | PA-B03 (1) | **proved** | `Auction.lean:207` `mark_le_ceiling`, `:216` `mark_five_reachable` |
-| AUC-05A census 2380 … 3214 | PA-B04 (3, REFLECT) | **open** — external finite receipt (ingest verifier; rob `r_obj_auction_census`) | — |
+| AUC-05A census 2380 … 3214, and maxima 1, 2, 3, 4, 5, 5, 5 | PA-B04 (3, REFLECT) | **proved** (2026-12-28), for every cap; also the ingest verifier and rob `r_obj_auction_census` | `AuctionCount.lean` `card_complete`, `card_complete_table`, `legalAuction_congr_cap`, `mark_ceiling_reached` |
 | R-DECL-01: nine declarations, legality hand-independent | PA-A05 (0) | proved (`card_declaration = 9`) | `Trick.lean:38` |
 | R-SUIT / R-PLAY-04/05 / R-FOLLOW / R-WIN / R-RANK: effective suits, led context, follow, unique winner | PA-A05..A11 (0); PA-B08 (0) | proved (winner from key injectivity, not enumeration); legal set lead/follow/slough characterization | `Trick.lean:319` `existsUnique_winner`; `Play.lean:193–221` `legalSet_*` |
 | R-SCORE-01..04: 35 count, one point per trick, hand total 42 | PA-A04, PA-B09, PA-B10 (0) | proved: `total_countPoints = 35`; invariant-preserving step; at any terminal state seven tricks and `score 0 + score 1 = 42` | `Basic.lean:77`; `Play.lean:359` `inv_step`, `:559` `terminal_scores` |

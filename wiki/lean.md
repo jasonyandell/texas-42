@@ -380,8 +380,19 @@ kernel-side form of the derived-views discipline (TYPE-02).
 deals. `Deal.card_with_hand` counts 399,072,960 deals for any given seat and
 seven-tile hand. Both follow by choosing seven tiles per remaining seat.
 
-Not in the kernel:
-the auction census `2380…3214` for caps 1..7 (PA-B04, REFLECT, priority 3).
+**[kernel]** PA-B04 in `AuctionCount.lean`: from any shaker, the complete legal
+auctions number 2380, 3060, 3196, 3213, 3214, 3214, 3214 for caps 1 to 7
+(`card_complete_table`). `card_complete` gives the count at every cap:
+
+`C(16,4) + Σ_{i=0..3} C(12+i, i) · Σ_{f=1,2} Σ_{j ≤ 3−i, f+j ≤ cap} C(3−i, j)`.
+
+The first term counts auctions with no mark bid. Then `i` seats act before the
+first mark bid `M(f)`, and `j` seats after it raise by one. Caps with the same
+`min(cap, 5)` have the same legal auctions (`legalAuction_congr_cap`), so from
+cap 5 up the count is 3214. The all-pass history is counted; the auctions that
+make a contract are one fewer (`card_contract`). The counted set is
+`LegalAuction` with `Complete`; the enumeration used in the proof is shown equal
+to it (`mem_histories`).
 
 **[kernel]** PA-B11–B13 in `Play.lean` use bounded legal lists for finiteness,
 `replay_grade` for acyclicity and `physical_congruence` for equal legal
@@ -832,7 +843,8 @@ seat 2 always passes.
 |---|---|---|
 | 28 dominoes; 35 count points; 7 tiles per incidence; 9 declarations; 8 led contexts | `Basic.lean`, `Trick.lean` | — |
 | 28 plays, 7 tricks, 42 points | `Play.lean` `gamma_init`, `terminal_scores` | — |
-| mark ceiling `min(cap, 5)`, mark 5 reached | `Auction.lean` | auction history census 2380…3214 (PA-B04) |
+| mark ceiling `min(cap, 5)`, attained at every cap | `Auction.lean`, `AuctionCount.lean` `mark_ceiling_reached` | — |
+| auction history counts 2380…3214, for every cap | `AuctionCount.lean` `card_complete`, `card_complete_table` (PA-B04) | — |
 | `{id, 2↔3}` count-preserving maps; transport exactly at δ ∈ {2, 3} | `Transport.lean` | — |
 | 90 worlds; posterior weight sums 210 and 120; the four values and four make probabilities of §6 | `Witness.lean` | minimality of 90 ([open-problems](open-problems.md) item 3) |
 | 56,448 = 9·8·28·28 key comparisons | `ConstellationCore.positive_key_injective` (and `swap23_transport_iff`'s sweep) | — |
@@ -1137,7 +1149,8 @@ in [lean/README.md](../lean/README.md); ledger rows in
 | `Trick.lean` | 345 | 18 | Basic | nine declarations, eight led contexts, follow, rank, tier, key, key injectivity, **unique trick winner**, BEATS, threat monotonicity, lead-threat witness (K2–K3) | kernel |
 | `Transport.lean` | 209 | 9 | Trick | count-preserving maps `{id, 2↔3}`; the scoped 2↔3 transport (K4) | kernel |
 | `Auction.lean` | 230 | 3 | Basic | Straight auction: bids, decidable legality, deterministic step, mark ceiling `min(cap, 5)` | kernel |
-| `Deal.lean` | 72 | 5 | Basic | ordered deal worlds, computable owner (cardinalities open) | kernel |
+| `AuctionCount.lean` | 350 | 21 | Auction | the number of complete legal auctions at every mark cap; the tree is constant from cap 5; the ceiling is attained (PA-B04; added 2026-12-28) | kernel |
+| `Deal.lean` | 72 | 5 | Basic | ordered deal worlds, computable owner (the counts are in `DealCount.lean`) | kernel |
 | `Play.lean` | 585 | 20 | Trick, Auction, Deal | contract; reduced play state; legal-set characterization; invariant-preserving step; 28 plays / 7 tricks / 42 points (K5) | kernel |
 | `ProseRules.lean` | 402 | 20 | Play | the trick rules as written, from the ends of a domino; the resolver and the points agree with them on every trick (K3, PA-A12) | kernel |
 | `Cells.lean` | 1,098 | 37 | Play | public record, upper-bound-only voids, derived cells and fiber, **losslessness**, remainder bijection (K6, K8) | kernel |
@@ -1185,10 +1198,10 @@ superseded, kept because the v2 manifest pins it). None is mentioned in PROOFS.m
 ### 10.1 The ledger queue **[bookkeeping against v0.7 `65_MECHANIZATION_LEDGER.md`]**
 
 Ledger: 83 `PA-` rows (17 A, 14 B, 15 C, 18 D, 12 E, 7 F); 42 at priority 0,
-all proved; 27 at priority 1, all proved (the last three, E11, F01 and F07, on 2026-12-28). What is open is at
-priority 3 and above.
+all proved; 27 at priority 1, all proved (the last three, E11, F01 and F07, on 2026-12-28). PA-B04, the one
+priority-3 row, was proved that day too. What is open is at priority 4.
 
-**Reflection target and census rows:** PA-B04 (auction history counts, priority 3), PA-D17 (81-bit
+**Census rows:** PA-D17 (81-bit
 census, priority 4, "REFLECT or keep external"), PA-D18 (26–46-bit interval,
 priority 4). Whether reflection is still the intended route or these stay
 "visibly external", as the ledger's definition of done permits, is undecided.
@@ -1395,3 +1408,4 @@ to tell elaborator frames from kernel evaluation.
 | 2026-12-28 | `SeatGauge.lean`: PA-F02 (seat turns), PA-F03 (bidder anchoring), PA-F04 (reflection fails); standard axioms only | — |
 | 2026-12-28 | `StrategicIso.lean`: PA-F06 (field-relative strategic quotient, with the reduced public record as an instance); `EarlySettlement.lean`: PA-B14 (early settlement as a scoped quotient); standard axioms only | — |
 | 2026-12-28 | `ProseRules.lean`: PA-A12 (the resolver agrees with the written trick rules, winner and points, by a general proof). No priority-2 row is open; standard axioms only | — |
+| 2026-12-28 | `AuctionCount.lean`: PA-B04 (the number of complete auctions, a formula for every cap). Only the census rows PA-D17/D18 are open; standard axioms only | — |
